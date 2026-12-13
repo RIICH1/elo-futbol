@@ -1,0 +1,26 @@
+node_modules/
+dist/
+www/
+.angular/
+.vite/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+.env
+.env.*
+*.keystore
+*.jks
+*.log
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Extra (artefactos generados por tsc/Gradle en este proyecto) ---
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+android/capacitor-cordova-android-plugins/build/
