@@ -69,6 +69,8 @@ function normalizePlayer(raw: Partial<Player>): Player {
     age: raw.age ?? '',
     position: raw.position ?? '',
     club: raw.club ?? '',
+    // Cachés viejas (v1) pueden no traer el campo: fallback legible.
+    nationality: raw.nationality?.trim() ? raw.nationality : 'Desconocida',
     value,
     valueEur: parseValueToEur(value),
     photoUrl: raw.photoUrl ?? '',

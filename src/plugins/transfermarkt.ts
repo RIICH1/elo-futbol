@@ -1,6 +1,10 @@
 import { registerPlugin } from '@capacitor/core';
 
-import type { TransfermarktScraperPlugin } from '../types/transfermarkt';
+import type {
+  FetchPlayerStatsOptions,
+  PlayerStatsResponse,
+  TransfermarktScraperPlugin,
+} from '../types/transfermarkt';
 
 /**
  * Puente TS <-> nativo.
@@ -12,3 +16,14 @@ import type { TransfermarktScraperPlugin } from '../types/transfermarkt';
 export const TransfermarktScraper = registerPlugin<TransfermarktScraperPlugin>(
   'TransfermarktScraper',
 );
+
+/**
+ * Stats de rendimiento de un jugador (página leistungsdatendetails).
+ * El nativo normaliza la URL, aplica delay anti-bloqueo 4-8 s y caché 24 h.
+ * En web (sin Android) la llamada rechaza, igual que getRanking.
+ */
+export function fetchPlayerStats(
+  options: FetchPlayerStatsOptions,
+): Promise<PlayerStatsResponse> {
+  return TransfermarktScraper.fetchPlayerStats(options);
+}

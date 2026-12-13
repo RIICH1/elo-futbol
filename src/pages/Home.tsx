@@ -50,6 +50,7 @@ function formatDate(ts: number | null): string {
 const PlayerRow: React.FC<{ player: Player; rank: number }> = ({ player, rank }) => {
   const [imgError, setImgError] = useState(false);
   const showPhoto = player.photoUrl.length > 0 && !imgError;
+  const nationality = player.nationality?.trim() || 'Desconocida';
 
   return (
     <IonItem>
@@ -79,6 +80,11 @@ const PlayerRow: React.FC<{ player: Player; rank: number }> = ({ player, rank })
           {player.age ? `${player.age} años` : 'Edad s/d'}
           {player.value ? ` • ${player.value}` : ' • Valor s/d'}
         </p>
+        <div style={{ marginTop: '4px' }}>
+          <IonBadge color={nationality === 'Desconocida' ? 'medium' : 'primary'}>
+            {nationality}
+          </IonBadge>
+        </div>
       </IonLabel>
 
       <IonBadge slot="end" color={rank <= 3 ? 'success' : 'medium'}>
@@ -167,7 +173,8 @@ const Home: React.FC = () => {
       const matchesSearch =
         query.length === 0 ||
         p.name.toLowerCase().includes(query) ||
-        p.club.toLowerCase().includes(query);
+        p.club.toLowerCase().includes(query) ||
+        (p.nationality ?? '').toLowerCase().includes(query);
       const matchesPosition =
         positionFilter === '' || p.position === positionFilter;
       return matchesSearch && matchesPosition;
