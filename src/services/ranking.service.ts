@@ -98,7 +98,10 @@ async function readTsCache(): Promise<StoredCache | null> {
     const { value } = await Preferences.get({ key: CACHE_KEY });
     if (!value) return null;
     const parsed = JSON.parse(value) as StoredCache;
-    if (!parsed?.data?.players) return null;
+    // Una caché con cero jugadores es una caché envenenada (éxito vacío de
+    // una versión anterior): tratarla como si no existiera, para que el
+    // error real se propague a la UI en vez de pintar "sin datos" eterno.
+    if (!parsed?.data?.players?.length) return null;
     return {
       savedAt: parsed.savedAt,
       data: {
@@ -141,6 +144,23 @@ export interface GetRankingParams {
 }
 
 /**
+ * Mensaje legible incluyendo el código del plugin si viene ("BLOCKED: ...",
+ * "SCRAPING_ERROR: ..."), sin duplicar prefijos. Nunca se pierde el código:
+ * la UI lo muestra tal cual para diagnóstico.
+ */
+function formatPluginError(error: unknown): string {
+  const message =
+    error instanceof Error
+      ? error.message
+      : 'No se pudo obtener el ranking de Transfermarkt.';
+  const code = (error as { code?: unknown } | null)?.code;
+  if (typeof code === 'string' && code.length > 0 && !message.startsWith(code)) {
+    return `${code}: ${message}`;
+  }
+  return message;
+}
+
+/**
  * Obtiene el ranking: primero el nativo (que ya aplica su TTL de 24 h).
  * Si el nativo falla sin caché propia, sirve la caché TS.
  * Solo rechaza si no hay ningún dato en ninguna capa.
@@ -154,6 +174,17 @@ export async function getRanking(
     });
     const result = normalizeResponse(response);
 
+    if (result.players.length === 0) {
+      // Éxito vacío del nativo (HTML cambiado, página de verificación, etc.):
+      // tratarlo como error visible. El catch sirve la caché TS real si
+      // existe; si no, rechaza y Home muestra el cartel de error.
+      // NUNCA se cachea una lista vacía (envenenaría aperturas futuras).
+      throw new Error(
+        response.error ??
+          'SCRAPING_ERROR: el scraper no devolvió jugadores (¿cambió el HTML de Transfermarkt?)',
+      );
+    }
+
     // Conservar copia TS del último estado bueno (incl. fallback stale).
     await writeTsCache({
       players: result.players,
@@ -163,19 +194,14 @@ export async function getRanking(
 
     return result;
   } catch (error) {
+    // El error (con su código) siempre llega a la UI: o como `error` junto a
+    // una caché TS con datos, o como rechazo sin caché. Nunca vacío silencioso.
+    const message = formatPluginError(error);
     const cached = await getCachedRanking();
-    if (cached) {
-      return {
-        ...cached,
-        error:
-          error instanceof Error
-            ? error.message
-            : 'No se pudo actualizar Transfermarkt.',
-      };
+    if (cached && cached.players.length > 0) {
+      return { ...cached, error: message };
     }
-    throw error instanceof Error
-      ? error
-      : new Error('No se pudo obtener el ranking de Transfermarkt.');
+    throw new Error(message);
   }
 }
 

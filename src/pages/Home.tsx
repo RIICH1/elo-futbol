@@ -16,6 +16,7 @@ import {
   IonSelect,
   IonSelectOption,
   IonSpinner,
+  IonText,
   IonThumbnail,
   IonTitle,
   IonToolbar,
@@ -132,10 +133,17 @@ const Home: React.FC = () => {
       const result = await getRanking({ forceRefresh });
       applyResult(result);
     } catch (error) {
-      setErrorMsg(
+      // Incluir el código del plugin (BLOCKED, SCRAPING_ERROR…) si viene,
+      // para que el cartel sea diagnóstico y no un genérico "sin datos".
+      const message =
         error instanceof Error
           ? error.message
-          : 'No se pudo obtener el ranking. Revisá tu conexión e intentá de nuevo.',
+          : 'No se pudo obtener el ranking. Revisá tu conexión e intentá de nuevo.';
+      const code = (error as { code?: unknown } | null)?.code;
+      setErrorMsg(
+        typeof code === 'string' && code.length > 0 && !message.startsWith(code)
+          ? `${code}: ${message}`
+          : message,
       );
     } finally {
       loadingRef.current = false;
@@ -323,6 +331,11 @@ const Home: React.FC = () => {
           ) : !hasData ? (
             <div style={{ textAlign: 'center', padding: '32px 16px', color: '#666' }}>
               <p>Todavía no hay datos del ranking.</p>
+              {errorMsg && (
+                <IonText color="danger">
+                  <p style={{ fontWeight: 600 }}>Error: {errorMsg}</p>
+                </IonText>
+              )}
               <p>La primera vez puede tardar: se scrapea página a página con pausas anti-bloqueo.</p>
               <IonButton onClick={() => void load(false)} disabled={refreshing}>
                 Intentar de nuevo

@@ -388,6 +388,17 @@ class TransfermarktScraperPlugin : Plugin() {
             page++
         }
 
+        if (allPlayers.length() == 0) {
+            // HTTP 200 sin tabla (página de verificación/WAF) o selectores
+            // vencidos: NUNCA devolver éxito vacío, porque la UI lo muestra
+            // como "sin datos" sin ningún error visible. Al lanzar, el
+            // catch de getRanking sirve caché real o rechaza SCRAPING_ERROR.
+            throw IOException(
+                "SCRAPING_ERROR: no se encontraron jugadores en Transfermarkt " +
+                    "(¿cambió el HTML o se recibió una página de verificación?)"
+            )
+        }
+
         Log.d(TAG, "Scraping terminado: ${allPlayers.length()} jugadores")
 
         val data = JSObject()
@@ -868,7 +879,17 @@ class TransfermarktScraperPlugin : Plugin() {
 
         val raw = store.getString(CACHE_KEY, null) ?: return null
         return try {
-            JSObject(raw)
+            val cached = JSObject(raw)
+            val players = cached.optJSONArray("players")
+            if (players == null || players.length() == 0) {
+                // Caché vacía envenenada (versiones anteriores guardaban un
+                // "éxito" sin jugadores): descartarla para re-scrapear o
+                // mostrar el error real, en vez de servir vacío para siempre.
+                Log.w(TAG, "Caché vacía detectada, se descarta")
+                store.edit().remove(CACHE_KEY).remove(CACHE_TS_KEY).apply()
+                return null
+            }
+            cached
         } catch (e: Exception) {
             Log.w(TAG, "Caché corrupta, se descarta", e)
             store.edit().remove(CACHE_KEY).remove(CACHE_TS_KEY).apply()
@@ -904,7 +925,17 @@ class TransfermarktScraperPlugin : Plugin() {
 
         val raw = store.getString(STATS_CACHE_PREFIX + key, null) ?: return null
         return try {
-            JSObject(raw)
+            val cached = JSObject(raw)
+            val stats = cached.optJSONArray("stats")
+            if (stats == null || stats.length() == 0) {
+                Log.w(TAG, "Caché de stats vacía detectada, se descarta")
+                store.edit()
+                    .remove(STATS_CACHE_PREFIX + key)
+                    .remove(STATS_CACHE_TS_PREFIX + key)
+                    .apply()
+                return null
+            }
+            cached
         } catch (e: Exception) {
             Log.w(TAG, "Caché de stats corrupta, se descarta", e)
             store.edit()
