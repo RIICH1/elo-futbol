@@ -1,6 +1,7 @@
 package com.elofutbol
 
 import android.os.Bundle
+import com.elofutbol.plugins.ApkUpdaterPlugin
 import com.elofutbol.plugins.TransfermarktScraperPlugin
 import com.getcapacitor.BridgeActivity
 
@@ -14,12 +15,13 @@ import com.getcapacitor.BridgeActivity
  */
 class MainActivity : BridgeActivity() {
 
-    private var transfermarktRegistered = false
+    private var localPluginsRegistered = false
 
     override fun load() {
-        if (!transfermarktRegistered) {
+        if (!localPluginsRegistered) {
             registerPlugin(TransfermarktScraperPlugin::class.java)
-            transfermarktRegistered = true
+            registerPlugin(ApkUpdaterPlugin::class.java)
+            localPluginsRegistered = true
         }
         super.load()
     }

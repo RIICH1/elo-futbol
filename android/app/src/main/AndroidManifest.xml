@@ -38,4 +38,9 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Auto-actualización: permite que el usuario instale el APK descargado
+         desde GitHub Releases. En Android 8+ el usuario confirma en el
+         instalador del sistema; nunca es instalación silenciosa. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 </manifest>
