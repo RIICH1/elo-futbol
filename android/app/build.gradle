@@ -9,6 +9,16 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// Firma de release: credenciales SOLO en android/local.properties (gitignored).
+// Claves esperadas: RELEASE_STORE_FILE, RELEASE_STORE_PASSWORD,
+// RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD. Nunca commitear el .keystore
+// ni esas contraseñas: sin la misma keystore no hay actualización in-place.
+def releaseSigningProps = new Properties()
+def releaseSigningPropsFile = rootProject.file("local.properties")
+if (releaseSigningPropsFile.exists()) {
+    releaseSigningProps.load(new FileInputStream(releaseSigningPropsFile))
+}
+
 android {
     namespace = "com.elofutbol"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -24,9 +34,18 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            storeFile file(releaseSigningProps.getProperty("RELEASE_STORE_FILE", "elo-futbol-release.keystore"))
+            storePassword releaseSigningProps.getProperty("RELEASE_STORE_PASSWORD", "")
+            keyAlias releaseSigningProps.getProperty("RELEASE_KEY_ALIAS", "elo-futbol")
+            keyPassword releaseSigningProps.getProperty("RELEASE_KEY_PASSWORD", "")
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
+            signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

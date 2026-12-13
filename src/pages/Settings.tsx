@@ -30,6 +30,7 @@ import { ApkUpdater } from '../plugins/apk-updater';
 import {
   checkForUpdate,
   getCurrentVersion,
+  nextVersion,
   REPO_OWNER,
   REPO_NAME,
 } from '../services/github.service';
@@ -216,6 +217,10 @@ const Settings: React.FC = () => {
               <p style={{ marginTop: '8px', color: '#666', fontSize: '13px' }}>
                 Repo: {REPO_OWNER}/{REPO_NAME} (GitHub Releases)
               </p>
+              <p style={{ color: '#666', fontSize: '13px' }}>
+                Próxima versión sugerida: {nextVersion(currentVersion)} (tags sin
+                “v”: ej. 1.0.1, luego 1.1.0)
+              </p>
             </IonCardContent>
           </IonCard>
 
@@ -235,7 +240,7 @@ const Settings: React.FC = () => {
               ) : !release ? (
                 <p style={{ color: '#666' }}>
                   Todavía no hay releases publicadas en GitHub. Cuando se publique
-                  una versión nueva (ej. v1.1.0 con su APK adjunto), va a aparecer acá.
+                  una versión nueva (ej. 1.1.0 con su APK adjunto), va a aparecer acá.
                 </p>
               ) : (
                 <>

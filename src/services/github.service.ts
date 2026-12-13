@@ -43,6 +43,32 @@ export function normalizeVersion(version: string): number[] {
   return parts;
 }
 
+/**
+ * Esquema de versionado de Elo Futbol: X.Y.Z
+ * - X: sin límite (1, 2, … 10, 11…)
+ * - Y, Z: un solo dígito, de 0 a 9.
+ *
+ * Secuencia: 1.0.0 -> 1.0.1 -> … -> 1.0.9 -> 1.1.0 -> … -> 1.9.9 -> 2.0.0
+ * Los tags de GitHub van SIN la "v" (ej. "1.0.0", nunca "v1.0.0"), y el
+ * tag coincide con el versionName del APK de esa release.
+ */
+export function nextVersion(version: string): string {
+  const [major, minor, patch] = normalizeVersion(version);
+  let majorNext = major;
+  let minorNext = minor;
+  let patchNext = patch + 1;
+
+  if (patchNext > 9) {
+    patchNext = 0;
+    minorNext += 1;
+  }
+  if (minorNext > 9) {
+    minorNext = 0;
+    majorNext += 1;
+  }
+  return `${majorNext}.${minorNext}.${patchNext}`;
+}
+
 /** >0 si a>b, 0 si iguales, <0 si a<b. */
 export function compareVersions(a: string, b: string): number {
   const pa = normalizeVersion(a);
