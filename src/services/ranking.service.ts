@@ -52,7 +52,8 @@ export function parseValueToEur(raw: string | null | undefined): number | null {
   const amount = Number(match[1].replace(/\./g, '').replace(',', '.'));
   if (Number.isNaN(amount)) return null;
 
-  if (/(mill|mio|million|m$)/.test(text)) return Math.round(amount * 1_000_000);
+  // "mill. €" (ranking) o "M€" (detailsuche) => millones.
+  if (/(mill|mio|million|m\s*€|m$)/.test(text)) return Math.round(amount * 1_000_000);
   if (/(mil(?!\w*lon)|k\b|thousand)/.test(text)) return Math.round(amount * 1_000);
   return Math.round(amount);
 }

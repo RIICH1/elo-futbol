@@ -33,7 +33,8 @@ import kotlin.random.Random
 /**
  * Plugin nativo de Capacitor: scraping de Transfermarkt (solo Android).
  *
- * Devuelve el ranking de jugadores argentinos más valiosos:
+ * Devuelve la lista de jugadores argentinos de la búsqueda guardada
+ * de Transfermarkt (detailsuche), paginada:
  *   { data: { players: [...], total, scrapedAt }, fromCache, stale, error?, timestamp }
  *
  * Reglas anti-bloqueo (AWS WAF / rate limiting):
@@ -55,10 +56,12 @@ class TransfermarktScraperPlugin : Plugin() {
         private const val TAG = "TransfermarktScraper"
 
         private const val BASE_URL = "https://www.transfermarkt.com.ar"
-        // land_id=9 => Argentina. wertvollstespieler/marktwertetop => ranking por valor.
-        private const val RANKING_URL =
-            "/spieler-statistik/wertvollstespieler/marktwertetop" +
-                "?land_id=9&verein_id=&wettbewerb_id=&posid=&altersklasse=&leihe=&w_plus=&plus=&outputtype=detail"
+
+        // Búsqueda guardada de jugadores argentinos (detailsuche).
+        // Reemplaza al ranking wertvollstespieler?land_id=9, que en el
+        // celular devolvía 404. La paginación es por path: /page/2, /page/3…
+        // (la página 1 es la URL base, sin segmento /page/).
+        private const val SEARCH_URL = "/detailsuche/spielerdetail/suche/66445759"
 
         private const val PREFS_NAME = "elo_futbol_transfermarkt_cache"
         private const val CACHE_KEY = "ranking"
@@ -79,6 +82,14 @@ class TransfermarktScraperPlugin : Plugin() {
 
     /** Se lanza ante 403/429/captcha: corta el scraping, sin reintentos. */
     private class BlockedException(message: String) : Exception(message)
+
+    /**
+     * HTTP 404 de Transfermarkt: la URL ya no existe (ruta vencida o página
+     * fuera de rango). En la página 1 es error fatal; arrancada la paginación
+     * se interpreta como fin de la lista y se conservan los jugadores ya
+     * obtenidos (ver scrapeRanking).
+     */
+    private class NotFoundException(message: String) : Exception(message)
 
     /** Índices de columna de la tabla de rendimiento (null = no detectado). */
     private data class StatsColumns(
@@ -334,10 +345,25 @@ class TransfermarktScraperPlugin : Plugin() {
         var hasMorePages = true
 
         while (hasMorePages && page <= MAX_PAGES) {
-            val url = "$BASE_URL$RANKING_URL&page=$page"
+            // detailsuche pagina por path: página 1 = URL base, luego /page/N.
+            val url = if (page == 1) {
+                "$BASE_URL$SEARCH_URL"
+            } else {
+                "$BASE_URL$SEARCH_URL/page/$page"
+            }
             Log.d(TAG, "GET $url")
 
-            val document = fetchPage(url)
+            val document = try {
+                fetchPage(url)
+            } catch (e: NotFoundException) {
+                // 404 después de la primera página = fin de la lista:
+                // se conserva lo ya scrapeado en vez de perder todo.
+                if (allPlayers.length() > 0) {
+                    Log.w(TAG, "404 en página $page: se corta la paginación con ${allPlayers.length()} jugadores")
+                    break
+                }
+                throw e
+            }
             val rows = selectPlayerRows(document)
             var added = 0
 
@@ -352,7 +378,7 @@ class TransfermarktScraperPlugin : Plugin() {
 
             Log.d(TAG, "Página $page: $added jugadores (de ${rows.size} filas)")
 
-            hasMorePages = added > 0 && document.selectFirst("a.next_page") != null
+            hasMorePages = added > 0 && hasNextPage(document, page)
 
             if (hasMorePages && page < MAX_PAGES) {
                 val waitMs = Random.nextLong(MIN_DELAY_MS, MAX_DELAY_MS + 1)
@@ -376,6 +402,7 @@ class TransfermarktScraperPlugin : Plugin() {
      * y la respuesta cerrada: no quedan streams abiertos entre páginas).
      *
      * @throws BlockedException ante 403/429/captcha (no reintentar)
+     * @throws NotFoundException ante HTTP 404 (URL vencida o fuera de rango)
      * @throws IOException ante errores 5xx u otros códigos inesperados
      */
     private fun fetchPage(url: String): Document {
@@ -396,6 +423,7 @@ class TransfermarktScraperPlugin : Plugin() {
                     Jsoup.parse(html, BASE_URL)
                 }
                 403 -> throw BlockedException("HTTP 403 de Transfermarkt: acceso denegado (posible bloqueo)")
+                404 -> throw NotFoundException("SCRAPING_ERROR: URL no encontrada (404): $url")
                 429 -> throw BlockedException("HTTP 429 de Transfermarkt: demasiadas peticiones (rate limit)")
                 else -> throw IOException("Respuesta inesperada de Transfermarkt: HTTP ${response.code}")
             }
@@ -420,19 +448,35 @@ class TransfermarktScraperPlugin : Plugin() {
     // Parseo (selectores defensivos: el HTML de TM cambia seguido)
     // ------------------------------------------------------------------
 
+    /**
+     * ¿Hay página siguiente? detailsuche no usa a.next_page: pagina con
+     * ul.tm-pagination y links a.tm-pagination__link a .../page/N.
+     */
+    private fun hasNextPage(document: Document, page: Int): Boolean {
+        if (document.selectFirst("a.next_page") != null) return true
+        val nextPath = "/page/${page + 1}"
+        return document.select("a.tm-pagination__link").any { it.attr("href").endsWith(nextPath) }
+    }
+
+    /** Link al perfil del jugador (segmento alemán profil/spieler o español perfil/jugador). */
+    private fun profileLink(row: Element): Element? =
+        row.selectFirst("""a[href*="/profil/spieler/"], a[href*="/perfil/jugador/"]""")
+
     private fun selectPlayerRows(document: Document): List<Element> {
         val rows = document.select("table.items tbody tr, table.items tr")
-            .filter { it.selectFirst("""a[href*="/profil/spieler/"]""") != null }
+            .filter { profileLink(it) != null }
 
         if (rows.isNotEmpty()) return rows
 
         // Fallbacks si cambia el markup de la tabla.
-        return document.select("""tr:has(a[href*="/profil/spieler/"])""")
+        return document.select(
+            """tr:has(a[href*="/profil/spieler/"]), tr:has(a[href*="/perfil/jugador/"])"""
+        )
     }
 
     private fun parsePlayerRow(row: Element): JSObject? {
         // Nombre + perfil: el link al perfil del jugador es la señal más estable.
-        val nameLink = row.selectFirst("""a[href*="/profil/spieler/"]""")
+        val nameLink = profileLink(row)
             ?: row.selectFirst(".hauptlink a")
             ?: return null
 
@@ -442,16 +486,14 @@ class TransfermarktScraperPlugin : Plugin() {
         val profileUrl = absolutize(nameLink.attr("abs:href").ifEmpty { nameLink.attr("href") })
 
         // Foto: img con pinta de foto de jugador; nunca el escudo del club.
-        val photoImg = row.selectFirst("img[src*='/spieler/'], img.bilderrahmen, .table_bild img")
-            ?: row.selectFirst(".hauptlink img")
+        // En detailsuche la clase es bilderrahmen-fixed y el src trae /portrait/.
+        val photoImg = row.selectFirst(
+            "img[src*='/spieler/'], img[src*='/portrait/'], img.bilderrahmen, " +
+                "img[class*='bilderrahmen'], .table_bild img"
+        ) ?: row.selectFirst(".hauptlink img")
         val photoUrl = absolutize(photoImg?.attr("abs:src").orEmpty())
 
-        // Edad: TM la muestra como entero en una celda .zentriert,
-        // pero la PRIMERA celda .zentriert es el puesto del ranking.
-        val age = row.select(".zentriert").drop(1)
-            .firstOrNull { it.text().trim().matches(Regex("""\d{1,3}""")) }
-            ?.text()?.trim()
-            ?: ""
+        val age = findAge(row)
 
         val position = findPosition(row)
         val club = findClub(row)
@@ -530,6 +572,27 @@ class TransfermarktScraperPlugin : Plugin() {
             src.contains("flagge") || src.contains("/flaggen/")
     }
 
+    /**
+     * Edad, según la tabla:
+     * - detailsuche: celda "Nacido / edad" con formato "17/01/2001 (25)"
+     *   → la edad es el entero entre paréntesis al final. (Sin esto se
+     *   confundiría con los partidos con la selección, otro entero .zentriert.)
+     * - ranking clásico: entero en una celda .zentriert; la primera es el
+     *   puesto del ranking, así que entre los enteros plausibles (14-55)
+     *   se toma el segundo si hay dos, o el único si hay uno solo.
+     */
+    private fun findAge(row: Element): String {
+        for (cell in row.select(".zentriert")) {
+            val match = Regex("""\((\d{1,3})\)\s*$""").find(cell.text().trim())
+            if (match != null) return match.groupValues[1]
+        }
+
+        val candidates = row.select(".zentriert")
+            .map { it.text().trim() }
+            .filter { it.matches(Regex("""\d{1,3}""")) && (it.toIntOrNull() ?: 0) in 14..55 }
+        return if (candidates.size >= 2) candidates[1] else candidates.firstOrNull() ?: ""
+    }
+
     private fun findPosition(row: Element): String {
         val direct = row.selectFirst(
             ".tabellenname .text-left, .player_data .text-left, .position .text-left, .hauptlink .text-left"
@@ -539,8 +602,20 @@ class TransfermarktScraperPlugin : Plugin() {
         // Fallback por palabras clave (es/en), textos cortos de la fila.
         val keywords = listOf(
             "portero", "arquero", "defensa", "defensor", "mediocampista", "mediocampo",
+            "mediocentro", "centrocampista", "mediapunta", "lateral",
             "delantero", "extremo", "goalkeeper", "defender", "midfielder", "forward", "winger", "striker",
         )
+        // detailsuche: el puesto es el ownText de una celda de la tabla
+        // interna (ej. "Mediocentro"), no un div/span con text() limpio.
+        // Se busca el ownText más corto que contenga una keyword.
+        val byOwnText = row.select("*")
+            .map { it.ownText().trim() }
+            .filter { text ->
+                text.length in 3..40 && keywords.any { it in text.lowercase() }
+            }
+            .minByOrNull { it.length }
+        if (!byOwnText.isNullOrEmpty()) return byOwnText
+
         return row.select("td div, td span")
             .map { it.text().trim() }
             .firstOrNull { text ->
