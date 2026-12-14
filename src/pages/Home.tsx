@@ -12,8 +12,6 @@ import {
   IonPage,
   IonRefresher,
   IonRefresherContent,
-  IonSegment,
-  IonSegmentButton,
   IonSelect,
   IonSelectOption,
   IonSpinner,
@@ -23,6 +21,7 @@ import {
 } from '@ionic/react';
 import { personCircleOutline, refreshOutline } from 'ionicons/icons';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 import {
   fetchPlayerRecentEvents,
@@ -205,6 +204,7 @@ const PlayerRow: React.FC<{
 // --------------------------------------------------------------------
 
 const Home: React.FC = () => {
+  const location = useLocation();
   const [players, setPlayers] = useState<Player[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -260,6 +260,17 @@ const Home: React.FC = () => {
 
   const loadingRef = useRef(false);
 
+  // Sincronizar viewMode con el query param ?view= de la URL (bottom nav).
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const v = params.get('view');
+    if (v === 'equipos' || v === 'selecciones' || v === 'jugadores') {
+      setViewMode(v);
+    } else if (!v) {
+      setViewMode('jugadores');
+    }
+  }, [location.search]);
+
   const load = async (forceRefresh: boolean): Promise<void> => {
     // Anti doble toque / anti martillo: una sola petición en curso.
     if (loadingRef.current) return;
@@ -294,14 +305,11 @@ const Home: React.FC = () => {
   useEffect(() => {
     let cancelled = false;
      (async () => {
+       // Importar historial anual primero (para que playerElos tenga datos).
+       await importarHistorialAnual(2025);
        const cached = await getCachedRanking();
        if (!cancelled && cached) applyResult(cached);
-       void loadElos();
-       // Importar historial anual (2025) si está disponible.
-       void (async () => {
-         await importarHistorialAnual(2025);
-         if (!cancelled) await loadElos();
-       })();
+       await loadElos();
        await load(false);
      })();
     return () => {
@@ -466,7 +474,23 @@ const Home: React.FC = () => {
           <IonRefresherContent />
         </IonRefresher>
 
-          <div style={{ padding: '16px' }}>
+        <div style={{ padding: '8px 16px 0', display: 'flex', justifyContent: 'flex-end' }}>
+          <IonSelect
+            className="home-select"
+            value={selectedYear}
+            onIonChange={(e) => setSelectedYear(Number(e.detail.value))}
+            interface="popover"
+            style={{ maxWidth: '100px' }}
+          >
+            {AVAILABLE_HISTORICAL_YEARS.map((y) => (
+              <IonSelectOption key={y} value={y}>
+                Año {y}
+              </IonSelectOption>
+            ))}
+          </IonSelect>
+        </div>
+
+        <div style={{ padding: '16px' }}>
           <div style={{ marginBottom: '8px', fontSize: '12px', color: '#B9D8BC' }}>
             Mostrando {playerElos ? Object.keys(playerElos).length : 0} jugadores de {selectedYear}
           </div>
@@ -708,48 +732,6 @@ const Home: React.FC = () => {
                 ))}
             </IonList>
           )}
-        </div>
-
-        <div
-          style={{
-            position: 'sticky',
-            bottom: 0,
-            padding: '8px 16px',
-            background: 'rgba(13, 26, 16, 0.95)',
-            borderTop: '1px solid rgba(129, 199, 132, 0.35)',
-            display: 'flex',
-            gap: '8px',
-            alignItems: 'center',
-          }}
-        >
-          <IonSelect
-            className="home-select"
-            value={selectedYear}
-            onIonChange={(e) => setSelectedYear(Number(e.detail.value))}
-            interface="popover"
-            style={{ maxWidth: '90px' }}
-          >
-            {AVAILABLE_HISTORICAL_YEARS.map((y) => (
-              <IonSelectOption key={y} value={y}>
-                {y}
-              </IonSelectOption>
-            ))}
-          </IonSelect>
-          <IonSegment
-            value={viewMode}
-            onIonChange={(e) => setViewMode((e.detail.value as 'jugadores' | 'equipos' | 'selecciones') ?? 'jugadores')}
-            style={{ flex: 1 }}
-          >
-            <IonSegmentButton value="jugadores">
-              <IonLabel>Jugadores</IonLabel>
-            </IonSegmentButton>
-            <IonSegmentButton value="equipos">
-              <IonLabel>Equipos</IonLabel>
-            </IonSegmentButton>
-            <IonSegmentButton value="selecciones">
-              <IonLabel>Selecciones</IonLabel>
-            </IonSegmentButton>
-          </IonSegment>
         </div>
 
         <IonAlert

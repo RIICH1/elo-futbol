@@ -9,7 +9,12 @@ import {
   setupIonicReact,
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { settingsOutline, trophyOutline } from 'ionicons/icons';
+import {
+  footballOutline,
+  globeOutline,
+  personOutline,
+  settingsOutline,
+} from 'ionicons/icons';
 import { Navigate, Route } from 'react-router-dom';
 
 import Home from './pages/Home';
@@ -38,7 +43,6 @@ const App: React.FC = () => (
     <IonReactRouter>
       <IonTabs>
         <IonRouterOutlet>
-          {/* React Router v7 (con Ionic 9): API `element`, sin `exact`/`Redirect`. */}
           <Route path="/" element={<Home />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
@@ -47,19 +51,27 @@ const App: React.FC = () => (
         <IonTabBar
           slot="bottom"
           style={{
-            '--background': '#10240F',
+            '--background': '#10240f',
             '--color': '#8FAE94',
             '--border': '0',
             borderTop: '1px solid rgba(129, 199, 132, 0.35)',
           }}
         >
-          <IonTabButton tab="ranking" href="/" style={{ '--color-selected': '#81C784' }}>
-            <IonIcon icon={trophyOutline} />
-            <IonLabel>Ranking</IonLabel>
+          <IonTabButton tab="jugadores" href="/?view=jugadores" style={{ '--color-selected': '#81C784' }}>
+            <IonIcon icon={personOutline} />
+            <IonLabel>Jugadores</IonLabel>
+          </IonTabButton>
+          <IonTabButton tab="equipos" href="/?view=equipos" style={{ '--color-selected': '#81C784' }}>
+            <IonIcon icon={footballOutline} />
+            <IonLabel>Equipos</IonLabel>
+          </IonTabButton>
+          <IonTabButton tab="selecciones" href="/?view=selecciones" style={{ '--color-selected': '#81C784' }}>
+            <IonIcon icon={globeOutline} />
+            <IonLabel>Selecciones</IonLabel>
           </IonTabButton>
           <IonTabButton tab="settings" href="/settings" style={{ '--color-selected': '#81C784' }}>
             <IonIcon icon={settingsOutline} />
-            <IonLabel>Configuración</IonLabel>
+            <IonLabel>Config</IonLabel>
           </IonTabButton>
         </IonTabBar>
       </IonTabs>
