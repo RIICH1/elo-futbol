@@ -216,6 +216,7 @@ const Home: React.FC = () => {
   const [teamElos, setTeamElos] = useState<Record<number, number>>({});
   const [playerElos, setPlayerElos] = useState<Record<string, number>>({});
   const [teamsList, setTeamsList] = useState<TeamSummary[]>([]);
+  const [importStatus, setImportStatus] = useState<string>('');
   const [viewMode, setViewMode] = useState<'jugadores' | 'equipos' | 'selecciones'>('jugadores');
   const [selectedYear, setSelectedYear] = useState<number>(2025);
   const [storedElos, setStoredElos] = useState<Record<string, StoredPlayerElo>>({});
@@ -306,7 +307,8 @@ const Home: React.FC = () => {
     let cancelled = false;
      (async () => {
        // Importar historial anual primero (para que playerElos tenga datos).
-       await importarHistorialAnual(2025);
+       const r = await importarHistorialAnual(2025);
+       setImportStatus(r ? `Importados ${r.equipos} equipos, ${r.registros} registros` : 'Sin datos de 2025');
        const cached = await getCachedRanking();
        if (!cancelled && cached) applyResult(cached);
        await loadElos();
@@ -492,7 +494,8 @@ const Home: React.FC = () => {
 
         <div style={{ padding: '16px' }}>
           <div style={{ marginBottom: '8px', fontSize: '12px', color: '#B9D8BC' }}>
-            Mostrando {playerElos ? Object.keys(playerElos).length : 0} jugadores de {selectedYear}
+            Mostrando {Object.keys(playerElos).length} jugadores de {selectedYear}
+            {importStatus ? ` · ${importStatus}` : ''}
           </div>
           {/* Estado de caché / actualización */}
           <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
@@ -661,9 +664,22 @@ const Home: React.FC = () => {
 
           {/* Lista / estados */}
           {viewMode === 'selecciones' ? (
-            <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '40px 24px' }}>
-              Ranking de Selecciones — Próximamente.
-            </p>
+            <div style={{ padding: '16px' }}>
+              <div className="player-card" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <img src="https://img.a.transfermarkt.technology/wappen/small/3439.png?lm=1" alt="Argentina" style={{ width: '48px', height: '48px' }} />
+                <div style={{ flex: 1 }}>
+                  <h2 style={{ color: '#F5FBF5', margin: 0 }}>Selección Argentina</h2>
+                  <p style={{ color: '#B9D8BC', margin: 0 }}>ELO 0</p>
+                </div>
+                <div className="elo-badge neutral"><span className="elo-value">0</span><span className="elo-label">ELO</span></div>
+              </div>
+              <h3 style={{ color: '#EAF7EA', marginTop: '16px' }}>Ligas del país</h3>
+              {['Liga Profesional (Primera División)', 'Primera Nacional', 'Torneo Apertura', 'Torneo Clausura'].map((l) => (
+                <div key={l} className="player-card" style={{ padding: '12px 16px', marginBottom: '8px' }}>
+                  <span style={{ color: '#EAF7EA' }}>{l}</span>
+                </div>
+              ))}
+            </div>
           ) : viewMode === 'jugadores' ? (loading && !hasData ? (
             <div style={{ padding: '8px 0' }}>
               <div style={{ textAlign: 'center', padding: '8px 0 16px', color: '#B9D8BC' }}>

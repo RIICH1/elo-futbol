@@ -57,17 +57,17 @@ const App: React.FC = () => (
             borderTop: '1px solid rgba(129, 199, 132, 0.35)',
           }}
         >
-          <IonTabButton tab="jugadores" href="/?view=jugadores" style={{ '--color-selected': '#81C784' }}>
-            <IonIcon icon={personOutline} />
-            <IonLabel>Jugadores</IonLabel>
+          <IonTabButton tab="selecciones" href="/?view=selecciones" style={{ '--color-selected': '#81C784' }}>
+            <IonIcon icon={globeOutline} />
+            <IonLabel>Selecciones</IonLabel>
           </IonTabButton>
           <IonTabButton tab="equipos" href="/?view=equipos" style={{ '--color-selected': '#81C784' }}>
             <IonIcon icon={footballOutline} />
             <IonLabel>Equipos</IonLabel>
           </IonTabButton>
-          <IonTabButton tab="selecciones" href="/?view=selecciones" style={{ '--color-selected': '#81C784' }}>
-            <IonIcon icon={globeOutline} />
-            <IonLabel>Selecciones</IonLabel>
+          <IonTabButton tab="jugadores" href="/?view=jugadores" style={{ '--color-selected': '#81C784' }}>
+            <IonIcon icon={personOutline} />
+            <IonLabel>Jugadores</IonLabel>
           </IonTabButton>
           <IonTabButton tab="settings" href="/settings" style={{ '--color-selected': '#81C784' }}>
             <IonIcon icon={settingsOutline} />
