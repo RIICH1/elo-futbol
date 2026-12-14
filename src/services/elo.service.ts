@@ -38,28 +38,86 @@ export async function getLigasHistorico(year: number): Promise<HistoricoLiga[]> 
  * Fila de jugador importado del histórico 2025 (tabla elo_jugadores).
  */
 export interface HistoricoJugador {
+  /** Id de Transfermarkt (0 si solo se conoce por nombre). */
+  id: number;
   nombre: string;
   posicion: string;
   club: string;
+  /** Id del club en Transfermarkt ("" si no se conoce). */
+  clubId: string;
+  /** Escudo del club derivado del clubId ("" si no hay clubId). */
+  escudoUrl: string;
+  /** Valor numérico en euros. */
   valor: number;
+  /** Valor tal como venía en el JSON ("120,00 M€"). */
+  valorTexto: string;
   elo: number;
 }
 
-export async function getHistoricoJugadores(year: number): Promise<HistoricoJugador[]> {
-  const conn = await getDb();
-  if (!conn) return [];
-  const sql =
-    year != null
-      ? 'SELECT nombre, posicion, club, valor, elo_actual FROM elo_jugadores WHERE anio = ? ORDER BY elo_actual DESC, nombre ASC'
-      : 'SELECT nombre, posicion, club, valor, elo_actual FROM elo_jugadores ORDER BY elo_actual DESC, nombre ASC';
-  const res = await conn.query(sql, year != null ? [year] : []);
-  return (res.values ?? []).map((row) => ({
+/** Escudo CDN de un club de Transfermarkt a partir de su id. */
+export function escudoPorClubId(clubId: string | number): string {
+  const id = String(clubId ?? '').trim();
+  return id ? `https://img.a.transfermarkt.technology/wappen/small/${id}.png?lm=1` : '';
+}
+
+function jugadorDesdeFila(row: any): HistoricoJugador {
+  const clubId = String(row.club_id ?? row.clubId ?? '');
+  return {
+    id: Number(row.jugador_id ?? row.id ?? 0) || 0,
     nombre: String(row.nombre ?? ''),
     posicion: String(row.posicion ?? ''),
     club: String(row.club ?? ''),
-    valor: Number(row.valor ?? 0),
-    elo: Number(row.elo_actual ?? 0),
-  }));
+    clubId,
+    escudoUrl: escudoPorClubId(clubId),
+    valor: Number(row.valor ?? row.valorEur ?? 0),
+    valorTexto: String(row.valor_texto ?? row.valorTexto ?? ''),
+    elo: Number(row.elo_actual ?? row.elo ?? 0),
+  };
+}
+
+/** Jugadores del JSON embebido: SOLO fallback si SQLite está vacío/no disponible. */
+function jugadoresDesdeEmbedded(): HistoricoJugador[] {
+  const list: any[] =
+    (HISTORICO_2025_EMBEDDED.jugadores_argentinos as any[]) ??
+    (HISTORICO_2025_EMBEDDED.jugadores as any[]) ??
+    [];
+  return list
+    .filter((j) => j?.nombre)
+    .map((j) =>
+      jugadorDesdeFila({
+        jugador_id: j.id,
+        nombre: j.nombre,
+        posicion: j.posicion ?? '',
+        club: j.club ?? '',
+        club_id: j.clubId ?? '',
+        valorEur: j.valorEur ?? 0,
+        valor_texto: j.valor ?? '',
+        elo: j.elo ?? 0,
+      }),
+    );
+}
+
+/**
+ * Jugadores del año desde `elo_jugadores`. Si la tabla está vacía (web sin
+ * SQLite, DB recién creada o importación fallida) cae al JSON embebido del
+ * bundle para que la UI nunca quede en 0 habiendo datos reales en el APK.
+ */
+export async function getHistoricoJugadores(year: number): Promise<HistoricoJugador[]> {
+  const conn = await getDb();
+  if (!conn) {
+    return year === 2025 ? jugadoresDesdeEmbedded() : [];
+  }
+  const sql =
+    year != null
+      ? 'SELECT * FROM elo_jugadores WHERE anio = ? ORDER BY elo_actual DESC, nombre ASC'
+      : 'SELECT * FROM elo_jugadores ORDER BY elo_actual DESC, nombre ASC';
+  const res = await conn.query(sql, year != null ? [year] : []);
+  const rows = (res.values ?? []).map(jugadorDesdeFila).filter((j) => j.nombre);
+  if (rows.length === 0 && year === 2025) {
+    console.warn('[EloFutbol] elo_jugadores vacío para 2025: fallback al JSON embebido');
+    return jugadoresDesdeEmbedded();
+  }
+  return rows;
 }
 
 /**
@@ -141,33 +199,56 @@ async function getDb(): Promise<SQLiteDBConnection | null> {
           elo_actual REAL NOT NULL DEFAULT 0,
           victorias INTEGER NOT NULL DEFAULT 0,
           empates INTEGER NOT NULL DEFAULT 0,
-          derrotas INTEGER NOT NULL DEFAULT 0
+          derrotas INTEGER NOT NULL DEFAULT 0,
+          escudo TEXT NOT NULL DEFAULT '',
+          puntos INTEGER NOT NULL DEFAULT 0,
+          played INTEGER NOT NULL DEFAULT 0
         );
        CREATE TABLE IF NOT EXISTS historial_partidos (
          id_partido INTEGER PRIMARY KEY,
          id_equipo_local INTEGER NOT NULL,
-          id_equipo_visitante INTEGER NOT NULL,
-          goles_local INTEGER NOT NULL,
-          goles_visitante INTEGER NOT NULL,
-          fecha TEXT NOT NULL DEFAULT '',
-          procesado INTEGER NOT NULL DEFAULT 0
-        );
-        CREATE TABLE IF NOT EXISTS elo_historico (
-          equipo_id INTEGER NOT NULL,
-          anio INTEGER NOT NULL,
-          elo REAL NOT NULL,
-          PRIMARY KEY (equipo_id, anio)
-        );
-        CREATE TABLE IF NOT EXISTS elo_jugadores (
-          jugador_id INTEGER PRIMARY KEY,
-          nombre TEXT NOT NULL,
-          posicion TEXT NOT NULL DEFAULT '',
-          club TEXT NOT NULL DEFAULT '',
-          valor REAL NOT NULL DEFAULT 0,
-          elo_actual REAL NOT NULL DEFAULT 0,
-          anio INTEGER NOT NULL DEFAULT 0
-        );`,
+         id_equipo_visitante INTEGER NOT NULL,
+         goles_local INTEGER NOT NULL,
+         goles_visitante INTEGER NOT NULL,
+         fecha TEXT NOT NULL DEFAULT '',
+         procesado INTEGER NOT NULL DEFAULT 0
+       );
+       CREATE TABLE IF NOT EXISTS elo_historico (
+         equipo_id INTEGER NOT NULL,
+         anio INTEGER NOT NULL,
+         elo REAL NOT NULL,
+         PRIMARY KEY (equipo_id, anio)
+       );
+       CREATE TABLE IF NOT EXISTS elo_jugadores (
+         jugador_id INTEGER PRIMARY KEY,
+         nombre TEXT NOT NULL,
+         posicion TEXT NOT NULL DEFAULT '',
+         club TEXT NOT NULL DEFAULT '',
+         club_id TEXT NOT NULL DEFAULT '',
+         valor REAL NOT NULL DEFAULT 0,
+         valor_texto TEXT NOT NULL DEFAULT '',
+         elo_actual REAL NOT NULL DEFAULT 0,
+         anio INTEGER NOT NULL DEFAULT 0
+       );`,
     );
+    // Migraciones para DBs ya creadas por versiones anteriores (sin estas
+    // columnas el UPDATE de escudo del importador fallaba en silencio).
+    for (const alter of [
+      'ALTER TABLE equipos ADD COLUMN victorias INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE equipos ADD COLUMN empates INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE equipos ADD COLUMN derrotas INTEGER NOT NULL DEFAULT 0',
+      "ALTER TABLE equipos ADD COLUMN escudo TEXT NOT NULL DEFAULT ''",
+      'ALTER TABLE equipos ADD COLUMN puntos INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE equipos ADD COLUMN played INTEGER NOT NULL DEFAULT 0',
+      "ALTER TABLE elo_jugadores ADD COLUMN club_id TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE elo_jugadores ADD COLUMN valor_texto TEXT NOT NULL DEFAULT ''",
+    ]) {
+      try {
+        await db.execute(alter);
+      } catch {
+        /* la columna ya existe */
+      }
+    }
     console.log('[EloFutbol] SQLite listo (elo_futbol.db)');
     return db;
   } catch (e) {
@@ -379,14 +460,20 @@ export async function importarHistorialDesdeJSON(
       }
       registros++;
     }
-    // Actualizar W/D/L si vienen
+    // Actualizar W/D/L, puntos, escudo y ELO si vienen
     if (conn && (eq.v != null || eq.e != null || eq.d != null)) {
-      await conn.run('UPDATE equipos SET victorias = ?, empates = ?, derrotas = ? WHERE id = ?', [
-        Number(eq.v ?? 0),
-        Number(eq.e ?? 0),
-        Number(eq.d ?? 0),
-        teamId,
-      ]);
+      await conn.run(
+        `UPDATE equipos SET victorias = ?, empates = ?, derrotas = ?, puntos = ?, played = ?, escudo = ? WHERE id = ?`,
+        [
+          Number(eq.v ?? 0),
+          Number(eq.e ?? 0),
+          Number(eq.d ?? 0),
+          Number(eq.points ?? 0),
+          Number(eq.played ?? 0),
+          String(eq.escudo ?? ''),
+          teamId,
+        ],
+      );
     }
     equipos++;
   }
@@ -405,9 +492,19 @@ export async function importarHistorialDesdeJSON(
           : Number(String(pj.valor ?? 0).replace(/[^\d.-]/g, '') || 0);
       if (conn) {
         await conn.run(
-          `INSERT OR REPLACE INTO elo_jugadores (jugador_id, nombre, posicion, club, valor, elo_actual, anio)
-           VALUES (?, ?, ?, ?, ?, ?, ?)`,
-          [pid, pj.nombre ?? '', pj.posicion ?? '', pj.club ?? '', valorNum, eloVal, anio ?? 0],
+          `INSERT OR REPLACE INTO elo_jugadores (jugador_id, nombre, posicion, club, club_id, valor, valor_texto, elo_actual, anio)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            pid,
+            pj.nombre ?? '',
+            pj.posicion ?? '',
+            pj.club ?? '',
+            String(pj.clubId ?? ''),
+            valorNum,
+            String(pj.valor ?? ''),
+            eloVal,
+            anio ?? 0,
+          ],
         );
       }
     }
@@ -496,16 +593,30 @@ export async function importarHistorialAnual(
       }
       result.registros++;
     }
-    if (conn && (eq.v != null || eq.e != null || eq.d != null)) {
-      await conn.run('UPDATE equipos SET victorias = ?, empates = ?, derrotas = ? WHERE id = ?', [
-        Number(eq.v ?? 0),
-        Number(eq.e ?? 0),
-        Number(eq.d ?? 0),
-        teamId,
-      ]);
-    }
-    if (eq.escudo && conn) {
-      await conn.run('UPDATE equipos SET escudo = ? WHERE id = ?', [eq.escudo, teamId]);
+    if (conn) {
+      // Una sola actualización con todo lo que trae el JSON: V-E-D, puntos,
+      // partidos, escudo y el ELO del año también a `elo_actual` (sin esto
+      // la lista de Equipos mostraba ELO 0 para todos los clubes de 2025).
+      await conn.run(
+        `UPDATE equipos SET
+           victorias = ?, empates = ?, derrotas = ?, puntos = ?, played = ?,
+           escudo = COALESCE(NULLIF(?, ''), escudo),
+           elo_actual = CASE WHEN ? = 1 THEN ? ELSE elo_actual END,
+           nombre = COALESCE(NULLIF(?, ''), nombre)
+         WHERE id = ?`,
+        [
+          Number(eq.v ?? 0),
+          Number(eq.e ?? 0),
+          Number(eq.d ?? 0),
+          Number(eq.points ?? 0),
+          Number(eq.played ?? 0),
+          String(eq.escudo ?? ''),
+          typeof eq.elo === 'number' ? 1 : 0,
+          typeof eq.elo === 'number' ? Number(eq.elo) : 0,
+          eq.nombre ?? '',
+          teamId,
+        ],
+      );
     }
     result.equipos++;
   }
@@ -527,14 +638,16 @@ export async function importarHistorialAnual(
         : Number(String(pj.valor ?? 0).replace(/[^\d.-]/g, '') || 0);
     if (conn) {
       await conn.run(
-        `INSERT OR REPLACE INTO elo_jugadores (jugador_id, nombre, posicion, club, valor, elo_actual, anio)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT OR REPLACE INTO elo_jugadores (jugador_id, nombre, posicion, club, club_id, valor, valor_texto, elo_actual, anio)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           pid,
           pj.nombre,
           pj.posicion ?? '',
           pj.club ?? '',
+          String(pj.clubId ?? ''),
           valorNum,
+          String(pj.valor ?? ''),
           eloVal,
           anioReal,
         ],
@@ -598,20 +711,82 @@ export interface TeamSummary {
   victorias: number;
   empates: number;
   derrotas: number;
+  /** URL del escudo ("" si no se conoce). */
+  escudo: string;
+  /** Puntos del torneo (3*V + E) según el JSON histórico. */
+  puntos: number;
+  /** Partidos jugados según el JSON histórico. */
+  played: number;
+}
+
+function equipoDesdeFila(row: any, eloOverride?: number): TeamSummary {
+  return {
+    id: Number(row.id ?? row.equipo_id ?? 0),
+    nombre: String(row.nombre ?? ''),
+    elo: Number(eloOverride ?? row.elo_actual ?? row.elo ?? 0),
+    victorias: Number(row.victorias ?? row.v ?? 0),
+    empates: Number(row.empates ?? row.e ?? 0),
+    derrotas: Number(row.derrotas ?? row.d ?? 0),
+    escudo: String(row.escudo ?? ''),
+    puntos: Number(row.puntos ?? row.points ?? 0),
+    played: Number(row.played ?? 0),
+  };
+}
+
+/** Equipos del JSON embebido: SOLO fallback si SQLite está vacío/no disponible. */
+function equiposDesdeEmbedded(): TeamSummary[] {
+  const list: any[] = (HISTORICO_2025_EMBEDDED.equipos as any[]) ?? [];
+  return list
+    .filter((eq) => eq?.nombre)
+    .map((eq) =>
+      equipoDesdeFila({
+        id: Number(eq.id) || Math.abs(hashCode(eq.nombre)) || 1,
+        nombre: eq.nombre,
+        elo: eq.elo ?? 0,
+        v: eq.v ?? 0,
+        e: eq.e ?? 0,
+        d: eq.d ?? 0,
+        escudo: eq.escudo ?? '',
+        points: eq.points ?? 0,
+        played: eq.played ?? 0,
+      }),
+    )
+    .sort((a, b) => b.elo - a.elo);
+}
+
+/**
+ * Equipos del año desde `elo_historico` (ELO al cierre del año) cruzado con
+ * `equipos` (escudo, V-E-D, puntos). Ordenados por ELO descendente.
+ * Fallback al JSON embebido si la tabla está vacía o no hay SQLite.
+ */
+export async function getHistoricoEquipos(year: number): Promise<TeamSummary[]> {
+  const conn = await getDb();
+  if (!conn) {
+    return year === 2025 ? equiposDesdeEmbedded() : [];
+  }
+  const res = await conn.query(
+    `SELECT e.id AS id, e.nombre AS nombre, e.escudo AS escudo,
+            e.victorias AS victorias, e.empates AS empates, e.derrotas AS derrotas,
+            e.puntos AS puntos, e.played AS played, h.elo AS elo
+       FROM elo_historico h
+       JOIN equipos e ON e.id = h.equipo_id
+      WHERE h.anio = ?
+      ORDER BY h.elo DESC, e.nombre ASC`,
+    [year],
+  );
+  const rows = (res.values ?? []).map((row) => equipoDesdeFila(row));
+  if (rows.length === 0 && year === 2025) {
+    console.warn('[EloFutbol] elo_historico vacío para 2025: fallback al JSON embebido');
+    return equiposDesdeEmbedded();
+  }
+  return rows;
 }
 
 export async function getAllTeams(): Promise<TeamSummary[]> {
   const conn = await getDb();
   if (conn) {
-    const res = await conn.query('SELECT id, nombre, elo_actual, victorias, empates, derrotas FROM equipos');
-    return (res.values ?? []).map((row) => ({
-      id: Number(row.id),
-      nombre: String(row.nombre ?? ''),
-      elo: Number(row.elo_actual ?? 0),
-      victorias: Number(row.victorias ?? 0),
-      empates: Number(row.empates ?? 0),
-      derrotas: Number(row.derrotas ?? 0),
-    }));
+    const res = await conn.query('SELECT * FROM equipos');
+    return (res.values ?? []).map((row) => equipoDesdeFila(row));
   }
   return [...memoriaEquipos.entries()].map(([id, v]) => ({
     id,
@@ -620,6 +795,9 @@ export async function getAllTeams(): Promise<TeamSummary[]> {
     victorias: 0,
     empates: 0,
     derrotas: 0,
+    escudo: '',
+    puntos: 0,
+    played: 0,
   }));
 }
 

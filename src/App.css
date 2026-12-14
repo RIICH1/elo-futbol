@@ -1,0 +1,33 @@
+/* Barra inferior de navegación (tema verde oscuro). */
+
+.app-tab-bar {
+  --background: #10240f;
+  --color: #8fae94;
+  --color-selected: #e8f5e9;
+  --border: 0;
+  border-top: 1px solid rgba(129, 199, 132, 0.35);
+}
+
+.tab-button {
+  --color: #8fae94;
+  --color-selected: #8fae94;
+  font-size: 12px;
+}
+
+/* Pestaña activa: fondo, texto claro, ícono lleno (lo pone App.tsx) y
+   peso. Se aplica por clase porque los tabs de Home comparten ruta `/`
+   y el `selected` automático de Ionic no alcanza. */
+.tab-button.tab-active,
+.tab-button.tab-selected {
+  --color: #e8f5e9;
+  --color-selected: #e8f5e9;
+  background: rgba(129, 199, 132, 0.22);
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: inset 0 2px 0 #81c784;
+}
+
+.tab-button.tab-active ion-label,
+.tab-button.tab-active ion-icon {
+  color: #e8f5e9;
+}
