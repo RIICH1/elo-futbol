@@ -85,12 +85,18 @@ async function getDb(): Promise<SQLiteDBConnection | null> {
        CREATE TABLE IF NOT EXISTS historial_partidos (
          id_partido INTEGER PRIMARY KEY,
          id_equipo_local INTEGER NOT NULL,
-         id_equipo_visitante INTEGER NOT NULL,
-         goles_local INTEGER NOT NULL,
-         goles_visitante INTEGER NOT NULL,
-         fecha TEXT NOT NULL DEFAULT '',
-         procesado INTEGER NOT NULL DEFAULT 0
-       );`,
+          id_equipo_visitante INTEGER NOT NULL,
+          goles_local INTEGER NOT NULL,
+          goles_visitante INTEGER NOT NULL,
+          fecha TEXT NOT NULL DEFAULT '',
+          procesado INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS elo_historico (
+          equipo_id INTEGER NOT NULL,
+          anio INTEGER NOT NULL,
+          elo REAL NOT NULL,
+          PRIMARY KEY (equipo_id, anio)
+        );`,
     );
     console.log('[EloFutbol] SQLite listo (elo_futbol.db)');
     return db;
@@ -244,6 +250,73 @@ export async function procesarPartido(partido: PartidoParaElo): Promise<Resultad
 export async function getTeamElo(teamId: number): Promise<number> {
   const conn = await getDb();
   return leerElo(conn, teamId);
+}
+
+export interface HistoricoEquipo {
+  id: string;
+  nombre: string;
+  elo_por_anio: Record<string, number | null>;
+}
+
+export interface HistoricoEquiposJson {
+  equipos: HistoricoEquipo[];
+}
+
+/**
+ * Importa un JSON histórico (generado por scripts/historico) y lo persiste
+ * en la tabla elo_historico (equipo_id, anio, elo). Los ids de equipo se
+ * derivan del hash del nombre (consistente con el resto de la app) para
+ * poder cruzarlos con los equipos del ranking.
+ * No toca elo_actual: el histórico es de solo lectura para la UI.
+ */
+export async function importarHistorialDesdeJSON(
+  json: HistoricoEquiposJson | string,
+): Promise<{ equipos: number; registros: number }> {
+  const data: HistoricoEquiposJson =
+    typeof json === 'string' ? (JSON.parse(json) as HistoricoEquiposJson) : json;
+  const conn = await getDb();
+  let equipos = 0;
+  let registros = 0;
+  for (const eq of data.equipos ?? []) {
+    const teamId = Math.abs(hashCode(eq.nombre)) || 1;
+    await ensureEquipo(conn, teamId, eq.nombre);
+    for (const [anio, elo] of Object.entries(eq.elo_por_anio ?? {})) {
+      if (elo == null) continue;
+      if (conn) {
+        await conn.run(
+          `INSERT OR REPLACE INTO elo_historico (equipo_id, anio, elo) VALUES (?, ?, ?)`,
+          [teamId, Number(anio), Number(elo)],
+        );
+      }
+      registros++;
+    }
+    equipos++;
+  }
+  return { equipos, registros };
+}
+
+/** ELO histórico de un equipo para un año dado (o null si no hay). */
+export async function getEloHistorico(
+  teamId: number,
+  year: number,
+): Promise<number | null> {
+  const conn = await getDb();
+  if (!conn) return null;
+  const res = await conn.query(
+    'SELECT elo FROM elo_historico WHERE equipo_id = ? AND anio = ?',
+    [teamId, year],
+  );
+  const v = res.values?.[0]?.elo;
+  return typeof v === 'number' ? v : null;
+}
+
+function hashCode(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) {
+    h = (h << 5) - h + s.charCodeAt(i);
+    h |= 0;
+  }
+  return h;
 }
 
 /** Todos los ELO de equipos conocidos: { teamId: elo }. */
