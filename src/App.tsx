@@ -44,12 +44,20 @@ const App: React.FC = () => (
           <Route path="*" element={<Navigate to="/" replace />} />
         </IonRouterOutlet>
 
-        <IonTabBar slot="bottom">
-          <IonTabButton tab="ranking" href="/">
+        <IonTabBar
+          slot="bottom"
+          style={{
+            '--background': '#10240F',
+            '--color': '#8FAE94',
+            '--border': '0',
+            borderTop: '1px solid rgba(129, 199, 132, 0.35)',
+          }}
+        >
+          <IonTabButton tab="ranking" href="/" style={{ '--color-selected': '#81C784' }}>
             <IonIcon icon={trophyOutline} />
             <IonLabel>Ranking</IonLabel>
           </IonTabButton>
-          <IonTabButton tab="settings" href="/settings">
+          <IonTabButton tab="settings" href="/settings" style={{ '--color-selected': '#81C784' }}>
             <IonIcon icon={settingsOutline} />
             <IonLabel>Configuración</IonLabel>
           </IonTabButton>

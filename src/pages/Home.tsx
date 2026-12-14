@@ -6,7 +6,6 @@ import {
   IonContent,
   IonHeader,
   IonIcon,
-  IonInput,
   IonItem,
   IonLabel,
   IonList,
@@ -17,7 +16,6 @@ import {
   IonSelectOption,
   IonSpinner,
   IonText,
-  IonThumbnail,
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
@@ -25,14 +23,47 @@ import { personCircleOutline, refreshOutline } from 'ionicons/icons';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import {
+  fetchPlayerRecentEvents,
   getCachedRanking,
   getRanking,
   isFresh,
   parseAge,
 } from '../services/ranking.service';
+import {
+  eloAlCierreDeAnio,
+  getAllTeamElos,
+  getStoredPlayerElos,
+  getTeamEloHistory,
+  type StoredPlayerElo,
+  type TeamEloPoint,
+} from '../services/elo.service';
+import PlayerDetail from './PlayerDetail';
 import type { Player } from '../types/transfermarkt';
 
+import './Home.css';
+
 type SortKey = 'value' | 'age' | 'name';
+
+/**
+ * Ligas por puesto específico (categorías estrictas del cálculo Glicko).
+ * `value` es el `normalizedPosition` del jugador; `label` es lo que ve el
+ * usuario ("Arqueros" → categoría "Arquero"). Sin opción general: la app
+ * siempre muestra una sola liga, arrancando en DEFAULT_POSITION.
+ */
+const DEFAULT_POSITION = 'Delantero Centro';
+
+const POSITION_FILTERS: ReadonlyArray<{ label: string; value: string }> = [
+  { label: 'Arqueros', value: 'Arquero' },
+  { label: 'Lateral Izquierdo', value: 'Lateral Izquierdo' },
+  { label: 'Lateral Derecho', value: 'Lateral Derecho' },
+  { label: 'Defensa Central', value: 'Defensa Central' },
+  { label: 'Pivote', value: 'Pivote' },
+  { label: 'Mediocentro', value: 'Mediocentro' },
+  { label: 'Mediocentro Ofensivo', value: 'Mediocentro Ofensivo' },
+  { label: 'Extremo Izquierdo', value: 'Extremo Izquierdo' },
+  { label: 'Extremo Derecho', value: 'Extremo Derecho' },
+  { label: 'Delantero Centro', value: 'Delantero Centro' },
+];
 
 function formatDate(ts: number | null): string {
   if (!ts) return '—';
@@ -48,49 +79,116 @@ function formatDate(ts: number | null): string {
 // Fila de jugador (con fallback de foto)
 // --------------------------------------------------------------------
 
-const PlayerRow: React.FC<{ player: Player; rank: number }> = ({ player, rank }) => {
+const PlayerRow: React.FC<{
+  player: Player;
+  rank: number;
+  elo: number;
+  onOpen: (player: Player) => void;
+}> = ({ player, rank, elo, onOpen }) => {
   const [imgError, setImgError] = useState(false);
-  const showPhoto = player.photoUrl.length > 0 && !imgError;
+  const [photoSrc, setPhotoSrc] = useState(player.photoUrl);
+  const [clubSrc, setClubSrc] = useState(player.clubLogoUrl);
+  const [clubImgError, setClubImgError] = useState(false);
+
+  // La fila puede reutilizarse para otro jugador al cambiar de liga:
+  // resetear imagen/fallbacks cuando cambian las URLs del jugador actual.
+  useEffect(() => {
+    setPhotoSrc(player.photoUrl);
+    setImgError(false);
+    setClubSrc(player.clubLogoUrl);
+    setClubImgError(false);
+  }, [player.photoUrl, player.clubLogoUrl]);
+
+  // Cadena de fallback de resolución: medium (nativo) → small/verysmall.
+  const photoFallback = player.photoUrl.replace('/portrait/medium/', '/portrait/small/');
+  const showPhoto = photoSrc.length > 0 && !imgError;
+  const clubFallback = player.clubLogoUrl.replace('/wappen/medium/', '/wappen/verysmall/');
+  const showClubLogo = clubSrc.length > 0 && !clubImgError;
   const nationality = player.nationality?.trim() || 'Desconocida';
 
   return (
-    <IonItem>
-      <IonThumbnail slot="start">
+    <IonItem
+      className="player-card"
+      lines="none"
+      button
+      detail={false}
+      onClick={() => onOpen(player)}
+    >
+      <span className="rank-tag">#{rank}</span>
+      <div slot="start" className="photo-wrap">
         {showPhoto ? (
           <img
-            src={player.photoUrl}
+            className="player-photo"
+            src={photoSrc}
             alt={player.name}
             loading="lazy"
-            onError={() => setImgError(true)}
+            onError={() => {
+              if (photoSrc !== photoFallback) setPhotoSrc(photoFallback);
+              else setImgError(true);
+            }}
           />
         ) : (
           <IonIcon
             icon={personCircleOutline}
-            style={{ width: '100%', height: '100%', fontSize: '40px', color: '#999' }}
+            style={{ width: '64px', height: '64px', fontSize: '52px', color: '#81C784' }}
           />
         )}
-      </IonThumbnail>
+        {showClubLogo && (
+          <img
+            className="club-shield-badge"
+            src={clubSrc}
+            alt=""
+            loading="lazy"
+            onError={() => {
+              if (clubSrc !== clubFallback) setClubSrc(clubFallback);
+              else setClubImgError(true);
+            }}
+          />
+        )}
+      </div>
 
       <IonLabel>
-        <h2>{player.name}</h2>
-        <p>
-          {player.position || 'Sin posición'}
-          {player.club ? ` • ${player.club}` : ''}
+        <h2 style={{ color: '#F5FBF5', fontWeight: 700, fontSize: '17px' }}>{player.name}</h2>
+        <p style={{ color: '#B9D8BC' }}>
+          {player.normalizedPosition}
+          {player.age ? ` • ${player.age} años` : ' • Edad s/d'}
         </p>
-        <p>
-          {player.age ? `${player.age} años` : 'Edad s/d'}
-          {player.value ? ` • ${player.value}` : ' • Valor s/d'}
-        </p>
+        {player.club && (
+          <p
+            style={{
+              color: '#B9D8BC',
+              display: 'flex',
+              alignItems: 'center',
+              overflow: 'hidden',
+              whiteSpace: 'nowrap',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {player.club}
+              {player.value ? ` • ${player.value}` : ''}
+            </span>
+          </p>
+        )}
         <div style={{ marginTop: '4px' }}>
-          <IonBadge color={nationality === 'Desconocida' ? 'medium' : 'primary'}>
+          <IonBadge color={nationality === 'Desconocida' ? 'medium' : 'success'}>
             {nationality}
           </IonBadge>
         </div>
       </IonLabel>
 
-      <IonBadge slot="end" color={rank <= 3 ? 'success' : 'medium'}>
-        #{rank}
-      </IonBadge>
+      <div
+        slot="end"
+        style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}
+      >
+        <div
+          className="elo-badge"
+          title="ELO del jugador = ELO de su club + bonus por eventos (SQLite)"
+        >
+          <span className="elo-value">{elo}</span>
+          <span className="elo-label">ELO</span>
+        </div>
+      </div>
     </IonItem>
   );
 };
@@ -108,12 +206,26 @@ const Home: React.FC = () => {
   const [stale, setStale] = useState(false);
   const [scrapedAt, setScrapedAt] = useState<number | null>(null);
   const [confirmForceOpen, setConfirmForceOpen] = useState(false);
+  const [teamElos, setTeamElos] = useState<Record<number, number>>({});
+  const [storedElos, setStoredElos] = useState<Record<string, StoredPlayerElo>>({});
+  const [syncing, setSyncing] = useState(false);
+  const [syncMsg, setSyncMsg] = useState<string | null>(null);
+  const [teamFilter, setTeamFilter] = useState('');
+  const [yearFilter, setYearFilter] = useState('');
+  const [teamPoints, setTeamPoints] = useState<TeamEloPoint[]>([]);
+  const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null);
 
   const [search, setSearch] = useState('');
-  const [positionFilter, setPositionFilter] = useState<string>('');
+  const [positionFilter, setPositionFilter] = useState<string>(DEFAULT_POSITION);
   const [sortBy, setSortBy] = useState<SortKey>('value');
 
   const loadingRef = useRef(false);
+
+  const loadElos = async (): Promise<void> => {
+    const [teams, stored] = await Promise.all([getAllTeamElos(), getStoredPlayerElos()]);
+    setTeamElos(teams);
+    setStoredElos(stored);
+  };
 
   const applyResult = (result: Awaited<ReturnType<typeof getRanking>>) => {
     setPlayers(result.players);
@@ -159,6 +271,7 @@ const Home: React.FC = () => {
     (async () => {
       const cached = await getCachedRanking();
       if (!cancelled && cached) applyResult(cached);
+      void loadElos();
       await load(false);
     })();
     return () => {
@@ -168,12 +281,52 @@ const Home: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const positions = useMemo(() => {
-    const unique = new Set(
-      players.map((p) => p.position).filter((p) => p.trim().length > 0),
-    );
-    return [...unique].sort((a, b) => a.localeCompare(b, 'es'));
+  const teams = useMemo(() => {
+    const byUrl = new Map<
+      string,
+      { clubUrl: string; label: string; clubId: number; logoUrl: string }
+    >();
+    for (const p of players) {
+      if (p.clubUrl && !byUrl.has(p.clubUrl)) {
+        byUrl.set(p.clubUrl, {
+          clubUrl: p.clubUrl,
+          label: p.club || p.clubUrl,
+          clubId: Number(/\/verein\/(\d+)/.exec(p.clubUrl)?.[1] ?? NaN),
+          logoUrl: p.clubLogoUrl,
+        });
+      }
+    }
+    return [...byUrl.values()].sort((a, b) => a.label.localeCompare(b.label, 'es'));
   }, [players]);
+
+  const selectedTeam = teams.find((t) => t.clubUrl === teamFilter);
+
+  useEffect(() => {
+    if (!teamFilter || !selectedTeam || Number.isNaN(selectedTeam.clubId)) {
+      setTeamPoints([]);
+      return undefined;
+    }
+    let cancelled = false;
+    getTeamEloHistory(selectedTeam.clubId)
+      .then((points) => {
+        if (!cancelled) setTeamPoints(points);
+      })
+      .catch(() => {
+        if (!cancelled) setTeamPoints([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [teamFilter, selectedTeam]);
+
+  const yearOptions = useMemo(() => {
+    const years = new Set<string>();
+    teamPoints.forEach((pt) => {
+      if (pt.fecha) years.add(pt.fecha.slice(0, 4));
+    });
+    years.add(String(new Date().getFullYear()));
+    return [...years].sort().reverse();
+  }, [teamPoints]);
 
   const visiblePlayers = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -183,14 +336,13 @@ const Home: React.FC = () => {
         p.name.toLowerCase().includes(query) ||
         p.club.toLowerCase().includes(query) ||
         (p.nationality ?? '').toLowerCase().includes(query);
-      const matchesPosition =
-        positionFilter === '' || p.position === positionFilter;
-      return matchesSearch && matchesPosition;
+      const matchesPosition = p.normalizedPosition === positionFilter;
+      const matchesTeam = teamFilter === '' || p.clubUrl === teamFilter;
+      return matchesSearch && matchesPosition && matchesTeam;
     });
 
     return [...filtered].sort((a, b) => {
       if (sortBy === 'value') {
-        // Sin valor parseable => al final.
         return (b.valueEur ?? -1) - (a.valueEur ?? -1);
       }
       if (sortBy === 'age') {
@@ -198,10 +350,12 @@ const Home: React.FC = () => {
       }
       return a.name.localeCompare(b.name, 'es');
     });
-  }, [players, search, positionFilter, sortBy]);
+  }, [players, search, positionFilter, teamFilter, sortBy]);
 
   const hasData = players.length > 0;
   const fresh = isFresh(scrapedAt);
+  // Datos guardados mostrados porque la red/el scraper falló esta vez.
+  const showOfflineBanner = hasData && stale && !!errorMsg;
 
   // Botón manual: si los datos tienen <24 h, confirmar antes de
   // forzar un scraping nuevo contra Transfermarkt.
@@ -210,6 +364,40 @@ const Home: React.FC = () => {
       setConfirmForceOpen(true);
     } else {
       void load(true);
+    }
+  };
+
+  // ELO a mostrar: el persistido por jugador si existe; si no, el del
+  // club (SQLite) derivado del clubUrl; base 1500 sin datos todavía.
+  const displayElo = (p: Player): number => {
+    const playerId = /spieler\/(\d+)/.exec(p.profileUrl)?.[1] ?? '';
+    const stored = storedElos[playerId];
+    if (stored) return stored.elo;
+    const clubId = Number(/\/verein\/(\d+)/.exec(p.clubUrl)?.[1] ?? NaN);
+    return Number.isNaN(clubId) ? 1500 : Math.round(teamElos[clubId] ?? 1500);
+  };
+
+  // Sincroniza historial del primer jugador visible: procesa los últimos
+  // partidos de su club en el ELO de equipos (SQLite) y persiste su ELO.
+  const handleSyncHistorial = async (): Promise<void> => {
+    const target = visiblePlayers[0];
+    if (!target || syncing) return;
+    setSyncing(true);
+    setSyncMsg(null);
+    try {
+      const s = await fetchPlayerRecentEvents(target, 3);
+      await loadElos();
+      setSyncMsg(
+        `${s.playerName}: ELO ${s.playerElo} (equipo ${Math.round(s.teamElo)} · bonus ${
+          s.bonus >= 0 ? '+' : ''
+        }${s.bonus}) — ${s.matchesChecked.length} partidos, ${s.processedMatches} nuevos`,
+      );
+    } catch (error) {
+      setSyncMsg(
+        `Error al sincronizar: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    } finally {
+      setSyncing(false);
     }
   };
 
@@ -223,7 +411,7 @@ const Home: React.FC = () => {
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar>
+        <IonToolbar className="home-toolbar">
           <IonTitle>Elo Futbol</IonTitle>
           <IonButtons slot="end">
             <IonButton
@@ -232,7 +420,7 @@ const Home: React.FC = () => {
               aria-label="Actualizar ranking"
             >
               {refreshing ? (
-                <IonSpinner name="crescent" />
+                <IonSpinner name="crescent" color="success" />
               ) : (
                 <IonIcon slot="icon-only" icon={refreshOutline} />
               )}
@@ -241,14 +429,14 @@ const Home: React.FC = () => {
         </IonToolbar>
       </IonHeader>
 
-      <IonContent>
+      <IonContent className="home-content">
         <IonRefresher slot="fixed" onIonRefresh={handlePullRefresh}>
           <IonRefresherContent />
         </IonRefresher>
 
         <div style={{ padding: '16px' }}>
           {/* Estado de caché / actualización */}
-          <div style={{ marginBottom: '12px', fontSize: '13px', color: '#555' }}>
+          <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
             <div>
               Última actualización: <strong>{formatDate(scrapedAt)}</strong>
             </div>
@@ -262,7 +450,12 @@ const Home: React.FC = () => {
               {hasData && !fromCache && <IonBadge color="success">Actualizado recién</IonBadge>}
             </div>
             {errorMsg && (
-              <div style={{ marginTop: '6px', color: '#b00020' }}>{errorMsg}</div>
+              <div style={{ marginTop: '6px', color: '#FF8A80' }}>{errorMsg}</div>
+            )}
+            {showOfflineBanner && (
+              <div className="offline-banner" role="status">
+                Modo Offline - Mostrando datos guardados
+              </div>
             )}
           </div>
 
@@ -271,18 +464,41 @@ const Home: React.FC = () => {
             expand="block"
             onClick={handleManualRefresh}
             disabled={loading || refreshing}
-            style={{ marginBottom: '12px' }}
+            style={
+              {
+                marginBottom: '12px',
+                '--background': '#2E7D32',
+                '--background-activated': '#1B5E20',
+                '--color': '#FFFFFF',
+              } as React.CSSProperties
+            }
           >
             {refreshing ? 'Actualizando…' : 'Actualizar ranking'}
           </IonButton>
 
-          <IonInput
-            label="Buscar"
-            labelPlacement="stacked"
+          <IonButton
+            expand="block"
+            fill="outline"
+            color="success"
+            onClick={() => void handleSyncHistorial()}
+            disabled={syncing || loading || refreshing || visiblePlayers.length === 0}
+            style={{ marginBottom: '12px' }}
+          >
+            {syncing ? 'Sincronizando…' : 'Sincronizar Historial'}
+          </IonButton>
+          {syncMsg && (
+            <IonText color={syncMsg.startsWith('Error') ? 'danger' : 'success'}>
+              <p style={{ margin: '0 0 12px', fontSize: '13px', fontWeight: 600 }}>{syncMsg}</p>
+            </IonText>
+          )}
+
+          <div style={{ color: '#B9D8BC', fontSize: '12px', marginBottom: '4px' }}>Buscar</div>
+          <input
+            className="home-native-input"
+            type="search"
             placeholder="Jugador o club"
             value={search}
-            onIonInput={(e) => setSearch(e.detail.value ?? '')}
-            clearInput
+            onChange={(e) => setSearch(e.target.value)}
           />
 
           <div
@@ -295,21 +511,22 @@ const Home: React.FC = () => {
             }}
           >
             <IonSelect
+              className="home-select"
               label="Posición"
               labelPlacement="stacked"
               value={positionFilter}
-              onIonChange={(e) => setPositionFilter(e.detail.value ?? '')}
+              onIonChange={(e) => setPositionFilter(e.detail.value ?? DEFAULT_POSITION)}
               interface="popover"
             >
-              <IonSelectOption value="">Todas</IonSelectOption>
-              {positions.map((pos) => (
-                <IonSelectOption key={pos} value={pos}>
-                  {pos}
+              {POSITION_FILTERS.map((f) => (
+                <IonSelectOption key={f.label} value={f.value}>
+                  {f.label}
                 </IonSelectOption>
               ))}
             </IonSelect>
 
             <IonSelect
+              className="home-select"
               label="Ordenar por"
               labelPlacement="stacked"
               value={sortBy}
@@ -322,14 +539,87 @@ const Home: React.FC = () => {
             </IonSelect>
           </div>
 
+          {/* Filtro por equipo y año (ELO histórico) */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: '12px',
+              marginBottom: '12px',
+            }}
+          >
+            <IonSelect
+              className="home-select"
+              label="Equipo"
+              labelPlacement="stacked"
+              value={teamFilter}
+              onIonChange={(e) => setTeamFilter(e.detail.value ?? '')}
+              interface="popover"
+            >
+              <IonSelectOption value="">Todos los clubes</IonSelectOption>
+              {teams.map((t) => (
+                <IonSelectOption key={t.clubUrl} value={t.clubUrl}>
+                  {t.label}
+                </IonSelectOption>
+              ))}
+            </IonSelect>
+
+            <IonSelect
+              className="home-select"
+              label="Año (ELO)"
+              labelPlacement="stacked"
+              value={yearFilter}
+              onIonChange={(e) => setYearFilter(e.detail.value ?? '')}
+              interface="popover"
+              disabled={!selectedTeam}
+            >
+              {yearOptions.map((y) => (
+                <IonSelectOption key={y} value={y}>
+                  {y}
+                </IonSelectOption>
+              ))}
+            </IonSelect>
+          </div>
+
+          {selectedTeam && (
+            <div className="team-elo-banner">
+              {selectedTeam.logoUrl && <img src={selectedTeam.logoUrl} alt="" />}
+              <span>
+                {selectedTeam.label} · ELO{' '}
+                {yearFilter
+                  ? Math.round(
+                      eloAlCierreDeAnio(
+                        teamPoints,
+                        yearFilter,
+                        teamElos[selectedTeam.clubId] ?? 1500,
+                      ),
+                    )
+                  : Math.round(teamElos[selectedTeam.clubId] ?? 1500)}
+                {yearFilter ? ` (cierre ${yearFilter})` : ''}
+              </span>
+            </div>
+          )}
+
           {/* Lista / estados */}
           {loading && !hasData ? (
-            <div style={{ textAlign: 'center', padding: '48px 16px' }}>
-              <IonSpinner name="crescent" />
-              <p style={{ color: '#666' }}>Cargando ranking…</p>
+            <div style={{ padding: '8px 0' }}>
+              <div style={{ textAlign: 'center', padding: '8px 0 16px', color: '#B9D8BC' }}>
+                Cargando ranking…
+              </div>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="skel-card">
+                  <div className="skel skel-circle" />
+                  <div className="skel-lines">
+                    <div className="skel skel-bar" style={{ width: '55%' }} />
+                    <div className="skel skel-bar" style={{ width: '80%' }} />
+                    <div className="skel skel-bar" style={{ width: '40%' }} />
+                  </div>
+                  <div className="skel skel-elo" />
+                </div>
+              ))}
             </div>
           ) : !hasData ? (
-            <div style={{ textAlign: 'center', padding: '32px 16px', color: '#666' }}>
+            <div style={{ textAlign: 'center', padding: '32px 16px', color: '#B9D8BC' }}>
               <p>Todavía no hay datos del ranking.</p>
               {errorMsg && (
                 <IonText color="danger">
@@ -337,18 +627,24 @@ const Home: React.FC = () => {
                 </IonText>
               )}
               <p>La primera vez puede tardar: se scrapea página a página con pausas anti-bloqueo.</p>
-              <IonButton onClick={() => void load(false)} disabled={refreshing}>
+              <IonButton color="success" onClick={() => void load(false)} disabled={refreshing}>
                 Intentar de nuevo
               </IonButton>
             </div>
           ) : visiblePlayers.length === 0 ? (
-            <p style={{ textAlign: 'center', color: '#666', padding: '24px' }}>
+            <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
               Sin resultados para esos filtros.
             </p>
           ) : (
-            <IonList>
+            <IonList lines="none" style={{ background: 'transparent' }}>
               {visiblePlayers.map((player, index) => (
-                <PlayerRow key={`${player.profileUrl}-${index}`} player={player} rank={index + 1} />
+                <PlayerRow
+                  key={`${player.profileUrl}-${index}`}
+                  player={player}
+                  rank={index + 1}
+                  elo={displayElo(player)}
+                  onOpen={setSelectedPlayer}
+                />
               ))}
             </IonList>
           )}
@@ -368,6 +664,13 @@ const Home: React.FC = () => {
             },
           ]}
           onDidDismiss={() => setConfirmForceOpen(false)}
+        />
+
+        <PlayerDetail
+          player={selectedPlayer}
+          elo={selectedPlayer ? displayElo(selectedPlayer) : 1500}
+          isOpen={selectedPlayer !== null}
+          onClose={() => setSelectedPlayer(null)}
         />
       </IonContent>
     </IonPage>

@@ -1,0 +1,228 @@
+/* Tema "Césped de fútbol de noche" — solo pantalla principal (Home). */
+
+:root {
+  --ion-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.home-content {
+  --background: #15301b;
+  background: linear-gradient(180deg, #1e3f20 0%, #15301b 55%, #0d1a10 100%);
+}
+
+.home-toolbar {
+  --background: #10240f;
+  --color: #eaf7ea;
+}
+
+.player-card {
+  --background: #0d1a10;
+  --color: #eaf7ea;
+  --border-color: rgba(129, 199, 132, 0.38);
+  border: 1px solid rgba(129, 199, 132, 0.38);
+  border-radius: 16px;
+  margin: 10px 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+.player-thumb {
+  --size: 64px;
+  --border-radius: 50%;
+}
+
+.player-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(129, 199, 132, 0.65);
+  display: block;
+}
+
+.club-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  vertical-align: -6px;
+  margin-right: 6px;
+}
+
+/* Badge circular protagonista: hoy muestra el valor de mercado;
+   mañana este mismo círculo muestra el puntaje ELO/Glicko. */
+.elo-badge {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe082 0%, #c9a227 55%, #8d6e00 100%);
+  color: #10240f;
+  border: 2px solid rgba(255, 224, 130, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.elo-badge .elo-value {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.elo-badge .elo-label {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+/* Buscador nativo: ion-input pinta label/placeholder negros desde su
+   shadow DOM en tema oscuro; un <input> propio se estila directo. */
+.home-native-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(129, 199, 132, 0.35);
+  border-radius: 12px;
+  color: #eaf7ea;
+  padding: 12px 14px;
+  font-size: 16px;
+  outline: none;
+}
+
+.home-native-input::placeholder {
+  color: #a8c3ad;
+  opacity: 1;
+}
+
+.home-native-input:focus {
+  border-color: rgba(129, 199, 132, 0.85);
+}
+
+.home-select {
+  --color: #eaf7ea;
+  color: #eaf7ea;
+}
+
+/* Popover de los selects: que no rompa el tema oscuro. */
+ion-popover {
+  --background: #0d1a10;
+  --color: #eaf7ea;
+}
+
+.offline-banner {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 167, 38, 0.55);
+  background: rgba(255, 167, 38, 0.14);
+  color: #ffd180;
+  font-weight: 600;
+}
+
+/* Tarjeta clicable con tag de ranking en la esquina */
+.player-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.rank-tag {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffd54f;
+  border: 1px solid rgba(255, 213, 79, 0.55);
+  background: rgba(255, 213, 79, 0.12);
+  border-radius: 999px;
+  padding: 2px 8px;
+  z-index: 2;
+}
+
+/* Foto con escudo solapado abajo a la derecha */
+.photo-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.club-shield-badge {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #eaf7ea;
+  padding: 2px;
+  border: 1px solid rgba(129, 199, 132, 0.6);
+  object-fit: contain;
+}
+
+/* Banner del equipo seleccionado (filtro por equipo/año) */
+.team-elo-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(129, 199, 132, 0.45);
+  background: rgba(46, 125, 50, 0.22);
+  color: #eaf7ea;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.team-elo-banner img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* Skeleton loaders (tarjetas fantasma mientras carga) */
+.skel-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+}
+
+.skel {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #16281a 25%, #243d28 50%, #16281a 75%);
+  background-size: 200% 100%;
+  animation: skel-pulse 1.4s linear infinite;
+}
+
+.skel-circle {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 50%;
+}
+
+.skel-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skel-bar {
+  height: 14px;
+}
+
+.skel-elo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+@keyframes skel-pulse {
+  to {
+    background-position: -200% 0;
+  }
+}

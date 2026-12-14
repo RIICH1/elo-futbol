@@ -1,6 +1,7 @@
 package com.elofutbol.plugins
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.util.Log
 import com.getcapacitor.JSArray
 import com.getcapacitor.JSObject
@@ -25,6 +26,8 @@ import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 import java.io.IOException
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.security.MessageDigest
 import java.text.Normalizer
 import java.util.concurrent.TimeUnit
@@ -68,6 +71,10 @@ class TransfermarktScraperPlugin : Plugin() {
         private const val CACHE_TS_KEY = "ranking_ts"
         private const val STATS_CACHE_PREFIX = "stats_"
         private const val STATS_CACHE_TS_PREFIX = "stats_ts_"
+        private const val MATCH_CACHE_PREFIX = "match_"
+        private const val MATCH_CACHE_TS_PREFIX = "match_ts_"
+        private const val RECENT_CACHE_PREFIX = "recent_"
+        private const val RECENT_CACHE_TS_PREFIX = "recent_ts_"
 
         private const val UNKNOWN_NATIONALITY = "Desconocida"
 
@@ -100,6 +107,26 @@ class TransfermarktScraperPlugin : Plugin() {
         val minutes: Int? = null,
     )
 
+    /** Cabecera del partido: equipos + marcador final + fecha (para el ELO). */
+    private data class MatchHeader(
+        val homeId: String,
+        val homeName: String,
+        val awayId: String,
+        val awayName: String,
+        val homeGoals: Int?,
+        val awayGoals: Int?,
+        val dateIso: String,
+    )
+
+    /** Resultado del parseo de un reporte de partido (filtrado argentinos). */
+    private data class MatchParseResult(val filtered: JSArray, val totalFound: Int)
+
+    /** Partido candidato del spielplan de un club (para ordenar por fecha). */
+    private data class MatchCandidate(val url: String, val date: LocalDate?, val domIndex: Int)
+
+    /** Jugador enlazado en un evento del reporte (nombre/ID/URL de perfil). */
+    private data class EventPlayer(val name: String, val id: String, val url: String)
+
     /** Alias es/de/en de los encabezados de la tabla de rendimiento. */
     private val statsHeaderAliases: Map<String, List<String>> = linkedMapOf(
         "competition" to listOf("competicion", "wettbewerb", "competition", "torneo"),
@@ -110,6 +137,9 @@ class TransfermarktScraperPlugin : Plugin() {
     )
 
     private val cookieJar = InMemoryCookieJar()
+
+    /** Caché en memoria de nombres de competición (id TM -> nombre). */
+    private val competitionNameCache = mutableMapOf<String, String>()
 
     private val httpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
@@ -134,7 +164,11 @@ class TransfermarktScraperPlugin : Plugin() {
             .add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
             .add("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8")
             .add("Accept-Language", "es-AR,es;q=0.9,en;q=0.8")
-            .add("Accept-Encoding", "gzip, deflate, br")
+            // OJO: NO fijar Accept-Encoding a mano. Si la app lo manda,
+            // OkHttp desactiva su descompresión transparente y el body
+            // llega como gzip crudo (Jsoup no encuentra ninguna fila).
+            // Sin este header, OkHttp agrega "Accept-Encoding: gzip" solo
+            // y descomprime la respuesta automáticamente.
             .add("Connection", "keep-alive")
             .add("Upgrade-Insecure-Requests", "1")
             .add("Sec-Fetch-Dest", "document")
@@ -230,6 +264,15 @@ class TransfermarktScraperPlugin : Plugin() {
         }
 
         val statsUrl = buildPlayerStatsUrl(rawUrl)
+        val playerId = Regex("""/spieler/(\d+)""").find(statsUrl)?.groupValues?.get(1).orEmpty()
+        if (playerId.isEmpty()) {
+            val err = JSObject()
+            err.put("error", "No se pudo extraer el ID del jugador de la URL: $rawUrl")
+            err.put("timestamp", System.currentTimeMillis())
+            call.reject("URL de jugador inválida", "INVALID_URL", err)
+            return
+        }
+
         val forceRefresh = call.getBoolean("forceRefresh", false) == true
 
         // 1) Caché fresca de stats => inmediata, sin delay ni red.
@@ -251,17 +294,20 @@ class TransfermarktScraperPlugin : Plugin() {
         scope.launch {
             try {
                 val waitMs = Random.nextLong(MIN_DELAY_MS, MAX_DELAY_MS + 1)
-                Log.d(TAG, "Delay anti-rate-limit stats: ${waitMs / 1000} s antes de GET $statsUrl")
+                Log.d(TAG, "Delay anti-rate-limit stats: ${waitMs / 1000} s antes de GET performance-game/$playerId")
                 delay(waitMs)
 
-                val document = fetchPage(statsUrl)
-                val stats = parsePlayerStats(document)
+                // Transfermarkt ahora renderiza la tabla de rendimiento con un
+                // web component que consume la API JSON /ceapi/performance-game.
+                // El HTML de leistungsdatendetails ya no trae la tabla, así que
+                // se consume la API directamente y se agrega por competición.
+                val ceapiUrl = "https://www.transfermarkt.com.ar/ceapi/performance-game/$playerId"
+                val body = fetchText(ceapiUrl)
+                val stats = parsePlayerStatsJson(body)
                 if (stats.length() == 0) {
-                    // Tabla no encontrada: los selectores pueden necesitar
-                    // ajuste con el HTML real de TM (ver parsePlayerStats).
                     throw IOException(
-                        "No se encontró la tabla de estadísticas en Transfermarkt " +
-                            "(¿cambió el HTML de leistungsdatendetails?)"
+                        "No se encontraron estadísticas de rendimiento en Transfermarkt " +
+                            "(¿cambió la API de performance-game?)"
                     )
                 }
 
@@ -317,6 +363,245 @@ class TransfermarktScraperPlugin : Plugin() {
             url += "/plus/1"
         }
         return url
+    }
+
+    /**
+     * Eventos de un partido individual (reporte spielbericht): amonestaciones,
+     * penaltis fallados y cambios — filtrados a jugadores argentinos.
+     *
+     * Detección de argentinos: esta página NO trae imágenes de banderas, así
+     * que se cruzan los IDs de perfil de los eventos contra los IDs de la
+     * caché del ranking (los 250 argentinos ya scrapeados). Si un layout
+     * futuro sí trae bandera, también se acepta por title="Argentina".
+     *
+     * @param call.url URL del reporte (ej. .../spielbericht/index/spielbericht/984055);
+     *                 se acepta también el alias `matchUrl`.
+     * @param call.forceRefresh true => ignora la caché fresca de eventos.
+     *
+     * Mismo patrón anti-bloqueo que stats/ranking: delay 4-8 s en cache miss,
+     * fetchPage() compartido y caché propia de 24 h (los eventos no cambian).
+     * Por ahora sin UI: el resultado se loguea con Log.d para diagnóstico.
+     */
+    @PluginMethod
+    fun fetchMatchEvents(call: PluginCall) {
+        val rawUrl = (call.getString("url") ?: call.getString("matchUrl"))?.trim().orEmpty()
+        if (rawUrl.isEmpty()) {
+            val err = JSObject()
+            err.put("error", "Falta url: se necesita la URL del reporte del partido")
+            err.put("timestamp", System.currentTimeMillis())
+            call.reject(
+                "Falta url: se necesita la URL del reporte del partido",
+                "INVALID_URL",
+                err,
+            )
+            return
+        }
+
+        val matchUrl = absolutize(rawUrl).substringBefore('?').substringBefore('#')
+        val forceRefresh = call.getBoolean("forceRefresh", false) == true
+
+        if (!forceRefresh) {
+            readMatchCache(matchUrl, maxAgeMs = CACHE_TTL_MS)?.let { cached ->
+                Log.d(TAG, "Eventos en caché fresca: se sirve sin tocar la red")
+                call.resolve(buildResponse(cached, fromCache = true, stale = false))
+                return
+            }
+        }
+
+        val scope = CoroutineScope(
+            Dispatchers.IO + CoroutineExceptionHandler { _, e ->
+                Log.e(TAG, "Excepción no capturada en coroutine (match events)", e)
+            }
+        )
+
+        scope.launch {
+            try {
+                val waitMs = Random.nextLong(MIN_DELAY_MS, MAX_DELAY_MS + 1)
+                Log.d(TAG, "Delay anti-rate-limit match: ${waitMs / 1000} s antes de GET $matchUrl")
+                delay(waitMs)
+
+                val document = fetchPage(matchUrl)
+                val result = parseMatchEvents(document, rankingArgentineIds())
+                if (result.totalFound == 0) {
+                    throw IOException(
+                        "SCRAPING_ERROR: no se encontraron eventos en el reporte " +
+                            "(¿cambió el HTML de spielbericht o el partido aún no se jugó?)"
+                    )
+                }
+
+                Log.d(
+                    TAG,
+                    "fetchMatchEvents: ${result.totalFound} eventos en total, " +
+                        "${result.filtered.length()} de argentinos"
+                )
+                for (i in 0 until result.filtered.length()) {
+                    val ev = result.filtered.optJSONObject(i) ?: continue
+                    Log.d(
+                        TAG,
+                        "ARG ${ev.optString("type")} ${ev.optString("minute")} " +
+                            "${ev.optString("playerName")} (${ev.optString("team")}) — ${ev.optString("detail")}"
+                    )
+                }
+
+                val header = parseMatchHeader(document)
+                val data = JSObject()
+                data.put("matchUrl", matchUrl)
+                data.put(
+                    "matchId",
+                    Regex("""/spielbericht/(\d+)""").find(matchUrl)?.groupValues?.get(1).orEmpty()
+                )
+                data.put("homeTeamId", header.homeId)
+                data.put("homeTeamName", header.homeName)
+                data.put("awayTeamId", header.awayId)
+                data.put("awayTeamName", header.awayName)
+                data.put("homeGoals", header.homeGoals ?: -1)
+                data.put("awayGoals", header.awayGoals ?: -1)
+                data.put("matchDate", header.dateIso)
+                data.put("events", result.filtered)
+                data.put("total", result.filtered.length())
+                data.put("totalFound", result.totalFound)
+                data.put("scrapedAt", System.currentTimeMillis())
+                saveMatchCache(matchUrl, data)
+                withContext(Dispatchers.Main) {
+                    call.resolve(buildResponse(data, fromCache = false, stale = false))
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Match events falló: ${e.message}")
+                val fallback = readMatchCache(matchUrl, maxAgeMs = null)
+                withContext(Dispatchers.Main) {
+                    if (fallback != null) {
+                        call.resolve(
+                            buildResponse(fallback, fromCache = true, stale = true, error = e.message)
+                        )
+                    } else {
+                        val err = JSObject()
+                        err.put("error", e.message ?: "Error desconocido")
+                        err.put("timestamp", System.currentTimeMillis())
+                        val code = if (e is BlockedException) "BLOCKED" else "SCRAPING_ERROR"
+                        call.reject(e.message ?: "Error de scraping", code, err)
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Últimos partidos jugados de un club (URLs de sus reportes spielbericht),
+     * para encadenar con fetchMatchEvents sin scrapeá todos los partidos.
+     *
+     * @param call.clubUrl URL del perfil del club (ej.
+     *        .../atletico-de-madrid/startseite/verein/13); se acepta también
+     *        `url` o una URL ya de spielplan. Se normaliza a
+     *        .../{slug}/spielplan/verein/{id} (temporada actual por defecto).
+     * @param call.limit cantidad de partidos recientes (def. 3, rango 1..10).
+     * @param call.forceRefresh true => ignora la caché fresca de la lista.
+     *
+     * Mismo patrón anti-bloqueo: delay 4-8 s en cache miss + fetchPage(),
+     * con caché propia de 24 h (la lista cambia recién tras cada fecha).
+     */
+    @PluginMethod
+    fun fetchRecentMatches(call: PluginCall) {
+        val rawClubUrl = (call.getString("clubUrl") ?: call.getString("url"))
+            ?.trim().orEmpty()
+        if (rawClubUrl.isEmpty()) {
+            val err = JSObject()
+            err.put("error", "Falta clubUrl: se necesita la URL del perfil del club")
+            err.put("timestamp", System.currentTimeMillis())
+            call.reject(
+                "Falta clubUrl: se necesita la URL del perfil del club",
+                "INVALID_URL",
+                err,
+            )
+            return
+        }
+
+        val spielplanUrl = buildSpielplanUrl(rawClubUrl)
+        if (spielplanUrl == null) {
+            val err = JSObject()
+            err.put(
+                "error",
+                "clubUrl inválida (se espera .../{club}/startseite/verein/{id}): $rawClubUrl"
+            )
+            err.put("timestamp", System.currentTimeMillis())
+            call.reject("clubUrl inválida", "INVALID_URL", err)
+            return
+        }
+
+        val limit = (call.getInt("limit", 3) ?: 3).coerceIn(1, 10)
+        val forceRefresh = call.getBoolean("forceRefresh", false) == true
+
+        if (!forceRefresh) {
+            readRecentCache(spielplanUrl, limit, maxAgeMs = CACHE_TTL_MS)?.let { cached ->
+                Log.d(TAG, "Partidos recientes en caché fresca: se sirve sin tocar la red")
+                call.resolve(buildResponse(cached, fromCache = true, stale = false))
+                return
+            }
+        }
+
+        val scope = CoroutineScope(
+            Dispatchers.IO + CoroutineExceptionHandler { _, e ->
+                Log.e(TAG, "Excepción no capturada en coroutine (recent matches)", e)
+            }
+        )
+
+        scope.launch {
+            try {
+                val waitMs = Random.nextLong(MIN_DELAY_MS, MAX_DELAY_MS + 1)
+                Log.d(TAG, "Delay anti-rate-limit spielplan: ${waitMs / 1000} s antes de GET $spielplanUrl")
+                delay(waitMs)
+
+                val document = fetchPage(spielplanUrl)
+                val matchUrls = parseRecentMatches(document, limit)
+                if (matchUrls.isEmpty()) {
+                    throw IOException(
+                        "SCRAPING_ERROR: no se encontraron partidos jugados en el spielplan " +
+                            "(¿cambió el HTML?)"
+                    )
+                }
+
+                Log.d(TAG, "fetchRecentMatches: ${matchUrls.size} partidos jugados recientes")
+                matchUrls.forEach { Log.d(TAG, "  partido: $it") }
+
+                val matches = JSArray()
+                matchUrls.forEach { matches.put(it) }
+                val data = JSObject()
+                data.put("clubUrl", absolutize(rawClubUrl))
+                data.put("spielplanUrl", spielplanUrl)
+                data.put("matches", matches)
+                data.put("total", matches.length())
+                data.put("scrapedAt", System.currentTimeMillis())
+                saveRecentCache(spielplanUrl, limit, data)
+                withContext(Dispatchers.Main) {
+                    call.resolve(buildResponse(data, fromCache = false, stale = false))
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "FetchRecentMatches falló: ${e.message}")
+                val fallback = readRecentCache(spielplanUrl, limit, maxAgeMs = null)
+                withContext(Dispatchers.Main) {
+                    if (fallback != null) {
+                        call.resolve(
+                            buildResponse(fallback, fromCache = true, stale = true, error = e.message)
+                        )
+                    } else {
+                        val err = JSObject()
+                        err.put("error", e.message ?: "Error desconocido")
+                        err.put("timestamp", System.currentTimeMillis())
+                        val code = if (e is BlockedException) "BLOCKED" else "SCRAPING_ERROR"
+                        call.reject(e.message ?: "Error de scraping", code, err)
+                    }
+                }
+            }
+        }
+    }
+
+    /** ".../{slug}/startseite|spielplan/verein/{id}" -> URL del spielplan. */
+    private fun buildSpielplanUrl(rawClubUrl: String): String? {
+        val url = absolutize(rawClubUrl.trim())
+        val match = Regex("""^(?:https?://[^/]+)?(/[^/\s]+)/(?:startseite|spielplan)/verein/(\d+)""")
+            .find(url) ?: return null
+        val slug = match.groupValues[1]
+        val clubId = match.groupValues[2]
+        return "$BASE_URL$slug/spielplan/verein/$clubId"
     }
 
     private fun buildResponse(
@@ -424,14 +709,56 @@ class TransfermarktScraperPlugin : Plugin() {
             .build()
 
         httpClient.newCall(request).execute().use { response ->
+            if (response.code != 200) {
+                Log.w(TAG, "HTTP ${response.code} url=$url")
+            }
             return when (response.code) {
                 200 -> {
                     val html = response.body?.string().orEmpty()
-                    if (looksLikeBlockPage(html)) {
+                    val blockPage = looksLikeBlockPage(html)
+                    Log.d(TAG, "HTTP 200 len=${html.length} blockPage=$blockPage url=$url")
+                    val debuggable = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+                    if (debuggable) {
+                        // Diagnóstico solo-debug (para Logcat en emulador/celular):
+                        // primeras 500 chars — ¿tabla real o página de verificación?
+                        Log.d(TAG, "HTML[0..500]: " + html.take(500).replace(Regex("""\s+"""), " "))
+                    }
+                    if (blockPage) {
                         throw BlockedException("Transfermarkt respondió una página de verificación (captcha/WAF)")
                     }
                     // baseUri = BASE_URL para que absUrl() resuelva fotos/links.
                     Jsoup.parse(html, BASE_URL)
+                }
+                403 -> throw BlockedException("HTTP 403 de Transfermarkt: acceso denegado (posible bloqueo)")
+                404 -> throw NotFoundException("SCRAPING_ERROR: URL no encontrada (404): $url")
+                429 -> throw BlockedException("HTTP 429 de Transfermarkt: demasiadas peticiones (rate limit)")
+                else -> throw IOException("Respuesta inesperada de Transfermarkt: HTTP ${response.code}")
+            }
+        }
+    }
+
+    /**
+     * Una petición que devuelve el cuerpo como texto (para endpoints JSON como
+     * /ceapi/...). Misma gestión de códigos HTTP que fetchPage().
+     */
+    private fun fetchText(url: String): String {
+        val request = Request.Builder()
+            .url(url)
+            .headers(headers)
+            .get()
+            .build()
+
+        httpClient.newCall(request).execute().use { response ->
+            if (response.code != 200) {
+                Log.w(TAG, "HTTP ${response.code} url=$url")
+            }
+            return when (response.code) {
+                200 -> {
+                    val text = response.body?.string().orEmpty()
+                    if (looksLikeBlockPage(text)) {
+                        throw BlockedException("Transfermarkt respondió una página de verificación (captcha/WAF)")
+                    }
+                    text
                 }
                 403 -> throw BlockedException("HTTP 403 de Transfermarkt: acceso denegado (posible bloqueo)")
                 404 -> throw NotFoundException("SCRAPING_ERROR: URL no encontrada (404): $url")
@@ -446,6 +773,7 @@ class TransfermarktScraperPlugin : Plugin() {
         val lower = html.lowercase()
         val markers = listOf(
             "captcha",
+            "cloudflare",
             "verify you are human",
             "are you a robot",
             "access denied",
@@ -502,12 +830,19 @@ class TransfermarktScraperPlugin : Plugin() {
             "img[src*='/spieler/'], img[src*='/portrait/'], img.bilderrahmen, " +
                 "img[class*='bilderrahmen'], .table_bild img"
         ) ?: row.selectFirst(".hauptlink img")
-        val photoUrl = absolutize(photoImg?.attr("abs:src").orEmpty())
+        // Foto en mejor resolución: la CDN de TM sirve /portrait/medium/
+        // y /portrait/big/ además de /small/ (verificado; /large/ no existe).
+        // La UI degrada a /small/ si la imagen falla al cargar.
+        val rawPhotoUrl = absolutize(photoImg?.attr("abs:src").orEmpty())
+        val photoUrl = rawPhotoUrl.replace("/portrait/small/", "/portrait/medium/")
 
         val age = findAge(row)
 
         val position = findPosition(row)
+        val normalizedPosition = normalizePosition(position)
         val club = findClub(row)
+        val clubUrl = findClubUrl(row)
+        val clubLogoUrl = findClubLogo(row)
         val nationality = findNationality(row)
 
         // Valor de mercado: celda .rechts.hauptlink o la que tenga pinta de monto.
@@ -520,7 +855,11 @@ class TransfermarktScraperPlugin : Plugin() {
         player.put("name", name)
         player.put("age", age)
         player.put("position", position)
+        // Liga estricta para el futuro Glicko: categoría normalizada.
+        player.put("normalizedPosition", normalizedPosition)
         player.put("club", club)
+        player.put("clubUrl", clubUrl)
+        player.put("clubLogoUrl", clubLogoUrl)
         player.put("nationality", nationality)
         player.put("value", value)
         player.put("photoUrl", photoUrl)
@@ -604,6 +943,42 @@ class TransfermarktScraperPlugin : Plugin() {
         return if (candidates.size >= 2) candidates[1] else candidates.firstOrNull() ?: ""
     }
 
+    /**
+     * Normaliza el puesto crudo de TM a las categorías estrictas ("ligas"
+     * separadas para el cálculo Glicko). El orden importa: primero las
+     * variantes específicas, después las genéricas — p. ej. "Mediocentro
+     * ofensivo" contiene "Mediocentro", y "Mediocentro defensivo" debe ir
+     * a Pivote, no a Mediocentro. Sin coincidencia => "Otro" (el texto
+     * crudo queda en el campo `position` para display/depuración).
+     */
+    private fun normalizePosition(rawPosition: String): String {
+        val p = rawPosition.lowercase()
+        if (p.isBlank()) return "Otro"
+        return when {
+            p.contains("portero") || p.contains("arquero") || p.contains("guardameta") ->
+                "Arquero"
+            p.contains("lateral izquierdo") || p.contains("lateral izq") ->
+                "Lateral Izquierdo"
+            p.contains("lateral derecho") || p.contains("lateral der") ->
+                "Lateral Derecho"
+            p.contains("mediocentro ofensivo") || p.contains("enganche") || p.contains("mediapunta") ->
+                "Mediocentro Ofensivo"
+            p.contains("extremo izquierdo") || p.contains("extremo izq") ->
+                "Extremo Izquierdo"
+            p.contains("extremo derecho") || p.contains("extremo der") ->
+                "Extremo Derecho"
+            p.contains("delantero centro") || p.contains("ariete") || p.contains("centrodelantero") ->
+                "Delantero Centro"
+            p.contains("pivote") || p.contains("mediocentro defensivo") ->
+                "Pivote"
+            p.contains("defensa central") || p.contains("defensa") ->
+                "Defensa Central"
+            p.contains("mediocentro") || p.contains("centrocampista") ->
+                "Mediocentro"
+            else -> "Otro"
+        }
+    }
+
     private fun findPosition(row: Element): String {
         val direct = row.selectFirst(
             ".tabellenname .text-left, .player_data .text-left, .position .text-left, .hauptlink .text-left"
@@ -612,8 +987,8 @@ class TransfermarktScraperPlugin : Plugin() {
 
         // Fallback por palabras clave (es/en), textos cortos de la fila.
         val keywords = listOf(
-            "portero", "arquero", "defensa", "defensor", "mediocampista", "mediocampo",
-            "mediocentro", "centrocampista", "mediapunta", "lateral",
+            "portero", "arquero", "guardameta", "defensa", "defensor", "mediocampista", "mediocampo",
+            "mediocentro", "centrocampista", "mediapunta", "lateral", "pivote",
             "delantero", "extremo", "goalkeeper", "defender", "midfielder", "forward", "winger", "striker",
         )
         // detailsuche: el puesto es el ownText de una celda de la tabla
@@ -632,6 +1007,25 @@ class TransfermarktScraperPlugin : Plugin() {
             .firstOrNull { text ->
                 text.length in 3..40 && keywords.any { it in text.lowercase() }
             } ?: ""
+    }
+
+    /** URL del perfil del club: href del link al club en la celda del club. */
+    private fun findClubUrl(row: Element): String {
+        val href = row.selectFirst("a[href*='/startseite/verein/']")?.attr("href").orEmpty()
+        return if (href.isBlank()) "" else absolutize(href)
+    }
+
+    /**
+     * Escudo del club: img con src /wappen/ dentro de la fila (en detailsuche
+     * viene sin clase, solo con title=club). Se sube verysmall/small a
+     * medium (existe en la CDN, verificado); la UI degrada si falla.
+     */
+    private fun findClubLogo(row: Element): String {
+        val img = row.selectFirst("img[src*='/wappen/']") ?: return ""
+        val raw = absolutize(img.attr("abs:src").ifEmpty { img.attr("src") })
+        return raw
+            .replace("/wappen/verysmall/", "/wappen/medium/")
+            .replace("/wappen/small/", "/wappen/medium/")
     }
 
     private fun findClub(row: Element): String {
@@ -687,6 +1081,92 @@ class TransfermarktScraperPlugin : Plugin() {
             result.put(stat)
         }
         return result
+    }
+
+    /**
+     * Parsea la respuesta JSON de /ceapi/performance-game/{playerId} y la
+     * agrega por competición (partidos jugados, goles, asistencias, minutos).
+     * Ignora los partidos en los que el jugador no participó (lesión/suspensión).
+     */
+    private fun parsePlayerStatsJson(body: String): JSArray {
+        val result = JSArray()
+        val json = try {
+            JSObject(body)
+        } catch (e: Exception) {
+            Log.w(TAG, "JSON de performance-game inválido: ${e.message}")
+            return result
+        }
+        val data = json.optJSONObject("data") ?: return result
+        val perf = data.optJSONArray("performance") ?: return result
+
+        val matchesMap = linkedMapOf<String, Int>()
+        val goalsMap = linkedMapOf<String, Int>()
+        val assistsMap = linkedMapOf<String, Int>()
+        val minutesMap = linkedMapOf<String, Int>()
+        val order = mutableListOf<String>()
+
+        for (i in 0 until perf.length()) {
+            val game = perf.optJSONObject(i) ?: continue
+            val gi = game.optJSONObject("gameInformation") ?: continue
+            val compId = gi.optString("competitionId")
+            if (compId.isEmpty()) continue
+            val stats = game.optJSONObject("statistics") ?: continue
+            val general = stats.optJSONObject("generalStatistics")
+            val partState = general?.optString("participationState").orEmpty()
+            if (partState != "played") continue
+
+            val goalStats = stats.optJSONObject("goalStatistics")
+            val goals = goalStats?.optInt("goalsScoredTotal", 0) ?: 0
+            val assists = goalStats?.optInt("assists", 0) ?: 0
+            val pt = stats.optJSONObject("playingTimeStatistics")
+            val minutes = pt?.optInt("playedMinutes", 0) ?: 0
+
+            if (!matchesMap.containsKey(compId)) {
+                order.add(compId)
+                matchesMap[compId] = 0
+                goalsMap[compId] = 0
+                assistsMap[compId] = 0
+                minutesMap[compId] = 0
+            }
+            matchesMap[compId] = matchesMap[compId]!! + 1
+            goalsMap[compId] = goalsMap[compId]!! + goals
+            assistsMap[compId] = assistsMap[compId]!! + assists
+            minutesMap[compId] = minutesMap[compId]!! + minutes
+        }
+
+        for (compId in order) {
+            val m = matchesMap[compId] ?: 0
+            val gl = goalsMap[compId] ?: 0
+            val as_ = assistsMap[compId] ?: 0
+            val min = minutesMap[compId] ?: 0
+            if (m == 0 && gl == 0 && as_ == 0 && min == 0) continue
+
+            val stat = JSObject()
+            stat.put("competition", competitionName(compId))
+            stat.put("matches", m.toString())
+            stat.put("goals", gl.toString())
+            stat.put("assists", as_.toString())
+            stat.put("minutes", min.toString())
+            result.put(stat)
+        }
+        return result
+    }
+
+    /** Nombre legible de una competición TM (con caché en memoria). */
+    private fun competitionName(id: String): String {
+        competitionNameCache[id]?.let { return it }
+        var name = id
+        try {
+            val body = fetchText("https://tmapi.transfermarkt.technology/competition/$id")
+            val json = JSObject(body)
+            val data = json.optJSONObject("data")
+            val n = data?.optString("name").orEmpty()
+            if (n.isNotEmpty()) name = n
+        } catch (e: Exception) {
+            Log.w(TAG, "No se pudo obtener nombre de competición $id: ${e.message}")
+        }
+        competitionNameCache[id] = name
+        return name
     }
 
     private fun selectStatsTable(document: Document): Element? {
@@ -851,6 +1331,296 @@ class TransfermarktScraperPlugin : Plugin() {
     }
 
     // ------------------------------------------------------------------
+    // Parseo de reporte de partido (spielbericht)
+    //
+    // Estructura real (verificada contra spielbericht/984055):
+    // - Secciones por h2.content-box-headline dentro de div.box:
+    //   "Goles", "Penaltis fallados", "Cambios", "Amonestaciones"
+    //   (Cronología es solo la línea visual #sb-zeitleiste).
+    // - Evento: li.sb-aktion-heim/gast > div.sb-aktion con
+    //   .sb-aktion-aktion (texto + links al jugador), .sb-aktion-wappen
+    //   (escudo/equipo) y spans .sb-aktion-wechsel-ein/-aus en cambios.
+    // - El minuto EXACTO no está en texto en las cajas: la timeline lo
+    //   codifica con style="left: X%" (minuto = X% * 90/100, permite >90
+    //   para tiempo añadido) e icono por tipo (sb-gelb/sb-rot/sb-wechsel/
+    //   sb-11m). Se empareja por orden dentro de (lado, tipo).
+    // - Esta página NO trae imágenes de banderas: el filtro argentino usa
+    //   los IDs de perfil cruzados con la caché del ranking, más el flag
+    //   por title="Argentina" si un layout futuro lo incluye.
+    // ------------------------------------------------------------------
+
+    private fun parseMatchEvents(
+        document: Document,
+        argentinePlayerIds: Set<String>,
+    ): MatchParseResult {
+        val filtered = JSArray()
+        var totalFound = 0
+        val timelineMinutes = timelineMinutesByKey(document)
+
+        fun pollMinute(side: String, kind: String): String {
+            val queue = timelineMinutes["$side:$kind"] ?: return ""
+            val minute = queue.removeFirstOrNull() ?: return ""
+            return formatMatchMinute(minute)
+        }
+
+        for (h2 in document.select("h2.content-box-headline")) {
+            val kind = matchSectionKind(h2.text().trim().lowercase()) ?: continue
+            val box = sectionBox(h2) ?: continue
+
+            for (li in box.select("li.sb-aktion-heim, li.sb-aktion-gast")) {
+                totalFound++
+                val side = if (li.hasClass("sb-aktion-heim")) "home" else "away"
+                val aktion = li.selectFirst(".sb-aktion-aktion")
+                val detail = aktion?.text()?.trim()?.replace(Regex("""\s+"""), " ").orEmpty()
+                val team = li.selectFirst(".sb-aktion-wappen img")?.attr("title")?.trim().orEmpty()
+                val minuteText = Regex("""(\d+(?:\+\d+)?')""")
+                    .find(li.text())?.groupValues?.get(1).orEmpty()
+                val minute = pollMinute(side, kind).ifEmpty { minuteText }
+
+                val ev = JSObject()
+                val isArgentine: Boolean
+                when (kind) {
+                    "sub" -> {
+                        val inPlayer = eventPlayer(
+                            li.selectFirst(".sb-aktion-wechsel-ein a[href*='/spieler/']")
+                        )
+                        val outPlayer = eventPlayer(
+                            li.selectFirst(".sb-aktion-wechsel-aus a[href*='/spieler/']")
+                        )
+                        val main = inPlayer ?: outPlayer
+                        ev.put("type", "substitution")
+                        ev.put("playerName", main?.name.orEmpty())
+                        ev.put("playerId", main?.id.orEmpty())
+                        ev.put("playerUrl", main?.url.orEmpty())
+                        ev.put("playerIn", inPlayer?.name.orEmpty())
+                        ev.put("playerInId", inPlayer?.id.orEmpty())
+                        ev.put("playerOut", outPlayer?.name.orEmpty())
+                        ev.put("playerOutId", outPlayer?.id.orEmpty())
+                        isArgentine = hasArgentinaFlag(li) ||
+                            (inPlayer != null && inPlayer.id in argentinePlayerIds) ||
+                            (outPlayer != null && outPlayer.id in argentinePlayerIds)
+                    }
+                    "penalty" -> {
+                        val player = firstEventPlayer(aktion ?: li)
+                        ev.put("type", "missed_penalty")
+                        ev.put("playerName", player?.name.orEmpty())
+                        ev.put("playerId", player?.id.orEmpty())
+                        ev.put("playerUrl", player?.url.orEmpty())
+                        isArgentine = hasArgentinaFlag(li) ||
+                            (player != null && player.id in argentinePlayerIds)
+                    }
+                    else -> { // "card" (amonestaciones)
+                        val player = firstEventPlayer(aktion ?: li)
+                        val isRed = detail.contains("roja", ignoreCase = true) ||
+                            li.selectFirst(".sb-rot") != null
+                        ev.put("type", if (isRed) "red_card" else "yellow_card")
+                        ev.put("playerName", player?.name.orEmpty())
+                        ev.put("playerId", player?.id.orEmpty())
+                        ev.put("playerUrl", player?.url.orEmpty())
+                        isArgentine = hasArgentinaFlag(li) ||
+                            (player != null && player.id in argentinePlayerIds)
+                    }
+                }
+                ev.put("minute", minute)
+                ev.put("team", team)
+                ev.put("teamSide", side)
+                ev.put("detail", detail)
+                if (isArgentine) filtered.put(ev)
+            }
+        }
+        return MatchParseResult(filtered, totalFound)
+    }
+
+    private fun matchSectionKind(titleLower: String): String? = when {
+        titleLower.contains("penaltis fallados") || titleLower.contains("penales fallados") ||
+            titleLower.contains("missed penalt") || titleLower.contains("verschossene") -> "penalty"
+        titleLower.contains("cambios") || titleLower.contains("substitution") ||
+            titleLower.contains("auswechslung") -> "sub"
+        titleLower.contains("amonestaciones") || titleLower.contains("bookings") ||
+            titleLower.contains("tarjetas") || titleLower.contains("verwarnung") -> "card"
+        else -> null
+    }
+
+    private fun sectionBox(h2: Element): Element? {
+        var el: Element? = h2.parent()
+        var hops = 0
+        while (el != null && hops++ < 5) {
+            if (el.hasClass("box")) return el
+            el = el.parent()
+        }
+        return h2.parent()
+    }
+
+    /**
+     * Cabecera del partido (para el ELO de equipos):
+     * - Equipos: links .sb-vereinslink de la timeline (orden local/visitante),
+     *   id desde /verein/{id} del href, nombre desde title.
+     * - Marcador final: div.sb-endstand ("2:0"); null si no está (no jugado).
+     * - Fecha: dd/mm/aaaa del <title> (el de .sb-spieldaten trae año de 2
+     *   dígitos y puede diferir por zona horaria); se devuelve ISO yyyy-MM-dd.
+     */
+    private fun parseMatchHeader(document: Document): MatchHeader {
+        val teamLinks = document.select("#sb-zeitleiste .sb-vereinslink")
+        fun teamAt(index: Int): Pair<String, String> {
+            val link = teamLinks.getOrNull(index) ?: return "" to ""
+            val id = Regex("""/verein/(\d+)""").find(link.attr("href"))?.groupValues?.get(1).orEmpty()
+            val name = link.attr("title").trim().ifEmpty { link.text().trim() }
+            return id to name
+        }
+        val (homeId, homeName) = teamAt(0)
+        val (awayId, awayName) = teamAt(1)
+
+        // sb-endstand trae el marcador directo ("2:0") más el medio tiempo
+        // en un hijo ("(0:0)"): hay que usar ownText, no text() completo.
+        val scoreEl = document.selectFirst(".sb-endstand")
+        val scoreText = scoreEl?.ownText()?.trim().orEmpty()
+            .ifEmpty { scoreEl?.text().orEmpty() }
+        val score = Regex("""(\d+):(\d+)""").find(scoreText)
+        val homeGoals = score?.groupValues?.get(1)?.toIntOrNull()
+        val awayGoals = score?.groupValues?.get(2)?.toIntOrNull()
+
+        val formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
+        val dateIso = Regex("""\d{2}/\d{2}/\d{4}""").find(document.title())?.value?.let { text ->
+            try {
+                LocalDate.parse(text, formatter).toString()
+            } catch (e: Exception) {
+                ""
+            }
+        }.orEmpty()
+
+        return MatchHeader(homeId, homeName, awayId, awayName, homeGoals, awayGoals, dateIso)
+    }
+
+    /**
+     * Minutos de la línea de tiempo visual (#sb-zeitleiste), agrupados por
+     * "lado:tipo" en orden cronológico. left% -> minuto = round(% * 90 / 100)
+     * (ej. 103,33% -> 93 -> "90+3'").
+     */
+    private fun timelineMinutesByKey(document: Document): MutableMap<String, ArrayDeque<Int>> {
+        val map = mutableMapOf<String, ArrayDeque<Int>>()
+        val timeline = document.selectFirst("#sb-zeitleiste") ?: return map
+        for (bar in timeline.select(".sb-leiste-heim, .sb-leiste-gast")) {
+            val side = if (bar.hasClass("sb-leiste-heim")) "home" else "away"
+            for (ev in bar.select(".sb-leiste-ereignis")) {
+                val iconClass = ev.selectFirst("span.sb-sprite")?.className().orEmpty()
+                val kind = when {
+                    iconClass.contains("sb-wechsel") -> "sub"
+                    iconClass.contains("sb-gelb") || iconClass.contains("sb-rot") -> "card"
+                    iconClass.contains("sb-11m") || iconClass.contains("elfmeter") -> "penalty"
+                    else -> continue
+                }
+                val pct = Regex("""left:\s*([\d.]+)%""")
+                    .find(ev.attr("style"))?.groupValues?.get(1)?.toDoubleOrNull()
+                    ?: continue
+                val minute = (pct * 90.0 / 100.0 + 0.5).toInt()
+                map.getOrPut("$side:$kind") { ArrayDeque() }.addLast(minute)
+            }
+        }
+        return map
+    }
+
+    private fun formatMatchMinute(minute: Int): String =
+        if (minute > 90) "90+${minute - 90}'" else "$minute'"
+
+    private fun eventPlayer(link: Element?): EventPlayer? {
+        if (link == null) return null
+        // El link puede ser solo la foto (sin texto): el nombre va en el
+        // title/alt del <img> interno (caso penaltis fallados).
+        val name = link.text().trim()
+            .ifEmpty { link.attr("title").trim() }
+            .ifEmpty {
+                link.selectFirst("img")?.let { img ->
+                    img.attr("title").trim().ifEmpty { img.attr("alt").trim() }
+                }.orEmpty()
+            }
+        val href = link.attr("href")
+        val id = Regex("""/spieler/(\d+)""").find(href)?.groupValues?.get(1).orEmpty()
+        return EventPlayer(name, id, absolutize(href))
+    }
+
+    private fun firstEventPlayer(container: Element): EventPlayer? = eventPlayer(
+        container.selectFirst("a[href*='/profil/spieler/'], a[href*='/leistungsdatendetails/spieler/']")
+    )
+
+    private fun hasArgentinaFlag(el: Element): Boolean =
+        el.select("img").any { img ->
+            img.attr("title").equals("Argentina", ignoreCase = true) ||
+                img.attr("alt").equals("Argentina", ignoreCase = true)
+        }
+
+    /** IDs de perfil (jugadores argentinos) desde la caché nativa del ranking. */
+    private fun rankingArgentineIds(): Set<String> {
+        val players = readCache(null)?.optJSONArray("players") ?: return emptySet()
+        val ids = mutableSetOf<String>()
+        for (i in 0 until players.length()) {
+            val url = players.optJSONObject(i)?.optString("profileUrl").orEmpty()
+            Regex("""/spieler/(\d+)""").find(url)?.let { ids += it.groupValues[1] }
+        }
+        return ids
+    }
+
+    // ------------------------------------------------------------------
+    // Parseo del spielplan de un club (últimos partidos jugados)
+    //
+    // Estructura real (verificada contra atletico-madrid/spielplan/verein/13):
+    // - Mezcla tiras de forma reciente y fixtures por competencia; TODOS los
+    //   anchors a /spielbericht/ sirven, también de partidos futuros.
+    // - Partido jugado = su fila tiene una celda con marcador "2:1"
+    //   (los futuros traen "-:-"). La fecha sale de la celda dd/mm/aaaa.
+    // - Se ordena por fecha real (no por orden DOM: la página mezcla
+    //   competencias) y se devuelven los N más recientes en orden cronológico.
+    // ------------------------------------------------------------------
+
+    private fun parseRecentMatches(document: Document, limit: Int): List<String> {
+        val scoreRegex = Regex("""\d+:\d+""")
+        val dateRegex = Regex("""\d{2}/\d{2}/\d{4}""")
+        val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
+        val byUrl = LinkedHashMap<String, MatchCandidate>()
+
+        val anchors = document.select("a[href*='/spielbericht/index/spielbericht/']")
+        for ((index, anchor) in anchors.withIndex()) {
+            val url = absolutize(anchor.attr("href"))
+            if (byUrl.containsKey(url)) continue
+
+            var row: Element? = anchor.parent()
+            while (row != null && row.tagName() != "tr") {
+                row = row.parent()
+            }
+            if (row == null) continue
+
+            // Jugado = el anchor al reporte muestra marcador "2:0".
+            // Ojo: la celda de hora ("16:00") también matchea \d+:\d+ pero
+            // no es un link; y los futuros enlazan con texto "-:-".
+            val hasScore = row.select("> td a[href*='/spielbericht/index/spielbericht/']")
+                .any { anchor -> scoreRegex.matches(anchor.text().trim()) }
+            if (!hasScore) continue
+
+            val dateText = dateRegex.find(row.text())?.value
+            val date = dateText?.let { text ->
+                try {
+                    LocalDate.parse(text, dateFormatter)
+                } catch (e: Exception) {
+                    null
+                }
+            }
+            byUrl[url] = MatchCandidate(url, date, index)
+        }
+
+        val newestFirst = byUrl.values.sortedWith(
+            compareBy<MatchCandidate> { it.date == null }
+                .thenByDescending { it.date }
+                .thenByDescending { it.domIndex }
+        )
+        return newestFirst.take(limit)
+            .sortedWith(
+                compareBy<MatchCandidate> { it.date == null }
+                    .thenBy { it.date }
+                    .thenBy { it.domIndex }
+            )
+            .map { it.url }
+    }
+
+    // ------------------------------------------------------------------
     // Caché local (SharedPreferences, TTL 24 h)
     // ------------------------------------------------------------------
 
@@ -941,6 +1711,96 @@ class TransfermarktScraperPlugin : Plugin() {
             store.edit()
                 .remove(STATS_CACHE_PREFIX + key)
                 .remove(STATS_CACHE_TS_PREFIX + key)
+                .apply()
+            null
+        }
+    }
+
+    // Caché de eventos por partido: mismas prefs, claves propias
+    // (match_<sha256(url)>), mismo TTL de 24 h. Los reportes no cambian.
+
+    private fun saveMatchCache(matchUrl: String, data: JSObject) {
+        val key = statsCacheKey(matchUrl)
+        prefs().edit()
+            .putString(MATCH_CACHE_PREFIX + key, data.toString())
+            .putLong(MATCH_CACHE_TS_PREFIX + key, System.currentTimeMillis())
+            .apply()
+        Log.d(TAG, "Eventos guardados en caché local")
+    }
+
+    private fun readMatchCache(matchUrl: String, maxAgeMs: Long?): JSObject? {
+        val key = statsCacheKey(matchUrl)
+        val store = prefs()
+        val ts = store.getLong(MATCH_CACHE_TS_PREFIX + key, 0L)
+        if (ts == 0L) return null
+
+        if (maxAgeMs != null && System.currentTimeMillis() - ts > maxAgeMs) {
+            return null
+        }
+
+        val raw = store.getString(MATCH_CACHE_PREFIX + key, null) ?: return null
+        return try {
+            val cached = JSObject(raw)
+            val events = cached.optJSONArray("events")
+            if (events == null || events.length() == 0) {
+                store.edit()
+                    .remove(MATCH_CACHE_PREFIX + key)
+                    .remove(MATCH_CACHE_TS_PREFIX + key)
+                    .apply()
+                return null
+            }
+            cached
+        } catch (e: Exception) {
+            Log.w(TAG, "Caché de eventos corrupta, se descarta", e)
+            store.edit()
+                .remove(MATCH_CACHE_PREFIX + key)
+                .remove(MATCH_CACHE_TS_PREFIX + key)
+                .apply()
+            null
+        }
+    }
+
+    // Caché de partidos recientes por club+limit (misma prefs/TTL).
+
+    private fun recentCacheKey(spielplanUrl: String, limit: Int): String =
+        statsCacheKey("$spielplanUrl#limit=$limit")
+
+    private fun saveRecentCache(spielplanUrl: String, limit: Int, data: JSObject) {
+        val key = recentCacheKey(spielplanUrl, limit)
+        prefs().edit()
+            .putString(RECENT_CACHE_PREFIX + key, data.toString())
+            .putLong(RECENT_CACHE_TS_PREFIX + key, System.currentTimeMillis())
+            .apply()
+        Log.d(TAG, "Partidos recientes guardados en caché local")
+    }
+
+    private fun readRecentCache(spielplanUrl: String, limit: Int, maxAgeMs: Long?): JSObject? {
+        val key = recentCacheKey(spielplanUrl, limit)
+        val store = prefs()
+        val ts = store.getLong(RECENT_CACHE_TS_PREFIX + key, 0L)
+        if (ts == 0L) return null
+
+        if (maxAgeMs != null && System.currentTimeMillis() - ts > maxAgeMs) {
+            return null
+        }
+
+        val raw = store.getString(RECENT_CACHE_PREFIX + key, null) ?: return null
+        return try {
+            val cached = JSObject(raw)
+            val matches = cached.optJSONArray("matches")
+            if (matches == null || matches.length() == 0) {
+                store.edit()
+                    .remove(RECENT_CACHE_PREFIX + key)
+                    .remove(RECENT_CACHE_TS_PREFIX + key)
+                    .apply()
+                return null
+            }
+            cached
+        } catch (e: Exception) {
+            Log.w(TAG, "Caché de partidos recientes corrupta, se descarta", e)
+            store.edit()
+                .remove(RECENT_CACHE_PREFIX + key)
+                .remove(RECENT_CACHE_TS_PREFIX + key)
                 .apply()
             null
         }

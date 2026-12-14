@@ -2,10 +2,18 @@ import { Preferences } from '@capacitor/preferences';
 
 import { TransfermarktScraper } from '../plugins/transfermarkt';
 import type {
+  MatchEvent,
   Player,
+  PlayerStatsData,
   RankingData,
   RankingResponse,
 } from '../types/transfermarkt';
+import {
+  calcularBonusJugador,
+  getTeamElo,
+  guardarEloJugador,
+  procesarPartido,
+} from './elo.service';
 
 /**
  * Servicio de ranking: única puerta de acceso a los datos.
@@ -63,13 +71,41 @@ export function parseAge(raw: string | null | undefined): number | null {
   return Number.isNaN(age) ? null : age;
 }
 
+/**
+ * Espejo TS de `normalizePosition` del plugin Kotlin (el nativo manda;
+ * esto solo deriva la categoría para cachés anteriores al campo nuevo).
+ * El orden específico→genérico es el mismo: "Mediocentro ofensivo" no debe
+ * caer en "Mediocentro" ni "Mediocentro defensivo" en "Mediocentro".
+ */
+export function normalizePosition(raw: string | null | undefined): string {
+  const p = (raw ?? '').toLowerCase();
+  if (!p.trim()) return 'Otro';
+  if (p.includes('portero') || p.includes('arquero') || p.includes('guardameta')) return 'Arquero';
+  if (p.includes('lateral izquierdo') || p.includes('lateral izq')) return 'Lateral Izquierdo';
+  if (p.includes('lateral derecho') || p.includes('lateral der')) return 'Lateral Derecho';
+  if (p.includes('mediocentro ofensivo') || p.includes('enganche') || p.includes('mediapunta')) return 'Mediocentro Ofensivo';
+  if (p.includes('extremo izquierdo') || p.includes('extremo izq')) return 'Extremo Izquierdo';
+  if (p.includes('extremo derecho') || p.includes('extremo der')) return 'Extremo Derecho';
+  if (p.includes('delantero centro') || p.includes('ariete') || p.includes('centrodelantero')) return 'Delantero Centro';
+  if (p.includes('pivote') || p.includes('mediocentro defensivo')) return 'Pivote';
+  if (p.includes('defensa central') || p.includes('defensa')) return 'Defensa Central';
+  if (p.includes('mediocentro') || p.includes('centrocampista')) return 'Mediocentro';
+  return 'Otro';
+}
+
 function normalizePlayer(raw: Partial<Player>): Player {
   const value = raw.value ?? '';
+  const position = raw.position ?? '';
   return {
     name: raw.name ?? 'Sin nombre',
     age: raw.age ?? '',
-    position: raw.position ?? '',
+    position,
+    normalizedPosition: raw.normalizedPosition?.trim()
+      ? raw.normalizedPosition
+      : normalizePosition(position),
     club: raw.club ?? '',
+    clubUrl: raw.clubUrl ?? '',
+    clubLogoUrl: raw.clubLogoUrl ?? '',
     // Cachés viejas (v1) pueden no traer el campo: fallback legible.
     nationality: raw.nationality?.trim() ? raw.nationality : 'Desconocida',
     value,
@@ -199,7 +235,9 @@ export async function getRanking(
     const message = formatPluginError(error);
     const cached = await getCachedRanking();
     if (cached && cached.players.length > 0) {
-      return { ...cached, error: message };
+      // stale=true: la UI muestra el banner "Modo Offline" sobre estos
+      // datos guardados en Preferences (persistidos entre cierres).
+      return { ...cached, stale: true, error: message };
     }
     throw new Error(message);
   }
@@ -208,4 +246,139 @@ export async function getRanking(
 /** true si el último scraping tiene menos de 24 h (no hace falta forzar). */
 export function isFresh(scrapedAt: number | null): boolean {
   return scrapedAt !== null && Date.now() - scrapedAt < RANKING_TTL_MS;
+}
+
+// ---------------------------------------------------------------------
+/** Estadísticas agregadas de rendimiento del jugador (nativo, con caché). */
+export async function getPlayerStats(player: Player): Promise<PlayerStatsData> {
+  const response = await TransfermarktScraper.fetchPlayerStats({
+    playerUrl: player.profileUrl,
+  });
+  return response.data;
+}
+
+// Fase 2: club del jugador -> últimos partidos -> eventos de esos partidos.
+// De paso procesa cada resultado en el ELO de equipos (SQLite) y calcula
+// el ELO del jugador (equipo + bonus por eventos). Lento a propósito
+// (delays anti-bloqueo en cada petición nativa); desde el botón
+// "Sincronizar Historial" de Home, en segundo plano.
+// ---------------------------------------------------------------------
+
+export interface PlayerRecentEventsSummary {
+  playerName: string;
+  playerId: string;
+  clubUrl: string;
+  matchesChecked: string[];
+  /** Partidos efectivamente procesados en el ELO de equipos en esta sync. */
+  processedMatches: number;
+  events: MatchEvent[];
+  /** Cantidad de eventos por tipo (yellow_card, missed_penalty, …). */
+  countsByType: Record<string, number>;
+  /** ELO del club tras procesar (0 si no se pudo resolver el equipo). */
+  teamId: number;
+  teamElo: number;
+  bonus: number;
+  /** ELO del jugador = equipo + bonus por eventos. */
+  playerElo: number;
+}
+
+export async function fetchPlayerRecentEvents(
+  player: Player,
+  limit = 3,
+): Promise<PlayerRecentEventsSummary> {
+  if (!player.clubUrl) {
+    throw new Error(
+      'SCRAPING_ERROR: el jugador no tiene clubUrl (actualizá el ranking para obtenerla)',
+    );
+  }
+  const playerId = /spieler\/(\d+)/.exec(player.profileUrl)?.[1] ?? '';
+
+  const recent = await TransfermarktScraper.fetchRecentMatches({
+    clubUrl: player.clubUrl,
+    limit,
+  });
+
+  const events: MatchEvent[] = [];
+  let processedMatches = 0;
+  for (const matchUrl of recent.data.matches) {
+    const match = await TransfermarktScraper.fetchMatchEvents({ url: matchUrl });
+    const d = match.data;
+
+    // ELO real de equipos: procesar el resultado (idempotente en SQLite).
+    // Si el partido ya estaba, no vuelve a mover el ELO.
+    if (
+      d.matchId &&
+      d.homeTeamId &&
+      d.awayTeamId &&
+      (d.homeGoals ?? -1) >= 0 &&
+      (d.awayGoals ?? -1) >= 0
+    ) {
+      try {
+        const r = await procesarPartido({
+          matchId: d.matchId,
+          homeTeamId: d.homeTeamId,
+          homeTeamName: d.homeTeamName ?? '',
+          awayTeamId: d.awayTeamId,
+          awayTeamName: d.awayTeamName ?? '',
+          homeGoals: d.homeGoals ?? -1,
+          awayGoals: d.awayGoals ?? -1,
+          date: d.matchDate ?? '',
+        });
+        if (!r.yaProcesado) processedMatches += 1;
+      } catch (e) {
+        console.warn('[EloFutbol] procesarPartido falló para', matchUrl, e);
+      }
+    }
+
+    for (const ev of match.data.events) {
+      const own =
+        (playerId !== '' && ev.playerId === playerId) ||
+        ev.playerInId === playerId ||
+        ev.playerOutId === playerId;
+      if (own) events.push({ ...ev, matchUrl });
+    }
+  }
+
+  const countsByType: Record<string, number> = {};
+  for (const ev of events) {
+    countsByType[ev.type] = (countsByType[ev.type] ?? 0) + 1;
+  }
+
+  // ELO del jugador: el de su club (ya actualizado) + bonus por sus eventos.
+  const teamId = Number(/\/verein\/(\d+)/.exec(player.clubUrl)?.[1] ?? NaN);
+  const teamElo = Number.isNaN(teamId) ? 0 : await getTeamElo(teamId);
+  const bonus = calcularBonusJugador(events, playerId);
+  const playerElo = Math.round(teamElo + bonus);
+  if (playerId && !Number.isNaN(teamId)) {
+    await guardarEloJugador(playerId, {
+      elo: playerElo,
+      teamId,
+      teamElo: Math.round(teamElo * 10) / 10,
+      bonus,
+      updatedAt: Date.now(),
+    });
+  }
+
+  const summary: PlayerRecentEventsSummary = {
+    playerName: player.name,
+    playerId,
+    clubUrl: player.clubUrl,
+    matchesChecked: recent.data.matches,
+    processedMatches,
+    events,
+    countsByType,
+    teamId: Number.isNaN(teamId) ? 0 : teamId,
+    teamElo,
+    bonus,
+    playerElo,
+  };
+  // Diagnóstico visible en Logcat (Capacitor/Console):
+  // ej. [EloFutbol] Julián Álvarez … ELO equipo 1484 bonus +2 -> 1486
+  console.log(
+    `[EloFutbol] ${player.name} en los últimos ${recent.data.matches.length} partidos: ` +
+      `${JSON.stringify(countsByType)} eventos — ${events
+        .map((e) => `${e.type} ${e.minute} ${e.detail}`)
+        .join(' | ')} || ELO equipo ${teamElo.toFixed(1)} bonus ${bonus >= 0 ? '+' : ''}${bonus} -> jugador ${playerElo}`,
+  );
+  return summary;
 }

@@ -1,0 +1,334 @@
+import React, { useEffect, useState } from 'react';
+import {
+  IonBadge,
+  IonButton,
+  IonButtons,
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonModal,
+  IonText,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/react';
+import { closeOutline, personCircleOutline } from 'ionicons/icons';
+
+import {
+  BONUS_EVENTOS,
+  getTeamEloHistory,
+  type TeamEloPoint,
+} from '../services/elo.service';
+import {
+  fetchPlayerRecentEvents,
+  getPlayerStats,
+  type PlayerRecentEventsSummary,
+} from '../services/ranking.service';
+import type { MatchEvent, Player, PlayerStat } from '../types/transfermarkt';
+
+import './PlayerDetail.css';
+import './Home.css';
+
+interface PlayerDetailProps {
+  player: Player | null;
+  /** ELO a mostrar en la cabecera (el mismo de la tarjeta). */
+  elo: number;
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const EVENT_LABELS: Record<string, string> = {
+  yellow_card: 'Amarilla',
+  red_card: 'Roja',
+  missed_penalty: 'Penal fallado',
+  substitution: 'Cambio',
+};
+
+/** Delta de bonus de UN evento para este jugador (mismos pesos que el ELO). */
+function deltaDeEvento(ev: MatchEvent, playerId: string): number {
+  switch (ev.type) {
+    case 'yellow_card':
+      return BONUS_EVENTOS.yellow_card;
+    case 'red_card':
+      return BONUS_EVENTOS.red_card;
+    case 'missed_penalty':
+      return BONUS_EVENTOS.missed_penalty;
+    case 'substitution':
+      if (ev.playerInId === playerId) return BONUS_EVENTOS.substitution_in;
+      if (ev.playerOutId === playerId) return BONUS_EVENTOS.substitution_out;
+      return 0;
+    default:
+      return 0;
+  }
+}
+
+/** Gráfica SVG simple (sin librerías): trayectoria del ELO del equipo. */
+const EloGraph: React.FC<{ points: TeamEloPoint[]; current: number }> = ({
+  points,
+  current,
+}) => {
+  const data = points.length > 0 ? points : [{ fecha: '', elo: current, matchId: 0 }];
+  const W = 320;
+  const H = 96;
+  const PAD = 12;
+  const values = data.map((d) => d.elo);
+  const rawMin = Math.min(...values);
+  const rawMax = Math.max(...values);
+  const span = rawMax - rawMin || 10;
+  const min = rawMin - span * 0.15;
+  const max = rawMax + span * 0.15;
+  const coords = data.map((d, i) => {
+    const x = data.length === 1 ? W / 2 : PAD + (i * (W - 2 * PAD)) / (data.length - 1);
+    const y = H - PAD - ((d.elo - min) / (max - min)) * (H - 2 * PAD);
+    return { x, y, ...d };
+  });
+  const polyline = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Evolución del ELO">
+      {coords.length > 1 && (
+        <polyline points={polyline} fill="none" stroke="#81C784" strokeWidth="2.5" />
+      )}
+      {coords.map((c, i) => (
+        <circle
+          key={i}
+          cx={c.x}
+          cy={c.y}
+          r={i === coords.length - 1 ? 4.5 : 3}
+          fill={i === coords.length - 1 ? '#FFD54F' : '#81C784'}
+        />
+      ))}
+    </svg>
+  );
+};
+
+const Skeletons: React.FC = () => (
+  <div aria-busy="true">
+    {[0, 1, 2].map((i) => (
+      <div key={i} className="skel-card" style={{ margin: '10px 0' }}>
+        <div className="skel skel-circle" />
+        <div className="skel-lines">
+          <div className="skel skel-bar" style={{ width: '55%' }} />
+          <div className="skel skel-bar" style={{ width: '80%' }} />
+          <div className="skel skel-bar" style={{ width: '40%' }} />
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, isOpen, onClose }) => {
+  const [stats, setStats] = useState<PlayerStat[] | null>(null);
+  const [statsError, setStatsError] = useState<string | null>(null);
+  const [summary, setSummary] = useState<PlayerRecentEventsSummary | null>(null);
+  const [eventsError, setEventsError] = useState<string | null>(null);
+  const [history, setHistory] = useState<TeamEloPoint[]>([]);
+  const [clubLogoError, setClubLogoError] = useState(false);
+  const [photoError, setPhotoError] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen || !player) return undefined;
+    let cancelled = false;
+    setStats(null);
+    setStatsError(null);
+    setSummary(null);
+    setEventsError(null);
+    setHistory([]);
+    setClubLogoError(false);
+    setPhotoError(false);
+
+    getPlayerStats(player)
+      .then((data) => {
+        if (!cancelled) setStats(data.stats);
+      })
+      .catch((e: unknown) => {
+        if (!cancelled) {
+          setStatsError(e instanceof Error ? e.message : 'No se pudieron cargar las estadísticas.');
+        }
+      });
+
+    fetchPlayerRecentEvents(player, 3)
+      .then((s) => {
+        if (!cancelled) setSummary(s);
+      })
+      .catch((e: unknown) => {
+        if (!cancelled) {
+          setEventsError(e instanceof Error ? e.message : 'No se pudo cargar el historial.');
+        }
+      });
+
+    const clubId = Number(/\/verein\/(\d+)/.exec(player.clubUrl)?.[1] ?? NaN);
+    if (!Number.isNaN(clubId)) {
+      getTeamEloHistory(clubId)
+        .then((points) => {
+          if (!cancelled) setHistory(points);
+        })
+        .catch(() => {
+          if (!cancelled) setHistory([]);
+        });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, player]);
+
+  const playerId = player ? (/spieler\/(\d+)/.exec(player.profileUrl)?.[1] ?? '') : '';
+  const nationality = player?.nationality?.trim() || 'Desconocida';
+  const showClubLogo = !!player?.clubLogoUrl && !clubLogoError;
+  const showPhoto = !!player?.photoUrl && !photoError;
+
+  return (
+    <IonModal isOpen={isOpen} onDidDismiss={onClose}>
+      <IonHeader>
+        <IonToolbar className="home-toolbar">
+          <IonTitle>{player?.name ?? 'Detalle'}</IonTitle>
+          <IonButtons slot="end">
+            <IonButton onClick={onClose} aria-label="Cerrar">
+              <IonIcon icon={closeOutline} />
+            </IonButton>
+          </IonButtons>
+        </IonToolbar>
+      </IonHeader>
+
+      <IonContent className="home-content">
+        {player && (
+          <div className="detail-wrap">
+            {/* Cabecera */}
+            <div className="detail-header">
+              <div className="detail-photo-wrap">
+                {showPhoto ? (
+                  <img
+                    className="detail-photo"
+                    src={player.photoUrl}
+                    alt={player.name}
+                    onError={() => setPhotoError(true)}
+                  />
+                ) : (
+                  <IonIcon
+                    icon={personCircleOutline}
+                    style={{ width: '96px', height: '96px', fontSize: '72px', color: '#81C784' }}
+                  />
+                )}
+                {showClubLogo && (
+                  <img
+                    className="detail-shield"
+                    src={player.clubLogoUrl}
+                    alt=""
+                    onError={() => setClubLogoError(true)}
+                  />
+                )}
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <h1 className="detail-name">{player.name}</h1>
+                <p className="detail-sub">
+                  {player.normalizedPosition} · {player.age ? `${player.age} años` : 'Edad s/d'}
+                </p>
+                <p className="detail-sub">
+                  {player.club}
+                  {player.value ? ` · ${player.value}` : ''}
+                </p>
+                <div style={{ marginTop: '6px' }}>
+                  <IonBadge color={nationality === 'Desconocida' ? 'medium' : 'success'}>
+                    {nationality}
+                  </IonBadge>
+                </div>
+              </div>
+              <div className="elo-badge elo-badge-lg" title="ELO del jugador">
+                <span className="elo-value">{elo}</span>
+                <span className="elo-label">ELO</span>
+              </div>
+            </div>
+
+            {/* Evolución del ELO del equipo */}
+            <div className="detail-section">
+              <h3>Evolución del ELO del equipo</h3>
+              <EloGraph points={history} current={elo} />
+              <div className="detail-caption">
+                {history.length > 0
+                  ? `${history.length} partidos procesados · ${history[0].fecha} → ${history[history.length - 1].fecha}`
+                  : 'Sin historial procesado todavía: sincronizá desde la pantalla principal.'}
+              </div>
+            </div>
+
+            {/* Rendimiento agregado */}
+            <div className="detail-section">
+              <h3>Rendimiento</h3>
+              {statsError ? (
+                <IonText color="danger">
+                  <p style={{ margin: 0, fontSize: '13px', fontWeight: 600 }}>Error: {statsError}</p>
+                </IonText>
+              ) : stats === null ? (
+                <Skeletons />
+              ) : stats.length === 0 ? (
+                <p className="detail-caption" style={{ margin: 0 }}>
+                  Sin estadísticas de rendimiento disponibles.
+                </p>
+              ) : (
+                <>
+                  <div className="stat-row stat-head">
+                    <span>Competición</span>
+                    <span>Partidos</span>
+                    <span>Goles</span>
+                    <span>Asist.</span>
+                    <span>Minutos</span>
+                  </div>
+                  {stats.map((s, i) => (
+                    <div className="stat-row" key={`${s.competition}-${i}`}>
+                      <span>{s.competition}</span>
+                      <span>{s.matches}</span>
+                      <span>{s.goals}</span>
+                      <span>{s.assists}</span>
+                      <span>{s.minutes}</span>
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
+
+            {/* Últimos partidos: eventos del jugador */}
+            <div className="detail-section">
+              <h3>Últimos partidos</h3>
+              {eventsError ? (
+                <IonText color="danger">
+                  <p style={{ margin: 0, fontSize: '13px', fontWeight: 600 }}>Error: {eventsError}</p>
+                </IonText>
+              ) : summary === null ? (
+                <Skeletons />
+              ) : summary.events.length === 0 ? (
+                <p className="detail-caption" style={{ margin: 0 }}>
+                  Sin eventos (tarjetas, penales fallados o cambios) en los últimos{' '}
+                  {summary.matchesChecked.length} partidos.
+                </p>
+              ) : (
+                <>
+                  {summary.events.map((ev, i) => {
+                    const delta = deltaDeEvento(ev, playerId);
+                    return (
+                      <div className="event-row" key={`${ev.matchUrl ?? ''}-${ev.type}-${ev.minute}-${i}`}>
+                        <span className="event-minute">{ev.minute || 's/d'}</span>
+                        <span className="event-main">
+                          {EVENT_LABELS[ev.type] ?? ev.type}
+                          <span className="event-detail"> · {ev.detail}</span>
+                        </span>
+                        <span
+                          className={`event-delta ${delta < 0 ? 'negative' : 'positive'}`}
+                        >
+                          {delta > 0 ? `+${delta}` : delta}
+                        </span>
+                      </div>
+                    );
+                  })}
+                  <div className="detail-caption">
+                    Bonus total en la ventana: {summary.bonus >= 0 ? '+' : ''}
+                    {summary.bonus} · ELO equipo {Math.round(summary.teamElo)}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+      </IonContent>
+    </IonModal>
+  );
+};
+
+export default PlayerDetail;

@@ -1,0 +1,402 @@
+import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite';
+import type { SQLiteDBConnection } from '@capacitor-community/sqlite';
+import { Preferences } from '@capacitor/preferences';
+
+import type { MatchEvent } from '../types/transfermarkt';
+
+/**
+ * ELO real de equipos (fórmula clásica) persistido en SQLite.
+ *
+ * - Cada club arranca en 1500 y se actualiza con
+ *   nuevo = viejo + K * (resultado - esperado), K=32.
+ * - `procesarPartido` es idempotente: un partido ya procesado no vuelve
+ *   a mover el ELO (clave para re-sincronizar sin duplicar).
+ * - El ELO del jugador = ELO de su equipo + bonus por sus eventos
+ *   (amarillas/penal fallado restan, entrar de cambio suma un poco).
+ *   El bonus no toca la matemática del equipo, solo lo modula.
+ * - Si SQLite no está disponible (web), se cae a memoria del proceso.
+ */
+
+export const ELO_INICIAL = 1500;
+export const ELO_K = 32;
+
+/** Puntaje esperado de A contra B: 1 / (1 + 10^((eloB-eloA)/400)). */
+export function puntajeEsperado(eloA: number, eloB: number): number {
+  return 1 / (1 + Math.pow(10, (eloB - eloA) / 400));
+}
+
+/** ELO clásico: resultadoA = 1 gana, 0.5 empate, 0 pierde. */
+export function calcularNuevoElo(
+  eloA: number,
+  eloB: number,
+  resultadoA: number,
+  k: number = ELO_K,
+): number {
+  return eloA + k * (resultadoA - puntajeEsperado(eloA, eloB));
+}
+
+export interface PartidoParaElo {
+  matchId: number | string;
+  homeTeamId: number | string;
+  homeTeamName: string;
+  awayTeamId: number | string;
+  awayTeamName: string;
+  homeGoals: number;
+  awayGoals: number;
+  /** ISO yyyy-MM-dd (o "" si no se pudo leer). */
+  date?: string;
+}
+
+export interface ResultadoProcesamiento {
+  yaProcesado: boolean;
+  eloLocal: number;
+  eloVisitante: number;
+}
+
+// ---------------------------------------------------------------------
+// Persistencia SQLite (fallback en memoria si el plugin no está)
+// ---------------------------------------------------------------------
+
+const DB_NAME = 'elo_futbol';
+const PLAYER_ELOS_KEY = 'elo_futbol_player_elos_v1';
+
+const sqliteConnection = new SQLiteConnection(CapacitorSQLite);
+let db: SQLiteDBConnection | null = null;
+let dbFailed = false;
+
+// Fallback en memoria (web): vive lo que dura la página.
+const memoriaEquipos = new Map<number, { nombre: string; elo: number }>();
+const memoriaHistorial = new Set<number>();
+
+async function getDb(): Promise<SQLiteDBConnection | null> {
+  if (db || dbFailed) return db;
+  try {
+    const existing = await sqliteConnection.isConnection(DB_NAME, false);
+    db = existing.result
+      ? await sqliteConnection.retrieveConnection(DB_NAME, false)
+      : await sqliteConnection.createConnection(DB_NAME, false, 'no-encryption', 1, false);
+    await db.open();
+    await db.execute(
+      `CREATE TABLE IF NOT EXISTS equipos (
+         id INTEGER PRIMARY KEY,
+         nombre TEXT NOT NULL,
+         elo_actual REAL NOT NULL DEFAULT 1500
+       );
+       CREATE TABLE IF NOT EXISTS historial_partidos (
+         id_partido INTEGER PRIMARY KEY,
+         id_equipo_local INTEGER NOT NULL,
+         id_equipo_visitante INTEGER NOT NULL,
+         goles_local INTEGER NOT NULL,
+         goles_visitante INTEGER NOT NULL,
+         fecha TEXT NOT NULL DEFAULT '',
+         procesado INTEGER NOT NULL DEFAULT 0
+       );`,
+    );
+    console.log('[EloFutbol] SQLite listo (elo_futbol.db)');
+    return db;
+  } catch (e) {
+    console.warn('[EloFutbol] SQLite no disponible, usando memoria', e);
+    dbFailed = true;
+    db = null;
+    return null;
+  }
+}
+
+async function ensureEquipo(
+  conn: SQLiteDBConnection | null,
+  id: number,
+  nombre: string,
+): Promise<void> {
+  if (conn) {
+    await conn.run('INSERT OR IGNORE INTO equipos (id, nombre, elo_actual) VALUES (?, ?, ?)', [
+      id,
+      nombre,
+      ELO_INICIAL,
+    ]);
+  } else if (!memoriaEquipos.has(id)) {
+    memoriaEquipos.set(id, { nombre, elo: ELO_INICIAL });
+  }
+}
+
+async function leerElo(
+  conn: SQLiteDBConnection | null,
+  id: number,
+): Promise<number> {
+  if (conn) {
+    const res = await conn.query('SELECT elo_actual FROM equipos WHERE id = ?', [id]);
+    const value = res.values?.[0]?.elo_actual;
+    return typeof value === 'number' ? value : ELO_INICIAL;
+  }
+  return memoriaEquipos.get(id)?.elo ?? ELO_INICIAL;
+}
+
+async function guardarElo(
+  conn: SQLiteDBConnection | null,
+  id: number,
+  elo: number,
+): Promise<void> {
+  if (conn) {
+    await conn.run('UPDATE equipos SET elo_actual = ? WHERE id = ?', [elo, id]);
+  } else {
+    const prev = memoriaEquipos.get(id);
+    memoriaEquipos.set(id, { nombre: prev?.nombre ?? '', elo });
+  }
+}
+
+async function historialExiste(
+  conn: SQLiteDBConnection | null,
+  matchId: number,
+): Promise<boolean> {
+  if (conn) {
+    const res = await conn.query('SELECT id_partido FROM historial_partidos WHERE id_partido = ?', [
+      matchId,
+    ]);
+    return (res.values?.length ?? 0) > 0;
+  }
+  return memoriaHistorial.has(matchId);
+}
+
+async function registrarHistorial(
+  conn: SQLiteDBConnection | null,
+  partido: PartidoParaElo & { matchId: number; homeTeamId: number; awayTeamId: number },
+): Promise<void> {
+  if (conn) {
+    await conn.run(
+      `INSERT INTO historial_partidos
+         (id_partido, id_equipo_local, id_equipo_visitante, goles_local, goles_visitante, fecha, procesado)
+       VALUES (?, ?, ?, ?, ?, ?, 1)`,
+      [
+        partido.matchId,
+        partido.homeTeamId,
+        partido.awayTeamId,
+        partido.homeGoals,
+        partido.awayGoals,
+        partido.date ?? '',
+      ],
+    );
+  } else {
+    memoriaHistorial.add(partido.matchId);
+  }
+}
+
+// ---------------------------------------------------------------------
+// Procesamiento de partidos
+// ---------------------------------------------------------------------
+
+export async function procesarPartido(partido: PartidoParaElo): Promise<ResultadoProcesamiento> {
+  const matchId = Number(partido.matchId);
+  const homeId = Number(partido.homeTeamId);
+  const awayId = Number(partido.awayTeamId);
+  if (
+    !matchId ||
+    !homeId ||
+    !awayId ||
+    partido.homeGoals < 0 ||
+    partido.awayGoals < 0
+  ) {
+    throw new Error('SCRAPING_ERROR: datos de partido incompletos para calcular ELO');
+  }
+
+  const conn = await getDb();
+  await ensureEquipo(conn, homeId, partido.homeTeamName);
+  await ensureEquipo(conn, awayId, partido.awayTeamName);
+
+  if (await historialExiste(conn, matchId)) {
+    return {
+      yaProcesado: true,
+      eloLocal: await leerElo(conn, homeId),
+      eloVisitante: await leerElo(conn, awayId),
+    };
+  }
+
+  const eloLocal = await leerElo(conn, homeId);
+  const eloVisitante = await leerElo(conn, awayId);
+  const resultadoLocal =
+    partido.homeGoals > partido.awayGoals
+      ? 1
+      : partido.homeGoals === partido.awayGoals
+        ? 0.5
+        : 0;
+  const nuevoLocal = calcularNuevoElo(eloLocal, eloVisitante, resultadoLocal);
+  const nuevoVisitante = calcularNuevoElo(eloVisitante, eloLocal, 1 - resultadoLocal);
+
+  // Sin BEGIN/COMMIT manual: el plugin ya envuelve cada run() en su
+  // transacción (un COMMIT externo revienta con "no current transaction").
+  // Secuencia: primero los dos ELO y al final el historial — si algo falla
+  // en el medio, el partido no queda marcado y se puede reintentar.
+  await guardarElo(conn, homeId, nuevoLocal);
+  await guardarElo(conn, awayId, nuevoVisitante);
+  await registrarHistorial(conn, {
+    ...partido,
+    matchId,
+    homeTeamId: homeId,
+    awayTeamId: awayId,
+  });
+
+  console.log(
+    `[EloFutbol] Partido ${matchId} procesado: ${partido.homeTeamName} ` +
+      `${eloLocal.toFixed(1)} -> ${nuevoLocal.toFixed(1)} | ${partido.awayTeamName} ` +
+      `${eloVisitante.toFixed(1)} -> ${nuevoVisitante.toFixed(1)} (${partido.homeGoals}:${partido.awayGoals})`,
+  );
+  return { yaProcesado: false, eloLocal: nuevoLocal, eloVisitante: nuevoVisitante };
+}
+
+export async function getTeamElo(teamId: number): Promise<number> {
+  const conn = await getDb();
+  return leerElo(conn, teamId);
+}
+
+/** Todos los ELO de equipos conocidos: { teamId: elo }. */
+export async function getAllTeamElos(): Promise<Record<number, number>> {
+  const conn = await getDb();
+  if (conn) {
+    const res = await conn.query('SELECT id, elo_actual FROM equipos');
+    const out: Record<number, number> = {};
+    for (const row of res.values ?? []) {
+      out[Number(row.id)] = Number(row.elo_actual);
+    }
+    return out;
+  }
+  const out: Record<number, number> = {};
+  memoriaEquipos.forEach((v, id) => {
+    out[id] = v.elo;
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------------
+// ELO del jugador = ELO de su equipo + bonus por eventos
+// ---------------------------------------------------------------------
+
+/** Modulación individual (no toca la matemática del ELO de equipo). */
+export const BONUS_EVENTOS = {
+  yellow_card: -4,
+  red_card: -12,
+  missed_penalty: -10,
+  substitution_in: 2,
+  substitution_out: 1,
+} as const;
+
+export function calcularBonusJugador(events: MatchEvent[], playerId: string): number {
+  let bonus = 0;
+  for (const ev of events) {
+    switch (ev.type) {
+      case 'yellow_card':
+        bonus += BONUS_EVENTOS.yellow_card;
+        break;
+      case 'red_card':
+        bonus += BONUS_EVENTOS.red_card;
+        break;
+      case 'missed_penalty':
+        bonus += BONUS_EVENTOS.missed_penalty;
+        break;
+      case 'substitution':
+        if (playerId && ev.playerInId === playerId) bonus += BONUS_EVENTOS.substitution_in;
+        else if (playerId && ev.playerOutId === playerId) bonus += BONUS_EVENTOS.substitution_out;
+        break;
+      default:
+        break;
+    }
+  }
+  // Tope de modulación para que una mala racha no destruya el ELO de equipo.
+  return Math.max(-30, Math.min(15, bonus));
+}
+
+export function calcularEloJugador(
+  teamElo: number,
+  events: MatchEvent[],
+  playerId: string,
+): number {
+  return Math.round(teamElo + calcularBonusJugador(events, playerId));
+}
+
+export interface StoredPlayerElo {
+  elo: number;
+  teamId: number;
+  teamElo: number;
+  bonus: number;
+  updatedAt: number;
+}
+
+export async function getStoredPlayerElos(): Promise<Record<string, StoredPlayerElo>> {
+  try {
+    const { value } = await Preferences.get({ key: PLAYER_ELOS_KEY });
+    if (!value) return {};
+    const parsed = JSON.parse(value) as unknown;
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, StoredPlayerElo>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export async function guardarEloJugador(
+  playerId: string,
+  data: StoredPlayerElo,
+): Promise<void> {
+  const map = await getStoredPlayerElos();
+  map[playerId] = data;
+  await Preferences.set({ key: PLAYER_ELOS_KEY, value: JSON.stringify(map) });
+}
+
+// ---------------------------------------------------------------------
+// Historial de ELO por equipo (replay cronológico del historial)
+// ---------------------------------------------------------------------
+
+export interface TeamEloPoint {
+  fecha: string;
+  elo: number;
+  matchId: number;
+}
+
+/**
+ * Trayectoria del ELO de un equipo: reproduce TODOS los partidos del
+ * historial en orden de fecha aplicando la misma fórmula, y registra el
+ * ELO del equipo después de cada partido en el que participó. Es la base
+ * de la gráfica de detalle y del "ELO al cierre de año". En web (sin
+ * SQLite) devuelve [] porque la memoria no guarda detalle de partidos.
+ */
+export async function getTeamEloHistory(teamId: number): Promise<TeamEloPoint[]> {
+  const conn = await getDb();
+  if (!conn) return [];
+  const res = await conn.query(
+    `SELECT id_partido, id_equipo_local, id_equipo_visitante, goles_local, goles_visitante, fecha
+       FROM historial_partidos
+      ORDER BY fecha ASC, id_partido ASC`,
+  );
+  const elos = new Map<number, number>();
+  const points: TeamEloPoint[] = [];
+  for (const row of res.values ?? []) {
+    const home = Number(row.id_equipo_local);
+    const away = Number(row.id_equipo_visitante);
+    const eloHome = elos.get(home) ?? ELO_INICIAL;
+    const eloAway = elos.get(away) ?? ELO_INICIAL;
+    const gf = Number(row.goles_local);
+    const gc = Number(row.goles_visitante);
+    const resultadoHome = gf > gc ? 1 : gf === gc ? 0.5 : 0;
+    const nuevoHome = calcularNuevoElo(eloHome, eloAway, resultadoHome);
+    const nuevoAway = calcularNuevoElo(eloAway, eloHome, 1 - resultadoHome);
+    elos.set(home, nuevoHome);
+    elos.set(away, nuevoAway);
+    if (home === teamId) {
+      points.push({ fecha: String(row.fecha ?? ''), elo: nuevoHome, matchId: Number(row.id_partido) });
+    } else if (away === teamId) {
+      points.push({ fecha: String(row.fecha ?? ''), elo: nuevoAway, matchId: Number(row.id_partido) });
+    }
+  }
+  return points;
+}
+
+/**
+ * ELO del equipo al cierre de un año: último punto del historial con
+ * fecha <= año-12-31. Sin partidos hasta ese año -> 1500 (base).
+ * Sin historial en absoluto -> fallback (ELO actual conocido).
+ */
+export function eloAlCierreDeAnio(
+  points: TeamEloPoint[],
+  year: string,
+  fallback: number,
+): number {
+  if (points.length === 0) return fallback;
+  const upto = points.filter((p) => p.fecha && p.fecha <= `${year}-12-31`);
+  return upto.length > 0 ? upto[upto.length - 1].elo : ELO_INICIAL;
+}

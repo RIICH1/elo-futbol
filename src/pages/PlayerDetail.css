@@ -1,0 +1,144 @@
+/* Detalle del jugador (modal): mismas superficies oscuras que Home. */
+
+.detail-wrap {
+  padding: 16px 16px 32px;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.detail-photo-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.detail-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(129, 199, 132, 0.65);
+  display: block;
+  background: #16281a;
+}
+
+.detail-shield {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eaf7ea;
+  padding: 3px;
+  border: 1px solid rgba(129, 199, 132, 0.6);
+  object-fit: contain;
+}
+
+.detail-name {
+  color: #f5fbf5;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.detail-sub {
+  color: #b9d8bc;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.detail-section {
+  margin-top: 16px;
+  background: #0d1a10;
+  border: 1px solid rgba(129, 199, 132, 0.35);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.detail-section h3 {
+  margin: 0 0 10px;
+  color: #eaf7ea;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.detail-caption {
+  color: #8fae94;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.elo-badge-lg {
+  width: 84px;
+  height: 84px;
+  min-width: 84px;
+}
+
+.elo-badge-lg .elo-value {
+  font-size: 19px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 1.6fr 0.7fr 0.6fr 0.8fr 0.9fr;
+  gap: 6px;
+  font-size: 12px;
+  color: #eaf7ea;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(129, 199, 132, 0.15);
+}
+
+.stat-head {
+  color: #8fae94;
+  font-weight: 700;
+}
+
+.event-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(129, 199, 132, 0.15);
+  color: #eaf7ea;
+  font-size: 13px;
+}
+
+.event-row:last-child {
+  border-bottom: none;
+}
+
+.event-minute {
+  color: #ffd180;
+  font-weight: 700;
+  min-width: 44px;
+}
+
+.event-main {
+  flex: 1;
+}
+
+.event-detail {
+  color: #8fae94;
+  font-size: 12px;
+}
+
+.event-delta {
+  font-weight: 800;
+  min-width: 44px;
+  text-align: right;
+}
+
+.event-delta.positive {
+  color: #81c784;
+}
+
+.event-delta.negative {
+  color: #ff8a80;
+}
