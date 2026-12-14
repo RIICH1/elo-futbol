@@ -91,13 +91,34 @@ async function scrapeYear(year) {
     } catch (e) { console.log('   (no se pudo leer año anterior:', e.message, ')'); }
   }
 
-  const leagueCode = 'ARGC';
-  const url = `${BASE}/torneo-final/tabelle/wettbewerb/${leagueCode}/saison_id/${year}`;
-  console.log(`[standings] ${leagueCode} ${year}`);
-  const html = await fetchHtml(url);
-  await sleep(DELAY_MS);
-  const standings = parseStandings(html);
-  console.log(`   ${standings.length} equipos`);
+  const leagueCodes = ['ARGC', 'ARG1'];
+  let allStandings = [];
+  let parcial = false;
+  for (const code of leagueCodes) {
+    const url = `${BASE}/torneo-final/tabelle/wettbewerb/${code}/saison_id/${year}`;
+    console.log(`[standings] ${code} ${year}`);
+    try {
+      const html = await fetchHtml(url);
+      await sleep(DELAY_MS);
+      const st = parseStandings(html);
+      console.log(`   ${st.length} equipos (${code})`);
+      if (st.length === 0) parcial = true;
+      // tag each standing with competition code
+      for (const s of st) s.comp = code;
+      allStandings = allStandings.concat(st);
+    } catch (e) {
+      console.log(`   ${code} err:`, e.message);
+      parcial = true;
+    }
+  }
+  // Dedupe by team name (keep first)
+  const seenTeams = new Set();
+  const standings = allStandings.filter(s => {
+    if (seenTeams.has(s.nombre)) return false;
+    seenTeams.add(s.nombre);
+    return true;
+  });
+  console.log(`   Total unicos: ${standings.length}`);
 
   // Calcular ELO del año: base = cierre anterior (o 0), ajuste por puntos vs promedio
   const totalPts = standings.reduce((a, s) => a + (s.points || 0), 0);
@@ -112,8 +133,8 @@ async function scrapeYear(year) {
     return { id: s.id, nombre: s.nombre, escudo: s.escudo, v: s.v, e: s.e, d: s.d, played: s.played, points: s.points, elo };
   });
 
-  // Torneos (placeholder: el torneo de ese año)
-  const torneos = [{ codigo: leagueCode, nombre: `Torneo ${year}`, temporada: year }];
+  // Torneos
+  const torneos = leagueCodes.map(c => ({ codigo: c, nombre: c, temporada: year }));
 
   // Jugadores argentinos: top valores del año
   const jugadores_argentinos = [];
@@ -138,7 +159,7 @@ async function scrapeYear(year) {
   // (se puede enriquecer con el top de cada club)
   const jugadores_extranjeros = [];
 
-  const data = { anio: year, equipos, torneos, jugadores_argentinos, jugadores_extranjeros };
+  const data = { anio: year, parcial, equipos, torneos, jugadores_argentinos, jugadores_extranjeros };
 
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(outFile, JSON.stringify(data, null, 2));
