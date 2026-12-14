@@ -66,6 +66,7 @@ dependencies {
     // --- Elo Futbol: scraping nativo (plugin TransfermarktScraper) ---
     // OkHttp: peticiones HTTP con headers realistas + CookieJar en memoria
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.google.errorprone:error_prone_annotations:2.23.0'
     // Jsoup: parseo del HTML de Transfermarkt
     implementation 'org.jsoup:jsoup:1.17.2'
     // Kotlin Coroutines: scraping secuencial con delay() entre páginas
