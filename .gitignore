@@ -24,3 +24,7 @@ Thumbs.db
 vite.config.js
 vite.config.d.ts
 android/capacitor-cordova-android-plugins/build/
+
+# --- Script histórico (salida generada) ---
+scripts/historico/output/
+*.apk
