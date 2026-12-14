@@ -24,7 +24,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import {
-  fetchPlayerRecentEvents,
   getCachedRanking,
   getRanking,
   isFresh,
@@ -216,12 +215,11 @@ const Home: React.FC = () => {
   const [teamElos, setTeamElos] = useState<Record<number, number>>({});
   const [playerElos, setPlayerElos] = useState<Record<string, number>>({});
   const [teamsList, setTeamsList] = useState<TeamSummary[]>([]);
+  const [expandedLigas, setExpandedLigas] = useState<Set<string>>(new Set());
   const [importStatus, setImportStatus] = useState<string>('');
-  const [viewMode, setViewMode] = useState<'jugadores' | 'equipos' | 'selecciones'>('jugadores');
+  const [viewMode, setViewMode] = useState<'jugadores' | 'equipos' | 'selecciones'>('selecciones');
   const [selectedYear, setSelectedYear] = useState<number>(2025);
   const [storedElos, setStoredElos] = useState<Record<string, StoredPlayerElo>>({});
-  const [syncing, setSyncing] = useState(false);
-  const [syncMsg, setSyncMsg] = useState<string | null>(null);
   const [teamFilter, setTeamFilter] = useState('');
   const [yearFilter, setYearFilter] = useState('');
   const [teamPoints, setTeamPoints] = useState<TeamEloPoint[]>([]);
@@ -421,27 +419,7 @@ const Home: React.FC = () => {
 
   // Sincroniza historial del primer jugador visible: procesa los últimos
   // partidos de su club en el ELO de equipos (SQLite) y persiste su ELO.
-  const handleSyncHistorial = async (): Promise<void> => {
-    const target = visiblePlayers[0];
-    if (!target || syncing) return;
-    setSyncing(true);
-    setSyncMsg(null);
-    try {
-      const s = await fetchPlayerRecentEvents(target, 3);
-      await loadElos();
-      setSyncMsg(
-        `${s.playerName}: ELO ${s.playerElo} (equipo ${Math.round(s.teamElo)} · bonus ${
-          s.bonus >= 0 ? '+' : ''
-        }${s.bonus}) — ${s.matchesChecked.length} partidos, ${s.processedMatches} nuevos`,
-      );
-    } catch (error) {
-      setSyncMsg(
-        `Error al sincronizar: ${error instanceof Error ? error.message : String(error)}`,
-      );
-    } finally {
-      setSyncing(false);
-    }
-  };
+  // Sincroniza historial removido (offline-first).
 
   const handlePullRefresh = async (event: {
     detail: { complete: () => void };
@@ -522,37 +500,8 @@ const Home: React.FC = () => {
           </div>
 
           {/* Controles */}
-          <IonButton
-            expand="block"
-            onClick={handleManualRefresh}
-            disabled={loading || refreshing}
-            style={
-              {
-                marginBottom: '12px',
-                '--background': '#2E7D32',
-                '--background-activated': '#1B5E20',
-                '--color': '#FFFFFF',
-              } as React.CSSProperties
-            }
-          >
-            {refreshing ? 'Actualizando…' : 'Actualizar ranking'}
-          </IonButton>
+          {/* Botones de actualización removidos de la vista histórica (offline). */}
 
-          <IonButton
-            expand="block"
-            fill="outline"
-            color="success"
-            onClick={() => void handleSyncHistorial()}
-            disabled={syncing || loading || refreshing || visiblePlayers.length === 0}
-            style={{ marginBottom: '12px' }}
-          >
-            {syncing ? 'Sincronizando…' : 'Sincronizar Historial'}
-          </IonButton>
-          {syncMsg && (
-            <IonText color={syncMsg.startsWith('Error') ? 'danger' : 'success'}>
-              <p style={{ margin: '0 0 12px', fontSize: '13px', fontWeight: 600 }}>{syncMsg}</p>
-            </IonText>
-          )}
 
           <div style={{ color: '#B9D8BC', fontSize: '12px', marginBottom: '4px' }}>Buscar</div>
           <input
@@ -674,9 +623,32 @@ const Home: React.FC = () => {
                 <div className="elo-badge neutral"><span className="elo-value">0</span><span className="elo-label">ELO</span></div>
               </div>
               <h3 style={{ color: '#EAF7EA', marginTop: '16px' }}>Ligas del país</h3>
-              {['Liga Profesional (Primera División)', 'Primera Nacional', 'Torneo Apertura', 'Torneo Clausura'].map((l) => (
-                <div key={l} className="player-card" style={{ padding: '12px 16px', marginBottom: '8px' }}>
-                  <span style={{ color: '#EAF7EA' }}>{l}</span>
+              {[
+                { name: 'Liga Profesional', torneos: ['Torneo Apertura', 'Torneo Clausura'] },
+                { name: 'Primera Nacional', torneos: [] },
+              ].map((liga) => (
+                <div key={liga.name} className="player-card" style={{ padding: '12px 16px', marginBottom: '8px' }}>
+                  <div
+                    style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
+                    onClick={() => {
+                      setExpandedLigas((prev) => {
+                        const next = new Set(prev);
+                        if (next.has(liga.name)) next.delete(liga.name);
+                        else next.add(liga.name);
+                        return next;
+                      });
+                    }}
+                  >
+                    <span style={{ color: '#EAF7EA', fontWeight: 600 }}>{liga.name}</span>
+                    <span style={{ color: '#B9D8BC' }}>{expandedLigas.has(liga.name) ? '▾' : '▸'}</span>
+                  </div>
+                  {expandedLigas.has(liga.name) && liga.torneos.length > 0 && (
+                    <div style={{ marginTop: '8px', paddingLeft: '12px', borderLeft: '2px solid rgba(129,199,132,0.4)' }}>
+                      {liga.torneos.map((t) => (
+                        <div key={t} style={{ color: '#B9D8BC', padding: '4px 0' }}>{t}</div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

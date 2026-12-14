@@ -368,20 +368,21 @@ export const AVAILABLE_HISTORICAL_YEARS = [2025];
 export async function importarHistorialAnual(
   anio: number,
 ): Promise<{ equipos: number; registros: number } | null> {
-  try {
-    const res = await fetch(`/historico/${anio}.json`);
-    if (!res.ok) {
-      console.warn('[EloFutbol] historico no disponible para', anio, res.status);
-      return null;
+  const paths = [`/historico/${anio}.json`, `./historico/${anio}.json`];
+  for (const p of paths) {
+    try {
+      const res = await fetch(p);
+      if (!res.ok) continue;
+      const json = await res.json();
+      const r = await importarHistorialDesdeJSON(json, anio);
+      console.log('[EloFutbol] Importado historial', anio, r, 'desde', p);
+      return r;
+    } catch (e) {
+      console.warn('[EloFutbol] fallo fetch', p, e);
     }
-    const json = await res.json();
-    const r = await importarHistorialDesdeJSON(json, anio);
-    console.log('[EloFutbol] Importado historial', anio, r);
-    return r;
-  } catch (e) {
-    console.warn('[EloFutbol] No se pudo importar historial anual', anio, e);
-    return null;
   }
+  console.warn('[EloFutbol] No se pudo importar historial anual', anio);
+  return null;
 }
 
 export async function getAllPlayerElos(year?: number): Promise<Record<string, number>> {

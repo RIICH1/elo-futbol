@@ -180,6 +180,19 @@
       "temporada": 2025
     }
   ],
+  "ligas": [
+    {
+      "nombre": "Liga Profesional",
+      "torneos": [
+        "Torneo Apertura",
+        "Torneo Clausura"
+      ]
+    },
+    {
+      "nombre": "Primera Nacional",
+      "torneos": []
+    }
+  ],
   "jugadores_argentinos": [
     {
       "nombre": "Enzo Fernández",
@@ -343,9 +356,9 @@
       "elo": 0
     },
     {
-      "nombre": "Thiago Almada",
+      "nombre": "Tomás Aranda",
       "posicion": "Mediocentro ofensivo",
-      "club": "CA River Plate",
+      "club": "CA Boca Juniors",
       "valor": "20,00 M€",
       "elo": 0
     },

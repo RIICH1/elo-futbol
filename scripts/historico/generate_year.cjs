@@ -176,7 +176,12 @@ async function scrapeYear(year) {
   // (se puede enriquecer con el top de cada club)
   const jugadores_extranjeros = [];
 
-  const data = { anio: year, parcial, equipos, torneos, jugadores_argentinos, jugadores_extranjeros };
+  const ligas = [
+    { nombre: 'Liga Profesional', torneos: ['Torneo Apertura', 'Torneo Clausura'] },
+    { nombre: 'Primera Nacional', torneos: [] },
+  ];
+
+  const data = { anio: year, parcial, equipos, torneos, ligas, jugadores_argentinos, jugadores_extranjeros };
 
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(outFile, JSON.stringify(data, null, 2));
