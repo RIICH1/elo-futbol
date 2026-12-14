@@ -16,7 +16,7 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
-import { globeOutline, refreshOutline } from 'ionicons/icons';
+import { arrowBackOutline, refreshOutline } from 'ionicons/icons';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -25,24 +25,18 @@ import {
   getHistoricoEquipos,
   getHistoricoJugadores,
   getLigasHistorico,
+  getSelecciones,
   importarHistorialAnual,
+  importarSelecciones,
   type HistoricoJugador,
   type HistoricoLiga,
+  type SeleccionSummary,
   type TeamSummary,
 } from '../services/elo.service';
 import PlayerDetail from './PlayerDetail';
 import type { Player } from '../types/transfermarkt';
-import afaShield from '../assets/afa.png';
 
 import './Home.css';
-
-/**
- * Escudo de Argentina en Transfermarkt: club 3437 (verificado: el 3439 es
- * Brasil/CBF). Se bundlea local (`src/assets/afa.png`) y este CDN es solo
- * el segundo fallback antes de mostrar el ícono.
- */
-const AFA_SHIELD_REMOTE =
-  'https://img.a.transfermarkt.technology/wappen/big/3437.png?lm=1';
 
 type SortKey = 'elo' | 'value' | 'name';
 type ViewMode = 'selecciones' | 'equipos' | 'jugadores';
@@ -191,39 +185,75 @@ const TeamRow: React.FC<{ equipo: TeamSummary; rank: number }> = ({ equipo, rank
   );
 };
 
-/** Tarjeta de la Selección Argentina con cadena de fallback de escudo. */
-const AfaCard: React.FC = () => {
-  // 0: asset local bundleado · 1: CDN verificado (3437) · 2: ícono.
+/**
+ * Escudo de una selección con fallback a iniciales si la imagen falla
+ * (sin URL, sin red o CDN caído la lista no se rompe).
+ */
+const SeleccionEscudo: React.FC<{
+  seleccion: SeleccionSummary;
+  className?: string;
+  /** En el detalle se pide la variante grande y se cae a la chica. */
+  large?: boolean;
+}> = ({ seleccion, className, large }) => {
   const [srcIndex, setSrcIndex] = useState(0);
-  const sources = [afaShield, AFA_SHIELD_REMOTE];
 
+  useEffect(() => {
+    setSrcIndex(0);
+  }, [seleccion.escudo, large]);
+
+  const sources = large
+    ? [seleccion.escudo.replace('/wappen/small/', '/wappen/big/'), seleccion.escudo]
+    : [seleccion.escudo];
+
+  if (seleccion.escudo && srcIndex < sources.length) {
+    return (
+      <img
+        className={className ?? 'team-shield'}
+        src={sources[srcIndex]}
+        alt={`Escudo de ${seleccion.nombre}`}
+        loading="lazy"
+        onError={() => setSrcIndex((i) => i + 1)}
+      />
+    );
+  }
   return (
-    <div className="player-card afa-card">
-      {srcIndex < sources.length ? (
-        <img
-          className="afa-shield"
-          src={sources[srcIndex]}
-          alt="Escudo de la Asociación del Fútbol Argentino"
-          onError={() => setSrcIndex((i) => i + 1)}
-        />
-      ) : (
-        <IonIcon
-          icon={globeOutline}
-          aria-label="Selección Argentina"
-          style={{ width: '48px', height: '48px', fontSize: '40px', color: '#81C784' }}
-        />
-      )}
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <h2 style={{ color: '#F5FBF5', margin: 0, fontSize: '17px', fontWeight: 700 }}>
-          Selección Argentina
-        </h2>
-        <p style={{ color: '#B9D8BC', margin: '2px 0 0' }}>
-          Asociación del Fútbol Argentino
-        </p>
-      </div>
+    <div className="avatar-initials avatar-initials-sm" aria-hidden="true">
+      {iniciales(seleccion.nombre)}
     </div>
   );
 };
+
+const SeleccionRow: React.FC<{
+  seleccion: SeleccionSummary;
+  onOpen: (seleccion: SeleccionSummary) => void;
+}> = ({ seleccion, onOpen }) => (
+  <IonItem
+    className="player-card team-card"
+    lines="none"
+    button
+    detail={false}
+    onClick={() => onOpen(seleccion)}
+  >
+    <div slot="start" className="team-shield-wrap">
+      <SeleccionEscudo seleccion={seleccion} />
+    </div>
+
+    <IonLabel>
+      <h2 style={{ color: '#F5FBF5', fontWeight: 700, fontSize: '17px' }}>{seleccion.nombre}</h2>
+      <p style={{ color: '#B9D8BC' }}>
+        {seleccion.confederacion || 'Confederación s/d'}
+        {seleccion.rankingFifa != null ? ` · Ranking FIFA #${seleccion.rankingFifa}` : ''}
+      </p>
+    </IonLabel>
+
+    <div slot="end">
+      <div className={`elo-badge ${eloClass(seleccion.elo)}`} title="ELO de la selección">
+        <span className="elo-value">{Math.round(seleccion.elo)}</span>
+        <span className="elo-label">ELO</span>
+      </div>
+    </div>
+  </IonItem>
+);
 
 // --------------------------------------------------------------------
 // Pantalla principal
@@ -242,6 +272,11 @@ const Home: React.FC = () => {
   const [historicoEquipos, setHistoricoEquipos] = useState<TeamSummary[]>([]);
   const [historicoLigas, setHistoricoLigas] = useState<HistoricoLiga[]>([]);
   const [expandedLigas, setExpandedLigas] = useState<Set<string>>(new Set());
+
+  const [selecciones, setSelecciones] = useState<SeleccionSummary[]>([]);
+  const [seleccionesLoading, setSeleccionesLoading] = useState(true);
+  const [seleccionSearch, setSeleccionSearch] = useState('');
+  const [selectedSeleccion, setSelectedSeleccion] = useState<SeleccionSummary | null>(null);
 
   const [search, setSearch] = useState('');
   const [teamSearch, setTeamSearch] = useState('');
@@ -308,6 +343,32 @@ const Home: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedYear]);
 
+  /**
+   * Carga las 50 selecciones (import idempotente + lectura ordenada por
+   * ELO). Independiente del histórico de clubes: no espera la importación
+   * larga de jugadores para mostrar la lista.
+   */
+  const cargarSelecciones = async (): Promise<void> => {
+    setSeleccionesLoading(true);
+    try {
+      await importarSelecciones().catch((e: unknown) => {
+        console.warn('[EloFutbol] importación de selecciones falló, se lee el JSON/SQLite', e);
+        return 0;
+      });
+      setSelecciones(await getSelecciones());
+    } catch (e) {
+      console.warn('[EloFutbol] getSelecciones falló', e);
+    } finally {
+      setSeleccionesLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void cargarSelecciones();
+    // Solo al montar: las selecciones no dependen del año de clubes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Al cambiar filtros/vista, volver a mostrar desde la primera página.
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
@@ -364,13 +425,28 @@ const Home: React.FC = () => {
     return [...list].sort((a, b) => b.elo - a.elo);
   }, [historicoEquipos, teamSearch]);
 
+  const filteredSelecciones = useMemo(() => {
+    const query = seleccionSearch.trim().toLowerCase();
+    if (query.length === 0) return selecciones;
+    return selecciones.filter(
+      (s) =>
+        s.nombre.toLowerCase().includes(query) ||
+        s.confederacion.toLowerCase().includes(query),
+    );
+  }, [selecciones, seleccionSearch]);
+
   const visiblePlayers = filteredPlayers.slice(0, visibleCount);
 
   const handlePullRefresh = async (event: {
     detail: { complete: () => void };
   }) => {
-    await cargarHistorico();
+    await Promise.all([cargarHistorico(), cargarSelecciones()]);
     event.detail.complete();
+  };
+
+  const handleRefreshButton = () => {
+    void cargarHistorico();
+    void cargarSelecciones();
   };
 
   const limpiarFiltrosJugadores = () => {
@@ -400,11 +476,11 @@ const Home: React.FC = () => {
           <IonTitle>Elo Futbol</IonTitle>
           <IonButtons slot="end">
             <IonButton
-              onClick={() => void cargarHistorico()}
-              disabled={loading}
+              onClick={handleRefreshButton}
+              disabled={loading || seleccionesLoading}
               aria-label="Recargar datos del año"
             >
-              {loading ? (
+              {loading || seleccionesLoading ? (
                 <IonSpinner name="crescent" color="success" />
               ) : (
                 <IonIcon slot="icon-only" icon={refreshOutline} />
@@ -445,10 +521,46 @@ const Home: React.FC = () => {
             </div>
           )}
 
-          {viewMode === 'selecciones' && (
-            <div>
-              <AfaCard />
-              <h3 style={{ color: '#EAF7EA', marginTop: '16px' }}>Ligas del país</h3>
+          {viewMode === 'selecciones' &&
+            (selectedSeleccion ? (
+              <div>
+                <IonButton
+                  fill="clear"
+                  color="success"
+                  onClick={() => setSelectedSeleccion(null)}
+                  style={{ marginBottom: '8px' }}
+                >
+                  <IonIcon slot="start" icon={arrowBackOutline} />
+                  Todas las selecciones
+                </IonButton>
+                <div className="player-card seleccion-detalle-card">
+                  <SeleccionEscudo
+                    seleccion={selectedSeleccion}
+                    className="seleccion-detalle-escudo"
+                    large
+                  />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <h2 style={{ color: '#F5FBF5', margin: 0, fontSize: '20px', fontWeight: 700 }}>
+                      {selectedSeleccion.nombre}
+                    </h2>
+                    <p style={{ color: '#B9D8BC', margin: '4px 0 0' }}>
+                      {selectedSeleccion.confederacion || 'Confederación s/d'}
+                      {selectedSeleccion.rankingFifa != null
+                        ? ` · Ranking FIFA #${selectedSeleccion.rankingFifa}`
+                        : ''}
+                    </p>
+                  </div>
+                  <div
+                    className={`elo-badge ${eloClass(selectedSeleccion.elo)}`}
+                    title="ELO de la selección"
+                  >
+                    <span className="elo-value">{Math.round(selectedSeleccion.elo)}</span>
+                    <span className="elo-label">ELO</span>
+                  </div>
+                </div>
+                <h3 style={{ color: '#EAF7EA', marginTop: '16px' }}>Ligas del país</h3>
+                {selectedSeleccion.nombre === 'Argentina' ? (
+                  <>
               {historicoLigas.length === 0 ? (
                 <p style={{ color: '#B9D8BC', padding: '8px 4px' }}>
                   {loading ? 'Cargando ligas…' : 'Sin ligas cargadas todavía.'}
@@ -525,8 +637,51 @@ const Home: React.FC = () => {
                   );
                 })
               )}
-            </div>
-          )}
+                  </>
+                ) : (
+                  <p style={{ color: '#B9D8BC', padding: '8px 4px' }}>
+                    Sin ligas cargadas todavía.
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div>
+                <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
+                  {filteredSelecciones.length} selecciones
+                </div>
+
+                <div style={{ color: '#B9D8BC', fontSize: '12px', marginBottom: '4px' }}>
+                  Buscar
+                </div>
+                <input
+                  className="home-native-input"
+                  type="search"
+                  placeholder="Selección o confederación"
+                  value={seleccionSearch}
+                  onChange={(e) => setSeleccionSearch(e.target.value)}
+                />
+
+                {seleccionesLoading && selecciones.length === 0 ? (
+                  <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '32px 16px' }}>
+                    Cargando selecciones…
+                  </p>
+                ) : selecciones.length === 0 ? (
+                  <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
+                    Sin selecciones cargadas todavía.
+                  </p>
+                ) : filteredSelecciones.length === 0 ? (
+                  <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
+                    Sin selecciones con ese nombre.
+                  </p>
+                ) : (
+                  <IonList lines="none" style={{ background: 'transparent', marginTop: '12px' }}>
+                    {filteredSelecciones.map((s) => (
+                      <SeleccionRow key={s.id} seleccion={s} onOpen={setSelectedSeleccion} />
+                    ))}
+                  </IonList>
+                )}
+              </div>
+            ))}
 
           {viewMode === 'jugadores' && (
             <div>

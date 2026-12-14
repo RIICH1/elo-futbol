@@ -3,6 +3,7 @@ import type { SQLiteDBConnection } from '@capacitor-community/sqlite';
 import { Preferences } from '@capacitor/preferences';
 
 import tipo2025 from '../../public/historico/2025.json';
+import seleccionesData from '../../public/historico/selecciones.json';
 import type { MatchEvent } from '../types/transfermarkt';
 
 /**
@@ -32,6 +33,114 @@ const HISTORICO_2025_LIGAS: HistoricoLiga[] = (HISTORICO_2025_EMBEDDED.ligas ?? 
 export async function getLigasHistorico(year: number): Promise<HistoricoLiga[]> {
   if (year !== 2025) return [];
   return HISTORICO_2025_LIGAS;
+}
+
+// ---------------------------------------------------------------------
+// Selecciones nacionales (top 50 FIFA, ELO base 0 por ahora)
+// ---------------------------------------------------------------------
+
+/** Una selección nacional del ranking (tabla `elo_selecciones`). */
+export interface SeleccionSummary {
+  /** Id de Transfermarkt de la selección. */
+  id: number;
+  nombre: string;
+  /** URL del escudo (wappen de Transfermarkt). "" si no se conoce. */
+  escudo: string;
+  elo: number;
+  confederacion: string;
+  /** Puesto en el ranking FIFA del JSON (informativo; el orden es por ELO). */
+  rankingFifa?: number;
+}
+
+/** Año de la foto de selecciones importada (coincide con el JSON). */
+export const SELECCIONES_ANIO = 2026;
+
+const SELECCIONES_EMBEDDED_RAW: any[] = Array.isArray((seleccionesData as any).selecciones)
+  ? (seleccionesData as any).selecciones
+  : ((seleccionesData as any) ?? []);
+
+function seleccionDesdeFila(row: any): SeleccionSummary {
+  return {
+    id: Number(row.id ?? 0),
+    nombre: String(row.nombre ?? ''),
+    escudo: String(row.escudo ?? ''),
+    elo: Number(row.elo ?? 0),
+    confederacion: String(row.confederacion ?? ''),
+    rankingFifa:
+      row.rankingFifa != null
+        ? Number(row.rankingFifa)
+        : row.ranking_fifa != null && Number(row.ranking_fifa) > 0
+          ? Number(row.ranking_fifa)
+          : undefined,
+  };
+}
+
+/** Orden del ranking de selecciones: ELO descendente, desempate por nombre. */
+function ordenarSelecciones(list: SeleccionSummary[]): SeleccionSummary[] {
+  return [...list].sort(
+    (a, b) => b.elo - a.elo || a.nombre.localeCompare(b.nombre, 'es'),
+  );
+}
+
+/** Selecciones del JSON embebido: fallback si SQLite está vacío/no disponible. */
+function seleccionesDesdeEmbedded(): SeleccionSummary[] {
+  return ordenarSelecciones(
+    SELECCIONES_EMBEDDED_RAW.filter((s) => s?.nombre).map(seleccionDesdeFila),
+  );
+}
+
+/**
+ * Importa las 50 selecciones del JSON a `elo_selecciones`. Idempotente:
+ * si la fila ya existe solo actualiza nombre/escudo/confederación y
+ * NUNCA toca el ELO (que a futuro se moverá con los partidos).
+ */
+export async function importarSelecciones(anio: number = SELECCIONES_ANIO): Promise<number> {
+  const list = seleccionesDesdeEmbedded();
+  const conn = await getDb();
+  if (!conn) return list.length;
+  for (const s of list) {
+    await conn.run(
+      `INSERT INTO elo_selecciones (id, nombre, escudo, elo, anio, confederacion, ranking_fifa)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id, anio) DO UPDATE SET
+         nombre = excluded.nombre,
+         escudo = excluded.escudo,
+         confederacion = excluded.confederacion,
+         ranking_fifa = excluded.ranking_fifa`,
+      [s.id, s.nombre, s.escudo, s.elo, anio, s.confederacion, s.rankingFifa ?? 0],
+    );
+  }
+  return list.length;
+}
+
+/**
+ * Lista de selecciones del año, ordenada por ELO descendente (desempate
+ * por nombre). Si la tabla está vacía cae al JSON embebido.
+ */
+export async function getSelecciones(
+  anio: number = SELECCIONES_ANIO,
+): Promise<SeleccionSummary[]> {
+  const conn = await getDb();
+  if (!conn) return seleccionesDesdeEmbedded();
+  const res = await conn.query(
+    'SELECT * FROM elo_selecciones WHERE anio = ? ORDER BY elo DESC, nombre ASC',
+    [anio],
+  );
+  const rows = (res.values ?? []).map(seleccionDesdeFila).filter((s) => s.nombre);
+  if (rows.length === 0) {
+    console.warn('[EloFutbol] elo_selecciones vacío: fallback al JSON embebido');
+    return seleccionesDesdeEmbedded();
+  }
+  return ordenarSelecciones(rows);
+}
+
+/** ELO actual de una selección por nombre (null si no está en el ranking). */
+export async function getEloSeleccion(nombre: string): Promise<number | null> {
+  const target = nombre.trim().toLowerCase();
+  if (!target) return null;
+  const list = await getSelecciones();
+  const found = list.find((s) => s.nombre.trim().toLowerCase() === target);
+  return found ? found.elo : null;
 }
 
 /**
@@ -184,7 +293,7 @@ let dbFailed = false;
 const memoriaEquipos = new Map<number, { nombre: string; elo: number }>();
 const memoriaHistorial = new Set<number>();
 
-async function getDb(): Promise<SQLiteDBConnection | null> {
+async function connectDb(): Promise<SQLiteDBConnection | null> {
   if (db || dbFailed) return db;
   try {
     const existing = await sqliteConnection.isConnection(DB_NAME, false);
@@ -229,6 +338,16 @@ async function getDb(): Promise<SQLiteDBConnection | null> {
          valor_texto TEXT NOT NULL DEFAULT '',
          elo_actual REAL NOT NULL DEFAULT 0,
          anio INTEGER NOT NULL DEFAULT 0
+       );
+       CREATE TABLE IF NOT EXISTS elo_selecciones (
+         id INTEGER NOT NULL,
+         nombre TEXT NOT NULL,
+         escudo TEXT NOT NULL DEFAULT '',
+         elo REAL NOT NULL DEFAULT 0,
+         anio INTEGER NOT NULL DEFAULT 2026,
+         confederacion TEXT NOT NULL DEFAULT '',
+         ranking_fifa INTEGER NOT NULL DEFAULT 0,
+         PRIMARY KEY (id, anio)
        );`,
     );
     // Migraciones para DBs ya creadas por versiones anteriores (sin estas
@@ -242,6 +361,7 @@ async function getDb(): Promise<SQLiteDBConnection | null> {
       'ALTER TABLE equipos ADD COLUMN played INTEGER NOT NULL DEFAULT 0',
       "ALTER TABLE elo_jugadores ADD COLUMN club_id TEXT NOT NULL DEFAULT ''",
       "ALTER TABLE elo_jugadores ADD COLUMN valor_texto TEXT NOT NULL DEFAULT ''",
+      'ALTER TABLE elo_selecciones ADD COLUMN ranking_fifa INTEGER NOT NULL DEFAULT 0',
     ]) {
       try {
         await db.execute(alter);
@@ -257,6 +377,21 @@ async function getDb(): Promise<SQLiteDBConnection | null> {
     db = null;
     return null;
   }
+}
+
+// Promesa compartida de conexión: varias cargas en paralelo al montar la
+// pantalla (histórico + selecciones) llamaban getDb() a la vez y abrían
+// conexiones duplicadas, con CREATE TABLE e INSERTs entrelazados.
+let dbConnectPromise: Promise<SQLiteDBConnection | null> | null = null;
+
+function getDb(): Promise<SQLiteDBConnection | null> {
+  if (db || dbFailed) return Promise.resolve(db);
+  if (!dbConnectPromise) {
+    dbConnectPromise = connectDb().finally(() => {
+      dbConnectPromise = null;
+    });
+  }
+  return dbConnectPromise;
 }
 
 async function ensureEquipo(

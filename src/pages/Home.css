@@ -291,6 +291,21 @@ ion-popover {
   flex-shrink: 0;
 }
 
+/* Detalle de una selección */
+.seleccion-detalle-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.seleccion-detalle-escudo {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 /* Equipos de una liga expandida (árbol de Selecciones) */
 .liga-equipo-row {
   display: flex;

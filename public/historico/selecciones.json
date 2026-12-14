@@ -1,0 +1,456 @@
+{
+  "anio": 2026,
+  "fuente": "Transfermarkt FIFA World Ranking (top 50)",
+  "selecciones": [
+    {
+      "id": 3375,
+      "nombre": "España",
+      "nombreEn": "Spain",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3375.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 1
+    },
+    {
+      "id": 3437,
+      "nombre": "Argentina",
+      "nombreEn": "Argentina",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3437.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONMEBOL",
+      "rankingFifa": 2
+    },
+    {
+      "id": 3377,
+      "nombre": "Francia",
+      "nombreEn": "France",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3377.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 3
+    },
+    {
+      "id": 3299,
+      "nombre": "Inglaterra",
+      "nombreEn": "England",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3299.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 4
+    },
+    {
+      "id": 3300,
+      "nombre": "Portugal",
+      "nombreEn": "Portugal",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3300.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 5
+    },
+    {
+      "id": 3439,
+      "nombre": "Brasil",
+      "nombreEn": "Brazil",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3439.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONMEBOL",
+      "rankingFifa": 6
+    },
+    {
+      "id": 3575,
+      "nombre": "Marruecos",
+      "nombreEn": "Morocco",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3575.png?lm=1",
+      "elo": 0,
+      "confederacion": "CAF",
+      "rankingFifa": 7
+    },
+    {
+      "id": 3382,
+      "nombre": "Bélgica",
+      "nombreEn": "Belgium",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3382.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 8
+    },
+    {
+      "id": 3379,
+      "nombre": "Países Bajos",
+      "nombreEn": "Netherlands",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3379.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 9
+    },
+    {
+      "id": 3816,
+      "nombre": "Colombia",
+      "nombreEn": "Colombia",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3816.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONMEBOL",
+      "rankingFifa": 10
+    },
+    {
+      "id": 3262,
+      "nombre": "Alemania",
+      "nombreEn": "Germany",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3262.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 11
+    },
+    {
+      "id": 3384,
+      "nombre": "Suiza",
+      "nombreEn": "Switzerland",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3384.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 12
+    },
+    {
+      "id": 6303,
+      "nombre": "México",
+      "nombreEn": "Mexico",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/6303.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONCACAF",
+      "rankingFifa": 13
+    },
+    {
+      "id": 3376,
+      "nombre": "Italia",
+      "nombreEn": "Italy",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3376.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 14
+    },
+    {
+      "id": 3556,
+      "nombre": "Croacia",
+      "nombreEn": "Croatia",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3556.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 15
+    },
+    {
+      "id": 3505,
+      "nombre": "Estados Unidos",
+      "nombreEn": "United States",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3505.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONCACAF",
+      "rankingFifa": 16
+    },
+    {
+      "id": 3435,
+      "nombre": "Japón",
+      "nombreEn": "Japan",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3435.png?lm=1",
+      "elo": 0,
+      "confederacion": "AFC",
+      "rankingFifa": 17
+    },
+    {
+      "id": 3499,
+      "nombre": "Senegal",
+      "nombreEn": "Senegal",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3499.png?lm=1",
+      "elo": 0,
+      "confederacion": "CAF",
+      "rankingFifa": 18
+    },
+    {
+      "id": 3440,
+      "nombre": "Noruega",
+      "nombreEn": "Norway",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3440.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 19
+    },
+    {
+      "id": 3449,
+      "nombre": "Uruguay",
+      "nombreEn": "Uruguay",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3449.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONMEBOL",
+      "rankingFifa": 20
+    },
+    {
+      "id": 3436,
+      "nombre": "Dinamarca",
+      "nombreEn": "Denmark",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3436.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 21
+    },
+    {
+      "id": 3383,
+      "nombre": "Austria",
+      "nombreEn": "Austria",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3383.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 22
+    },
+    {
+      "id": 3582,
+      "nombre": "Irán",
+      "nombreEn": "Iran",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3582.png?lm=1",
+      "elo": 0,
+      "confederacion": "AFC",
+      "rankingFifa": 23
+    },
+    {
+      "id": 5750,
+      "nombre": "Ecuador",
+      "nombreEn": "Ecuador",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/5750.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONMEBOL",
+      "rankingFifa": 24
+    },
+    {
+      "id": 3510,
+      "nombre": "Canadá",
+      "nombreEn": "Canada",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3510.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONCACAF",
+      "rankingFifa": 25
+    },
+    {
+      "id": 3672,
+      "nombre": "Egipto",
+      "nombreEn": "Egypt",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3672.png?lm=1",
+      "elo": 0,
+      "confederacion": "CAF",
+      "rankingFifa": 26
+    },
+    {
+      "id": 3433,
+      "nombre": "Australia",
+      "nombreEn": "Australia",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3433.png?lm=1",
+      "elo": 0,
+      "confederacion": "AFC",
+      "rankingFifa": 27
+    },
+    {
+      "id": 3591,
+      "nombre": "Costa de Marfil",
+      "nombreEn": "Ivory Coast",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3591.png?lm=1",
+      "elo": 0,
+      "confederacion": "CAF",
+      "rankingFifa": 28
+    },
+    {
+      "id": 3444,
+      "nombre": "Nigeria",
+      "nombreEn": "Nigeria",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3444.png?lm=1",
+      "elo": 0,
+      "confederacion": "CAF",
+      "rankingFifa": 29
+    },
+    {
+      "id": 3589,
+      "nombre": "Corea del Sur",
+      "nombreEn": "South Korea",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3589.png?lm=1",
+      "elo": 0,
+      "confederacion": "AFC",
+      "rankingFifa": 30
+    },
+    {
+      "id": 3581,
+      "nombre": "Paraguay",
+      "nombreEn": "Paraguay",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3581.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONMEBOL",
+      "rankingFifa": 31
+    },
+    {
+      "id": 3614,
+      "nombre": "Argelia",
+      "nombreEn": "Algeria",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3614.png?lm=1",
+      "elo": 0,
+      "confederacion": "CAF",
+      "rankingFifa": 32
+    },
+    {
+      "id": 3381,
+      "nombre": "Turquía",
+      "nombreEn": "Turkiye",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3381.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 33
+    },
+    {
+      "id": 3557,
+      "nombre": "Suecia",
+      "nombreEn": "Sweden",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3557.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 34
+    },
+    {
+      "id": 3448,
+      "nombre": "Rusia",
+      "nombreEn": "Russia",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3448.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 35
+    },
+    {
+      "id": 3699,
+      "nombre": "Ucrania",
+      "nombreEn": "Ukraine",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3699.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 36
+    },
+    {
+      "id": 3468,
+      "nombre": "Hungría",
+      "nombreEn": "Hungary",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3468.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 37
+    },
+    {
+      "id": 3442,
+      "nombre": "Polonia",
+      "nombreEn": "Poland",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3442.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 38
+    },
+    {
+      "id": 3854,
+      "nombre": "RD Congo",
+      "nombreEn": "Democratic Republic of the Congo",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3854.png?lm=1",
+      "elo": 0,
+      "confederacion": "CAF",
+      "rankingFifa": 39
+    },
+    {
+      "id": 3378,
+      "nombre": "Grecia",
+      "nombreEn": "Greece",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3378.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 40
+    },
+    {
+      "id": 3864,
+      "nombre": "Gales",
+      "nombreEn": "Wales",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3864.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 41
+    },
+    {
+      "id": 3434,
+      "nombre": "Camerún",
+      "nombreEn": "Cameroon",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3434.png?lm=1",
+      "elo": 0,
+      "confederacion": "CAF",
+      "rankingFifa": 42
+    },
+    {
+      "id": 3674,
+      "nombre": "Malí",
+      "nombreEn": "Mali",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3674.png?lm=1",
+      "elo": 0,
+      "confederacion": "CAF",
+      "rankingFifa": 43
+    },
+    {
+      "id": 3380,
+      "nombre": "Escocia",
+      "nombreEn": "Scotland",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3380.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 44
+    },
+    {
+      "id": 3577,
+      "nombre": "Panamá",
+      "nombreEn": "Panama",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3577.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONCACAF",
+      "rankingFifa": 45
+    },
+    {
+      "id": 3438,
+      "nombre": "Serbia",
+      "nombreEn": "Serbia",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3438.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 46
+    },
+    {
+      "id": 3503,
+      "nombre": "Eslovaquia",
+      "nombreEn": "Slovakia",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3503.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 47
+    },
+    {
+      "id": 3806,
+      "nombre": "Sudáfrica",
+      "nombreEn": "South Africa",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3806.png?lm=1",
+      "elo": 0,
+      "confederacion": "CAF",
+      "rankingFifa": 48
+    },
+    {
+      "id": 3588,
+      "nombre": "Eslovenia",
+      "nombreEn": "Slovenia",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3588.png?lm=1",
+      "elo": 0,
+      "confederacion": "UEFA",
+      "rankingFifa": 49
+    },
+    {
+      "id": 3504,
+      "nombre": "Venezuela",
+      "nombreEn": "Venezuela",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3504.png?lm=1",
+      "elo": 0,
+      "confederacion": "CONMEBOL",
+      "rankingFifa": 50
+    }
+  ]
+}
