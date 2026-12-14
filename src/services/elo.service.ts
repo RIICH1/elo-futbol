@@ -391,14 +391,23 @@ export async function importarHistorialDesdeJSON(
     equipos++;
   }
     // Poblar elo_jugadores si vienen en el JSON
+    if (conn && (data.jugadores_argentinos || data.jugadores)) {
+      await conn.run('DELETE FROM elo_jugadores WHERE anio = ?', [anio ?? 0]);
+    }
     for (const pj of data.jugadores_argentinos ?? data.jugadores ?? []) {
-      const pid = Math.abs(hashCode(pj.nombre ?? '')) || 1;
+      const pid = pj?.id != null && !Number.isNaN(Number(pj.id))
+        ? Number(pj.id)
+        : (Math.abs(hashCode(pj.nombre ?? '')) || 1);
       const eloVal = typeof pj.elo === 'number' ? pj.elo : 0;
+      const valorNum =
+        typeof pj.valorEur === 'number'
+          ? pj.valorEur
+          : Number(String(pj.valor ?? 0).replace(/[^\d.-]/g, '') || 0);
       if (conn) {
         await conn.run(
           `INSERT OR REPLACE INTO elo_jugadores (jugador_id, nombre, posicion, club, valor, elo_actual, anio)
            VALUES (?, ?, ?, ?, ?, ?, ?)`,
-          [pid, pj.nombre ?? '', pj.posicion ?? '', pj.club ?? '', Number(pj.valor ?? 0), eloVal, anio ?? 0],
+          [pid, pj.nombre ?? '', pj.posicion ?? '', pj.club ?? '', valorNum, eloVal, anio ?? 0],
         );
       }
     }
@@ -502,10 +511,20 @@ export async function importarHistorialAnual(
   }
 
   // Jugadores: un solo INSERT OR REPLACE por (id, anio).
+  // Limpiar registros previos del año para evitar duplicados al migrar PK (nombre hash -> id TM).
+  if (conn) {
+    await conn.run('DELETE FROM elo_jugadores WHERE anio = ?', [anioReal]);
+  }
   for (const pj of jugadoresList) {
     if (!pj?.nombre) continue;
-    const pid = Math.abs(hashCode(pj.nombre)) || 1;
+    const pid = pj?.id != null && !Number.isNaN(Number(pj.id))
+      ? Number(pj.id)
+      : (Math.abs(hashCode(pj.nombre)) || 1);
     const eloVal = typeof pj.elo === 'number' ? pj.elo : 0;
+    const valorNum =
+      typeof pj.valorEur === 'number'
+        ? pj.valorEur
+        : Number(String(pj.valor ?? 0).replace(/[^\d.-]/g, '') || 0);
     if (conn) {
       await conn.run(
         `INSERT OR REPLACE INTO elo_jugadores (jugador_id, nombre, posicion, club, valor, elo_actual, anio)
@@ -515,7 +534,7 @@ export async function importarHistorialAnual(
           pj.nombre,
           pj.posicion ?? '',
           pj.club ?? '',
-          Number(String(pj.valor ?? 0).replace(/[^\d.-]/g, '') || 0),
+          valorNum,
           eloVal,
           anioReal,
         ],

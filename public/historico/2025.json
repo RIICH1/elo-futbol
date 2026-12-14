@@ -3,7 +3,7 @@
   "parcial": false,
   "equipos": [
     {
-      "id": "instituto-ac-cordoba",
+      "id": "1829",
       "nombre": "Instituto ACC",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/1829.png?lm=1789459273",
       "v": 10,
@@ -11,10 +11,10 @@
       "d": 2,
       "played": 16,
       "points": 34,
-      "elo": 386
+      "elo": 391
     },
     {
-      "id": "club-atletico-boca-juniors",
+      "id": "189",
       "nombre": "Boca Juniors",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/189.png?lm=1789459176",
       "v": 9,
@@ -22,10 +22,10 @@
       "d": 1,
       "played": 16,
       "points": 33,
-      "elo": 597
+      "elo": 359
     },
     {
-      "id": "club-atletico-velez-sarsfield",
+      "id": "1029",
       "nombre": "Vélez Sarsfield",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/1029.png?lm=1789459228",
       "v": 7,
@@ -33,10 +33,10 @@
       "d": 2,
       "played": 16,
       "points": 28,
-      "elo": 194
+      "elo": 199
     },
     {
-      "id": "defensa-y-justicia",
+      "id": "2402",
       "nombre": "Def. y Justicia",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/2402.png?lm=1789459296",
       "v": 8,
@@ -44,10 +44,10 @@
       "d": 4,
       "played": 16,
       "points": 28,
-      "elo": 117
+      "elo": 199
     },
     {
-      "id": "club-atletico-lanus",
+      "id": "333",
       "nombre": "Lanús",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/333.png?lm=1789459184",
       "v": 7,
@@ -55,10 +55,10 @@
       "d": 4,
       "played": 16,
       "points": 26,
-      "elo": 130
+      "elo": 135
     },
     {
-      "id": "club-atletico-newells-old-boys",
+      "id": "1286",
       "nombre": "Newell's",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/1286.png?lm=1789459243",
       "v": 5,
@@ -66,10 +66,10 @@
       "d": 3,
       "played": 16,
       "points": 23,
-      "elo": -203
+      "elo": 39
     },
     {
-      "id": "club-atletico-independiente",
+      "id": "1234",
       "nombre": "Independiente",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/1234.png?lm=1789459242",
       "v": 6,
@@ -77,10 +77,10 @@
       "d": 5,
       "played": 16,
       "points": 23,
-      "elo": 34
+      "elo": 39
     },
     {
-      "id": "gimnasia-y-esgrima-de-mendoza",
+      "id": "14687",
       "nombre": "Gimnasia (M)",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/14687.png?lm=1789459899",
       "v": 0,
@@ -88,10 +88,10 @@
       "d": 6,
       "played": 16,
       "points": 22,
-      "elo": 2
+      "elo": 7
     },
     {
-      "id": "club-atletico-union",
+      "id": "7097",
       "nombre": "Unión",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/7097.png?lm=1789459532",
       "v": 6,
@@ -99,10 +99,10 @@
       "d": 7,
       "played": 16,
       "points": 21,
-      "elo": 85
+      "elo": -25
     },
     {
-      "id": "club-atletico-platense",
+      "id": "928",
       "nombre": "Platense",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/928.png?lm=1789459220",
       "v": 5,
@@ -110,10 +110,10 @@
       "d": 6,
       "played": 16,
       "points": 20,
-      "elo": -62
+      "elo": -57
     },
     {
-      "id": "club-atletico-san-lorenzo-de-almagro",
+      "id": "1775",
       "nombre": "San Lorenzo",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/1775_1775768209.png?lm=1789459267",
       "v": 5,
@@ -121,10 +121,10 @@
       "d": 7,
       "played": 16,
       "points": 19,
-      "elo": -94
+      "elo": -89
     },
     {
-      "id": "club-estudiantes-de-la-plata",
+      "id": "288",
       "nombre": "Estudiantes LP",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/288.png?lm=1789459183",
       "v": 4,
@@ -132,10 +132,10 @@
       "d": 8,
       "played": 16,
       "points": 16,
-      "elo": -203
+      "elo": -185
     },
     {
-      "id": "club-atletico-talleres",
+      "id": "3938",
       "nombre": "Talleres",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/3938.png?lm=1789459373",
       "v": 3,
@@ -143,10 +143,10 @@
       "d": 9,
       "played": 16,
       "points": 13,
-      "elo": -286
+      "elo": -281
     },
     {
-      "id": "cd-riestra",
+      "id": "19775",
       "nombre": "Dep. Riestra",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/19775.png?lm=1789460123",
       "v": 2,
@@ -154,10 +154,10 @@
       "d": 8,
       "played": 16,
       "points": 12,
-      "elo": -318
+      "elo": -313
     },
     {
-      "id": "club-atletico-central-cordoba-sde-",
+      "id": "31284",
       "nombre": "Central Córdoba",
       "escudo": "https://img.a.transfermarkt.technology/wappen/small/31284_1775768638.png?lm=1789460930",
       "v": 2,
@@ -165,7 +165,172 @@
       "d": 9,
       "played": 16,
       "points": 11,
-      "elo": -267
+      "elo": -345
+    },
+    {
+      "id": "1418",
+      "nombre": "Rosario Central",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/1418.png?lm=1789459251",
+      "v": 10,
+      "e": 4,
+      "d": 2,
+      "played": 16,
+      "points": 34,
+      "elo": 391
+    },
+    {
+      "id": "1030",
+      "nombre": "Argentinos Jrs.",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/1030_1775768797.png?lm=1789459228",
+      "v": 9,
+      "e": 4,
+      "d": 3,
+      "played": 16,
+      "points": 31,
+      "elo": 295
+    },
+    {
+      "id": "1106",
+      "nombre": "Gimnasia",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/1106.png?lm=1789459235",
+      "v": 9,
+      "e": 4,
+      "d": 3,
+      "played": 16,
+      "points": 31,
+      "elo": 295
+    },
+    {
+      "id": "209",
+      "nombre": "River Plate",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/209.png?lm=1789459176",
+      "v": 8,
+      "e": 2,
+      "d": 6,
+      "played": 16,
+      "points": 26,
+      "elo": 135
+    },
+    {
+      "id": "25184",
+      "nombre": "Barracas",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/25184.png?lm=1789460495",
+      "v": 7,
+      "e": 5,
+      "d": 4,
+      "played": 16,
+      "points": 26,
+      "elo": 135
+    },
+    {
+      "id": "2417",
+      "nombre": "Belgrano",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/2417.png?lm=1789459296",
+      "v": 6,
+      "e": 5,
+      "d": 5,
+      "played": 16,
+      "points": 23,
+      "elo": 39
+    },
+    {
+      "id": "12179",
+      "nombre": "Ind. Rivadavia",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/12179_1775767987.png?lm=1789459794",
+      "v": 6,
+      "e": 5,
+      "d": 5,
+      "played": 16,
+      "points": 23,
+      "elo": 39
+    },
+    {
+      "id": "2063",
+      "nombre": "Huracán",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/2063.png?lm=1789459281",
+      "v": 6,
+      "e": 4,
+      "d": 6,
+      "played": 16,
+      "points": 22,
+      "elo": 7
+    },
+    {
+      "id": "12454",
+      "nombre": "Sarmiento",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/12454.png?lm=1789459808",
+      "v": 6,
+      "e": 3,
+      "d": 7,
+      "played": 16,
+      "points": 21,
+      "elo": -25
+    },
+    {
+      "id": "11831",
+      "nombre": "Tigre",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/11831.png?lm=1789459779",
+      "v": 5,
+      "e": 4,
+      "d": 7,
+      "played": 16,
+      "points": 19,
+      "elo": -89
+    },
+    {
+      "id": "14554",
+      "nombre": "Atl. Tucumán",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/14554_1775768544.png?lm=1789459892",
+      "v": 4,
+      "e": 6,
+      "d": 6,
+      "played": 16,
+      "points": 18,
+      "elo": -121
+    },
+    {
+      "id": "830",
+      "nombre": "Banfield",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/830_1775767916.png?lm=1789459213",
+      "v": 3,
+      "e": 6,
+      "d": 7,
+      "played": 16,
+      "points": 15,
+      "elo": -217
+    },
+    {
+      "id": "1444",
+      "nombre": "Racing",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/1444.png?lm=1789459251",
+      "v": 4,
+      "e": 3,
+      "d": 9,
+      "played": 16,
+      "points": 15,
+      "elo": -217
+    },
+    {
+      "id": "12301",
+      "nombre": "Aldosivi",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/12301.png?lm=1789459800",
+      "v": 3,
+      "e": 2,
+      "d": 11,
+      "played": 16,
+      "points": 11,
+      "elo": -345
+    },
+    {
+      "id": "14602",
+      "nombre": "Estudiantes RC",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/14602.png?lm=1789459893",
+      "v": 0,
+      "e": 16,
+      "d": 2,
+      "played": 16,
+      "points": 9,
+      "elo": -409
     }
   ],
   "torneos": [
@@ -195,179 +360,5004 @@
   ],
   "jugadores_argentinos": [
     {
+      "id": "648195",
       "nombre": "Enzo Fernández",
       "posicion": "Mediocentro",
       "club": "Manchester City",
+      "clubId": "281",
       "valor": "120,00 M€",
-      "elo": 0
+      "valorEur": 120000000,
+      "elo": 400
     },
     {
+      "id": "576024",
       "nombre": "Julián Álvarez",
       "posicion": "Delantero centro",
       "club": "Atlético de Madrid",
+      "clubId": "13",
       "valor": "110,00 M€",
-      "elo": 0
+      "valorEur": 110000000,
+      "elo": 391
     },
     {
+      "id": "406625",
       "nombre": "Lautaro Martínez",
       "posicion": "Delantero centro",
       "club": "Inter de Milán",
+      "clubId": "46",
       "valor": "85,00 M€",
-      "elo": 0
+      "valorEur": 85000000,
+      "elo": 364
     },
     {
+      "id": "948294",
       "nombre": "Nico Paz",
       "posicion": "Mediocentro ofensivo",
       "club": "Como 1907",
+      "clubId": "1047",
       "valor": "80,00 M€",
-      "elo": 0
+      "valorEur": 80000000,
+      "elo": 358
     },
     {
+      "id": "534033",
       "nombre": "Alexis Mac Allister",
       "posicion": "Mediocentro",
       "club": "Liverpool FC",
+      "clubId": "31",
       "valor": "70,00 M€",
-      "elo": 0
+      "valorEur": 70000000,
+      "elo": 344
     },
     {
+      "id": "1000674",
       "nombre": "Gianluca Prestianni",
       "posicion": "Extremo derecho",
       "club": "SL Benfica",
+      "clubId": "294",
       "valor": "60,00 M€",
-      "elo": 0
+      "valorEur": 60000000,
+      "elo": 328
     },
     {
+      "id": "1057316",
       "nombre": "Franco Mastantuono",
       "posicion": "Extremo derecho",
       "club": "Fiorentina",
+      "clubId": "430",
       "valor": "45,00 M€",
-      "elo": 0
+      "valorEur": 45000000,
+      "elo": 299
     },
     {
+      "id": "480762",
       "nombre": "Lisandro Martínez",
       "posicion": "Defensa central",
       "club": "Manchester United",
+      "clubId": "985",
       "valor": "45,00 M€",
-      "elo": 0
+      "valorEur": 45000000,
+      "elo": 299
     },
     {
+      "id": "849410",
       "nombre": "Valentín Barco",
       "posicion": "Mediocentro",
       "club": "Chelsea FC",
+      "clubId": "631",
       "valor": "40,00 M€",
-      "elo": 0
+      "valorEur": 40000000,
+      "elo": 286
     },
     {
+      "id": "742201",
       "nombre": "Giuliano Simeone",
       "posicion": "Extremo derecho",
       "club": "Atlético de Madrid",
+      "clubId": "13",
       "valor": "40,00 M€",
-      "elo": 0
+      "valorEur": 40000000,
+      "elo": 286
     },
     {
+      "id": "355915",
       "nombre": "Cristian Romero",
       "posicion": "Defensa central",
       "club": "Atlético de Madrid",
+      "clubId": "13",
       "valor": "40,00 M€",
-      "elo": 0
+      "valorEur": 40000000,
+      "elo": 286
     },
     {
+      "id": "668951",
       "nombre": "Matías Soulé",
       "posicion": "Extremo derecho",
       "club": "AS Roma",
+      "clubId": "12",
       "valor": "35,00 M€",
-      "elo": 0
+      "valorEur": 35000000,
+      "elo": 273
     },
     {
+      "id": "668547",
       "nombre": "Máximo Perrone",
       "posicion": "Pivote",
       "club": "Como 1907",
+      "clubId": "1047",
       "valor": "35,00 M€",
-      "elo": 0
+      "valorEur": 35000000,
+      "elo": 273
     },
     {
+      "id": "849520",
       "nombre": "Santiago Castro",
       "posicion": "Delantero centro",
       "club": "AS Roma",
+      "clubId": "12",
       "valor": "32,00 M€",
-      "elo": 0
+      "valorEur": 32000000,
+      "elo": 263
     },
     {
+      "id": "844797",
       "nombre": "José Manuel López",
       "posicion": "Delantero centro",
       "club": "SE Palmeiras",
+      "clubId": "1023",
       "valor": "32,00 M€",
-      "elo": 0
+      "valorEur": 32000000,
+      "elo": 263
     },
     {
+      "id": "1064871",
       "nombre": "Joaquín Panichelli",
       "posicion": "Delantero centro",
       "club": "Racing Club de Estrasburgo",
+      "clubId": "667",
       "valor": "25,00 M€",
-      "elo": 0
+      "valorEur": 25000000,
+      "elo": 238
     },
     {
+      "id": "664708",
       "nombre": "Equi Fernández",
       "posicion": "Pivote",
       "club": "Bayer 04 Leverkusen",
+      "clubId": "15",
       "valor": "25,00 M€",
-      "elo": 0
+      "valorEur": 25000000,
+      "elo": 238
     },
     {
+      "id": "756990",
       "nombre": "Alan Varela",
       "posicion": "Pivote",
       "club": "FC Oporto",
+      "clubId": "720",
       "valor": "25,00 M€",
-      "elo": 0
+      "valorEur": 25000000,
+      "elo": 238
     },
     {
+      "id": "401578",
       "nombre": "Exequiel Palacios",
       "posicion": "Mediocentro",
       "club": "Ipswich Town",
+      "clubId": "677",
       "valor": "25,00 M€",
-      "elo": 0
+      "valorEur": 25000000,
+      "elo": 238
     },
     {
+      "id": "811779",
       "nombre": "Alejandro Garnacho",
       "posicion": "Extremo izquierdo",
       "club": "Aston Villa",
+      "clubId": "405",
       "valor": "22,00 M€",
-      "elo": 0
+      "valorEur": 22000000,
+      "elo": 225
     },
     {
+      "id": "856530",
       "nombre": "Mateo Pellegrino",
       "posicion": "Delantero centro",
       "club": "Fiorentina",
+      "clubId": "430",
       "valor": "22,00 M€",
-      "elo": 0
+      "valorEur": 22000000,
+      "elo": 225
     },
     {
+      "id": "474800",
       "nombre": "Facundo Medina",
       "posicion": "Defensa central",
       "club": "Bayer 04 Leverkusen",
+      "clubId": "15",
       "valor": "22,00 M€",
-      "elo": 0
+      "valorEur": 22000000,
+      "elo": 225
     },
     {
+      "id": "486031",
       "nombre": "Nico González",
       "posicion": "Extremo izquierdo",
       "club": "Juventus de Turín",
+      "clubId": "506",
       "valor": "22,00 M€",
-      "elo": 0
+      "valorEur": 22000000,
+      "elo": 225
     },
     {
+      "id": "1322355",
       "nombre": "Tomás Aranda",
       "posicion": "Mediocentro ofensivo",
       "club": "CA Boca Juniors",
+      "clubId": "189",
       "valor": "20,00 M€",
-      "elo": 0
+      "valorEur": 20000000,
+      "elo": 215
     },
     {
+      "id": "469781",
       "nombre": "Marcos Senesi",
       "posicion": "Defensa central",
       "club": "Tottenham Hotspur",
+      "clubId": "148",
       "valor": "20,00 M€",
+      "valorEur": 20000000,
+      "elo": 215
+    },
+    {
+      "id": "994536",
+      "nombre": "Claudio Echeverri",
+      "posicion": "Mediocentro ofensivo",
+      "club": "SL Benfica",
+      "clubId": "294",
+      "valor": "18,00 M€",
+      "valorEur": 18000000,
+      "elo": 204
+    },
+    {
+      "id": "576028",
+      "nombre": "Thiago Almada",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "18,00 M€",
+      "valorEur": 18000000,
+      "elo": 204
+    },
+    {
+      "id": "575998",
+      "nombre": "Leonardo Balerdi",
+      "posicion": "Defensa central",
+      "club": "AS Roma",
+      "clubId": "12",
+      "valor": "18,00 M€",
+      "valorEur": 18000000,
+      "elo": 204
+    },
+    {
+      "id": "522784",
+      "nombre": "Taty Castellanos",
+      "posicion": "Delantero centro",
+      "club": "West Ham United",
+      "clubId": "379",
+      "valor": "18,00 M€",
+      "valorEur": 18000000,
+      "elo": 204
+    },
+    {
+      "id": "1291699",
+      "nombre": "Leonel Flores",
+      "posicion": "Extremo derecho",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "17,00 M€",
+      "valorEur": 17000000,
+      "elo": 198
+    },
+    {
+      "id": "456623",
+      "nombre": "Esequiel Barco",
+      "posicion": "Mediocentro ofensivo",
+      "club": "FC Spartak de Moscú",
+      "clubId": "232",
+      "valor": "16,00 M€",
+      "valorEur": 16000000,
+      "elo": 192
+    },
+    {
+      "id": "321247",
+      "nombre": "Emiliano Buendía",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Aston Villa",
+      "clubId": "405",
+      "valor": "16,00 M€",
+      "valorEur": 16000000,
+      "elo": 192
+    },
+    {
+      "id": "1297993",
+      "nombre": "Ignacio Ovando",
+      "posicion": "Defensa central",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "15,00 M€",
+      "valorEur": 15000000,
+      "elo": 185
+    },
+    {
+      "id": "1236677",
+      "nombre": "Milton Delgado",
+      "posicion": "Pivote",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "15,00 M€",
+      "valorEur": 15000000,
+      "elo": 185
+    },
+    {
+      "id": "748319",
+      "nombre": "Charly Alcaraz",
+      "posicion": "Mediocentro",
+      "club": "Everton FC",
+      "clubId": "29",
+      "valor": "15,00 M€",
+      "valorEur": 15000000,
+      "elo": 185
+    },
+    {
+      "id": "424042",
+      "nombre": "Nahuel Molina",
+      "posicion": "Lateral derecho",
+      "club": "AS Roma",
+      "clubId": "12",
+      "valor": "15,00 M€",
+      "valorEur": 15000000,
+      "elo": 185
+    },
+    {
+      "id": "28003",
+      "nombre": "Lionel Messi",
+      "posicion": "Extremo derecho",
+      "club": "Inter Miami CF",
+      "clubId": "69261",
+      "valor": "15,00 M€",
+      "valorEur": 15000000,
+      "elo": 185
+    },
+    {
+      "id": "1228194",
+      "nombre": "Álvaro Montoro",
+      "posicion": "Extremo izquierdo",
+      "club": "Botafogo de Futebol e Regatas",
+      "clubId": "537",
+      "valor": "14,00 M€",
+      "valorEur": 14000000,
+      "elo": 178
+    },
+    {
+      "id": "1384266",
+      "nombre": "Tobías Andrada",
+      "posicion": "Mediocentro",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "14,00 M€",
+      "valorEur": 14000000,
+      "elo": 178
+    },
+    {
+      "id": "1291698",
+      "nombre": "Facundo Herrera",
+      "posicion": "Defensa central",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "14,00 M€",
+      "valorEur": 14000000,
+      "elo": 178
+    },
+    {
+      "id": "849582",
+      "nombre": "Agustín Giay",
+      "posicion": "Lateral derecho",
+      "club": "SE Palmeiras",
+      "clubId": "1023",
+      "valor": "14,00 M€",
+      "valorEur": 14000000,
+      "elo": 178
+    },
+    {
+      "id": "742803",
+      "nombre": "Santiago Hezze",
+      "posicion": "Pivote",
+      "club": "Olympiacos El Pireo",
+      "clubId": "683",
+      "valor": "14,00 M€",
+      "valorEur": 14000000,
+      "elo": 178
+    },
+    {
+      "id": "255901",
+      "nombre": "Rodrigo De Paul",
+      "posicion": "Mediocentro",
+      "club": "Inter Miami CF",
+      "clubId": "69261",
+      "valor": "14,00 M€",
+      "valorEur": 14000000,
+      "elo": 178
+    },
+    {
+      "id": "1138089",
+      "nombre": "Santiago Beltrán",
+      "posicion": "Portero",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "13,00 M€",
+      "valorEur": 13000000,
+      "elo": 170
+    },
+    {
+      "id": "497291",
+      "nombre": "Nicolás Domínguez",
+      "posicion": "Mediocentro",
+      "club": "Nottingham Forest",
+      "clubId": "703",
+      "valor": "13,00 M€",
+      "valorEur": 13000000,
+      "elo": 170
+    },
+    {
+      "id": "983989",
+      "nombre": "Facundo Buonanotte",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Elche CF",
+      "clubId": "1531",
+      "valor": "12,00 M€",
+      "valorEur": 12000000,
+      "elo": 162
+    },
+    {
+      "id": "1019744",
+      "nombre": "Lautaro Di Lollo",
+      "posicion": "Defensa central",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "12,00 M€",
+      "valorEur": 12000000,
+      "elo": 162
+    },
+    {
+      "id": "985383",
+      "nombre": "Valentín Gómez",
+      "posicion": "Defensa central",
+      "club": "Real Betis Balompié",
+      "clubId": "150",
+      "valor": "12,00 M€",
+      "valorEur": 12000000,
+      "elo": 162
+    },
+    {
+      "id": "688593",
+      "nombre": "Santiago Ramos Mingo",
+      "posicion": "Defensa central",
+      "club": "CF América",
+      "clubId": "3631",
+      "valor": "12,00 M€",
+      "valorEur": 12000000,
+      "elo": 162
+    },
+    {
+      "id": "671915",
+      "nombre": "Enzo Barrenechea",
+      "posicion": "Pivote",
+      "club": "SL Benfica",
+      "clubId": "294",
+      "valor": "12,00 M€",
+      "valorEur": 12000000,
+      "elo": 162
+    },
+    {
+      "id": "739315",
+      "nombre": "Nicolás Fernández Mercau",
+      "posicion": "Delantero centro",
+      "club": "New York City FC",
+      "clubId": "40058",
+      "valor": "12,00 M€",
+      "valorEur": 12000000,
+      "elo": 162
+    },
+    {
+      "id": "428920",
+      "nombre": "Kevin Mac Allister",
+      "posicion": "Defensa central",
+      "club": "Union Saint-Gilloise",
+      "clubId": "3948",
+      "valor": "12,00 M€",
+      "valorEur": 12000000,
+      "elo": 162
+    },
+    {
+      "id": "829969",
+      "nombre": "Lucas Esquivel",
+      "posicion": "Lateral izquierdo",
+      "club": "Club Athletico Paranaense",
+      "clubId": "679",
+      "valor": "11,00 M€",
+      "valorEur": 11000000,
+      "elo": 153
+    },
+    {
+      "id": "1145504",
+      "nombre": "Aarón Anselmino",
+      "posicion": "Defensa central",
+      "club": "Chelsea FC",
+      "clubId": "631",
+      "valor": "10,00 M€",
+      "valorEur": 10000000,
+      "elo": 143
+    },
+    {
+      "id": "1159864",
+      "nombre": "Mariano Troilo",
+      "posicion": "Defensa central",
+      "club": "Parma",
+      "clubId": "130",
+      "valor": "10,00 M€",
+      "valorEur": 10000000,
+      "elo": 143
+    },
+    {
+      "id": "491704",
+      "nombre": "Benjamín Rollheiser",
+      "posicion": "Extremo derecho",
+      "club": "Santos FC",
+      "clubId": "221",
+      "valor": "10,00 M€",
+      "valorEur": 10000000,
+      "elo": 143
+    },
+    {
+      "id": "565009",
+      "nombre": "Rodrigo Garro",
+      "posicion": "Mediocentro ofensivo",
+      "club": "SC Corinthians",
+      "clubId": "199",
+      "valor": "10,00 M€",
+      "valorEur": 10000000,
+      "elo": 143
+    },
+    {
+      "id": "111873",
+      "nombre": "Emiliano Martínez",
+      "posicion": "Portero",
+      "club": "Chelsea FC",
+      "clubId": "631",
+      "valor": "10,00 M€",
+      "valorEur": 10000000,
+      "elo": 143
+    },
+    {
+      "id": "1310741",
+      "nombre": "Simón Escobar",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "9,00 M€",
+      "valorEur": 9000000,
+      "elo": 132
+    },
+    {
+      "id": "843126",
+      "nombre": "Alex Luna",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Instituto ACC",
+      "clubId": "1829",
+      "valor": "9,00 M€",
+      "valorEur": 9000000,
+      "elo": 132
+    },
+    {
+      "id": "888493",
+      "nombre": "Alejo Veliz",
+      "posicion": "Delantero centro",
+      "club": "Esporte Clube Bahia",
+      "clubId": "10010",
+      "valor": "9,00 M€",
+      "valorEur": 9000000,
+      "elo": 132
+    },
+    {
+      "id": "961022",
+      "nombre": "Benja Domínguez",
+      "posicion": "Extremo izquierdo",
+      "club": "US Sassuolo",
+      "clubId": "6574",
+      "valor": "9,00 M€",
+      "valorEur": 9000000,
+      "elo": 132
+    },
+    {
+      "id": "639152",
+      "nombre": "José Paradela",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CD Cruz Azul",
+      "clubId": "3711",
+      "valor": "9,00 M€",
+      "valorEur": 9000000,
+      "elo": 132
+    },
+    {
+      "id": "440988",
+      "nombre": "Martín Ojeda",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Orlando City SC",
+      "clubId": "45604",
+      "valor": "9,00 M€",
+      "valorEur": 9000000,
+      "elo": 132
+    },
+    {
+      "id": "466268",
+      "nombre": "Juan Brunetta",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Tigres UANL",
+      "clubId": "7055",
+      "valor": "9,00 M€",
+      "valorEur": 9000000,
+      "elo": 132
+    },
+    {
+      "id": "352324",
+      "nombre": "Agustín Rossi",
+      "posicion": "Portero",
+      "club": "CR Flamengo",
+      "clubId": "614",
+      "valor": "9,00 M€",
+      "valorEur": 9000000,
+      "elo": 132
+    },
+    {
+      "id": "1283311",
+      "nombre": "Mikel Amondarain",
+      "posicion": "Mediocentro",
+      "club": "Bolonia",
+      "clubId": "1025",
+      "valor": "8,50 M€",
+      "valorEur": 8500000,
+      "elo": 126
+    },
+    {
+      "id": "1533085",
+      "nombre": "Juan Miguel Arrayago",
+      "posicion": "Defensa central",
+      "club": "CA Independiente",
+      "clubId": "1234",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "993645",
+      "nombre": "Tomás Palacios",
+      "posicion": "Defensa central",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "661133",
+      "nombre": "Cristian Medina",
+      "posicion": "Mediocentro",
+      "club": "Botafogo de Futebol e Regatas",
+      "clubId": "537",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "628366",
+      "nombre": "Lucas Beltrán",
+      "posicion": "Delantero centro",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "756991",
+      "nombre": "Pablo Solari",
+      "posicion": "Extremo derecho",
+      "club": "FC Spartak de Moscú",
+      "clubId": "232",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "491693",
+      "nombre": "Nehuén Pérez",
+      "posicion": "Defensa central",
+      "club": "FC Oporto",
+      "clubId": "720",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "503052",
+      "nombre": "Tomás Cuello",
+      "posicion": "Extremo izquierdo",
+      "club": "Clube Atlético Mineiro",
+      "clubId": "330",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "576026",
+      "nombre": "Santiago Sosa",
+      "posicion": "Pivote",
+      "club": "Clube de Regatas Vasco da Gama",
+      "clubId": "978",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "649672",
+      "nombre": "Nicolás Capaldo",
+      "posicion": "Defensa central",
+      "club": "Hamburgo SV",
+      "clubId": "41",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "480763",
+      "nombre": "Juan Foyth",
+      "posicion": "Defensa central",
+      "club": "Villarreal CF",
+      "clubId": "1050",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "266807",
+      "nombre": "Ángel Correa",
+      "posicion": "Mediapunta",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "8,00 M€",
+      "valorEur": 8000000,
+      "elo": 120
+    },
+    {
+      "id": "991134",
+      "nombre": "Alan Lescano",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Clube de Regatas Vasco da Gama",
+      "clubId": "978",
+      "valor": "7,50 M€",
+      "valorEur": 7500000,
+      "elo": 114
+    },
+    {
+      "id": "636784",
+      "nombre": "Luca Orellano",
+      "posicion": "Extremo derecho",
+      "club": "CF Monterrey",
+      "clubId": "2407",
+      "valor": "7,50 M€",
+      "valorEur": 7500000,
+      "elo": 114
+    },
+    {
+      "id": "1285238",
+      "nombre": "Thiago Silvero",
+      "posicion": "Defensa central",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "1162160",
+      "nombre": "Maher Carrizo",
+      "posicion": "Extremo derecho",
+      "club": "FC Copenhague",
+      "clubId": "190",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "787618",
+      "nombre": "Valentín Carboni",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "668512",
+      "nombre": "David Romero",
+      "posicion": "Delantero centro",
+      "club": "Parma",
+      "clubId": "130",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "661132",
+      "nombre": "Exequiel Zeballos",
+      "posicion": "Extremo derecho",
+      "club": "AC Monza",
+      "clubId": "2919",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "851111",
+      "nombre": "Luciano Gondou",
+      "posicion": "Delantero centro",
+      "club": "CSKA Moscú",
+      "clubId": "2410",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "741685",
+      "nombre": "Franco Ibarra",
+      "posicion": "Pivote",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "719635",
+      "nombre": "Alexandro Bernabei",
+      "posicion": "Lateral izquierdo",
+      "club": "Sport Club Internacional",
+      "clubId": "6600",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "613873",
+      "nombre": "Álvaro Barreal",
+      "posicion": "Extremo izquierdo",
+      "club": "Santos FC",
+      "clubId": "221",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "833115",
+      "nombre": "Franco Romero",
+      "posicion": "Pivote",
+      "club": "Deportivo Toluca FC",
+      "clubId": "1804",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "491705",
+      "nombre": "Facundo Colidio",
+      "posicion": "Delantero centro",
+      "club": "Clube de Regatas Vasco da Gama",
+      "clubId": "978",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "348795",
+      "nombre": "Giovani Lo Celso",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Real Betis Balompié",
+      "clubId": "150",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "282388",
+      "nombre": "Giovanni Simeone",
+      "posicion": "Delantero centro",
+      "club": "Torino FC",
+      "clubId": "416",
+      "valor": "7,00 M€",
+      "valorEur": 7000000,
+      "elo": 106
+    },
+    {
+      "id": "1043646",
+      "nombre": "Christian Ordóñez",
+      "posicion": "Mediocentro",
+      "club": "Parma",
+      "clubId": "130",
+      "valor": "6,50 M€",
+      "valorEur": 6500000,
+      "elo": 99
+    },
+    {
+      "id": "1324003",
+      "nombre": "Joaquín Freitas",
+      "posicion": "Delantero centro",
+      "club": "CR Flamengo",
+      "clubId": "614",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "1328380",
+      "nombre": "Luca Regiardo",
+      "posicion": "Pivote",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "1213080",
+      "nombre": "Mateo Silvetti",
+      "posicion": "Extremo izquierdo",
+      "club": "Inter Miami CF",
+      "clubId": "69261",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "1305935",
+      "nombre": "Santino Andino",
+      "posicion": "Interior izquierdo",
+      "club": "Panathinaikos",
+      "clubId": "265",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "1150206",
+      "nombre": "Dylan Aquino",
+      "posicion": "Extremo izquierdo",
+      "club": "Union Saint-Gilloise",
+      "clubId": "3948",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "989574",
+      "nombre": "Santiago Hidalgo",
+      "posicion": "Delantero centro",
+      "club": "Toulouse FC",
+      "clubId": "415",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "1009658",
+      "nombre": "Julio Soler",
+      "posicion": "Lateral izquierdo",
+      "club": "AFC Bournemouth",
+      "clubId": "989",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "907131",
+      "nombre": "Agustín Ojeda",
+      "posicion": "Extremo izquierdo",
+      "club": "New York City FC",
+      "clubId": "40058",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "1261395",
+      "nombre": "Lautaro Rivero",
+      "posicion": "Defensa central",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "1144700",
+      "nombre": "Matías Moreno",
+      "posicion": "Defensa central",
+      "club": "Venezia FC",
+      "clubId": "607",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "1190390",
+      "nombre": "Sheyko Studer",
+      "posicion": "Defensa central",
+      "club": "CS Independiente Rivadavia",
+      "clubId": "12179",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "748601",
+      "nombre": "Gastón Ávila",
+      "posicion": "Defensa central",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "565899",
+      "nombre": "Nicolás Castro",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Deportivo Toluca FC",
+      "clubId": "1804",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "642758",
+      "nombre": "Aníbal Moreno",
+      "posicion": "Pivote",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "553663",
+      "nombre": "Francisco Ortega",
+      "posicion": "Lateral izquierdo",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "984416",
+      "nombre": "Rodrigo Castillo",
+      "posicion": "Delantero centro",
+      "club": "Fluminense Football Club",
+      "clubId": "2462",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "831161",
+      "nombre": "Lautaro Blanco",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "423436",
+      "nombre": "Santiago Ascacíbar",
+      "posicion": "Pivote",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "275218",
+      "nombre": "Augusto Batalla",
+      "posicion": "Portero",
+      "club": "Rayo Vallecano",
+      "clubId": "367",
+      "valor": "6,00 M€",
+      "valorEur": 6000000,
+      "elo": 90
+    },
+    {
+      "id": "1123309",
+      "nombre": "Nicolás Barros Schelotto",
+      "posicion": "Pivote",
+      "club": "Club de Gimnasia y Esgrima La Plata",
+      "clubId": "1106",
+      "valor": "5,50 M€",
+      "valorEur": 5500000,
+      "elo": 81
+    },
+    {
+      "id": "909737",
+      "nombre": "Matías Galarza",
+      "posicion": "Pivote",
+      "club": "CA Talleres",
+      "clubId": "3938",
+      "valor": "5,50 M€",
+      "valorEur": 5500000,
+      "elo": 81
+    },
+    {
+      "id": "565766",
+      "nombre": "Francisco Álvarez",
+      "posicion": "Defensa central",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "5,50 M€",
+      "valorEur": 5500000,
+      "elo": 81
+    },
+    {
+      "id": "1264647",
+      "nombre": "Juan Cruz Policella",
+      "posicion": "Extremo izquierdo",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "1265841",
+      "nombre": "Giovanni Baroni",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Talleres",
+      "clubId": "3938",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "875947",
+      "nombre": "Román Vega",
+      "posicion": "Lateral izquierdo",
+      "club": "Zenit de San Petersburgo",
+      "clubId": "964",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "689211",
+      "nombre": "Juan Nardoni",
+      "posicion": "Mediocentro",
+      "club": "Grêmio Foot-Ball Porto Alegrense",
+      "clubId": "210",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "1022383",
+      "nombre": "Luca Langoni",
+      "posicion": "Extremo derecho",
+      "club": "New England Revolution",
+      "clubId": "626",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "839029",
+      "nombre": "Marco Di Césare",
+      "posicion": "Defensa central",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "661136",
+      "nombre": "Kevin Lomónaco",
+      "posicion": "Defensa central",
+      "club": "Elche CF",
+      "clubId": "1531",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "829966",
+      "nombre": "Kevin Zenón",
+      "posicion": "Extremo izquierdo",
+      "club": "Atlas Guadalajara",
+      "clubId": "8590",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "707153",
+      "nombre": "Matías Fernández",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CS Independiente Rivadavia",
+      "clubId": "12179",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "906748",
+      "nombre": "Vicente Taborda",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Panathinaikos",
+      "clubId": "265",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "974336",
+      "nombre": "Santiago Montiel",
+      "posicion": "Extremo derecho",
+      "club": "CA Independiente",
+      "clubId": "1234",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "627068",
+      "nombre": "Ezequiel Bullaude",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Santos Laguna",
+      "clubId": "1403",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "491707",
+      "nombre": "Julián Carranza",
+      "posicion": "Delantero centro",
+      "club": "Club Necaxa",
+      "clubId": "1146",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "628750",
+      "nombre": "Juan Pablo Freytes",
+      "posicion": "Defensa central",
+      "club": "Fluminense Football Club",
+      "clubId": "2462",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "741142",
+      "nombre": "Zaid Romero",
+      "posicion": "Defensa central",
+      "club": "Getafe CF",
+      "clubId": "3709",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "424043",
+      "nombre": "Joaquín Pereyra",
+      "posicion": "Mediocentro",
+      "club": "Minnesota United FC",
+      "clubId": "56089",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "435001",
+      "nombre": "Facundo Cambeses",
+      "posicion": "Portero",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "334222",
+      "nombre": "Lucas Boyé",
+      "posicion": "Delantero centro",
+      "club": "Deportivo Alavés",
+      "clubId": "1108",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "166237",
+      "nombre": "Leandro Paredes",
+      "posicion": "Pivote",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "206050",
+      "nombre": "Paulo Dybala",
+      "posicion": "Mediapunta",
+      "club": "AS Roma",
+      "clubId": "12",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "229604",
+      "nombre": "Gerónimo Rulli",
+      "posicion": "Portero",
+      "club": "Manchester City",
+      "clubId": "281",
+      "valor": "5,00 M€",
+      "valorEur": 5000000,
+      "elo": 72
+    },
+    {
+      "id": "1253317",
+      "nombre": "Santiago Sosa",
+      "posicion": "Mediocentro",
+      "club": "CSD Defensa y Justicia",
+      "clubId": "2402",
+      "valor": "4,50 M€",
+      "valorEur": 4500000,
+      "elo": 61
+    },
+    {
+      "id": "1298369",
+      "nombre": "Joaquín Tobio Burgos",
+      "posicion": "Extremo izquierdo",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "4,50 M€",
+      "valorEur": 4500000,
+      "elo": 61
+    },
+    {
+      "id": "769063",
+      "nombre": "Luka Romero",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CD Cruz Azul",
+      "clubId": "3711",
+      "valor": "4,50 M€",
+      "valorEur": 4500000,
+      "elo": 61
+    },
+    {
+      "id": "839031",
+      "nombre": "Leonel Pérez",
+      "posicion": "Pivote",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "4,50 M€",
+      "valorEur": 4500000,
+      "elo": 61
+    },
+    {
+      "id": "1127730",
+      "nombre": "Thiago Fernández",
+      "posicion": "Extremo izquierdo",
+      "club": "Levante UD",
+      "clubId": "3368",
+      "valor": "4,50 M€",
+      "valorEur": 4500000,
+      "elo": 61
+    },
+    {
+      "id": "711600",
+      "nombre": "Bruno Zapelli",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Club Athletico Paranaense",
+      "clubId": "679",
+      "valor": "4,50 M€",
+      "valorEur": 4500000,
+      "elo": 61
+    },
+    {
+      "id": "402733",
+      "nombre": "Gonzalo Montiel",
+      "posicion": "Lateral derecho",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "4,50 M€",
+      "valorEur": 4500000,
+      "elo": 61
+    },
+    {
+      "id": "610590",
+      "nombre": "Agustín Palavecino",
+      "posicion": "Mediocentro",
+      "club": "CD Cruz Azul",
+      "clubId": "3711",
+      "valor": "4,50 M€",
+      "valorEur": 4500000,
+      "elo": 61
+    },
+    {
+      "id": "278992",
+      "nombre": "Cristian Espinoza",
+      "posicion": "Extremo derecho",
+      "club": "Nashville SC",
+      "clubId": "63966",
+      "valor": "4,50 M€",
+      "valorEur": 4500000,
+      "elo": 61
+    },
+    {
+      "id": "1231188",
+      "nombre": "Santiago Espíndola",
+      "posicion": "Pivote",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "1377866",
+      "nombre": "Facundo Guch",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "1294453",
+      "nombre": "Agustín Medina",
+      "posicion": "Pivote",
+      "club": "CA Lanús",
+      "clubId": "333",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "1000687",
+      "nombre": "Santiago López",
+      "posicion": "Extremo izquierdo",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "1298516",
+      "nombre": "Mateo Pérez Curci",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Independiente",
+      "clubId": "1234",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "1106217",
+      "nombre": "Santiago Fernández",
+      "posicion": "Defensa central",
+      "club": "CA Talleres",
+      "clubId": "3938",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "950131",
+      "nombre": "Tomás Jacob",
+      "posicion": "Defensa central",
+      "club": "Atlanta United FC",
+      "clubId": "51663",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "984529",
+      "nombre": "Mateo Del Blanco",
+      "posicion": "Lateral izquierdo",
+      "club": "Racing Club de Estrasburgo",
+      "clubId": "667",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "836518",
+      "nombre": "Ignacio Miramón",
+      "posicion": "Pivote",
+      "club": "Club de Gimnasia y Esgrima La Plata",
+      "clubId": "1106",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "830847",
+      "nombre": "Facundo Kruspzky",
+      "posicion": "Extremo izquierdo",
+      "club": "Al-Wahda FC",
+      "clubId": "161",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "661131",
+      "nombre": "Santiago Simón",
+      "posicion": "Lateral derecho",
+      "club": "Deportivo Toluca FC",
+      "clubId": "1804",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "674806",
+      "nombre": "Santiago Pierotti",
+      "posicion": "Extremo derecho",
+      "club": "US Lecce",
+      "clubId": "1005",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "657220",
+      "nombre": "Rodrigo Villagra",
+      "posicion": "Pivote",
+      "club": "Sport Club Internacional",
+      "clubId": "6600",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "833130",
+      "nombre": "Ignacio Russo",
+      "posicion": "Delantero centro",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "665309",
+      "nombre": "Hernán López Muñoz",
+      "posicion": "Mediocentro ofensivo",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "893850",
+      "nombre": "Tomás Galván",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "491701",
+      "nombre": "Fausto Vera",
+      "posicion": "Pivote",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "636783",
+      "nombre": "Alexis Cuello",
+      "posicion": "Delantero centro",
+      "club": "CA San Lorenzo de Almagro",
+      "clubId": "1775",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "842910",
+      "nombre": "Ayrton Costa",
+      "posicion": "Defensa central",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "872184",
+      "nombre": "Tadeo Allende",
+      "posicion": "Extremo derecho",
+      "club": "Inter Miami CF",
+      "clubId": "69261",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "555820",
+      "nombre": "Martín Payero",
+      "posicion": "Mediocentro",
+      "club": "Watford FC",
+      "clubId": "1010",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "471639",
+      "nombre": "Gabriel Rojas",
+      "posicion": "Lateral izquierdo",
+      "club": "Cruzeiro Esporte Clube",
+      "clubId": "609",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "296783",
+      "nombre": "Ezequiel Ponce",
+      "posicion": "Delantero centro",
+      "club": "Elche CF",
+      "clubId": "1531",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "503343",
+      "nombre": "Alan Franco",
+      "posicion": "Defensa central",
+      "club": "Tigres UANL",
+      "clubId": "7055",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "294853",
+      "nombre": "Sebastián Driussi",
+      "posicion": "Delantero centro",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "315169",
+      "nombre": "Luciano Acosta",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Fluminense Football Club",
+      "clubId": "2462",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "296802",
+      "nombre": "Walter Benítez",
+      "posicion": "Portero",
+      "club": "Crystal Palace",
+      "clubId": "873",
+      "valor": "4,00 M€",
+      "valorEur": 4000000,
+      "elo": 49
+    },
+    {
+      "id": "984053",
+      "nombre": "Julián Fernández",
+      "posicion": "Extremo derecho",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "3,80 M€",
+      "valorEur": 3800000,
+      "elo": 43
+    },
+    {
+      "id": "863139",
+      "nombre": "Ramiro Enrique",
+      "posicion": "Delantero centro",
+      "club": "Al-Kholood Club",
+      "clubId": "91427",
+      "valor": "3,80 M€",
+      "valorEur": 3800000,
+      "elo": 43
+    },
+    {
+      "id": "690727",
+      "nombre": "Rodrigo Auzmendi",
+      "posicion": "Delantero centro",
+      "club": "CA San Lorenzo de Almagro",
+      "clubId": "1775",
+      "valor": "3,80 M€",
+      "valorEur": 3800000,
+      "elo": 43
+    },
+    {
+      "id": "442231",
+      "nombre": "Maximiliano Salas",
+      "posicion": "Delantero centro",
+      "club": "CS Independiente Rivadavia",
+      "clubId": "12179",
+      "valor": "3,80 M€",
+      "valorEur": 3800000,
+      "elo": 43
+    },
+    {
+      "id": "1241453",
+      "nombre": "Jerónimo Gómez Mattar",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1119049",
+      "nombre": "Gonzalo Escudero",
+      "posicion": "Defensa central",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1213079",
+      "nombre": "Giovanni Cantizano",
+      "posicion": "Extremo izquierdo",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1324736",
+      "nombre": "Tiziano Perrotta",
+      "posicion": "Delantero centro",
+      "club": "CSD Defensa y Justicia",
+      "clubId": "2402",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1000669",
+      "nombre": "Dylan Gorosito",
+      "posicion": "Lateral derecho",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1298374",
+      "nombre": "Fabricio Pérez",
+      "posicion": "Extremo derecho",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1159650",
+      "nombre": "Lautaro Vargas",
+      "posicion": "Lateral derecho",
+      "club": "CA Unión (Santa Fe)",
+      "clubId": "7097",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1010577",
+      "nombre": "Lorenzo Scipioni",
+      "posicion": "Pivote",
+      "club": "Olympiacos El Pireo",
+      "clubId": "683",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1160106",
+      "nombre": "Javier Ruiz",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Club Necaxa",
+      "clubId": "1146",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1037802",
+      "nombre": "Elián Irala",
+      "posicion": "Pivote",
+      "club": "Shabab Al-Ahli Club",
+      "clubId": "60529",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1015246",
+      "nombre": "Baltasar Rodríguez",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1229028",
+      "nombre": "Josué Reinatti",
+      "posicion": "Portero",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1174943",
+      "nombre": "Jabes Saralegui",
+      "posicion": "Mediocentro",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "978970",
+      "nombre": "Fabrizio Sartori",
+      "posicion": "Delantero centro",
+      "club": "CS Independiente Rivadavia",
+      "clubId": "12179",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "888761",
+      "nombre": "Facundo Lencioni",
+      "posicion": "Extremo izquierdo",
+      "club": "CA Gimnasia y Esgrima (Mendoza)",
+      "clubId": "14687",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "462977",
+      "nombre": "Benjamín Garré",
+      "posicion": "Extremo derecho",
+      "club": "Aris de Salónica",
+      "clubId": "605",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "826527",
+      "nombre": "Felipe Zenobio",
+      "posicion": "Portero",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "568546",
+      "nombre": "Tomás Badaloni",
+      "posicion": "Delantero centro",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "959208",
+      "nombre": "Santiago Núñez",
+      "posicion": "Defensa central",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "567249",
+      "nombre": "Giuliano Galoppo",
+      "posicion": "Mediocentro",
+      "club": "Atlanta United FC",
+      "clubId": "51663",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "570470",
+      "nombre": "Juan Pablo Cozzani",
+      "posicion": "Portero",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "189441",
+      "nombre": "Lucas Ocampos",
+      "posicion": "Extremo izquierdo",
+      "club": "CF Monterrey",
+      "clubId": "2407",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "342385",
+      "nombre": "Guido Rodríguez",
+      "posicion": "Pivote",
+      "club": "Valencia CF",
+      "clubId": "1049",
+      "valor": "3,50 M€",
+      "valorEur": 3500000,
+      "elo": 35
+    },
+    {
+      "id": "1000684",
+      "nombre": "Tobías Ramírez",
+      "posicion": "Defensa central",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "3,30 M€",
+      "valorEur": 3300000,
+      "elo": 29
+    },
+    {
+      "id": "1020837",
+      "nombre": "Kevin Jappert",
+      "posicion": "Defensa central",
+      "club": "CA Barracas Central",
+      "clubId": "25184",
+      "valor": "3,20 M€",
+      "valorEur": 3200000,
+      "elo": 26
+    },
+    {
+      "id": "829433",
+      "nombre": "Joaquín García",
+      "posicion": "Lateral derecho",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "3,20 M€",
+      "valorEur": 3200000,
+      "elo": 26
+    },
+    {
+      "id": "818088",
+      "nombre": "Leandro Godoy",
+      "posicion": "Delantero centro",
+      "club": "CSKA Sofia",
+      "clubId": "208",
+      "valor": "3,20 M€",
+      "valorEur": 3200000,
+      "elo": 26
+    },
+    {
+      "id": "665277",
+      "nombre": "Gastón Hernández",
+      "posicion": "Defensa central",
+      "club": "CA San Lorenzo de Almagro",
+      "clubId": "1775",
+      "valor": "3,20 M€",
+      "valorEur": 3200000,
+      "elo": 26
+    },
+    {
+      "id": "456617",
+      "nombre": "Marcelino Moreno",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Lanús",
+      "clubId": "333",
+      "valor": "3,20 M€",
+      "valorEur": 3200000,
+      "elo": 26
+    },
+    {
+      "id": "1231193",
+      "nombre": "Mateo Martínez",
+      "posicion": "Defensa central",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "1074969",
+      "nombre": "Ian Subiabre",
+      "posicion": "Extremo derecho",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "1291054",
+      "nombre": "Leonel Jaime",
+      "posicion": "Extremo izquierdo",
+      "club": "CA Peñarol",
+      "clubId": "861",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "1152154",
+      "nombre": "Tomás Pérez",
+      "posicion": "Pivote",
+      "club": "Clube Atlético Mineiro",
+      "clubId": "330",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "1273494",
+      "nombre": "Ramiro Hernandes",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Belgrano",
+      "clubId": "2417",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "1160854",
+      "nombre": "Elías Báez",
+      "posicion": "Lateral izquierdo",
+      "club": "Atlanta United FC",
+      "clubId": "51663",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "1227286",
+      "nombre": "Jeremías Lázaro",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Instituto ACC",
+      "clubId": "1829",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "1301353",
+      "nombre": "Nicolás Bolcato",
+      "posicion": "Portero",
+      "club": "CS Independiente Rivadavia",
+      "clubId": "12179",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "984072",
+      "nombre": "Tomás Silva",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "728221",
+      "nombre": "Facundo Farías",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA San Lorenzo de Almagro",
+      "clubId": "1775",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "661154",
+      "nombre": "Alan Velasco",
+      "posicion": "Extremo izquierdo",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "776303",
+      "nombre": "Marco Pellegrino",
+      "posicion": "Defensa central",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "909736",
+      "nombre": "Román Riquelme",
+      "posicion": "Defensa central",
+      "club": "CA Talleres",
+      "clubId": "3938",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "860992",
+      "nombre": "Nicolás Valentini",
+      "posicion": "Defensa central",
+      "club": "Deportivo Alavés",
+      "clubId": "1108",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "830842",
+      "nombre": "Juan Carlos Portillo",
+      "posicion": "Defensa central",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "744279",
+      "nombre": "Adrián Sánchez",
+      "posicion": "Mediocentro",
+      "club": "CA Belgrano",
+      "clubId": "2417",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "556047",
+      "nombre": "Sergio Barreto",
+      "posicion": "Defensa central",
+      "club": "CF Pachuca",
+      "clubId": "4035",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "539164",
+      "nombre": "Justo Giani",
+      "posicion": "Extremo izquierdo",
+      "club": "CD Universidad Católica",
+      "clubId": "3277",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "685179",
+      "nombre": "Mateo Coronel",
+      "posicion": "Delantero centro",
+      "club": "Querétaro FC",
+      "clubId": "4961",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "867621",
+      "nombre": "Sasha Marcich",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Lanús",
+      "clubId": "333",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "563878",
+      "nombre": "Gastón Lodico",
+      "posicion": "Mediocentro",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "483446",
+      "nombre": "Tomás Belmonte",
+      "posicion": "Pivote",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "480774",
+      "nombre": "Matías Zaracho",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "553422",
+      "nombre": "Carlos Rotondi",
+      "posicion": "Extremo izquierdo",
+      "club": "CD Cruz Azul",
+      "clubId": "3711",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "332259",
+      "nombre": "Franco Cristaldo",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Talleres",
+      "clubId": "3938",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "373373",
+      "nombre": "Lucas Martínez Quarta",
+      "posicion": "Defensa central",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "533568",
+      "nombre": "Nahuel Tenaglia",
+      "posicion": "Lateral derecho",
+      "club": "Deportivo Alavés",
+      "clubId": "1108",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "696719",
+      "nombre": "Gastón Benavídez",
+      "posicion": "Lateral derecho",
+      "club": "Club Athletico Paranaense",
+      "clubId": "679",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "242359",
+      "nombre": "Juan Musso",
+      "posicion": "Portero",
+      "club": "Atlético de Madrid",
+      "clubId": "13",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "68863",
+      "nombre": "Mauro Icardi",
+      "posicion": "Delantero centro",
+      "club": "Sin equipoSin equipo",
+      "clubId": "515",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "131225",
+      "nombre": "Nicolás Tagliafico",
+      "posicion": "Lateral izquierdo",
+      "club": "Olympique de Lyon",
+      "clubId": "1041",
+      "valor": "3,00 M€",
+      "valorEur": 3000000,
+      "elo": 19
+    },
+    {
+      "id": "863144",
+      "nombre": "Nicolás Romero",
+      "posicion": "Defensa central",
+      "club": "Minnesota United FC",
+      "clubId": "56089",
+      "valor": "2,80 M€",
+      "valorEur": 2800000,
+      "elo": 12
+    },
+    {
+      "id": "668549",
+      "nombre": "Brian Aguirre",
+      "posicion": "Extremo izquierdo",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "2,80 M€",
+      "valorEur": 2800000,
+      "elo": 12
+    },
+    {
+      "id": "844791",
+      "nombre": "Ezequiel Cannavo",
+      "posicion": "Lateral derecho",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "2,80 M€",
+      "valorEur": 2800000,
+      "elo": 12
+    },
+    {
+      "id": "575999",
+      "nombre": "Aarón Molinas",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CSD Defensa y Justicia",
+      "clubId": "2402",
+      "valor": "2,80 M€",
+      "valorEur": 2800000,
+      "elo": 12
+    },
+    {
+      "id": "592427",
+      "nombre": "Matías Borgogno",
+      "posicion": "Portero",
+      "club": "CSD Defensa y Justicia",
+      "clubId": "2402",
+      "valor": "2,80 M€",
+      "valorEur": 2800000,
+      "elo": 12
+    },
+    {
+      "id": "435022",
+      "nombre": "Ramón Miérez",
+      "posicion": "Delantero centro",
+      "club": "Al-Nasr SC (UAE)",
+      "clubId": "5432",
+      "valor": "2,80 M€",
+      "valorEur": 2800000,
+      "elo": 12
+    },
+    {
+      "id": "323918",
+      "nombre": "Nahuel Losada",
+      "posicion": "Portero",
+      "club": "CA Lanús",
+      "clubId": "333",
+      "valor": "2,80 M€",
+      "valorEur": 2800000,
+      "elo": 12
+    },
+    {
+      "id": "866059",
+      "nombre": "Santiago Solari",
+      "posicion": "Extremo derecho",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "2,70 M€",
+      "valorEur": 2700000,
+      "elo": 8
+    },
+    {
+      "id": "565194",
+      "nombre": "Emanuel Coronel",
+      "posicion": "Lateral derecho",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "2,70 M€",
+      "valorEur": 2700000,
+      "elo": 8
+    },
+    {
+      "id": "1310744",
+      "nombre": "Facundo Jainikoski",
+      "posicion": "Delantero centro",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
       "elo": 0
+    },
+    {
+      "id": "1231221",
+      "nombre": "Juan Cruz Meza",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1103986",
+      "nombre": "Jerónimo Dómina",
+      "posicion": "Delantero centro",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1282698",
+      "nombre": "Teo Rodríguez Pagano",
+      "posicion": "Lateral izquierdo",
+      "club": "CA San Lorenzo de Almagro",
+      "clubId": "1775",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1296404",
+      "nombre": "Facundo Gulli",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA San Lorenzo de Almagro",
+      "clubId": "1775",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1296409",
+      "nombre": "Ignacio Perruzzi",
+      "posicion": "Pivote",
+      "club": "CA San Lorenzo de Almagro",
+      "clubId": "1775",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1269429",
+      "nombre": "Diego Porcel",
+      "posicion": "Delantero centro",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1103933",
+      "nombre": "Mateo Mendoza",
+      "posicion": "Defensa central",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1241022",
+      "nombre": "Román Gómez",
+      "posicion": "Lateral derecho",
+      "club": "Esporte Clube Bahia",
+      "clubId": "10010",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1055055",
+      "nombre": "Mauricio Benítez",
+      "posicion": "Pivote",
+      "club": "Royal Amberes FC",
+      "clubId": "1096",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1064191",
+      "nombre": "Tomás Avilés",
+      "posicion": "Pivote",
+      "club": "CD O&#039;Higgins",
+      "clubId": "11470",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "856593",
+      "nombre": "Tomás Porra",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Barracas Central",
+      "clubId": "25184",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1225755",
+      "nombre": "Diego Tarzia",
+      "posicion": "Extremo izquierdo",
+      "club": "Esporte Clube Vitória",
+      "clubId": "2125",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "668953",
+      "nombre": "José Herrera",
+      "posicion": "Extremo derecho",
+      "club": "Red Bull Bragantino",
+      "clubId": "8793",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1098440",
+      "nombre": "Lautaro Godoy",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Club Atlético Tucumán",
+      "clubId": "14554",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1103988",
+      "nombre": "Juan Pablo Ludueña",
+      "posicion": "Defensa central",
+      "club": "CA Unión (Santa Fe)",
+      "clubId": "7097",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "909758",
+      "nombre": "Federico Redondo",
+      "posicion": "Pivote",
+      "club": "Elche CF",
+      "clubId": "1531",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "661094",
+      "nombre": "David Ayala",
+      "posicion": "Pivote",
+      "club": "Inter Miami CF",
+      "clubId": "69261",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "621370",
+      "nombre": "Matías Palacios",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Al-Ain FC",
+      "clubId": "2150",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "644676",
+      "nombre": "Bruno Amione",
+      "posicion": "Defensa central",
+      "club": "Santos Laguna",
+      "clubId": "1403",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1070369",
+      "nombre": "Matías Perelló",
+      "posicion": "Extremo derecho",
+      "club": "Independiente del Valle",
+      "clubId": "19309",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "829434",
+      "nombre": "Facundo Cáseres",
+      "posicion": "Mediocentro",
+      "club": "Santos Laguna",
+      "clubId": "1403",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "844516",
+      "nombre": "Luis Vázquez",
+      "posicion": "Delantero centro",
+      "club": "Birmingham City",
+      "clubId": "337",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "909349",
+      "nombre": "Franco Zapiola",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "756993",
+      "nombre": "Florián Monzón",
+      "posicion": "Delantero centro",
+      "club": "Atlas Guadalajara",
+      "clubId": "8590",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "706562",
+      "nombre": "Damián Fernández",
+      "posicion": "Defensa central",
+      "club": "CSD Defensa y Justicia",
+      "clubId": "2402",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "888545",
+      "nombre": "Eros Mancuso",
+      "posicion": "Lateral derecho",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "830857",
+      "nombre": "Eric Meza",
+      "posicion": "Lateral derecho",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "744416",
+      "nombre": "Matías Pérez",
+      "posicion": "Defensa central",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "545409",
+      "nombre": "Mariano Gómez",
+      "posicion": "Defensa central",
+      "club": "Ferencváros TC",
+      "clubId": "279",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "728262",
+      "nombre": "Julián Palacios",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Unión (Santa Fe)",
+      "clubId": "7097",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "365758",
+      "nombre": "Maximiliano Romero",
+      "posicion": "Delantero centro",
+      "club": "CSD Colo-Colo",
+      "clubId": "2433",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "533565",
+      "nombre": "Tomás Chancalay",
+      "posicion": "Extremo izquierdo",
+      "club": "Minnesota United FC",
+      "clubId": "56089",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "598838",
+      "nombre": "Adonis Frías",
+      "posicion": "Defensa central",
+      "club": "Atlas Guadalajara",
+      "clubId": "8590",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "480778",
+      "nombre": "Marcelo Torres",
+      "posicion": "Delantero centro",
+      "club": "Club de Gimnasia y Esgrima La Plata",
+      "clubId": "1106",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "251876",
+      "nombre": "Pablo Maffeo",
+      "posicion": "Lateral derecho",
+      "club": "Valencia CF",
+      "clubId": "1049",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "554799",
+      "nombre": "Kevin Gutiérrez",
+      "posicion": "Pivote",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "469762",
+      "nombre": "Agustín Cardozo",
+      "posicion": "Pivote",
+      "club": "CA Lanús",
+      "clubId": "333",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "376211",
+      "nombre": "Matías Vargas",
+      "posicion": "Extremo izquierdo",
+      "club": "CA Gimnasia y Esgrima (Mendoza)",
+      "clubId": "14687",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "504882",
+      "nombre": "Claudio Spinelli",
+      "posicion": "Delantero centro",
+      "club": "Clube de Regatas Vasco da Gama",
+      "clubId": "978",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "395122",
+      "nombre": "Santiago Colombatto",
+      "posicion": "Pivote",
+      "club": "Club León U21",
+      "clubId": "110460",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "333921",
+      "nombre": "Nicolás Fernández",
+      "posicion": "Delantero centro",
+      "club": "CA Belgrano",
+      "clubId": "2417",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "373170",
+      "nombre": "Cristian Pavón",
+      "posicion": "Extremo derecho",
+      "club": "Grêmio Foot-Ball Porto Alegrense",
+      "clubId": "210",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "731722",
+      "nombre": "Matías Mansilla",
+      "posicion": "Portero",
+      "club": "CA Unión (Santa Fe)",
+      "clubId": "7097",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "540458",
+      "nombre": "Enzo Díaz",
+      "posicion": "Lateral izquierdo",
+      "club": "São Paulo FC",
+      "clubId": "585",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "333760",
+      "nombre": "Jorge Rodríguez",
+      "posicion": "Pivote",
+      "club": "CF Monterrey",
+      "clubId": "2407",
+      "valor": "2,50 M€",
+      "valorEur": 2500000,
+      "elo": 0
+    },
+    {
+      "id": "1249779",
+      "nombre": "Santiago González",
+      "posicion": "Mediocentro",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "2,30 M€",
+      "valorEur": 2300000,
+      "elo": -9
+    },
+    {
+      "id": "910641",
+      "nombre": "Bruno Leyes",
+      "posicion": "Pivote",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "2,30 M€",
+      "valorEur": 2300000,
+      "elo": -9
+    },
+    {
+      "id": "564001",
+      "nombre": "Gastón Verón",
+      "posicion": "Delantero centro",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "2,30 M€",
+      "valorEur": 2300000,
+      "elo": -9
+    },
+    {
+      "id": "552185",
+      "nombre": "Malcom Braida",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "2,30 M€",
+      "valorEur": 2300000,
+      "elo": -9
+    },
+    {
+      "id": "552635",
+      "nombre": "Ignacio Vázquez",
+      "posicion": "Defensa central",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "2,30 M€",
+      "valorEur": 2300000,
+      "elo": -9
+    },
+    {
+      "id": "966316",
+      "nombre": "Ezequiel Herrera",
+      "posicion": "Lateral derecho",
+      "club": "CA San Lorenzo de Almagro",
+      "clubId": "1775",
+      "valor": "2,20 M€",
+      "valorEur": 2200000,
+      "elo": -13
+    },
+    {
+      "id": "1046802",
+      "nombre": "Alexis Steimbach",
+      "posicion": "Lateral derecho",
+      "club": "Club de Gimnasia y Esgrima La Plata",
+      "clubId": "1106",
+      "valor": "2,20 M€",
+      "valorEur": 2200000,
+      "elo": -13
+    },
+    {
+      "id": "894194",
+      "nombre": "Felipe Peña Biafore",
+      "posicion": "Pivote",
+      "club": "CA Lanús",
+      "clubId": "333",
+      "valor": "2,20 M€",
+      "valorEur": 2200000,
+      "elo": -13
+    },
+    {
+      "id": "843156",
+      "nombre": "Gastón Benedetti",
+      "posicion": "Lateral izquierdo",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "2,20 M€",
+      "valorEur": 2200000,
+      "elo": -13
+    },
+    {
+      "id": "674391",
+      "nombre": "César Ibáñez",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Huracán",
+      "clubId": "2063",
+      "valor": "2,20 M€",
+      "valorEur": 2200000,
+      "elo": -13
+    },
+    {
+      "id": "401571",
+      "nombre": "Tomás Conechny",
+      "posicion": "Extremo izquierdo",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "2,20 M€",
+      "valorEur": 2200000,
+      "elo": -13
+    },
+    {
+      "id": "477458",
+      "nombre": "Walter Mazzantti",
+      "posicion": "Extremo derecho",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "2,20 M€",
+      "valorEur": 2200000,
+      "elo": -13
+    },
+    {
+      "id": "275512",
+      "nombre": "Emanuel Mammana",
+      "posicion": "Defensa central",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "2,20 M€",
+      "valorEur": 2200000,
+      "elo": -13
+    },
+    {
+      "id": "504254",
+      "nombre": "Enzo Copetti",
+      "posicion": "Delantero centro",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "2,20 M€",
+      "valorEur": 2200000,
+      "elo": -13
+    },
+    {
+      "id": "167423",
+      "nombre": "Cristian Guanca",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Chacarita Juniors",
+      "clubId": "2154",
+      "valor": "2,20 M€",
+      "valorEur": 2200000,
+      "elo": -13
+    },
+    {
+      "id": "1264645",
+      "nombre": "Lautaro Pereyra",
+      "posicion": "Mediocentro",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "1337257",
+      "nombre": "Valentín Loza",
+      "posicion": "Lateral derecho",
+      "club": "CSD Defensa y Justicia",
+      "clubId": "2402",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "1000686",
+      "nombre": "Juan Giménez",
+      "posicion": "Defensa central",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "1000675",
+      "nombre": "Alejo Sarco",
+      "posicion": "Delantero centro",
+      "club": "Real Sporting de Gijón",
+      "clubId": "2448",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "1225847",
+      "nombre": "Máximo Palazzo",
+      "posicion": "Defensa central",
+      "club": "CA Huracán",
+      "clubId": "2063",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "1006239",
+      "nombre": "Pablo Ferreira",
+      "posicion": "Mediocentro",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "984480",
+      "nombre": "Mateo Sanabria",
+      "posicion": "Extremo izquierdo",
+      "club": "Esporte Clube Bahia",
+      "clubId": "10010",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "990785",
+      "nombre": "Matías Gallardo",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Instituto ACC",
+      "clubId": "1829",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "1146094",
+      "nombre": "Gerónimo Rivera",
+      "posicion": "Extremo derecho",
+      "club": "Al-Wahda FC",
+      "clubId": "161",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "661128",
+      "nombre": "Julián Aude",
+      "posicion": "Lateral izquierdo",
+      "club": "Los Ángeles Galaxy",
+      "clubId": "1061",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "1106216",
+      "nombre": "Damián Puebla",
+      "posicion": "Mediocentro ofensivo",
+      "club": "FK Orenburg",
+      "clubId": "14589",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "908102",
+      "nombre": "Esteban Fernández",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Gimnasia y Esgrima (Mendoza)",
+      "clubId": "14687",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "990429",
+      "nombre": "Maximiliano Amarfil",
+      "posicion": "Pivote",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "830108",
+      "nombre": "Julián Malatini",
+      "posicion": "Defensa central",
+      "club": "FC Cincinnati",
+      "clubId": "51772",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "896536",
+      "nombre": "Gonzalo Luján",
+      "posicion": "Defensa central",
+      "club": "Inter Miami CF",
+      "clubId": "69261",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "840860",
+      "nombre": "Tomás Bottari",
+      "posicion": "Mediocentro",
+      "club": "CS Independiente Rivadavia",
+      "clubId": "12179",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "703564",
+      "nombre": "Francisco González",
+      "posicion": "Extremo derecho",
+      "club": "Club Tijuana",
+      "clubId": "13353",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "870032",
+      "nombre": "Facundo Sanguinetti",
+      "posicion": "Portero",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "829378",
+      "nombre": "Braian Aguirre",
+      "posicion": "Lateral derecho",
+      "club": "Sport Club Internacional",
+      "clubId": "6600",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "830112",
+      "nombre": "Ramiro Sordo",
+      "posicion": "Extremo derecho",
+      "club": "Santos Laguna",
+      "clubId": "1403",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "491687",
+      "nombre": "Manuel Roffo",
+      "posicion": "Portero",
+      "club": "Club Cerro Porteño",
+      "clubId": "1214",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "606267",
+      "nombre": "Matías Pellegrini",
+      "posicion": "Extremo derecho",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "552636",
+      "nombre": "Luis Ingolotti",
+      "posicion": "Portero",
+      "club": "Club Atlético Tucumán",
+      "clubId": "14554",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "642759",
+      "nombre": "Facundo Mura",
+      "posicion": "Lateral derecho",
+      "club": "Inter Miami CF",
+      "clubId": "69261",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "688207",
+      "nombre": "Nazareno Colombo",
+      "posicion": "Defensa central",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "728200",
+      "nombre": "Juan Miritello",
+      "posicion": "Delantero centro",
+      "club": "Fortaleza Esporte Clube",
+      "clubId": "10870",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "907834",
+      "nombre": "Gonzalo Ríos",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CS Independiente Rivadavia",
+      "clubId": "12179",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "625202",
+      "nombre": "Lautaro Valenti",
+      "posicion": "Defensa central",
+      "club": "Parma",
+      "clubId": "130",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "663077",
+      "nombre": "Leonel Picco",
+      "posicion": "Pivote",
+      "club": "Clube do Remo (PA)",
+      "clubId": "10997",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "360338",
+      "nombre": "Marcos Peano",
+      "posicion": "Portero",
+      "club": "RAAL La Louvière",
+      "clubId": "3901",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "380996",
+      "nombre": "Lucas Rodríguez",
+      "posicion": "Mediocentro ofensivo",
+      "club": "LDU Quito",
+      "clubId": "9855",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "689628",
+      "nombre": "Lucas Vera",
+      "posicion": "Mediocentro",
+      "club": "Lokomotiv Moscú",
+      "clubId": "932",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "720716",
+      "nombre": "Franco Pardo",
+      "posicion": "Defensa central",
+      "club": "Santos Laguna",
+      "clubId": "1403",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "504258",
+      "nombre": "Rodrigo Schlegel",
+      "posicion": "Defensa central",
+      "club": "Sin equipoSin equipo",
+      "clubId": "515",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "457221",
+      "nombre": "Lucas Robertone",
+      "posicion": "Mediocentro",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "732442",
+      "nombre": "Agustín Auzmendi",
+      "posicion": "Delantero centro",
+      "club": "Club de Gimnasia y Esgrima La Plata",
+      "clubId": "1106",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "439108",
+      "nombre": "Lucas Di Yorio",
+      "posicion": "Delantero centro",
+      "club": "Santos Laguna",
+      "clubId": "1403",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "348354",
+      "nombre": "Tomás Pochettino",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Esporte Clube Vitória",
+      "clubId": "2125",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "275614",
+      "nombre": "Nicolás Tripichio",
+      "posicion": "Pivote",
+      "club": "CA San Lorenzo de Almagro",
+      "clubId": "1775",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "596909",
+      "nombre": "Tomás Marchiori",
+      "posicion": "Portero",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "441270",
+      "nombre": "Guido Mainero",
+      "posicion": "Extremo derecho",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "284120",
+      "nombre": "Gonzalo Piovi",
+      "posicion": "Defensa central",
+      "club": "CD Cruz Azul",
+      "clubId": "3711",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "267753",
+      "nombre": "Nicolás Ibáñez",
+      "posicion": "Delantero centro",
+      "club": "CD Cruz Azul",
+      "clubId": "3711",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "242201",
+      "nombre": "Lucas Romero",
+      "posicion": "Pivote",
+      "club": "Cruzeiro Esporte Clube",
+      "clubId": "609",
+      "valor": "2,00 M€",
+      "valorEur": 2000000,
+      "elo": -23
+    },
+    {
+      "id": "668513",
+      "nombre": "Elías Cabrera",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Atlético Nacional",
+      "clubId": "8172",
+      "valor": "1,80 M€",
+      "valorEur": 1800000,
+      "elo": -34
+    },
+    {
+      "id": "881010",
+      "nombre": "Aarón Quirós",
+      "posicion": "Defensa central",
+      "club": "CF Atlante",
+      "clubId": "6709",
+      "valor": "1,80 M€",
+      "valorEur": 1800000,
+      "elo": -34
+    },
+    {
+      "id": "840101",
+      "nombre": "Thiago Nuss",
+      "posicion": "Extremo izquierdo",
+      "club": "OFI Creta",
+      "clubId": "653",
+      "valor": "1,80 M€",
+      "valorEur": 1800000,
+      "elo": -34
+    },
+    {
+      "id": "701491",
+      "nombre": "Juan Barinaga",
+      "posicion": "Lateral derecho",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "1,80 M€",
+      "valorEur": 1800000,
+      "elo": -34
+    },
+    {
+      "id": "1144681",
+      "nombre": "Julián Mavilla",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Sarmiento (Junín)",
+      "clubId": "12454",
+      "valor": "1,80 M€",
+      "valorEur": 1800000,
+      "elo": -34
+    },
+    {
+      "id": "632131",
+      "nombre": "Federico Navarro",
+      "posicion": "Pivote",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "1,80 M€",
+      "valorEur": 1800000,
+      "elo": -34
+    },
+    {
+      "id": "865491",
+      "nombre": "Alan Barrionuevo",
+      "posicion": "Defensa central",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "1,80 M€",
+      "valorEur": 1800000,
+      "elo": -34
+    },
+    {
+      "id": "381348",
+      "nombre": "Daniel Mancini",
+      "posicion": "Extremo derecho",
+      "club": "APOEL FC",
+      "clubId": "2784",
+      "valor": "1,80 M€",
+      "valorEur": 1800000,
+      "elo": -34
+    },
+    {
+      "id": "429591",
+      "nombre": "Tomás Molina",
+      "posicion": "Delantero centro",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "1,80 M€",
+      "valorEur": 1800000,
+      "elo": -34
+    },
+    {
+      "id": "1299661",
+      "nombre": "Facundo Kalinger",
+      "posicion": "Interior derecho",
+      "club": "CA Huracán",
+      "clubId": "2063",
+      "valor": "1,70 M€",
+      "valorEur": 1700000,
+      "elo": -40
+    },
+    {
+      "id": "881014",
+      "nombre": "Ignacio Rodríguez",
+      "posicion": "Lateral izquierdo",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "1,70 M€",
+      "valorEur": 1700000,
+      "elo": -40
+    },
+    {
+      "id": "491690",
+      "nombre": "Marcelo Weigandt",
+      "posicion": "Lateral derecho",
+      "club": "LDU Quito",
+      "clubId": "9855",
+      "valor": "1,70 M€",
+      "valorEur": 1700000,
+      "elo": -40
+    },
+    {
+      "id": "991849",
+      "nombre": "Nicolás Retamar",
+      "posicion": "Extremo derecho",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "1,70 M€",
+      "valorEur": 1700000,
+      "elo": -40
+    },
+    {
+      "id": "697065",
+      "nombre": "Santiago Longo",
+      "posicion": "Pivote",
+      "club": "CA Belgrano",
+      "clubId": "2417",
+      "valor": "1,70 M€",
+      "valorEur": 1700000,
+      "elo": -40
+    },
+    {
+      "id": "660280",
+      "nombre": "Nelson Insfrán",
+      "posicion": "Portero",
+      "club": "Club de Gimnasia y Esgrima La Plata",
+      "clubId": "1106",
+      "valor": "1,70 M€",
+      "valorEur": 1700000,
+      "elo": -40
+    },
+    {
+      "id": "337600",
+      "nombre": "Ezequiel Unsain",
+      "posicion": "Portero",
+      "club": "CA Talleres",
+      "clubId": "3938",
+      "valor": "1,70 M€",
+      "valorEur": 1700000,
+      "elo": -40
+    },
+    {
+      "id": "830315",
+      "nombre": "Esteban Obregón",
+      "posicion": "Extremo derecho",
+      "club": "Montevideo City Torque",
+      "clubId": "37535",
+      "valor": "1,60 M€",
+      "valorEur": 1600000,
+      "elo": -46
+    },
+    {
+      "id": "660140",
+      "nombre": "Facundo Zabala",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Independiente",
+      "clubId": "1234",
+      "valor": "1,60 M€",
+      "valorEur": 1600000,
+      "elo": -46
+    },
+    {
+      "id": "1309716",
+      "nombre": "Alan Alcaraz",
+      "posicion": "Delantero centro",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1231224",
+      "nombre": "Álex Verón",
+      "posicion": "Extremo derecho",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1225756",
+      "nombre": "Tomás Parmo",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Independiente",
+      "clubId": "1234",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1305781",
+      "nombre": "Lucas Ayala",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Unión (Santa Fe)",
+      "clubId": "7097",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1280274",
+      "nombre": "Valentín Dávila",
+      "posicion": "Delantero centro",
+      "club": "CA Talleres",
+      "clubId": "3938",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1234988",
+      "nombre": "Julián Vignolo",
+      "posicion": "Delantero centro",
+      "club": "Toulouse FC",
+      "clubId": "415",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1298503",
+      "nombre": "Josias Palais",
+      "posicion": "Extremo izquierdo",
+      "club": "CA Independiente",
+      "clubId": "1234",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1000688",
+      "nombre": "Agustín Ruberto",
+      "posicion": "Delantero centro",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1173444",
+      "nombre": "Jeremías Lucco",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CSD Defensa y Justicia",
+      "clubId": "2402",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1281969",
+      "nombre": "Santiago Daniele",
+      "posicion": "Defensa central",
+      "club": "CA Banfield",
+      "clubId": "830",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1289929",
+      "nombre": "Santiago Lencina",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Burgos CF",
+      "clubId": "1536",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1139402",
+      "nombre": "Jeronimo Russo",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1240379",
+      "nombre": "Franco Vázquez",
+      "posicion": "Defensa central",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1264273",
+      "nombre": "Juan Velázquez",
+      "posicion": "Interior izquierdo",
+      "club": "CA Belgrano",
+      "clubId": "2417",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1103406",
+      "nombre": "Diego Barrera",
+      "posicion": "Extremo derecho",
+      "club": "CA Central Córdoba (SdE)",
+      "clubId": "31284",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "850433",
+      "nombre": "Mateo Seoane",
+      "posicion": "Pivote",
+      "club": "Club de Gimnasia y Esgrima La Plata",
+      "clubId": "1106",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1231128",
+      "nombre": "Tiago Serrago",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1040204",
+      "nombre": "Nicolás Vallejo",
+      "posicion": "Extremo derecho",
+      "club": "CF Pachuca",
+      "clubId": "4035",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "992527",
+      "nombre": "Matías Espíndola",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Club Necaxa",
+      "clubId": "1146",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1158799",
+      "nombre": "Rafael Profini",
+      "posicion": "Pivote",
+      "club": "FC Kharkiv",
+      "clubId": "55686",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "842589",
+      "nombre": "Joaquín Gho",
+      "posicion": "Interior derecho",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "731491",
+      "nombre": "Franco Carboni",
+      "posicion": "Lateral izquierdo",
+      "club": "Parma",
+      "clubId": "130",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "836252",
+      "nombre": "Manuel Panaro",
+      "posicion": "Extremo derecho",
+      "club": "Club de Gimnasia y Esgrima La Plata",
+      "clubId": "1106",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "1013922",
+      "nombre": "Rodrigo Atencio",
+      "posicion": "Extremo derecho",
+      "club": "CS Independiente Rivadavia",
+      "clubId": "12179",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "991773",
+      "nombre": "Abiel Osorio",
+      "posicion": "Delantero centro",
+      "club": "Elche CF",
+      "clubId": "1531",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "985683",
+      "nombre": "Francisco Petrasso",
+      "posicion": "Defensa central",
+      "club": "Rio Ave FC",
+      "clubId": "2425",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "866061",
+      "nombre": "Juan Bisanz",
+      "posicion": "Extremo derecho",
+      "club": "CA Huracán",
+      "clubId": "2063",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "618984",
+      "nombre": "Pedro de la Vega",
+      "posicion": "Extremo derecho",
+      "club": "Seattle Sounders FC",
+      "clubId": "9636",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "604616",
+      "nombre": "Ignacio Aliseda",
+      "posicion": "Extremo izquierdo",
+      "club": "Club Cerro Porteño",
+      "clubId": "1214",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "670566",
+      "nombre": "Augusto Schott",
+      "posicion": "Lateral derecho",
+      "club": "CA Talleres",
+      "clubId": "3938",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "756809",
+      "nombre": "Nicolás Laméndola",
+      "posicion": "Extremo derecho",
+      "club": "Club Atlético Tucumán",
+      "clubId": "14554",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "697405",
+      "nombre": "Iván Tapia",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Barracas Central",
+      "clubId": "25184",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "621369",
+      "nombre": "Andrés Herrera",
+      "posicion": "Lateral derecho",
+      "club": "Columbus Crew",
+      "clubId": "813",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "639390",
+      "nombre": "Facundo Almada",
+      "posicion": "Defensa central",
+      "club": "Club Puebla",
+      "clubId": "5662",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "971423",
+      "nombre": "Giuliano Cerato",
+      "posicion": "Lateral derecho",
+      "club": "Instituto ACC",
+      "clubId": "1829",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "720294",
+      "nombre": "Lautaro Díaz",
+      "posicion": "Delantero centro",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "563819",
+      "nombre": "Jerónimo Cacciabue",
+      "posicion": "Mediocentro",
+      "club": "CD Universidad Católica",
+      "clubId": "17584",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "654813",
+      "nombre": "Santiago López García",
+      "posicion": "Interior derecho",
+      "club": "CA Banfield",
+      "clubId": "830",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "503342",
+      "nombre": "Gastón Togni",
+      "posicion": "Extremo izquierdo",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "442679",
+      "nombre": "Francisco González Metilli",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Belgrano",
+      "clubId": "2417",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "730779",
+      "nombre": "Milton Giménez",
+      "posicion": "Delantero centro",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "538374",
+      "nombre": "Sebastián Valdez",
+      "posicion": "Defensa central",
+      "club": "CA Independiente",
+      "clubId": "1234",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "240913",
+      "nombre": "Lucas Villalba",
+      "posicion": "Lateral izquierdo",
+      "club": "Cruzeiro Esporte Clube",
+      "clubId": "609",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "334586",
+      "nombre": "Lucas Passerini",
+      "posicion": "Delantero centro",
+      "club": "CA Belgrano",
+      "clubId": "2417",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "598769",
+      "nombre": "Adrián Martínez",
+      "posicion": "Delantero centro",
+      "club": "Racing Club",
+      "clubId": "1444",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "45320",
+      "nombre": "Ángel Di María",
+      "posicion": "Extremo derecho",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "1,50 M€",
+      "valorEur": 1500000,
+      "elo": -53
+    },
+    {
+      "id": "597455",
+      "nombre": "Santiago González",
+      "posicion": "Extremo derecho",
+      "club": "Club Sporting Cristal",
+      "clubId": "1450",
+      "valor": "1,40 M€",
+      "valorEur": 1400000,
+      "elo": -60
+    },
+    {
+      "id": "441385",
+      "nombre": "Gonzalo Maroni",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Barracas Central",
+      "clubId": "25184",
+      "valor": "1,40 M€",
+      "valorEur": 1400000,
+      "elo": -60
+    },
+    {
+      "id": "471641",
+      "nombre": "Ángelo Martino",
+      "posicion": "Lateral izquierdo",
+      "club": "CSKA Sofia",
+      "clubId": "208",
+      "valor": "1,40 M€",
+      "valorEur": 1400000,
+      "elo": -60
+    },
+    {
+      "id": "721235",
+      "nombre": "Rodrigo Insúa",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Barracas Central",
+      "clubId": "25184",
+      "valor": "1,40 M€",
+      "valorEur": 1400000,
+      "elo": -60
+    },
+    {
+      "id": "552472",
+      "nombre": "Nahuel Estévez",
+      "posicion": "Pivote",
+      "club": "Palermo FC",
+      "clubId": "458",
+      "valor": "1,40 M€",
+      "valorEur": 1400000,
+      "elo": -60
+    },
+    {
+      "id": "1207586",
+      "nombre": "Nicolás Dubersarsky",
+      "posicion": "Mediocentro",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "1108153",
+      "nombre": "Santiago Salle",
+      "posicion": "Interior derecho",
+      "club": "CA Sarmiento (Junín)",
+      "clubId": "12454",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "1224637",
+      "nombre": "Leonel Vega",
+      "posicion": "Pivote",
+      "club": "Club Atlético Tucumán",
+      "clubId": "14554",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "1238749",
+      "nombre": "Valentín Moreno",
+      "posicion": "Lateral derecho",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "982633",
+      "nombre": "Leandro Brey",
+      "posicion": "Portero",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "842141",
+      "nombre": "Rodrigo Herrera",
+      "posicion": "Pivote",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "688778",
+      "nombre": "Lucas González",
+      "posicion": "Mediocentro",
+      "club": "CA Central Córdoba (SdE)",
+      "clubId": "31284",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "838405",
+      "nombre": "Renzo Giampaoli",
+      "posicion": "Defensa central",
+      "club": "Club de Gimnasia y Esgrima La Plata",
+      "clubId": "1106",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "656112",
+      "nombre": "Matías Giménez",
+      "posicion": "Delantero centro",
+      "club": "AA Argentinos Juniors",
+      "clubId": "1030",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "538880",
+      "nombre": "Facundo Bruera",
+      "posicion": "Delantero centro",
+      "club": "CA Barracas Central",
+      "clubId": "25184",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "866094",
+      "nombre": "Juan Ignacio Saborido",
+      "posicion": "Lateral derecho",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "613095",
+      "nombre": "Cristian Zabala",
+      "posicion": "Mediocentro",
+      "club": "CA Sarmiento (Junín)",
+      "clubId": "12454",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "984692",
+      "nombre": "Matías Reali",
+      "posicion": "Extremo derecho",
+      "club": "CS Independiente Rivadavia",
+      "clubId": "12179",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "689230",
+      "nombre": "Lucas Abascia",
+      "posicion": "Defensa central",
+      "club": "Querétaro FC",
+      "clubId": "4961",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "227081",
+      "nombre": "Joaquín Correa",
+      "posicion": "Mediapunta",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "376853",
+      "nombre": "Fernando Alarcón",
+      "posicion": "Defensa central",
+      "club": "Instituto ACC",
+      "clubId": "1829",
+      "valor": "1,30 M€",
+      "valorEur": 1300000,
+      "elo": -68
+    },
+    {
+      "id": "1000671",
+      "nombre": "Camilo Rey Domenech",
+      "posicion": "Pivote",
+      "club": "CA Boca Juniors",
+      "clubId": "189",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "1074966",
+      "nombre": "Valentino Acuña",
+      "posicion": "Pivote",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "1118712",
+      "nombre": "Joaquín Mosqueira",
+      "posicion": "Pivote",
+      "club": "CA Unión (Santa Fe)",
+      "clubId": "7097",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "847283",
+      "nombre": "Juan Carlos Gauto",
+      "posicion": "Extremo derecho",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "1327411",
+      "nombre": "Luciano Vallejo",
+      "posicion": "Defensa central",
+      "club": "Club Atlético Tucumán",
+      "clubId": "14554",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "1291055",
+      "nombre": "Tomás Nasif",
+      "posicion": "Delantero centro",
+      "club": "CA Platense",
+      "clubId": "928",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "659264",
+      "nombre": "Juan Sforza",
+      "posicion": "Pivote",
+      "club": "CA Talleres",
+      "clubId": "3938",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "816843",
+      "nombre": "Martín Río",
+      "posicion": "Mediocentro",
+      "club": "CA San Lorenzo de Almagro",
+      "clubId": "1775",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "618986",
+      "nombre": "Alexander Díaz",
+      "posicion": "Delantero centro",
+      "club": "Club Deportivo Riestra",
+      "clubId": "19775",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "663491",
+      "nombre": "Facundo Rodríguez",
+      "posicion": "Defensa central",
+      "club": "CSKA Sofia",
+      "clubId": "208",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "639149",
+      "nombre": "Federico Girotti",
+      "posicion": "Delantero centro",
+      "club": "Club Alianza Lima",
+      "clubId": "184",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "401587",
+      "nombre": "Franco Petroli",
+      "posicion": "Portero",
+      "club": "CA Lanús",
+      "clubId": "333",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "872775",
+      "nombre": "Agustín Herrera",
+      "posicion": "Delantero centro",
+      "club": "Orense SC",
+      "clubId": "36020",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "508135",
+      "nombre": "Marcelo Miño",
+      "posicion": "Portero",
+      "club": "CA Barracas Central",
+      "clubId": "25184",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "505002",
+      "nombre": "Martín Sarrafiore",
+      "posicion": "Extremo izquierdo",
+      "club": "CF Atlante",
+      "clubId": "6709",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "373374",
+      "nombre": "Brian Mansilla",
+      "posicion": "Extremo izquierdo",
+      "club": "Rodina Moscow",
+      "clubId": "59024",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "438927",
+      "nombre": "Pedro Silva Torrejón",
+      "posicion": "Lateral izquierdo",
+      "club": "Club de Gimnasia y Esgrima La Plata",
+      "clubId": "1106",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "697041",
+      "nombre": "Nahuel Banegas",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Independiente",
+      "clubId": "1234",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "275381",
+      "nombre": "Fabricio Bustos",
+      "posicion": "Lateral derecho",
+      "club": "Coritiba Foot Ball Club",
+      "clubId": "776",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "355900",
+      "nombre": "Tomás Guidara",
+      "posicion": "Lateral derecho",
+      "club": "CA Lanús",
+      "clubId": "333",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "225004",
+      "nombre": "Valentín Vada",
+      "posicion": "Mediocentro",
+      "club": "NEOM SC",
+      "clubId": "34911",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "266906",
+      "nombre": "Rodrigo Contreras",
+      "posicion": "Delantero centro",
+      "club": "Millonarios FC",
+      "clubId": "2350",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "364602",
+      "nombre": "Alexis Castro",
+      "posicion": "Mediocentro",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "302139",
+      "nombre": "Elías Gómez",
+      "posicion": "Lateral izquierdo",
+      "club": "CA Vélez Sarsfield",
+      "clubId": "1029",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "225963",
+      "nombre": "Lautaro Giannetti",
+      "posicion": "Defensa central",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "284727",
+      "nombre": "Jonathan Calleri",
+      "posicion": "Delantero centro",
+      "club": "São Paulo FC",
+      "clubId": "585",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "213122",
+      "nombre": "Francisco Pizzini",
+      "posicion": "Extremo derecho",
+      "club": "CS Emelec",
+      "clubId": "4561",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "268642",
+      "nombre": "Renzo Saravia",
+      "posicion": "Lateral derecho",
+      "club": "Sin equipoSin equipo",
+      "clubId": "515",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "284342",
+      "nombre": "Conan Ledesma",
+      "posicion": "Portero",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "242548",
+      "nombre": "Fede Cartabia",
+      "posicion": "Extremo derecho",
+      "club": "Shabab Al-Ahli Club",
+      "clubId": "60529",
+      "valor": "1,20 M€",
+      "valorEur": 1200000,
+      "elo": -76
+    },
+    {
+      "id": "1120902",
+      "nombre": "Gonzalo Requena",
+      "posicion": "Defensa central",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "896234",
+      "nombre": "Guillermo Balzi",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Holstein Kiel",
+      "clubId": "269",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "851803",
+      "nombre": "Lautaro Giaccone",
+      "posicion": "Extremo derecho",
+      "club": "Columbus Crew",
+      "clubId": "813",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "990550",
+      "nombre": "Alejo Osella",
+      "posicion": "Defensa central",
+      "club": "CS Independiente Rivadavia",
+      "clubId": "12179",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "491698",
+      "nombre": "Agustín Almendra",
+      "posicion": "Mediocentro",
+      "club": "Club Cerro Porteño",
+      "clubId": "1214",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "699886",
+      "nombre": "Marco Iacobellis",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA Central Córdoba (SdE)",
+      "clubId": "31284",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "728870",
+      "nombre": "Juan Fernando Alfaro",
+      "posicion": "Mediocentro",
+      "club": "Club Olimpia",
+      "clubId": "629",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "537257",
+      "nombre": "Nicolás Demartini",
+      "posicion": "Defensa central",
+      "club": "CA Barracas Central",
+      "clubId": "25184",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "663118",
+      "nombre": "Martín Ortega",
+      "posicion": "Lateral derecho",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "696730",
+      "nombre": "Martín Garay",
+      "posicion": "Lateral derecho",
+      "club": "CA Tigre",
+      "clubId": "11831",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "698323",
+      "nombre": "Oscar Salomón",
+      "posicion": "Defensa central",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "608469",
+      "nombre": "Adolfo Gaich",
+      "posicion": "Delantero centro",
+      "club": "Club Estudiantes de La Plata",
+      "clubId": "288",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "401580",
+      "nombre": "Pablo Ruiz",
+      "posicion": "Mediocentro",
+      "club": "Los Ángeles Galaxy",
+      "clubId": "1061",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "840966",
+      "nombre": "Brian Sobrero",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CSKA 1948",
+      "clubId": "61955",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "439629",
+      "nombre": "Nahuel Bustos",
+      "posicion": "Delantero centro",
+      "club": "Independiente Santa Fe",
+      "clubId": "11648",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "657219",
+      "nombre": "Matías Palavecino",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CD Universidad Católica",
+      "clubId": "3277",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "567796",
+      "nombre": "Guido Villar",
+      "posicion": "Portero",
+      "club": "Independiente del Valle",
+      "clubId": "19309",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "522204",
+      "nombre": "Lucas Carrizo",
+      "posicion": "Defensa central",
+      "club": "CA Newell&#039;s Old Boys",
+      "clubId": "1286",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "626917",
+      "nombre": "Ezequiel Centurión",
+      "posicion": "Portero",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "441264",
+      "nombre": "Julián Illanes",
+      "posicion": "Defensa central",
+      "club": "SS Arezzo",
+      "clubId": "4255",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "407517",
+      "nombre": "Leonel Mosevich",
+      "posicion": "Defensa central",
+      "club": "Instituto ACC",
+      "clubId": "1829",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "344421",
+      "nombre": "Marcos Ledesma",
+      "posicion": "Portero",
+      "club": "Instituto ACC",
+      "clubId": "1829",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "730802",
+      "nombre": "Luciano Herrera",
+      "posicion": "Extremo izquierdo",
+      "club": "Pumas UNAM",
+      "clubId": "7633",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "294894",
+      "nombre": "Leo Suárez",
+      "posicion": "Extremo derecho",
+      "club": "CA Boston River",
+      "clubId": "18074",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "236734",
+      "nombre": "Axel Werner",
+      "posicion": "Portero",
+      "club": "CA Rosario Central",
+      "clubId": "1418",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "283528",
+      "nombre": "Ignacio Pussetto",
+      "posicion": "Delantero centro",
+      "club": "CA Huracán",
+      "clubId": "2063",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "362364",
+      "nombre": "Eric Remedi",
+      "posicion": "Pivote",
+      "club": "CA Peñarol",
+      "clubId": "861",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "610266",
+      "nombre": "Marcelo Estigarribia",
+      "posicion": "Delantero centro",
+      "club": "CA Unión (Santa Fe)",
+      "clubId": "7097",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "360526",
+      "nombre": "Emmanuel Martínez",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Esporte Clube Vitória",
+      "clubId": "2125",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "167721",
+      "nombre": "Chimy Ávila",
+      "posicion": "Delantero centro",
+      "club": "CA Independiente",
+      "clubId": "1234",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "181706",
+      "nombre": "Lorenzo Faravelli",
+      "posicion": "Mediocentro",
+      "club": "Club Necaxa",
+      "clubId": "1146",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "230014",
+      "nombre": "Guido Herrera",
+      "posicion": "Portero",
+      "club": "Esporte Clube Bahia",
+      "clubId": "10010",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "195488",
+      "nombre": "Paulo Gazzaniga",
+      "posicion": "Portero",
+      "club": "Girona FC",
+      "clubId": "12321",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
+    },
+    {
+      "id": "54781",
+      "nombre": "Nicolás Otamendi",
+      "posicion": "Defensa central",
+      "club": "CA River Plate",
+      "clubId": "209",
+      "valor": "1,00 M€",
+      "valorEur": 1000000,
+      "elo": -95
     }
   ],
   "jugadores_extranjeros": []
