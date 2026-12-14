@@ -39,6 +39,24 @@ export async function getLigasHistorico(year: number): Promise<HistoricoLiga[]> 
 // Selecciones nacionales (top 50 FIFA, ELO base 0 por ahora)
 // ---------------------------------------------------------------------
 
+/** Datos de plantilla de una selección (snapshot de Transfermarkt). */
+export interface PlantillaSeleccion {
+  jugadores: number | null;
+  edadMedia: number | null;
+  /** Valor total de mercado ya formateado ("929,5 M€"); null si no hay dato. */
+  valorTotal: string | null;
+}
+
+/** Un título ganado (solo campeonatos, nunca subcampeonatos). */
+export interface LogroSeleccion {
+  torneo: string;
+  cantidad: number;
+  /** Años/temporadas en que se ganó, tal como los publica TM ("2022", "58/59"). */
+  anios: string[];
+  /** Imagen del trofeo (erfolge de TM); null si no hay. */
+  imagen: string | null;
+}
+
 /** Una selección nacional del ranking (tabla `elo_selecciones`). */
 export interface SeleccionSummary {
   /** Id de Transfermarkt de la selección. */
@@ -50,6 +68,15 @@ export interface SeleccionSummary {
   confederacion: string;
   /** Puesto en el ranking FIFA del JSON (informativo; el orden es por ELO). */
   rankingFifa?: number;
+  /** Datos de plantilla; null/undefined si la fuente no los tenía. */
+  plantilla?: PlantillaSeleccion | null;
+  /** Fecha de fundación formateada ("21 feb 1893"); null si no hay dato. */
+  fundacion?: string | null;
+  /**
+   * Títulos ganados por competición. `undefined` = sin datos cargados;
+   * `[]` = cargado y la selección no tiene títulos registrados.
+   */
+  logros?: LogroSeleccion[] | null;
 }
 
 /** Año de la foto de selecciones importada (coincide con el JSON). */
@@ -60,6 +87,41 @@ const SELECCIONES_EMBEDDED_RAW: any[] = Array.isArray((seleccionesData as any).s
   : ((seleccionesData as any) ?? []);
 
 function seleccionDesdeFila(row: any): SeleccionSummary {
+  // Logros: en el JSON viene como array; en SQLite como texto JSON.
+  let logros: LogroSeleccion[] | null | undefined;
+  if (Array.isArray(row.logros)) {
+    logros = row.logros;
+  } else if (typeof row.logros === 'string' && row.logros.trim() !== '') {
+    try {
+      const parsed = JSON.parse(row.logros);
+      logros = Array.isArray(parsed) ? parsed : null;
+    } catch {
+      logros = null;
+    }
+  } else if (row.logros != null) {
+    logros = null;
+  }
+
+  // Plantilla: objeto en el JSON; columnas sueltas en SQLite.
+  let plantilla: PlantillaSeleccion | null | undefined;
+  if (row.plantilla && typeof row.plantilla === 'object') {
+    plantilla = {
+      jugadores: row.plantilla.jugadores != null ? Number(row.plantilla.jugadores) : null,
+      edadMedia: row.plantilla.edadMedia != null ? Number(row.plantilla.edadMedia) : null,
+      valorTotal: row.plantilla.valorTotal != null ? String(row.plantilla.valorTotal) : null,
+    };
+  } else if (
+    row.plantilla_jugadores != null ||
+    row.edad_media != null ||
+    row.valor_plantilla != null
+  ) {
+    plantilla = {
+      jugadores: row.plantilla_jugadores != null ? Number(row.plantilla_jugadores) : null,
+      edadMedia: row.edad_media != null ? Number(row.edad_media) : null,
+      valorTotal: row.valor_plantilla != null ? String(row.valor_plantilla) : null,
+    };
+  }
+
   return {
     id: Number(row.id ?? 0),
     nombre: String(row.nombre ?? ''),
@@ -72,6 +134,9 @@ function seleccionDesdeFila(row: any): SeleccionSummary {
         : row.ranking_fifa != null && Number(row.ranking_fifa) > 0
           ? Number(row.ranking_fifa)
           : undefined,
+    plantilla,
+    fundacion: row.fundacion != null ? String(row.fundacion) : null,
+    logros,
   };
 }
 
@@ -100,14 +165,33 @@ export async function importarSelecciones(anio: number = SELECCIONES_ANIO): Prom
   if (!conn) return list.length;
   for (const s of list) {
     await conn.run(
-      `INSERT INTO elo_selecciones (id, nombre, escudo, elo, anio, confederacion, ranking_fifa)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO elo_selecciones (id, nombre, escudo, elo, anio, confederacion, ranking_fifa,
+                                    plantilla_jugadores, edad_media, valor_plantilla, fundacion, logros)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(id, anio) DO UPDATE SET
          nombre = excluded.nombre,
          escudo = excluded.escudo,
          confederacion = excluded.confederacion,
-         ranking_fifa = excluded.ranking_fifa`,
-      [s.id, s.nombre, s.escudo, s.elo, anio, s.confederacion, s.rankingFifa ?? 0],
+         ranking_fifa = excluded.ranking_fifa,
+         plantilla_jugadores = excluded.plantilla_jugadores,
+         edad_media = excluded.edad_media,
+         valor_plantilla = excluded.valor_plantilla,
+         fundacion = excluded.fundacion,
+         logros = excluded.logros`,
+      [
+        s.id,
+        s.nombre,
+        s.escudo,
+        s.elo,
+        anio,
+        s.confederacion,
+        s.rankingFifa ?? 0,
+        s.plantilla?.jugadores ?? null,
+        s.plantilla?.edadMedia ?? null,
+        s.plantilla?.valorTotal ?? null,
+        s.fundacion ?? null,
+        s.logros != null ? JSON.stringify(s.logros) : null,
+      ],
     );
   }
   return list.length;
@@ -347,6 +431,11 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
          anio INTEGER NOT NULL DEFAULT 2026,
          confederacion TEXT NOT NULL DEFAULT '',
          ranking_fifa INTEGER NOT NULL DEFAULT 0,
+         plantilla_jugadores INTEGER,
+         edad_media REAL,
+         valor_plantilla TEXT,
+         fundacion TEXT,
+         logros TEXT,
          PRIMARY KEY (id, anio)
        );`,
     );
@@ -362,6 +451,11 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
       "ALTER TABLE elo_jugadores ADD COLUMN club_id TEXT NOT NULL DEFAULT ''",
       "ALTER TABLE elo_jugadores ADD COLUMN valor_texto TEXT NOT NULL DEFAULT ''",
       'ALTER TABLE elo_selecciones ADD COLUMN ranking_fifa INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE elo_selecciones ADD COLUMN plantilla_jugadores INTEGER',
+      'ALTER TABLE elo_selecciones ADD COLUMN edad_media REAL',
+      'ALTER TABLE elo_selecciones ADD COLUMN valor_plantilla TEXT',
+      'ALTER TABLE elo_selecciones ADD COLUMN fundacion TEXT',
+      'ALTER TABLE elo_selecciones ADD COLUMN logros TEXT',
     ]) {
       try {
         await db.execute(alter);

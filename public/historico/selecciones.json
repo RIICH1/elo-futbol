@@ -1,456 +1,1553 @@
 {
   "anio": 2026,
-  "fuente": "Transfermarkt FIFA World Ranking (top 50)",
+  "fuente": "Transfermarkt FIFA World Ranking (top 50); plantilla, fundación y títulos (solo campeonatos) de fichas TM",
   "selecciones": [
     {
       "id": 3375,
       "nombre": "España",
       "nombreEn": "Spain",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3375.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3375.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 1
+      "rankingFifa": 1,
+      "plantilla": {
+        "jugadores": 27,
+        "edadMedia": 26.3,
+        "valorTotal": "1.420 M€"
+      },
+      "fundacion": "29 sep 1913",
+      "logros": [
+        {
+          "torneo": "Campeón del Mundo",
+          "cantidad": 2,
+          "anios": [
+            "2026",
+            "2010"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/101.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de Europa",
+          "cantidad": 4,
+          "anios": [
+            "2024",
+            "2012",
+            "2008",
+            "1964"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/102.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la UEFA Nations League",
+          "cantidad": 1,
+          "anios": [
+            "2023"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/601.png?lm=1791356625"
+        }
+      ]
     },
     {
       "id": 3437,
       "nombre": "Argentina",
       "nombreEn": "Argentina",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3437.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3437.png?lm=1",
       "elo": 0,
       "confederacion": "CONMEBOL",
-      "rankingFifa": 2
+      "rankingFifa": 2,
+      "plantilla": {
+        "jugadores": 28,
+        "edadMedia": 26,
+        "valorTotal": "929,5 M€"
+      },
+      "fundacion": "21 feb 1893",
+      "logros": [
+        {
+          "torneo": "Campeón del Mundo",
+          "cantidad": 3,
+          "anios": [
+            "2022",
+            "1986",
+            "1978"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/101.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la Copa América",
+          "cantidad": 16,
+          "anios": [
+            "2024",
+            "2021",
+            "1993",
+            "1991",
+            "58/59",
+            "56/57",
+            "54/55",
+            "46/47",
+            "45/46",
+            "44/45",
+            "40/41",
+            "36/37",
+            "1928/29",
+            "1926/27",
+            "1924/25",
+            "1920/21"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/106.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la Copa Confederaciones",
+          "cantidad": 1,
+          "anios": [
+            "91/92"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/103.png?lm=1791356618"
+        },
+        {
+          "torneo": "Panamerican Champion",
+          "cantidad": 1,
+          "anios": [
+            "1960"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/936.png?lm=1791356626"
+        },
+        {
+          "torneo": "Campeón Copa CONMEBOL-UEFA",
+          "cantidad": 2,
+          "anios": [
+            "2022",
+            "1993"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/902.png?lm=1791356626"
+        }
+      ]
     },
     {
       "id": 3377,
       "nombre": "Francia",
       "nombreEn": "France",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3377.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3377.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 3
+      "rankingFifa": 3,
+      "plantilla": {
+        "jugadores": 22,
+        "edadMedia": 24,
+        "valorTotal": "1.400 M€"
+      },
+      "fundacion": "1 may 1904",
+      "logros": [
+        {
+          "torneo": "Campeón del Mundo",
+          "cantidad": 2,
+          "anios": [
+            "2018",
+            "1998"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/101.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de Europa",
+          "cantidad": 2,
+          "anios": [
+            "2000",
+            "1984"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/102.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la UEFA Nations League",
+          "cantidad": 1,
+          "anios": [
+            "2021"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/601.png?lm=1791356625"
+        },
+        {
+          "torneo": "Campeón de la Copa Confederaciones",
+          "cantidad": 2,
+          "anios": [
+            "2003",
+            "00/01"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/103.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón Copa CONMEBOL-UEFA",
+          "cantidad": 1,
+          "anios": [
+            "1986"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/902.png?lm=1791356626"
+        }
+      ]
     },
     {
       "id": 3299,
       "nombre": "Inglaterra",
       "nombreEn": "England",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3299.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3299.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 4
+      "rankingFifa": 4,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 26.4,
+        "valorTotal": "1.510 M€"
+      },
+      "fundacion": "26 oct 1863",
+      "logros": [
+        {
+          "torneo": "Campeón del Mundo",
+          "cantidad": 1,
+          "anios": [
+            "1966"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/101.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3300,
       "nombre": "Portugal",
       "nombreEn": "Portugal",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3300.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3300.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 5
+      "rankingFifa": 5,
+      "plantilla": {
+        "jugadores": 27,
+        "edadMedia": 26.1,
+        "valorTotal": "1.030 M€"
+      },
+      "fundacion": "31 mar 1914",
+      "logros": [
+        {
+          "torneo": "Campeón de Europa",
+          "cantidad": 1,
+          "anios": [
+            "2016"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/102.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la UEFA Nations League",
+          "cantidad": 2,
+          "anios": [
+            "2025",
+            "2019"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/601.png?lm=1791356625"
+        }
+      ]
     },
     {
       "id": 3439,
       "nombre": "Brasil",
       "nombreEn": "Brazil",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3439.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3439.png?lm=1",
       "elo": 0,
       "confederacion": "CONMEBOL",
-      "rankingFifa": 6
+      "rankingFifa": 6,
+      "plantilla": {
+        "jugadores": 25,
+        "edadMedia": 24.3,
+        "valorTotal": "931 M€"
+      },
+      "fundacion": "20 ago 1914",
+      "logros": [
+        {
+          "torneo": "Campeón del Mundo",
+          "cantidad": 5,
+          "anios": [
+            "2002",
+            "1994",
+            "1970",
+            "1962",
+            "1958"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/101.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la Copa América",
+          "cantidad": 9,
+          "anios": [
+            "2019",
+            "2007",
+            "2004",
+            "1999",
+            "1997",
+            "1989",
+            "48/49",
+            "1921/22",
+            "1918/19"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/106.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la Copa Confederaciones",
+          "cantidad": 4,
+          "anios": [
+            "2013",
+            "2009",
+            "2005",
+            "1997"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/103.png?lm=1791356618"
+        },
+        {
+          "torneo": "Panamerican Champion",
+          "cantidad": 2,
+          "anios": [
+            "1956",
+            "1952"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/936.png?lm=1791356626"
+        }
+      ]
     },
     {
       "id": 3575,
       "nombre": "Marruecos",
       "nombreEn": "Morocco",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3575.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3575.png?lm=1",
       "elo": 0,
       "confederacion": "CAF",
-      "rankingFifa": 7
+      "rankingFifa": 7,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 25.5,
+        "valorTotal": "523,75 M€"
+      },
+      "fundacion": "1 ene 1955",
+      "logros": [
+        {
+          "torneo": "Campeón de África",
+          "cantidad": 1,
+          "anios": [
+            "1976"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/105.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón del Campeonato Africano de Naciones",
+          "cantidad": 3,
+          "anios": [
+            "2025",
+            "2021",
+            "2018"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/873.png?lm=1791356626"
+        },
+        {
+          "torneo": "Campeón de la Copa de Naciones Árabe",
+          "cantidad": 2,
+          "anios": [
+            "2025",
+            "2012"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/855.png?lm=1791356626"
+        }
+      ]
     },
     {
       "id": 3382,
       "nombre": "Bélgica",
       "nombreEn": "Belgium",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3382.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3382.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 8
+      "rankingFifa": 8,
+      "plantilla": {
+        "jugadores": 25,
+        "edadMedia": 26.5,
+        "valorTotal": "572,8 M€"
+      },
+      "fundacion": "1 sep 1895",
+      "logros": []
     },
     {
       "id": 3379,
       "nombre": "Países Bajos",
       "nombreEn": "Netherlands",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3379.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3379.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 9
+      "rankingFifa": 9,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 26.7,
+        "valorTotal": "798 M€"
+      },
+      "fundacion": "8 dic 1889",
+      "logros": [
+        {
+          "torneo": "Campeón de Europa",
+          "cantidad": 1,
+          "anios": [
+            "1988"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/102.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3816,
       "nombre": "Colombia",
       "nombreEn": "Colombia",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3816.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3816.png?lm=1",
       "elo": 0,
       "confederacion": "CONMEBOL",
-      "rankingFifa": 10
+      "rankingFifa": 10,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 26.2,
+        "valorTotal": "227,15 M€"
+      },
+      "fundacion": "12 oct 1924",
+      "logros": [
+        {
+          "torneo": "Campeón de la Copa América",
+          "cantidad": 1,
+          "anios": [
+            "2001"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/106.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3262,
       "nombre": "Alemania",
       "nombreEn": "Germany",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3262.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3262.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 11
+      "rankingFifa": 11,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 25.6,
+        "valorTotal": "950,5 M€"
+      },
+      "fundacion": "28 ene 1900",
+      "logros": [
+        {
+          "torneo": "Campeón del Mundo",
+          "cantidad": 4,
+          "anios": [
+            "2014",
+            "1990",
+            "1974",
+            "1954"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/101.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de Europa",
+          "cantidad": 3,
+          "anios": [
+            "1996",
+            "1980",
+            "1972"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/102.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la Copa Confederaciones",
+          "cantidad": 1,
+          "anios": [
+            "2017"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/103.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3384,
       "nombre": "Suiza",
       "nombreEn": "Switzerland",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3384.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3384.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 12
+      "rankingFifa": 12,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 27.4,
+        "valorTotal": "301,4 M€"
+      },
+      "fundacion": "7 abr 1895",
+      "logros": []
     },
     {
       "id": 6303,
       "nombre": "México",
       "nombreEn": "Mexico",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/6303.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/6303.png?lm=1",
       "elo": 0,
       "confederacion": "CONCACAF",
-      "rankingFifa": 13
+      "rankingFifa": 13,
+      "plantilla": {
+        "jugadores": 28,
+        "edadMedia": 26.2,
+        "valorTotal": "219,3 M€"
+      },
+      "fundacion": "23 ago 1927",
+      "logros": [
+        {
+          "torneo": "Campeón de la Copa Oro",
+          "cantidad": 10,
+          "anios": [
+            "2025",
+            "2023",
+            "2019",
+            "2015",
+            "2011",
+            "2009",
+            "2003",
+            "1998",
+            "1996",
+            "1993"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/107.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la Copa Confederaciones",
+          "cantidad": 1,
+          "anios": [
+            "1999"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/103.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón Campeonato de Naciones CONCACAF",
+          "cantidad": 3,
+          "anios": [
+            "1977",
+            "1971",
+            "1965"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/626.png?lm=1791356625"
+        },
+        {
+          "torneo": "Campeón CONCACAF Nations League",
+          "cantidad": 1,
+          "anios": [
+            "24/25"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/849.png?lm=1791356626"
+        }
+      ]
     },
     {
       "id": 3376,
       "nombre": "Italia",
       "nombreEn": "Italy",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3376.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3376.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 14
+      "rankingFifa": 14,
+      "plantilla": {
+        "jugadores": 27,
+        "edadMedia": 24.3,
+        "valorTotal": "864 M€"
+      },
+      "fundacion": "15 mar 1898",
+      "logros": [
+        {
+          "torneo": "Campeón del Mundo",
+          "cantidad": 4,
+          "anios": [
+            "2006",
+            "1982",
+            "1938",
+            "1934"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/101.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de Europa",
+          "cantidad": 2,
+          "anios": [
+            "2021",
+            "1968"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/102.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3556,
       "nombre": "Croacia",
       "nombreEn": "Croatia",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3556.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3556.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 15
+      "rankingFifa": 15,
+      "plantilla": {
+        "jugadores": 25,
+        "edadMedia": 28,
+        "valorTotal": "431,1 M€"
+      },
+      "fundacion": "13 jun 1912",
+      "logros": []
     },
     {
       "id": 3505,
       "nombre": "Estados Unidos",
       "nombreEn": "United States",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3505.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3505.png?lm=1",
       "elo": 0,
       "confederacion": "CONCACAF",
-      "rankingFifa": 16
+      "rankingFifa": 16,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 22.7,
+        "valorTotal": "85,38 M€"
+      },
+      "fundacion": "5 abr 1913",
+      "logros": [
+        {
+          "torneo": "Campeón de la Copa Oro",
+          "cantidad": 7,
+          "anios": [
+            "2021",
+            "2017",
+            "2013",
+            "2007",
+            "2005",
+            "2002",
+            "1991"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/107.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón CONCACAF Nations League",
+          "cantidad": 3,
+          "anios": [
+            "23/24",
+            "22/23",
+            "19/20"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/849.png?lm=1791356626"
+        }
+      ]
     },
     {
       "id": 3435,
       "nombre": "Japón",
       "nombreEn": "Japan",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3435.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3435.png?lm=1",
       "elo": 0,
       "confederacion": "AFC",
-      "rankingFifa": 17
+      "rankingFifa": 17,
+      "plantilla": {
+        "jugadores": 28,
+        "edadMedia": 27.3,
+        "valorTotal": "285,6 M€"
+      },
+      "fundacion": "10 sep 1921",
+      "logros": [
+        {
+          "torneo": "Campeón de Asia",
+          "cantidad": 4,
+          "anios": [
+            "2011",
+            "2004",
+            "2000",
+            "1992"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/104.png?lm=1791356618"
+        },
+        {
+          "torneo": "AFC–OFC Challenge Cup winner",
+          "cantidad": 1,
+          "anios": [
+            "2001"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/1329.png?lm=1793019499"
+        },
+        {
+          "torneo": "Afro-Asian Cup of Nations Winner",
+          "cantidad": 2,
+          "anios": [
+            "06/07",
+            "92/93"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/default.png?lm=4711"
+        }
+      ]
     },
     {
       "id": 3499,
       "nombre": "Senegal",
       "nombreEn": "Senegal",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3499.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3499.png?lm=1",
       "elo": 0,
       "confederacion": "CAF",
-      "rankingFifa": 18
+      "rankingFifa": 18,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 25,
+        "valorTotal": "443,2 M€"
+      },
+      "fundacion": "30 nov 1959",
+      "logros": [
+        {
+          "torneo": "Campeón de África",
+          "cantidad": 2,
+          "anios": [
+            "2025",
+            "2022"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/105.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón del Campeonato Africano de Naciones",
+          "cantidad": 1,
+          "anios": [
+            "2023"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/873.png?lm=1791356626"
+        }
+      ]
     },
     {
       "id": 3440,
       "nombre": "Noruega",
       "nombreEn": "Norway",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3440.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3440.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 19
+      "rankingFifa": 19,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 27,
+        "valorTotal": "619,4 M€"
+      },
+      "fundacion": "30 abr 1902",
+      "logros": []
     },
     {
       "id": 3449,
       "nombre": "Uruguay",
       "nombreEn": "Uruguay",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3449.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3449.png?lm=1",
       "elo": 0,
       "confederacion": "CONMEBOL",
-      "rankingFifa": 20
+      "rankingFifa": 20,
+      "plantilla": {
+        "jugadores": 28,
+        "edadMedia": 27.9,
+        "valorTotal": "372,8 M€"
+      },
+      "fundacion": "30 mar 1900",
+      "logros": [
+        {
+          "torneo": "Campeón del Mundo",
+          "cantidad": 2,
+          "anios": [
+            "1950",
+            "1930"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/101.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la Copa América",
+          "cantidad": 15,
+          "anios": [
+            "2011",
+            "1995",
+            "1987",
+            "1983",
+            "66/67",
+            "58/59",
+            "55/56",
+            "41/42",
+            "34/35",
+            "1925/26",
+            "1923/24",
+            "1922/23",
+            "1919/20",
+            "1916/17",
+            "1915/16"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/106.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3436,
       "nombre": "Dinamarca",
       "nombreEn": "Denmark",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3436.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3436.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 21
+      "rankingFifa": 21,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 26.9,
+        "valorTotal": "385 M€"
+      },
+      "fundacion": "18 may 1889",
+      "logros": [
+        {
+          "torneo": "Campeón de Europa",
+          "cantidad": 1,
+          "anios": [
+            "1992"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/102.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la Copa Confederaciones",
+          "cantidad": 1,
+          "anios": [
+            "94/95"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/103.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3383,
       "nombre": "Austria",
       "nombreEn": "Austria",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3383.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3383.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 22
+      "rankingFifa": 22,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 26.7,
+        "valorTotal": "263 M€"
+      },
+      "fundacion": "18 mar 1904",
+      "logros": []
     },
     {
       "id": 3582,
       "nombre": "Irán",
       "nombreEn": "Iran",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3582.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3582.png?lm=1",
       "elo": 0,
       "confederacion": "AFC",
-      "rankingFifa": 23
+      "rankingFifa": 23,
+      "plantilla": {
+        "jugadores": 29,
+        "edadMedia": 26.2,
+        "valorTotal": "36,67 M€"
+      },
+      "fundacion": "30 nov 1919",
+      "logros": [
+        {
+          "torneo": "Campeón de Asia",
+          "cantidad": 3,
+          "anios": [
+            "1976",
+            "1972",
+            "1968"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/104.png?lm=1791356618"
+        },
+        {
+          "torneo": "AFC–OFC Challenge Cup winner",
+          "cantidad": 1,
+          "anios": [
+            "2003"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/1329.png?lm=1793019499"
+        },
+        {
+          "torneo": "CAFA Nations Cup winner",
+          "cantidad": 1,
+          "anios": [
+            "2023"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/985.png?lm=1791356626"
+        },
+        {
+          "torneo": "Asian Games Gold Medal",
+          "cantidad": 3,
+          "anios": [
+            "1998",
+            "1990",
+            "1974"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/569.png?lm=1791356625"
+        },
+        {
+          "torneo": "West Asian Championship winner",
+          "cantidad": 4,
+          "anios": [
+            "2008",
+            "2007",
+            "2004",
+            "2000"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/931.png?lm=1791356626"
+        }
+      ]
     },
     {
       "id": 5750,
       "nombre": "Ecuador",
       "nombreEn": "Ecuador",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/5750.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/5750.png?lm=1",
       "elo": 0,
       "confederacion": "CONMEBOL",
-      "rankingFifa": 24
+      "rankingFifa": 24,
+      "plantilla": {
+        "jugadores": 27,
+        "edadMedia": 25.7,
+        "valorTotal": "344,53 M€"
+      },
+      "fundacion": "30 may 1925",
+      "logros": []
     },
     {
       "id": 3510,
       "nombre": "Canadá",
       "nombreEn": "Canada",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3510.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3510.png?lm=1",
       "elo": 0,
       "confederacion": "CONCACAF",
-      "rankingFifa": 25
+      "rankingFifa": 25,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 25.6,
+        "valorTotal": "172,65 M€"
+      },
+      "fundacion": "24 may 1912",
+      "logros": [
+        {
+          "torneo": "Campeón de la Copa Oro",
+          "cantidad": 1,
+          "anios": [
+            "2000"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/107.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón Campeonato de Naciones CONCACAF",
+          "cantidad": 1,
+          "anios": [
+            "1985"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/626.png?lm=1791356625"
+        }
+      ]
     },
     {
       "id": 3672,
       "nombre": "Egipto",
       "nombreEn": "Egypt",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3672.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3672.png?lm=1",
       "elo": 0,
       "confederacion": "CAF",
-      "rankingFifa": 26
+      "rankingFifa": 26,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 28.8,
+        "valorTotal": "118,35 M€"
+      },
+      "fundacion": "3 dic 1921",
+      "logros": [
+        {
+          "torneo": "Campeón de África",
+          "cantidad": 7,
+          "anios": [
+            "2010",
+            "2008",
+            "2006",
+            "1998",
+            "1986",
+            "1959",
+            "1957"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/105.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la Copa de Naciones Árabe",
+          "cantidad": 1,
+          "anios": [
+            "91/92"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/855.png?lm=1791356626"
+        }
+      ]
     },
     {
       "id": 3433,
       "nombre": "Australia",
       "nombreEn": "Australia",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3433.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3433.png?lm=1",
       "elo": 0,
       "confederacion": "AFC",
-      "rankingFifa": 27
+      "rankingFifa": 27,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 25.5,
+        "valorTotal": "72,53 M€"
+      },
+      "fundacion": "1 ene 1961",
+      "logros": [
+        {
+          "torneo": "Campeón de Asia",
+          "cantidad": 1,
+          "anios": [
+            "2015"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/104.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de Oceanía",
+          "cantidad": 4,
+          "anios": [
+            "03/04",
+            "99/00",
+            "1996",
+            "79/80"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/108.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3591,
       "nombre": "Costa de Marfil",
       "nombreEn": "Ivory Coast",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3591.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3591.png?lm=1",
       "elo": 0,
       "confederacion": "CAF",
-      "rankingFifa": 28
+      "rankingFifa": 28,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 24.5,
+        "valorTotal": "542,2 M€"
+      },
+      "fundacion": "1 ene 1960",
+      "logros": [
+        {
+          "torneo": "Campeón de África",
+          "cantidad": 3,
+          "anios": [
+            "2024",
+            "2015",
+            "1992"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/105.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3444,
       "nombre": "Nigeria",
       "nombreEn": "Nigeria",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3444.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3444.png?lm=1",
       "elo": 0,
       "confederacion": "CAF",
-      "rankingFifa": 29
+      "rankingFifa": 29,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 26.9,
+        "valorTotal": "231,55 M€"
+      },
+      "fundacion": "1 ene 1945",
+      "logros": [
+        {
+          "torneo": "Campeón de África",
+          "cantidad": 3,
+          "anios": [
+            "2013",
+            "1994",
+            "1980"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/105.png?lm=1791356618"
+        },
+        {
+          "torneo": "Afro-Asian Cup of Nations Winner",
+          "cantidad": 1,
+          "anios": [
+            "94/95"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/default.png?lm=4711"
+        }
+      ]
     },
     {
       "id": 3589,
       "nombre": "Corea del Sur",
       "nombreEn": "South Korea",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3589.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3589.png?lm=1",
       "elo": 0,
       "confederacion": "AFC",
-      "rankingFifa": 30
+      "rankingFifa": 30,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 28.3,
+        "valorTotal": "125,3 M€"
+      },
+      "fundacion": "19 sep 1933",
+      "logros": [
+        {
+          "torneo": "Campeón de Asia",
+          "cantidad": 2,
+          "anios": [
+            "1960",
+            "1956"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/104.png?lm=1791356618"
+        },
+        {
+          "torneo": "Asian Games Gold Medal",
+          "cantidad": 3,
+          "anios": [
+            "1986",
+            "1978",
+            "1970"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/569.png?lm=1791356625"
+        },
+        {
+          "torneo": "Afro-Asian Cup of Nations Winner",
+          "cantidad": 1,
+          "anios": [
+            "86/87"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/default.png?lm=4711"
+        }
+      ]
     },
     {
       "id": 3581,
       "nombre": "Paraguay",
       "nombreEn": "Paraguay",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3581.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3581.png?lm=1",
       "elo": 0,
       "confederacion": "CONMEBOL",
-      "rankingFifa": 31
+      "rankingFifa": 31,
+      "plantilla": {
+        "jugadores": 27,
+        "edadMedia": 26.4,
+        "valorTotal": "163,23 M€"
+      },
+      "fundacion": "18 jun 1906",
+      "logros": [
+        {
+          "torneo": "Campeón de la Copa América",
+          "cantidad": 2,
+          "anios": [
+            "1979",
+            "52/53"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/106.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3614,
       "nombre": "Argelia",
       "nombreEn": "Algeria",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3614.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3614.png?lm=1",
       "elo": 0,
       "confederacion": "CAF",
-      "rankingFifa": 32
+      "rankingFifa": 32,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 26.8,
+        "valorTotal": "252,2 M€"
+      },
+      "fundacion": "1 oct 1962",
+      "logros": [
+        {
+          "torneo": "Campeón de África",
+          "cantidad": 2,
+          "anios": [
+            "2019",
+            "1990"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/105.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón de la Copa de Naciones Árabe",
+          "cantidad": 1,
+          "anios": [
+            "2021"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/855.png?lm=1791356626"
+        },
+        {
+          "torneo": "Afro-Asian Cup of Nations Winner",
+          "cantidad": 1,
+          "anios": [
+            "90/91"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/default.png?lm=4711"
+        }
+      ]
     },
     {
       "id": 3381,
       "nombre": "Turquía",
       "nombreEn": "Turkiye",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3381.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3381.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 33
+      "rankingFifa": 33,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 26.7,
+        "valorTotal": "420,5 M€"
+      },
+      "fundacion": "23 abr 1923",
+      "logros": []
     },
     {
       "id": 3557,
       "nombre": "Suecia",
       "nombreEn": "Sweden",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3557.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3557.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 34
+      "rankingFifa": 34,
+      "plantilla": {
+        "jugadores": 23,
+        "edadMedia": 26.5,
+        "valorTotal": "421,5 M€"
+      },
+      "fundacion": "18 dic 1904",
+      "logros": []
     },
     {
       "id": 3448,
       "nombre": "Rusia",
       "nombreEn": "Russia",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3448.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3448.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 35
+      "rankingFifa": 35,
+      "plantilla": {
+        "jugadores": 27,
+        "edadMedia": 26,
+        "valorTotal": "226,6 M€"
+      },
+      "fundacion": "19 ene 1912",
+      "logros": []
     },
     {
       "id": 3699,
       "nombre": "Ucrania",
       "nombreEn": "Ukraine",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3699.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3699.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 36
+      "rankingFifa": 36,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 26,
+        "valorTotal": "264,8 M€"
+      },
+      "fundacion": "13 dic 1991",
+      "logros": []
     },
     {
       "id": 3468,
       "nombre": "Hungría",
       "nombreEn": "Hungary",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3468.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3468.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 37
+      "rankingFifa": 37,
+      "plantilla": {
+        "jugadores": 27,
+        "edadMedia": 26.7,
+        "valorTotal": "198,25 M€"
+      },
+      "fundacion": "19 ene 1901",
+      "logros": []
     },
     {
       "id": 3442,
       "nombre": "Polonia",
       "nombreEn": "Poland",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3442.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3442.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 38
+      "rankingFifa": 38,
+      "plantilla": {
+        "jugadores": 25,
+        "edadMedia": 26.3,
+        "valorTotal": "227,3 M€"
+      },
+      "fundacion": "20 dic 1919",
+      "logros": []
     },
     {
       "id": 3854,
       "nombre": "RD Congo",
       "nombreEn": "Democratic Republic of the Congo",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3854.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3854.png?lm=1",
       "elo": 0,
       "confederacion": "CAF",
-      "rankingFifa": 39
+      "rankingFifa": 39,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 27.7,
+        "valorTotal": "190,95 M€"
+      },
+      "fundacion": "30 nov 1962",
+      "logros": [
+        {
+          "torneo": "Campeón de África",
+          "cantidad": 2,
+          "anios": [
+            "1974",
+            "1968"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/105.png?lm=1791356618"
+        },
+        {
+          "torneo": "Campeón del Campeonato Africano de Naciones",
+          "cantidad": 2,
+          "anios": [
+            "2016",
+            "2009"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/873.png?lm=1791356626"
+        }
+      ]
     },
     {
       "id": 3378,
       "nombre": "Grecia",
       "nombreEn": "Greece",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3378.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3378.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 40
+      "rankingFifa": 40,
+      "plantilla": {
+        "jugadores": 27,
+        "edadMedia": 27.4,
+        "valorTotal": "325,8 M€"
+      },
+      "fundacion": "14 nov 1926",
+      "logros": [
+        {
+          "torneo": "Campeón de Europa",
+          "cantidad": 1,
+          "anios": [
+            "2004"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/102.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3864,
       "nombre": "Gales",
       "nombreEn": "Wales",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3864.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3864.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 41
+      "rankingFifa": 41,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 27.3,
+        "valorTotal": "217,9 M€"
+      },
+      "fundacion": "30 nov 1875",
+      "logros": []
     },
     {
       "id": 3434,
       "nombre": "Camerún",
       "nombreEn": "Cameroon",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3434.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3434.png?lm=1",
       "elo": 0,
       "confederacion": "CAF",
-      "rankingFifa": 42
+      "rankingFifa": 42,
+      "plantilla": {
+        "jugadores": 28,
+        "edadMedia": 24.1,
+        "valorTotal": "161 M€"
+      },
+      "fundacion": "21 oct 1950",
+      "logros": [
+        {
+          "torneo": "Campeón de África",
+          "cantidad": 5,
+          "anios": [
+            "2017",
+            "2002",
+            "2000",
+            "1988",
+            "1984"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/105.png?lm=1791356618"
+        },
+        {
+          "torneo": "Afro-Asian Cup of Nations Winner",
+          "cantidad": 1,
+          "anios": [
+            "84/85"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/default.png?lm=4711"
+        }
+      ]
     },
     {
       "id": 3674,
       "nombre": "Malí",
       "nombreEn": "Mali",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3674.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3674.png?lm=1",
       "elo": 0,
       "confederacion": "CAF",
-      "rankingFifa": 43
+      "rankingFifa": 43,
+      "plantilla": {
+        "jugadores": 24,
+        "edadMedia": 25.4,
+        "valorTotal": "180,5 M€"
+      },
+      "fundacion": "1 ene 1960",
+      "logros": []
     },
     {
       "id": 3380,
       "nombre": "Escocia",
       "nombreEn": "Scotland",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3380.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3380.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 44
+      "rankingFifa": 44,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 27.7,
+        "valorTotal": "202,1 M€"
+      },
+      "fundacion": "13 mar 1873",
+      "logros": []
     },
     {
       "id": 3577,
       "nombre": "Panamá",
       "nombreEn": "Panama",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3577.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3577.png?lm=1",
       "elo": 0,
       "confederacion": "CONCACAF",
-      "rankingFifa": 45
+      "rankingFifa": 45,
+      "plantilla": {
+        "jugadores": 22,
+        "edadMedia": 23.4,
+        "valorTotal": "7,25 M€"
+      },
+      "fundacion": "28 jul 1937",
+      "logros": [
+        {
+          "torneo": "Campeón del Campeonato Centroamericano y del Caribe",
+          "cantidad": 1,
+          "anios": [
+            "50/51"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/129.png?lm=1791356618"
+        }
+      ]
     },
     {
       "id": 3438,
       "nombre": "Serbia",
       "nombreEn": "Serbia",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3438.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3438.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 46
+      "rankingFifa": 46,
+      "plantilla": {
+        "jugadores": 26,
+        "edadMedia": 26.2,
+        "valorTotal": "229,1 M€"
+      },
+      "fundacion": "13 abr 1919",
+      "logros": []
     },
     {
       "id": 3503,
       "nombre": "Eslovaquia",
       "nombreEn": "Slovakia",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3503.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3503.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 47
+      "rankingFifa": 47,
+      "plantilla": {
+        "jugadores": 30,
+        "edadMedia": 26.9,
+        "valorTotal": "132,55 M€"
+      },
+      "fundacion": "1 ene 1993",
+      "logros": []
     },
     {
       "id": 3806,
       "nombre": "Sudáfrica",
       "nombreEn": "South Africa",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3806.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3806.png?lm=1",
       "elo": 0,
       "confederacion": "CAF",
-      "rankingFifa": 48
+      "rankingFifa": 48,
+      "plantilla": {
+        "jugadores": 27,
+        "edadMedia": 27.2,
+        "valorTotal": "65,35 M€"
+      },
+      "fundacion": "8 dic 1991",
+      "logros": [
+        {
+          "torneo": "Campeón de África",
+          "cantidad": 1,
+          "anios": [
+            "1996"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/105.png?lm=1791356618"
+        },
+        {
+          "torneo": "Afro-Asian Cup of Nations Winner",
+          "cantidad": 1,
+          "anios": [
+            "96/97"
+          ],
+          "imagen": "https://img.a.transfermarkt.technology/erfolge/medium/default.png?lm=4711"
+        }
+      ]
     },
     {
       "id": 3588,
       "nombre": "Eslovenia",
       "nombreEn": "Slovenia",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3588.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3588.png?lm=1",
       "elo": 0,
       "confederacion": "UEFA",
-      "rankingFifa": 49
+      "rankingFifa": 49,
+      "plantilla": {
+        "jugadores": 23,
+        "edadMedia": 27.5,
+        "valorTotal": "92,1 M€"
+      },
+      "fundacion": "1 ene 1920",
+      "logros": []
     },
     {
       "id": 3504,
       "nombre": "Venezuela",
       "nombreEn": "Venezuela",
-      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3504.png?lm=1",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/big/3504.png?lm=1",
       "elo": 0,
       "confederacion": "CONMEBOL",
-      "rankingFifa": 50
+      "rankingFifa": 50,
+      "plantilla": {
+        "jugadores": 28,
+        "edadMedia": 26,
+        "valorTotal": "94,95 M€"
+      },
+      "fundacion": "1 ene 1951",
+      "logros": []
     }
   ]
 }

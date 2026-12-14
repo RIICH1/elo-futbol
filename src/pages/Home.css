@@ -300,10 +300,222 @@ ion-popover {
 }
 
 .seleccion-detalle-escudo {
-  width: 84px;
-  height: 84px;
+  width: 108px;
+  height: 108px;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+/* ELO en texto, sin círculo/aro (solo Selecciones) */
+.elo-text {
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.1;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.elo-text.positive {
+  color: #81c784;
+}
+
+.elo-text.negative {
+  color: #e57373;
+}
+
+.elo-text.neutral {
+  color: #d8b45a;
+}
+
+.elo-text-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+  margin-left: 3px;
+}
+
+.elo-text-big {
+  font-size: 22px;
+}
+
+/* Escudos de selección en la lista (variante big, 60px) */
+.seleccion-shield-wrap {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seleccion-shield-list {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Secciones del detalle */
+.detalle-section-title {
+  color: #eaf7ea;
+  margin: 18px 0 8px;
+  font-size: 16px;
+}
+
+.plantilla-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-cell {
+  background: #0d1a10;
+  border: 1px solid rgba(129, 199, 132, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.stat-label {
+  color: #8fae94;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-value {
+  color: #f5fbf5;
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.stat-value-sm {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b9d8bc;
+}
+
+.torneo-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.torneo-cat {
+  color: #8fae94;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.torneo-name {
+  color: #eaf7ea;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.torneo-msg {
+  color: #b9d8bc;
+  padding: 2px 16px 10px;
+  margin: 0;
+}
+
+.logros-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.logro-card {
+  background: #0d1a10;
+  border: 1px solid rgba(129, 199, 132, 0.25);
+  border-radius: 12px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.logro-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.logro-icon-fallback {
+  width: 44px;
+  height: 44px;
+  font-size: 40px;
+  color: #d8b45a;
+}
+
+.logro-torneo {
+  color: #eaf7ea;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.logro-cant {
+  color: #ffd54f;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.logro-anios {
+  color: #8fae94;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.sin-datos-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px;
+  gap: 6px;
+}
+
+.sin-datos-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 36px;
+  color: rgba(129, 199, 132, 0.5);
+}
+
+.sin-datos {
+  color: #b9d8bc;
+  padding: 8px 4px;
+  margin: 0;
+}
+
+.historia-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid rgba(129, 199, 132, 0.15);
+}
+
+.historia-row:last-child {
+  border-bottom: 0;
+}
+
+.historia-label {
+  color: #8fae94;
+}
+
+.historia-value {
+  color: #eaf7ea;
+  font-weight: 600;
+  text-align: right;
 }
 
 /* Equipos de una liga expandida (árbol de Selecciones) */
