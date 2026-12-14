@@ -344,11 +344,12 @@ export async function fetchPlayerRecentEvents(
     countsByType[ev.type] = (countsByType[ev.type] ?? 0) + 1;
   }
 
-  // ELO del jugador: el de su club (ya actualizado) + bonus por sus eventos.
+  // ELO del jugador: solo el propio (basado en sus eventos), NO hereda el
+  // del equipo. Arranca en 0 y se modula por amarillas/rojas/penales/cambios.
   const teamId = Number(/\/verein\/(\d+)/.exec(player.clubUrl)?.[1] ?? NaN);
   const teamElo = Number.isNaN(teamId) ? 0 : await getTeamElo(teamId);
   const bonus = calcularBonusJugador(events, playerId);
-  const playerElo = Math.round(teamElo + bonus);
+  const playerElo = Math.round(bonus);
   if (playerId && !Number.isNaN(teamId)) {
     await guardarEloJugador(playerId, {
       elo: playerElo,

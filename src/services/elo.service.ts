@@ -17,7 +17,7 @@ import type { MatchEvent } from '../types/transfermarkt';
  * - Si SQLite no está disponible (web), se cae a memoria del proceso.
  */
 
-export const ELO_INICIAL = 1500;
+export const ELO_INICIAL = 0;
 export const ELO_K = 32;
 
 /** Puntaje esperado de A contra B: 1 / (1 + 10^((eloB-eloA)/400)). */
@@ -78,10 +78,13 @@ async function getDb(): Promise<SQLiteDBConnection | null> {
     await db.open();
     await db.execute(
       `CREATE TABLE IF NOT EXISTS equipos (
-         id INTEGER PRIMARY KEY,
-         nombre TEXT NOT NULL,
-         elo_actual REAL NOT NULL DEFAULT 1500
-       );
+          id INTEGER PRIMARY KEY,
+          nombre TEXT NOT NULL,
+          elo_actual REAL NOT NULL DEFAULT 0,
+          victorias INTEGER NOT NULL DEFAULT 0,
+          empates INTEGER NOT NULL DEFAULT 0,
+          derrotas INTEGER NOT NULL DEFAULT 0
+        );
        CREATE TABLE IF NOT EXISTS historial_partidos (
          id_partido INTEGER PRIMARY KEY,
          id_equipo_local INTEGER NOT NULL,
@@ -223,8 +226,8 @@ export async function procesarPartido(partido: PartidoParaElo): Promise<Resultad
       : partido.homeGoals === partido.awayGoals
         ? 0.5
         : 0;
-  const nuevoLocal = calcularNuevoElo(eloLocal, eloVisitante, resultadoLocal);
-  const nuevoVisitante = calcularNuevoElo(eloVisitante, eloLocal, 1 - resultadoLocal);
+  const nuevoLocal = Math.max(-5000, Math.min(5000, calcularNuevoElo(eloLocal, eloVisitante, resultadoLocal)));
+  const nuevoVisitante = Math.max(-5000, Math.min(5000, calcularNuevoElo(eloVisitante, eloLocal, 1 - resultadoLocal)));
 
   // Sin BEGIN/COMMIT manual: el plugin ya envuelve cada run() en su
   // transacción (un COMMIT externo revienta con "no current transaction").
@@ -232,6 +235,19 @@ export async function procesarPartido(partido: PartidoParaElo): Promise<Resultad
   // en el medio, el partido no queda marcado y se puede reintentar.
   await guardarElo(conn, homeId, nuevoLocal);
   await guardarElo(conn, awayId, nuevoVisitante);
+  // Contabilizar V-E-D
+  if (conn) {
+    if (resultadoLocal === 1) {
+      await conn.run('UPDATE equipos SET victorias = victorias + 1 WHERE id = ?', [homeId]);
+      await conn.run('UPDATE equipos SET derrotas = derrotas + 1 WHERE id = ?', [awayId]);
+    } else if (resultadoLocal === 0) {
+      await conn.run('UPDATE equipos SET derrotas = derrotas + 1 WHERE id = ?', [homeId]);
+      await conn.run('UPDATE equipos SET victorias = victorias + 1 WHERE id = ?', [awayId]);
+    } else {
+      await conn.run('UPDATE equipos SET empates = empates + 1 WHERE id = ?', [homeId]);
+      await conn.run('UPDATE equipos SET empates = empates + 1 WHERE id = ?', [awayId]);
+    }
+  }
   await registrarHistorial(conn, {
     ...partido,
     matchId,
@@ -335,6 +351,38 @@ export async function getAllTeamElos(): Promise<Record<number, number>> {
     out[id] = v.elo;
   });
   return out;
+}
+
+export interface TeamSummary {
+  id: number;
+  nombre: string;
+  elo: number;
+  victorias: number;
+  empates: number;
+  derrotas: number;
+}
+
+export async function getAllTeams(): Promise<TeamSummary[]> {
+  const conn = await getDb();
+  if (conn) {
+    const res = await conn.query('SELECT id, nombre, elo_actual, victorias, empates, derrotas FROM equipos');
+    return (res.values ?? []).map((row) => ({
+      id: Number(row.id),
+      nombre: String(row.nombre ?? ''),
+      elo: Number(row.elo_actual ?? 0),
+      victorias: Number(row.victorias ?? 0),
+      empates: Number(row.empates ?? 0),
+      derrotas: Number(row.derrotas ?? 0),
+    }));
+  }
+  return [...memoriaEquipos.entries()].map(([id, v]) => ({
+    id,
+    nombre: v.nombre,
+    elo: v.elo,
+    victorias: 0,
+    empates: 0,
+    derrotas: 0,
+  }));
 }
 
 // ---------------------------------------------------------------------

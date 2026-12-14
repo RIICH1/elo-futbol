@@ -21,7 +21,9 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const BASE = 'https://www.transfermarkt.com.ar';
 const DELAY_MS = 2000;
 const K = 32;
-const BASE_ELO = 1500;
+const BASE_ELO = 0;
+const ELO_MIN = -5000;
+const ELO_MAX = 5000;
 
 const args = process.argv.slice(2);
 const startYear = parseInt(args[0] || '2025', 10);
@@ -117,8 +119,8 @@ function updateMatch(elo, home, away, hg, ag) {
   if (hg > ag) { sa = 1; sb = 0; }
   else if (hg < ag) { sa = 0; sb = 1; }
   else { sa = 0.5; sb = 0.5; }
-  elo[home] = Math.round(ra + K * (sa - ea));
-  elo[away] = Math.round(rb + K * (sb - eb));
+  elo[home] = Math.max(ELO_MIN, Math.min(ELO_MAX, Math.round(ra + K * (sa - ea))));
+  elo[away] = Math.max(ELO_MIN, Math.min(ELO_MAX, Math.round(rb + K * (sb - eb))));
 }
 
 async function scrapeSeason(year, leagueCode) {
@@ -214,7 +216,7 @@ async function main() {
           const cur = elo[s.team] ?? BASE_ELO;
           const ptsPerGame = s.played > 0 ? s.points / s.played : 0;
           const delta = (ptsPerGame - avgPtsPerGame) * K * Math.min(s.played, 40);
-          elo[s.team] = Math.round(cur + delta);
+          elo[s.team] = Math.max(ELO_MIN, Math.min(ELO_MAX, Math.round(cur + delta)));
         }
       }
 

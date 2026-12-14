@@ -12,6 +12,8 @@ import {
   IonPage,
   IonRefresher,
   IonRefresherContent,
+  IonSegment,
+  IonSegmentButton,
   IonSelect,
   IonSelectOption,
   IonSpinner,
@@ -32,10 +34,12 @@ import {
 import {
   eloAlCierreDeAnio,
   getAllTeamElos,
+  getAllTeams,
   getStoredPlayerElos,
   getTeamEloHistory,
   type StoredPlayerElo,
   type TeamEloPoint,
+  type TeamSummary,
 } from '../services/elo.service';
 import PlayerDetail from './PlayerDetail';
 import type { Player } from '../types/transfermarkt';
@@ -207,6 +211,8 @@ const Home: React.FC = () => {
   const [scrapedAt, setScrapedAt] = useState<number | null>(null);
   const [confirmForceOpen, setConfirmForceOpen] = useState(false);
   const [teamElos, setTeamElos] = useState<Record<number, number>>({});
+  const [teamsList, setTeamsList] = useState<TeamSummary[]>([]);
+  const [viewMode, setViewMode] = useState<'jugadores' | 'equipos'>('jugadores');
   const [storedElos, setStoredElos] = useState<Record<string, StoredPlayerElo>>({});
   const [syncing, setSyncing] = useState(false);
   const [syncMsg, setSyncMsg] = useState<string | null>(null);
@@ -222,9 +228,10 @@ const Home: React.FC = () => {
   const loadingRef = useRef(false);
 
   const loadElos = async (): Promise<void> => {
-    const [teams, stored] = await Promise.all([getAllTeamElos(), getStoredPlayerElos()]);
+    const [teams, stored, allTeams] = await Promise.all([getAllTeamElos(), getStoredPlayerElos(), getAllTeams()]);
     setTeamElos(teams);
     setStoredElos(stored);
+    setTeamsList(allTeams);
   };
 
   const applyResult = (result: Awaited<ReturnType<typeof getRanking>>) => {
@@ -434,6 +441,20 @@ const Home: React.FC = () => {
           <IonRefresherContent />
         </IonRefresher>
 
+        <div style={{ padding: '8px 16px 0' }}>
+          <IonSegment
+            value={viewMode}
+            onIonChange={(e) => setViewMode((e.detail.value as 'jugadores' | 'equipos') ?? 'jugadores')}
+          >
+            <IonSegmentButton value="jugadores">
+              <IonLabel>Jugadores</IonLabel>
+            </IonSegmentButton>
+            <IonSegmentButton value="equipos">
+              <IonLabel>Equipos</IonLabel>
+            </IonSegmentButton>
+          </IonSegment>
+        </div>
+
         <div style={{ padding: '16px' }}>
           {/* Estado de caché / actualización */}
           <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
@@ -601,7 +622,7 @@ const Home: React.FC = () => {
           )}
 
           {/* Lista / estados */}
-          {loading && !hasData ? (
+          {viewMode === 'jugadores' ? (loading && !hasData ? (
             <div style={{ padding: '8px 0' }}>
               <div style={{ textAlign: 'center', padding: '8px 0 16px', color: '#B9D8BC' }}>
                 Cargando ranking…
@@ -646,6 +667,27 @@ const Home: React.FC = () => {
                   onOpen={setSelectedPlayer}
                 />
               ))}
+            </IonList>
+            )) : teamsList.length === 0 ? (
+            <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
+              Sin equipos cargados. Importá el historial o sincronizá partidos.
+            </p>
+          ) : (
+            <IonList lines="none" style={{ background: 'transparent' }}>
+              {teamsList
+                .slice()
+                .sort((a, b) => b.elo - a.elo)
+                .map((t, index) => (
+                  <IonItem key={t.id} lines="none">
+                    <span className="rank-tag">#{index + 1}</span>
+                    <IonLabel>
+                      <h2>{t.nombre}</h2>
+                      <p>
+                        ELO {Math.round(t.elo)} · V{t.victorias} E{t.empates} D{t.derrotas}
+                      </p>
+                    </IonLabel>
+                  </IonItem>
+                ))}
             </IonList>
           )}
         </div>
