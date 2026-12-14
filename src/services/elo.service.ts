@@ -341,6 +341,22 @@ export async function getEloHistorico(
   return typeof v === 'number' ? v : null;
 }
 
+export const AVAILABLE_HISTORICAL_YEARS = [2025];
+
+export async function importarHistorialAnual(
+  anio: number,
+): Promise<{ equipos: number; registros: number } | null> {
+  try {
+    const res = await fetch(`/historico/${anio}.json`);
+    if (!res.ok) return null;
+    const json = await res.json();
+    return importarHistorialDesdeJSON(json, anio);
+  } catch (e) {
+    console.warn('[EloFutbol] No se pudo importar historial anual', anio, e);
+    return null;
+  }
+}
+
 function hashCode(s: string): number {
   let h = 0;
   for (let i = 0; i < s.length; i++) {

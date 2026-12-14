@@ -32,9 +32,11 @@ import {
   parseAge,
 } from '../services/ranking.service';
 import {
+  AVAILABLE_HISTORICAL_YEARS,
   eloAlCierreDeAnio,
   getAllTeamElos,
   getAllTeams,
+  importarHistorialAnual,
   getStoredPlayerElos,
   getTeamEloHistory,
   type StoredPlayerElo,
@@ -213,6 +215,7 @@ const Home: React.FC = () => {
   const [teamElos, setTeamElos] = useState<Record<number, number>>({});
   const [teamsList, setTeamsList] = useState<TeamSummary[]>([]);
   const [viewMode, setViewMode] = useState<'jugadores' | 'equipos'>('jugadores');
+  const [selectedYear, setSelectedYear] = useState<number>(2025);
   const [storedElos, setStoredElos] = useState<Record<string, StoredPlayerElo>>({});
   const [syncing, setSyncing] = useState(false);
   const [syncMsg, setSyncMsg] = useState<string | null>(null);
@@ -275,12 +278,17 @@ const Home: React.FC = () => {
   // devuelve su caché de 24 h sin tocar la red si está fresca).
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      const cached = await getCachedRanking();
-      if (!cancelled && cached) applyResult(cached);
-      void loadElos();
-      await load(false);
-    })();
+     (async () => {
+       const cached = await getCachedRanking();
+       if (!cancelled && cached) applyResult(cached);
+       void loadElos();
+       // Importar historial anual (2025) si está disponible.
+       void (async () => {
+         await importarHistorialAnual(2025);
+         if (!cancelled) await loadElos();
+       })();
+       await load(false);
+     })();
     return () => {
       cancelled = true;
     };
@@ -441,10 +449,24 @@ const Home: React.FC = () => {
           <IonRefresherContent />
         </IonRefresher>
 
-        <div style={{ padding: '8px 16px 0' }}>
+        <div style={{ padding: '8px 16px 0', display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <IonSelect
+            className="home-select"
+            value={selectedYear}
+            onIonChange={(e) => setSelectedYear(Number(e.detail.value))}
+            interface="popover"
+            style={{ maxWidth: '120px' }}
+          >
+            {AVAILABLE_HISTORICAL_YEARS.map((y) => (
+              <IonSelectOption key={y} value={y}>
+                {y}
+              </IonSelectOption>
+            ))}
+          </IonSelect>
           <IonSegment
             value={viewMode}
             onIonChange={(e) => setViewMode((e.detail.value as 'jugadores' | 'equipos') ?? 'jugadores')}
+            style={{ flex: 1 }}
           >
             <IonSegmentButton value="jugadores">
               <IonLabel>Jugadores</IonLabel>

@@ -1,0 +1,336 @@
+{
+  "anio": 2025,
+  "parcial": false,
+  "equipos": [
+    {
+      "id": "instituto-ac-cordoba",
+      "nombre": "Instituto ACC",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/1829.png?lm=1789459273",
+      "v": 10,
+      "e": 4,
+      "d": 2,
+      "played": 16,
+      "points": 34,
+      "elo": 386
+    },
+    {
+      "id": "club-atletico-boca-juniors",
+      "nombre": "Boca Juniors",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/189.png?lm=1789459176",
+      "v": 9,
+      "e": 6,
+      "d": 1,
+      "played": 16,
+      "points": 33,
+      "elo": 597
+    },
+    {
+      "id": "club-atletico-velez-sarsfield",
+      "nombre": "Vélez Sarsfield",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/1029.png?lm=1789459228",
+      "v": 7,
+      "e": 7,
+      "d": 2,
+      "played": 16,
+      "points": 28,
+      "elo": 194
+    },
+    {
+      "id": "defensa-y-justicia",
+      "nombre": "Def. y Justicia",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/2402.png?lm=1789459296",
+      "v": 8,
+      "e": 4,
+      "d": 4,
+      "played": 16,
+      "points": 28,
+      "elo": 117
+    },
+    {
+      "id": "club-atletico-lanus",
+      "nombre": "Lanús",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/333.png?lm=1789459184",
+      "v": 7,
+      "e": 5,
+      "d": 4,
+      "played": 16,
+      "points": 26,
+      "elo": 130
+    },
+    {
+      "id": "club-atletico-newells-old-boys",
+      "nombre": "Newell's",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/1286.png?lm=1789459243",
+      "v": 5,
+      "e": 8,
+      "d": 3,
+      "played": 16,
+      "points": 23,
+      "elo": -203
+    },
+    {
+      "id": "club-atletico-independiente",
+      "nombre": "Independiente",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/1234.png?lm=1789459242",
+      "v": 6,
+      "e": 5,
+      "d": 5,
+      "played": 16,
+      "points": 23,
+      "elo": 34
+    },
+    {
+      "id": "gimnasia-y-esgrima-de-mendoza",
+      "nombre": "Gimnasia (M)",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/14687.png?lm=1789459899",
+      "v": 0,
+      "e": 16,
+      "d": 6,
+      "played": 16,
+      "points": 22,
+      "elo": 2
+    },
+    {
+      "id": "club-atletico-union",
+      "nombre": "Unión",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/7097.png?lm=1789459532",
+      "v": 6,
+      "e": 3,
+      "d": 7,
+      "played": 16,
+      "points": 21,
+      "elo": 85
+    },
+    {
+      "id": "club-atletico-platense",
+      "nombre": "Platense",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/928.png?lm=1789459220",
+      "v": 5,
+      "e": 5,
+      "d": 6,
+      "played": 16,
+      "points": 20,
+      "elo": -62
+    },
+    {
+      "id": "club-atletico-san-lorenzo-de-almagro",
+      "nombre": "San Lorenzo",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/1775_1775768209.png?lm=1789459267",
+      "v": 5,
+      "e": 4,
+      "d": 7,
+      "played": 16,
+      "points": 19,
+      "elo": -94
+    },
+    {
+      "id": "club-estudiantes-de-la-plata",
+      "nombre": "Estudiantes LP",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/288.png?lm=1789459183",
+      "v": 4,
+      "e": 4,
+      "d": 8,
+      "played": 16,
+      "points": 16,
+      "elo": -203
+    },
+    {
+      "id": "club-atletico-talleres",
+      "nombre": "Talleres",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/3938.png?lm=1789459373",
+      "v": 3,
+      "e": 4,
+      "d": 9,
+      "played": 16,
+      "points": 13,
+      "elo": -286
+    },
+    {
+      "id": "cd-riestra",
+      "nombre": "Dep. Riestra",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/19775.png?lm=1789460123",
+      "v": 2,
+      "e": 6,
+      "d": 8,
+      "played": 16,
+      "points": 12,
+      "elo": -318
+    },
+    {
+      "id": "club-atletico-central-cordoba-sde-",
+      "nombre": "Central Córdoba",
+      "escudo": "https://img.a.transfermarkt.technology/wappen/small/31284_1775768638.png?lm=1789460930",
+      "v": 2,
+      "e": 5,
+      "d": 9,
+      "played": 16,
+      "points": 11,
+      "elo": -267
+    }
+  ],
+  "torneos": [
+    {
+      "codigo": "ARGC",
+      "nombre": "ARGC",
+      "temporada": 2025
+    },
+    {
+      "codigo": "ARG1",
+      "nombre": "ARG1",
+      "temporada": 2025
+    }
+  ],
+  "jugadores_argentinos": [
+    {
+      "nombre": "Lamine Yamal",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Erling Haaland",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Michael Olise",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Kylian Mbappé",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Jude Bellingham",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Pedri",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "João Neves",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Vitinha",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Khvicha Kvaratskhelia",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Vinicius Junior",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Yan Diomande",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Désiré Doué",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Elliot Anderson",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Morgan Rogers",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Enzo Fernández",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Declan Rice",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Rayan Cherki",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Fermín López",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Cole Palmer",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Bukayo Saka",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Julián Álvarez",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Pau Cubarsí",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Arda Güler",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Aleksandar Pavlović",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "Bradley Barcola",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "S. Rochet",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "P. Velurtas",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "M. Zalazar",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "T. Cardozo",
+      "posicion": "",
+      "elo": 0
+    },
+    {
+      "nombre": "I. Russo",
+      "posicion": "",
+      "elo": 0
+    }
+  ],
+  "jugadores_extranjeros": []
+}
