@@ -286,25 +286,40 @@ export interface HistoricoEquiposJson {
  * No toca elo_actual: el histórico es de solo lectura para la UI.
  */
 export async function importarHistorialDesdeJSON(
-  json: HistoricoEquiposJson | string,
+  json: HistoricoEquiposJson | string | { anio?: number; equipos?: any[] },
+  year?: number,
 ): Promise<{ equipos: number; registros: number }> {
-  const data: HistoricoEquiposJson =
-    typeof json === 'string' ? (JSON.parse(json) as HistoricoEquiposJson) : json;
+  const data: any = typeof json === 'string' ? JSON.parse(json) : json;
+  const anio = year ?? (typeof data?.anio === 'number' ? data.anio : null);
   const conn = await getDb();
   let equipos = 0;
   let registros = 0;
   for (const eq of data.equipos ?? []) {
-    const teamId = Math.abs(hashCode(eq.nombre)) || 1;
-    await ensureEquipo(conn, teamId, eq.nombre);
-    for (const [anio, elo] of Object.entries(eq.elo_por_anio ?? {})) {
+    const teamId = Math.abs(hashCode(eq.nombre ?? eq.id ?? '')) || 1;
+    await ensureEquipo(conn, teamId, eq.nombre ?? String(eq.id));
+    const eloPorAnio: Record<string, number> = eq.elo_por_anio ?? {};
+    // Soporte para JSON anual: un solo valor `elo` para `anio`
+    if (anio != null && typeof eq.elo === 'number' && eloPorAnio[String(anio)] == null) {
+      eloPorAnio[String(anio)] = eq.elo;
+    }
+    for (const [a, elo] of Object.entries(eloPorAnio)) {
       if (elo == null) continue;
       if (conn) {
         await conn.run(
           `INSERT OR REPLACE INTO elo_historico (equipo_id, anio, elo) VALUES (?, ?, ?)`,
-          [teamId, Number(anio), Number(elo)],
+          [teamId, Number(a), Number(elo)],
         );
       }
       registros++;
+    }
+    // Actualizar W/D/L si vienen
+    if (conn && (eq.v != null || eq.e != null || eq.d != null)) {
+      await conn.run('UPDATE equipos SET victorias = ?, empates = ?, derrotas = ? WHERE id = ?', [
+        Number(eq.v ?? 0),
+        Number(eq.e ?? 0),
+        Number(eq.d ?? 0),
+        teamId,
+      ]);
     }
     equipos++;
   }

@@ -29,3 +29,5 @@ android/capacitor-cordova-android-plugins/build/
 scripts/historico/output/
 *.apk
 scripts/historico/checkpoint*.json
+
+scripts/historico/data/
