@@ -7,10 +7,21 @@
   --background: #10240f;
   --color: #eaf7ea;
 }
-.settings-content ion-card {
+.settings-content ion-card,
+.settings-content ion-card-header,
+.settings-content ion-card-content,
+.settings-content ion-list,
+.settings-content ion-item {
   --background: #0d1a10;
-  --color: #eaf7ea;
+  background: #0d1a10;
+  color: #eaf7ea;
+}
+.settings-content ion-card {
   border: 1px solid rgba(129, 199, 132, 0.38);
+}
+.settings-content pre {
+  background: #0a150c !important;
+  color: #eaf7ea;
 }
 .settings-content ion-card-title {
   color: #eaf7ea;

@@ -461,43 +461,15 @@ const Home: React.FC = () => {
         </IonToolbar>
       </IonHeader>
 
-      <IonContent className="home-content">
+        <IonContent className="home-content">
         <IonRefresher slot="fixed" onIonRefresh={handlePullRefresh}>
           <IonRefresherContent />
         </IonRefresher>
 
-        <div style={{ padding: '8px 16px 0', display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <IonSelect
-            className="home-select"
-            value={selectedYear}
-            onIonChange={(e) => setSelectedYear(Number(e.detail.value))}
-            interface="popover"
-            style={{ maxWidth: '120px' }}
-          >
-            {AVAILABLE_HISTORICAL_YEARS.map((y) => (
-              <IonSelectOption key={y} value={y}>
-                {y}
-              </IonSelectOption>
-            ))}
-          </IonSelect>
-          <IonSegment
-            value={viewMode}
-            onIonChange={(e) => setViewMode((e.detail.value as 'jugadores' | 'equipos' | 'selecciones') ?? 'jugadores')}
-            style={{ flex: 1 }}
-          >
-            <IonSegmentButton value="jugadores">
-              <IonLabel>Jugadores</IonLabel>
-            </IonSegmentButton>
-            <IonSegmentButton value="equipos">
-              <IonLabel>Equipos</IonLabel>
-            </IonSegmentButton>
-            <IonSegmentButton value="selecciones">
-              <IonLabel>Selecciones</IonLabel>
-            </IonSegmentButton>
-          </IonSegment>
-        </div>
-
-        <div style={{ padding: '16px' }}>
+          <div style={{ padding: '16px' }}>
+          <div style={{ marginBottom: '8px', fontSize: '12px', color: '#B9D8BC' }}>
+            Mostrando {playerElos ? Object.keys(playerElos).length : 0} jugadores de {selectedYear}
+          </div>
           {/* Estado de caché / actualización */}
           <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
             <div>
@@ -736,6 +708,48 @@ const Home: React.FC = () => {
                 ))}
             </IonList>
           )}
+        </div>
+
+        <div
+          style={{
+            position: 'sticky',
+            bottom: 0,
+            padding: '8px 16px',
+            background: 'rgba(13, 26, 16, 0.95)',
+            borderTop: '1px solid rgba(129, 199, 132, 0.35)',
+            display: 'flex',
+            gap: '8px',
+            alignItems: 'center',
+          }}
+        >
+          <IonSelect
+            className="home-select"
+            value={selectedYear}
+            onIonChange={(e) => setSelectedYear(Number(e.detail.value))}
+            interface="popover"
+            style={{ maxWidth: '90px' }}
+          >
+            {AVAILABLE_HISTORICAL_YEARS.map((y) => (
+              <IonSelectOption key={y} value={y}>
+                {y}
+              </IonSelectOption>
+            ))}
+          </IonSelect>
+          <IonSegment
+            value={viewMode}
+            onIonChange={(e) => setViewMode((e.detail.value as 'jugadores' | 'equipos' | 'selecciones') ?? 'jugadores')}
+            style={{ flex: 1 }}
+          >
+            <IonSegmentButton value="jugadores">
+              <IonLabel>Jugadores</IonLabel>
+            </IonSegmentButton>
+            <IonSegmentButton value="equipos">
+              <IonLabel>Equipos</IonLabel>
+            </IonSegmentButton>
+            <IonSegmentButton value="selecciones">
+              <IonLabel>Selecciones</IonLabel>
+            </IonSegmentButton>
+          </IonSegment>
         </div>
 
         <IonAlert
