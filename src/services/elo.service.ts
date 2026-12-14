@@ -4,6 +4,7 @@ import { Preferences } from '@capacitor/preferences';
 
 import tipo2025 from '../../public/historico/2025.json';
 import seleccionesData from '../../public/historico/selecciones.json';
+import torneosNacionalesData from '../../public/historico/torneos_nacionales.json';
 import type { MatchEvent } from '../types/transfermarkt';
 
 /**
@@ -227,6 +228,114 @@ export async function getEloSeleccion(nombre: string): Promise<number | null> {
   return found ? found.elo : null;
 }
 
+// ---------------------------------------------------------------------
+// Torneos nacionales por selección (primera/segunda/copa/supercopa)
+// ---------------------------------------------------------------------
+
+export type CategoriaTorneo = 'primera' | 'segunda' | 'copa' | 'supercopa' | 'otra';
+
+/** Un torneo nacional de un país (tabla `torneos_nacionales`). */
+export interface TorneoNacional {
+  id: number;
+  /** Id TM de la selección dueña (3437 = Argentina). */
+  seleccionId: number;
+  nombre: string;
+  categoria: CategoriaTorneo;
+  /** Logo en buena resolución (150×150); null = sin logo, usar ícono. */
+  logo: string | null;
+  /** Código de competición de Transfermarkt ("ARG1", "GB1", "FAC"...). */
+  tmId: string;
+}
+
+const CATEGORIA_ORDER: Record<CategoriaTorneo, number> = {
+  primera: 0,
+  segunda: 1,
+  copa: 2,
+  supercopa: 3,
+  otra: 4,
+};
+
+const TORNEOS_EMBEDDED_RAW: any[] = Array.isArray((torneosNacionalesData as any).torneos)
+  ? (torneosNacionalesData as any).torneos
+  : ((torneosNacionalesData as any) ?? []);
+
+function torneoDesdeFila(row: any): TorneoNacional {
+  const seleccionId = Number(row.seleccion_id ?? row.seleccionId ?? 0);
+  const tmId = String(row.tm_id ?? row.tmId ?? '');
+  const categoria = (String(row.categoria ?? 'otra') as CategoriaTorneo) in CATEGORIA_ORDER
+    ? (row.categoria as CategoriaTorneo)
+    : 'otra';
+  return {
+    id: Number(row.id ?? 0) || Math.abs(hashCode(`${seleccionId}:${tmId}`)) || 1,
+    seleccionId,
+    nombre: String(row.nombre ?? ''),
+    categoria,
+    logo: row.logo ? String(row.logo) : null,
+    tmId,
+  };
+}
+
+function ordenarTorneos(list: TorneoNacional[]): TorneoNacional[] {
+  return [...list].sort(
+    (a, b) =>
+      CATEGORIA_ORDER[a.categoria] - CATEGORIA_ORDER[b.categoria] ||
+      a.nombre.localeCompare(b.nombre, 'es'),
+  );
+}
+
+/** Torneos del JSON embebido: fallback si SQLite está vacío/no disponible. */
+function torneosDesdeEmbedded(): TorneoNacional[] {
+  return TORNEOS_EMBEDDED_RAW.filter((t) => t?.nombre && t?.tmId).map(torneoDesdeFila);
+}
+
+/**
+ * Importa los torneos nacionales del JSON a `torneos_nacionales`.
+ * Idempotente (PK determinista por selección+código, INSERT OR REPLACE).
+ */
+export async function importarTorneosNacionales(): Promise<number> {
+  const list = torneosDesdeEmbedded();
+  const conn = await getDb();
+  if (!conn) return list.length;
+  for (const t of list) {
+    await conn.run(
+      `INSERT OR REPLACE INTO torneos_nacionales (id, seleccion_id, nombre, categoria, logo, tm_id)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [t.id, t.seleccionId, t.nombre, t.categoria, t.logo, t.tmId],
+    );
+  }
+  return list.length;
+}
+
+/**
+ * Torneos de una selección ordenados por categoría
+ * (primera, segunda, copa, supercopa, otra). Fallback al JSON embebido.
+ */
+export async function getTorneosPorSeleccion(
+  seleccionId: number,
+): Promise<TorneoNacional[]> {
+  const conn = await getDb();
+  if (!conn) {
+    return ordenarTorneos(torneosDesdeEmbedded().filter((t) => t.seleccionId === seleccionId));
+  }
+  const res = await conn.query('SELECT * FROM torneos_nacionales WHERE seleccion_id = ?', [
+    seleccionId,
+  ]);
+  const rows = (res.values ?? []).map(torneoDesdeFila).filter((t) => t.nombre);
+  if (rows.length === 0) {
+    return ordenarTorneos(torneosDesdeEmbedded().filter((t) => t.seleccionId === seleccionId));
+  }
+  return ordenarTorneos(rows);
+}
+
+/** Todos los torneos nacionales cargados (para agrupar por selección en UI). */
+export async function getTorneosNacionales(): Promise<TorneoNacional[]> {
+  const conn = await getDb();
+  if (!conn) return torneosDesdeEmbedded();
+  const res = await conn.query('SELECT * FROM torneos_nacionales');
+  const rows = (res.values ?? []).map(torneoDesdeFila).filter((t) => t.nombre);
+  return rows.length > 0 ? rows : torneosDesdeEmbedded();
+}
+
 /**
  * Fila de jugador importado del histórico 2025 (tabla elo_jugadores).
  */
@@ -437,6 +546,14 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
          fundacion TEXT,
          logros TEXT,
          PRIMARY KEY (id, anio)
+       );
+       CREATE TABLE IF NOT EXISTS torneos_nacionales (
+         id INTEGER PRIMARY KEY,
+         seleccion_id INTEGER NOT NULL,
+         nombre TEXT NOT NULL,
+         categoria TEXT NOT NULL DEFAULT 'otra',
+         logo TEXT,
+         tm_id TEXT NOT NULL DEFAULT ''
        );`,
     );
     // Migraciones para DBs ya creadas por versiones anteriores (sin estas

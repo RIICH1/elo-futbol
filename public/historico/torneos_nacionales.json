@@ -1,0 +1,757 @@
+{
+  "fuente": "Transfermarkt (códigos de competición verificados por página oficial)",
+  "torneos": [
+    {
+      "seleccionId": 3262,
+      "seleccion": "Alemania",
+      "tmId": "L1",
+      "nombre": "Bundesliga",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/l1.png"
+    },
+    {
+      "seleccionId": 3262,
+      "seleccion": "Alemania",
+      "tmId": "L2",
+      "nombre": "2. Bundesliga",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/l2.png"
+    },
+    {
+      "seleccionId": 3262,
+      "seleccion": "Alemania",
+      "tmId": "DFB",
+      "nombre": "DFB-Pokal",
+      "categoria": "copa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/dfb.png"
+    },
+    {
+      "seleccionId": 3262,
+      "seleccion": "Alemania",
+      "tmId": "DFL",
+      "nombre": "Supercopa de Alemania",
+      "categoria": "supercopa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/dfl.png"
+    },
+    {
+      "seleccionId": 3299,
+      "seleccion": "Inglaterra",
+      "tmId": "GB1",
+      "nombre": "Premier League",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/gb1.png"
+    },
+    {
+      "seleccionId": 3299,
+      "seleccion": "Inglaterra",
+      "tmId": "GB2",
+      "nombre": "Championship",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/gb2.png"
+    },
+    {
+      "seleccionId": 3299,
+      "seleccion": "Inglaterra",
+      "tmId": "FAC",
+      "nombre": "FA Cup",
+      "categoria": "copa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/fac.png"
+    },
+    {
+      "seleccionId": 3299,
+      "seleccion": "Inglaterra",
+      "tmId": "GBCS",
+      "nombre": "Community Shield",
+      "categoria": "supercopa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/gbcs.png"
+    },
+    {
+      "seleccionId": 3300,
+      "seleccion": "Portugal",
+      "tmId": "PO1",
+      "nombre": "Liga Portugal",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/po1.png"
+    },
+    {
+      "seleccionId": 3300,
+      "seleccion": "Portugal",
+      "tmId": "PO2",
+      "nombre": "Liga Portugal 2",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/po2.png"
+    },
+    {
+      "seleccionId": 3300,
+      "seleccion": "Portugal",
+      "tmId": "POCP",
+      "nombre": "Taça da Liga",
+      "categoria": "otra",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/pocp.png"
+    },
+    {
+      "seleccionId": 3375,
+      "seleccion": "España",
+      "tmId": "ES1",
+      "nombre": "LaLiga",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/es1.png"
+    },
+    {
+      "seleccionId": 3375,
+      "seleccion": "España",
+      "tmId": "ES2",
+      "nombre": "LaLiga Hypermotion",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/es2.png"
+    },
+    {
+      "seleccionId": 3375,
+      "seleccion": "España",
+      "tmId": "CDR",
+      "nombre": "Copa del Rey",
+      "categoria": "copa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/cdr.png"
+    },
+    {
+      "seleccionId": 3375,
+      "seleccion": "España",
+      "tmId": "SUC",
+      "nombre": "Supercopa de España",
+      "categoria": "supercopa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/suc.png"
+    },
+    {
+      "seleccionId": 3376,
+      "seleccion": "Italia",
+      "tmId": "IT1",
+      "nombre": "Serie A",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/it1.png"
+    },
+    {
+      "seleccionId": 3376,
+      "seleccion": "Italia",
+      "tmId": "IT2",
+      "nombre": "Serie B",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/it2.png"
+    },
+    {
+      "seleccionId": 3376,
+      "seleccion": "Italia",
+      "tmId": "CIT",
+      "nombre": "Copa Italia",
+      "categoria": "copa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/cit.png"
+    },
+    {
+      "seleccionId": 3376,
+      "seleccion": "Italia",
+      "tmId": "SCI",
+      "nombre": "Supercoppa Italiana",
+      "categoria": "supercopa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/sci.png"
+    },
+    {
+      "seleccionId": 3377,
+      "seleccion": "Francia",
+      "tmId": "FR1",
+      "nombre": "Ligue 1",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/fr1.png"
+    },
+    {
+      "seleccionId": 3377,
+      "seleccion": "Francia",
+      "tmId": "FR2",
+      "nombre": "Ligue 2",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/fr2.png"
+    },
+    {
+      "seleccionId": 3377,
+      "seleccion": "Francia",
+      "tmId": "FRC",
+      "nombre": "Coupe de France",
+      "categoria": "copa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/frc.png"
+    },
+    {
+      "seleccionId": 3377,
+      "seleccion": "Francia",
+      "tmId": "FRCH",
+      "nombre": "Trophée des Champions",
+      "categoria": "supercopa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/frch.png"
+    },
+    {
+      "seleccionId": 3378,
+      "seleccion": "Grecia",
+      "tmId": "GR1",
+      "nombre": "Super League 1",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/gr1.png"
+    },
+    {
+      "seleccionId": 3379,
+      "seleccion": "Países Bajos",
+      "tmId": "NL1",
+      "nombre": "Eredivisie",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/nl1.png"
+    },
+    {
+      "seleccionId": 3379,
+      "seleccion": "Países Bajos",
+      "tmId": "NL2",
+      "nombre": "Eerste Divisie",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/nl2.png"
+    },
+    {
+      "seleccionId": 3379,
+      "seleccion": "Países Bajos",
+      "tmId": "NLSC",
+      "nombre": "Supercopa de los Países Bajos",
+      "categoria": "supercopa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/nlsc.png"
+    },
+    {
+      "seleccionId": 3380,
+      "seleccion": "Escocia",
+      "tmId": "SC1",
+      "nombre": "Premiership",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/sc1.png"
+    },
+    {
+      "seleccionId": 3380,
+      "seleccion": "Escocia",
+      "tmId": "SC2",
+      "nombre": "Scottish Championship",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/sc2.png"
+    },
+    {
+      "seleccionId": 3381,
+      "seleccion": "Turquía",
+      "tmId": "TR1",
+      "nombre": "Süper Lig",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/tr1.png"
+    },
+    {
+      "seleccionId": 3381,
+      "seleccion": "Turquía",
+      "tmId": "TR2",
+      "nombre": "1. Lig",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/tr2.png"
+    },
+    {
+      "seleccionId": 3382,
+      "seleccion": "Bélgica",
+      "tmId": "BE1",
+      "nombre": "Pro League",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/be1.png"
+    },
+    {
+      "seleccionId": 3382,
+      "seleccion": "Bélgica",
+      "tmId": "BE2",
+      "nombre": "Challenger Pro League",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/be2.png"
+    },
+    {
+      "seleccionId": 3382,
+      "seleccion": "Bélgica",
+      "tmId": "BESC",
+      "nombre": "Supercopa de Bélgica",
+      "categoria": "supercopa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/besc.png"
+    },
+    {
+      "seleccionId": 3383,
+      "seleccion": "Austria",
+      "tmId": "A1",
+      "nombre": "Bundesliga",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/a1.png"
+    },
+    {
+      "seleccionId": 3383,
+      "seleccion": "Austria",
+      "tmId": "A2",
+      "nombre": "2. Liga",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/a2.png"
+    },
+    {
+      "seleccionId": 3384,
+      "seleccion": "Suiza",
+      "tmId": "C1",
+      "nombre": "Super League",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/c1.png"
+    },
+    {
+      "seleccionId": 3384,
+      "seleccion": "Suiza",
+      "tmId": "C2",
+      "nombre": "Challenge League",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/c2.png"
+    },
+    {
+      "seleccionId": 3384,
+      "seleccion": "Suiza",
+      "tmId": "SCC",
+      "nombre": "Copa de Suiza",
+      "categoria": "copa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/scc.png"
+    },
+    {
+      "seleccionId": 3433,
+      "seleccion": "Australia",
+      "tmId": "AUS1",
+      "nombre": "A-League",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/aus1.png"
+    },
+    {
+      "seleccionId": 3435,
+      "seleccion": "Japón",
+      "tmId": "JAP1",
+      "nombre": "J1 League",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/jap1.png"
+    },
+    {
+      "seleccionId": 3435,
+      "seleccion": "Japón",
+      "tmId": "JAP2",
+      "nombre": "J2 League",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/jap2.png"
+    },
+    {
+      "seleccionId": 3436,
+      "seleccion": "Dinamarca",
+      "tmId": "DK1",
+      "nombre": "Superliga",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/dk1.png"
+    },
+    {
+      "seleccionId": 3436,
+      "seleccion": "Dinamarca",
+      "tmId": "DK2",
+      "nombre": "1. Division",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/dk2.png"
+    },
+    {
+      "seleccionId": 3436,
+      "seleccion": "Dinamarca",
+      "tmId": "DKP",
+      "nombre": "Copa de Dinamarca",
+      "categoria": "copa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/dkp.png"
+    },
+    {
+      "seleccionId": 3437,
+      "seleccion": "Argentina",
+      "tmId": "ARG1",
+      "nombre": "Liga Profesional",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/arg1.png"
+    },
+    {
+      "seleccionId": 3437,
+      "seleccion": "Argentina",
+      "tmId": "ARG2",
+      "nombre": "Primera Nacional",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/arg2.png"
+    },
+    {
+      "seleccionId": 3437,
+      "seleccion": "Argentina",
+      "tmId": "ARCA",
+      "nombre": "Copa Argentina",
+      "categoria": "copa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/arca.png"
+    },
+    {
+      "seleccionId": 3437,
+      "seleccion": "Argentina",
+      "tmId": "SCAG",
+      "nombre": "Supercopa Argentina",
+      "categoria": "supercopa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/scag.png"
+    },
+    {
+      "seleccionId": 3438,
+      "seleccion": "Serbia",
+      "tmId": "SER1",
+      "nombre": "Super liga",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/ser1.png"
+    },
+    {
+      "seleccionId": 3438,
+      "seleccion": "Serbia",
+      "tmId": "SER2",
+      "nombre": "Prva liga",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/ser2.png"
+    },
+    {
+      "seleccionId": 3439,
+      "seleccion": "Brasil",
+      "tmId": "BRA1",
+      "nombre": "Brasileirão Série A",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/bra1.png"
+    },
+    {
+      "seleccionId": 3439,
+      "seleccion": "Brasil",
+      "tmId": "BRA2",
+      "nombre": "Brasileirão Série B",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/bra2.png"
+    },
+    {
+      "seleccionId": 3439,
+      "seleccion": "Brasil",
+      "tmId": "BRC",
+      "nombre": "Copa do Brasil",
+      "categoria": "copa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/brc.png"
+    },
+    {
+      "seleccionId": 3439,
+      "seleccion": "Brasil",
+      "tmId": "SCBR",
+      "nombre": "Supercopa do Brasil",
+      "categoria": "supercopa",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/scbr.png"
+    },
+    {
+      "seleccionId": 3440,
+      "seleccion": "Noruega",
+      "tmId": "NO1",
+      "nombre": "Eliteserien",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/no1.png"
+    },
+    {
+      "seleccionId": 3440,
+      "seleccion": "Noruega",
+      "tmId": "NO2",
+      "nombre": "OBOS-ligaen",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/no2.png"
+    },
+    {
+      "seleccionId": 3442,
+      "seleccion": "Polonia",
+      "tmId": "PL1",
+      "nombre": "Ekstraklasa",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/pl1.png"
+    },
+    {
+      "seleccionId": 3442,
+      "seleccion": "Polonia",
+      "tmId": "PL2",
+      "nombre": "I Liga",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/pl2.png"
+    },
+    {
+      "seleccionId": 3444,
+      "seleccion": "Nigeria",
+      "tmId": "NPFL",
+      "nombre": "NPFL",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/npfl.png"
+    },
+    {
+      "seleccionId": 3448,
+      "seleccion": "Rusia",
+      "tmId": "RU1",
+      "nombre": "Premier Liga de Rusia",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/ru1.png"
+    },
+    {
+      "seleccionId": 3448,
+      "seleccion": "Rusia",
+      "tmId": "RU2",
+      "nombre": "1. Division",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/ru2.png"
+    },
+    {
+      "seleccionId": 3449,
+      "seleccion": "Uruguay",
+      "tmId": "URU1",
+      "nombre": "Liga AUF",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/uru1.png"
+    },
+    {
+      "seleccionId": 3449,
+      "seleccion": "Uruguay",
+      "tmId": "URU2",
+      "nombre": "Segunda División",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/uru2.png"
+    },
+    {
+      "seleccionId": 3468,
+      "seleccion": "Hungría",
+      "tmId": "UNG1",
+      "nombre": "OTP Bank Liga",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/ung1.png"
+    },
+    {
+      "seleccionId": 3499,
+      "seleccion": "Senegal",
+      "tmId": "SEN1",
+      "nombre": "Ligue 1",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/sen1.png"
+    },
+    {
+      "seleccionId": 3499,
+      "seleccion": "Senegal",
+      "tmId": "SEN2",
+      "nombre": "Ligue 2",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/sen2.png"
+    },
+    {
+      "seleccionId": 3503,
+      "seleccion": "Eslovaquia",
+      "tmId": "SLO1",
+      "nombre": "Niké Liga",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/slo1.png"
+    },
+    {
+      "seleccionId": 3504,
+      "seleccion": "Venezuela",
+      "tmId": "VZ1A",
+      "nombre": "Liga FUTVE",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/vz1a.png"
+    },
+    {
+      "seleccionId": 3505,
+      "seleccion": "Estados Unidos",
+      "tmId": "MLS1",
+      "nombre": "MLS",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/mls1.png"
+    },
+    {
+      "seleccionId": 3505,
+      "seleccion": "Estados Unidos",
+      "tmId": "USL",
+      "nombre": "USL Championship",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/usl.png"
+    },
+    {
+      "seleccionId": 3556,
+      "seleccion": "Croacia",
+      "tmId": "KR1",
+      "nombre": "Prva HNL",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/kr1.png"
+    },
+    {
+      "seleccionId": 3557,
+      "seleccion": "Suecia",
+      "tmId": "SE1",
+      "nombre": "Allsvenskan",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/se1.png"
+    },
+    {
+      "seleccionId": 3557,
+      "seleccion": "Suecia",
+      "tmId": "SE2",
+      "nombre": "Superettan",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/se2.png"
+    },
+    {
+      "seleccionId": 3575,
+      "seleccion": "Marruecos",
+      "tmId": "MAR1",
+      "nombre": "Botola Pro",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/mar1.png"
+    },
+    {
+      "seleccionId": 3577,
+      "seleccion": "Panamá",
+      "tmId": "PN1A",
+      "nombre": "Liga Panameña",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/pn1a.png"
+    },
+    {
+      "seleccionId": 3581,
+      "seleccion": "Paraguay",
+      "tmId": "PR1A",
+      "nombre": "Primera División",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/pr1a.png"
+    },
+    {
+      "seleccionId": 3581,
+      "seleccion": "Paraguay",
+      "tmId": "PAR2",
+      "nombre": "División Intermedia",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/par2.png"
+    },
+    {
+      "seleccionId": 3582,
+      "seleccion": "Irán",
+      "tmId": "IRN1",
+      "nombre": "Persian Gulf League",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/irn1.png"
+    },
+    {
+      "seleccionId": 3582,
+      "seleccion": "Irán",
+      "tmId": "IRN2",
+      "nombre": "Azadegan League",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/irn2.png"
+    },
+    {
+      "seleccionId": 3588,
+      "seleccion": "Eslovenia",
+      "tmId": "SL1",
+      "nombre": "Prva Liga",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/sl1.png"
+    },
+    {
+      "seleccionId": 3588,
+      "seleccion": "Eslovenia",
+      "tmId": "SL2",
+      "nombre": "Druga Liga",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/sl2.png"
+    },
+    {
+      "seleccionId": 3589,
+      "seleccion": "Corea del Sur",
+      "tmId": "RSK1",
+      "nombre": "K League 1",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/rsk1.png"
+    },
+    {
+      "seleccionId": 3589,
+      "seleccion": "Corea del Sur",
+      "tmId": "RSK2",
+      "nombre": "K League 2",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/rsk2.png"
+    },
+    {
+      "seleccionId": 3614,
+      "seleccion": "Argelia",
+      "tmId": "ALG1",
+      "nombre": "Ligue 1 de Argelia",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/alg1.png"
+    },
+    {
+      "seleccionId": 3672,
+      "seleccion": "Egipto",
+      "tmId": "EGY1",
+      "nombre": "Premier League de Egipto",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/egy1.png"
+    },
+    {
+      "seleccionId": 3699,
+      "seleccion": "Ucrania",
+      "tmId": "UKR1",
+      "nombre": "Premier Liga de Ucrania",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/ukr1.png"
+    },
+    {
+      "seleccionId": 3699,
+      "seleccion": "Ucrania",
+      "tmId": "UKR2",
+      "nombre": "Persha Liga",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/ukr2.png"
+    },
+    {
+      "seleccionId": 3806,
+      "seleccion": "Sudáfrica",
+      "tmId": "SFA1",
+      "nombre": "Betway Premiership",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/sfa1.png"
+    },
+    {
+      "seleccionId": 3816,
+      "seleccion": "Colombia",
+      "tmId": "COL1",
+      "nombre": "Liga Dimayor",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/col1.png"
+    },
+    {
+      "seleccionId": 3864,
+      "seleccion": "Gales",
+      "tmId": "WAL1",
+      "nombre": "Cymru Premier",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/wal1.png"
+    },
+    {
+      "seleccionId": 5750,
+      "seleccion": "Ecuador",
+      "tmId": "EC1N",
+      "nombre": "LigaPro Serie A",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/ec1n.png"
+    },
+    {
+      "seleccionId": 6303,
+      "seleccion": "México",
+      "tmId": "MEX1",
+      "nombre": "Liga MX",
+      "categoria": "primera",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/mex1.png"
+    },
+    {
+      "seleccionId": 6303,
+      "seleccion": "México",
+      "tmId": "MEX2",
+      "nombre": "Liga de Expansión MX",
+      "categoria": "segunda",
+      "logo": "https://img.a.transfermarkt.technology/logo/homepageWappen150x150/mex2.png"
+    }
+  ]
+}

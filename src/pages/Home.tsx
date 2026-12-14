@@ -25,12 +25,15 @@ import {
   getHistoricoEquipos,
   getHistoricoJugadores,
   getSelecciones,
+  getTorneosNacionales,
   importarHistorialAnual,
   importarSelecciones,
+  importarTorneosNacionales,
   type HistoricoJugador,
   type LogroSeleccion,
   type SeleccionSummary,
   type TeamSummary,
+  type TorneoNacional,
 } from '../services/elo.service';
 import PlayerDetail from './PlayerDetail';
 import type { Player } from '../types/transfermarkt';
@@ -298,37 +301,77 @@ const LogroCard: React.FC<{ logro: LogroSeleccion }> = ({ logro }) => {
   );
 };
 
-/** Torneos nacionales de Argentina mostrados en el detalle de la selección. */
-interface TorneoArgentina {
-  id: string;
-  categoria: string;
-  nombre: string;
-  /** Si es 'equipos', abre el ranking de clubes; si no, muestra `mensaje`. */
-  accion?: 'equipos';
-  mensaje?: string;
-}
+const CATEGORIA_TORNEO_LABEL: Record<TorneoNacional['categoria'], string> = {
+  primera: 'Primera categoría',
+  segunda: 'Segunda categoría',
+  copa: 'Copa nacional',
+  supercopa: 'Supercopa nacional',
+  otra: 'Otro torneo',
+};
 
-const TORNEOS_ARGENTINA: TorneoArgentina[] = [
-  { id: 'lp', categoria: 'Primera categoría', nombre: 'Liga Profesional', accion: 'equipos' },
-  {
-    id: 'pn',
-    categoria: 'Segunda categoría',
-    nombre: 'Primera Nacional',
-    mensaje: 'Sin equipos cargados todavía para esta liga.',
-  },
-  {
-    id: 'copa',
-    categoria: 'Copa Nacional',
-    nombre: 'Copa Argentina',
-    mensaje: 'Sin datos todavía.',
-  },
-  {
-    id: 'super',
-    categoria: 'Supercopa Nacional',
-    nombre: 'Supercopa Argentina · Trofeo de Campeones',
-    mensaje: 'Sin datos todavía.',
-  },
-];
+const CATEGORIA_TORNEO_ORDER: Record<TorneoNacional['categoria'], number> = {
+  primera: 0,
+  segunda: 1,
+  copa: 2,
+  supercopa: 3,
+  otra: 4,
+};
+
+/**
+ * Tarjeta de un torneo nacional con su emblema. Si abre el ranking de
+ * Equipos se marca con ›; si no, expande el mensaje honesto según categoría.
+ */
+const TorneoCard: React.FC<{
+  torneo: TorneoNacional;
+  abreEquipos: boolean;
+  expanded: boolean;
+  onToggle: (torneo: TorneoNacional) => void;
+}> = ({ torneo, abreEquipos, expanded, onToggle }) => {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [torneo.logo]);
+
+  const mensaje =
+    torneo.categoria === 'primera' || torneo.categoria === 'segunda'
+      ? 'Sin equipos cargados todavía para esta liga.'
+      : 'Sin datos todavía.';
+
+  return (
+    <div>
+      <div
+        className="player-card torneo-card"
+        role="button"
+        tabIndex={0}
+        onClick={() => onToggle(torneo)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') onToggle(torneo);
+        }}
+      >
+        {torneo.logo && !imgError ? (
+          <img
+            className="torneo-logo"
+            src={torneo.logo}
+            alt=""
+            loading="lazy"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <IonIcon icon={trophyOutline} className="torneo-logo-fallback" aria-hidden="true" />
+        )}
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="torneo-cat">{CATEGORIA_TORNEO_LABEL[torneo.categoria]}</div>
+          <div className="torneo-name">{torneo.nombre}</div>
+        </div>
+        <span style={{ color: '#B9D8BC' }}>
+          {abreEquipos ? '›' : expanded ? '▾' : '▸'}
+        </span>
+      </div>
+      {expanded && !abreEquipos && <p className="torneo-msg">{mensaje}</p>}
+    </div>
+  );
+};
 
 function formatEdad(edad: number): string {
   return `${String(edad).replace('.', ',')} años`;
@@ -355,6 +398,9 @@ const Home: React.FC = () => {
   const [seleccionesLoading, setSeleccionesLoading] = useState(true);
   const [seleccionSearch, setSeleccionSearch] = useState('');
   const [selectedSeleccion, setSelectedSeleccion] = useState<SeleccionSummary | null>(null);
+  const [torneosPorSeleccion, setTorneosPorSeleccion] = useState<
+    Record<number, TorneoNacional[]>
+  >({});
 
   const [search, setSearch] = useState('');
   const [teamSearch, setTeamSearch] = useState('');
@@ -431,6 +477,28 @@ const Home: React.FC = () => {
         return 0;
       });
       setSelecciones(await getSelecciones());
+      // Torneos nacionales (emblemas por selección), mismo patrón idempotente.
+      try {
+        await importarTorneosNacionales().catch((e: unknown) => {
+          console.warn('[EloFutbol] importación de torneos falló, se lee el JSON/SQLite', e);
+          return 0;
+        });
+        const todos = await getTorneosNacionales();
+        const mapa: Record<number, TorneoNacional[]> = {};
+        todos.forEach((t) => {
+          (mapa[t.seleccionId] ??= []).push(t);
+        });
+        Object.values(mapa).forEach((list) =>
+          list.sort(
+            (a, b) =>
+              CATEGORIA_TORNEO_ORDER[a.categoria] - CATEGORIA_TORNEO_ORDER[b.categoria] ||
+              a.nombre.localeCompare(b.nombre, 'es'),
+          ),
+        );
+        setTorneosPorSeleccion(mapa);
+      } catch (e) {
+        console.warn('[EloFutbol] getTorneosNacionales falló', e);
+      }
     } catch (e) {
       console.warn('[EloFutbol] getSelecciones falló', e);
     } finally {
@@ -540,14 +608,22 @@ const Home: React.FC = () => {
     setSelectedSeleccion(seleccion);
   };
 
-  const handleTorneo = (torneo: TorneoArgentina) => {
-    if (torneo.accion === 'equipos') {
+  /** Único torneo con ranking de equipos cargado hoy: Liga Profesional (ARG1). */
+  const torneoAbreEquipos = (torneo: TorneoNacional): boolean =>
+    selectedSeleccion?.id === 3437 && torneo.categoria === 'primera';
+
+  const handleTorneo = (torneo: TorneoNacional) => {
+    if (torneoAbreEquipos(torneo)) {
       setSelectedSeleccion(null);
       navigate('/?view=equipos');
       return;
     }
-    setExpandedTorneo((prev) => (prev === torneo.id ? null : torneo.id));
+    setExpandedTorneo((prev) => (prev === torneo.tmId ? null : torneo.tmId));
   };
+
+  const torneosSel = selectedSeleccion
+    ? (torneosPorSeleccion[selectedSeleccion.id] ?? [])
+    : [];
 
   // Datos derivados del detalle de la selección abierta (null = sin datos).
   const detallePlantilla = selectedSeleccion?.plantilla ?? null;
@@ -674,35 +750,16 @@ const Home: React.FC = () => {
                 </div>
 
                 <h3 className="detalle-section-title">Torneos</h3>
-                {selectedSeleccion.nombre === 'Argentina' ? (
+                {torneosSel.length > 0 ? (
                   <div>
-                    {TORNEOS_ARGENTINA.map((t) => (
-                      <div key={t.id}>
-                        <div
-                          className="player-card torneo-card"
-                          role="button"
-                          tabIndex={0}
-                          onClick={() => handleTorneo(t)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') handleTorneo(t);
-                          }}
-                        >
-                          <div style={{ flex: 1, minWidth: 0 }}>
-                            <div className="torneo-cat">{t.categoria}</div>
-                            <div className="torneo-name">{t.nombre}</div>
-                          </div>
-                          <span style={{ color: '#B9D8BC' }}>
-                            {t.accion === 'equipos'
-                              ? '›'
-                              : expandedTorneo === t.id
-                                ? '▾'
-                                : '▸'}
-                          </span>
-                        </div>
-                        {expandedTorneo === t.id && t.mensaje && (
-                          <p className="torneo-msg">{t.mensaje}</p>
-                        )}
-                      </div>
+                    {torneosSel.map((t) => (
+                      <TorneoCard
+                        key={t.tmId}
+                        torneo={t}
+                        abreEquipos={torneoAbreEquipos(t)}
+                        expanded={expandedTorneo === t.tmId}
+                        onToggle={handleTorneo}
+                      />
                     ))}
                   </div>
                 ) : (
