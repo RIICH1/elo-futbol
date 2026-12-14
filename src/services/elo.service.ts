@@ -99,6 +99,15 @@ async function getDb(): Promise<SQLiteDBConnection | null> {
           anio INTEGER NOT NULL,
           elo REAL NOT NULL,
           PRIMARY KEY (equipo_id, anio)
+        );
+        CREATE TABLE IF NOT EXISTS elo_jugadores (
+          jugador_id INTEGER PRIMARY KEY,
+          nombre TEXT NOT NULL,
+          posicion TEXT NOT NULL DEFAULT '',
+          club TEXT NOT NULL DEFAULT '',
+          valor REAL NOT NULL DEFAULT 0,
+          elo_actual REAL NOT NULL DEFAULT 0,
+          anio INTEGER NOT NULL DEFAULT 0
         );`,
     );
     console.log('[EloFutbol] SQLite listo (elo_futbol.db)');
@@ -323,7 +332,20 @@ export async function importarHistorialDesdeJSON(
     }
     equipos++;
   }
-  return { equipos, registros };
+    // Poblar elo_jugadores si vienen en el JSON
+    for (const pj of data.jugadores_argentinos ?? data.jugadores ?? []) {
+      const pid = Math.abs(hashCode(pj.nombre ?? '')) || 1;
+      const eloVal = typeof pj.elo === 'number' ? pj.elo : 0;
+      if (conn) {
+        await conn.run(
+          `INSERT OR REPLACE INTO elo_jugadores (jugador_id, nombre, posicion, club, valor, elo_actual, anio)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          [pid, pj.nombre ?? '', pj.posicion ?? '', pj.club ?? '', Number(pj.valor ?? 0), eloVal, anio ?? 0],
+        );
+      }
+    }
+
+    return { equipos, registros };
 }
 
 /** ELO histórico de un equipo para un año dado (o null si no hay). */
@@ -348,15 +370,34 @@ export async function importarHistorialAnual(
 ): Promise<{ equipos: number; registros: number } | null> {
   try {
     const res = await fetch(`/historico/${anio}.json`);
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn('[EloFutbol] historico no disponible para', anio, res.status);
+      return null;
+    }
     const json = await res.json();
-    return importarHistorialDesdeJSON(json, anio);
+    const r = await importarHistorialDesdeJSON(json, anio);
+    console.log('[EloFutbol] Importado historial', anio, r);
+    return r;
   } catch (e) {
     console.warn('[EloFutbol] No se pudo importar historial anual', anio, e);
     return null;
   }
 }
 
+export async function getAllPlayerElos(year?: number): Promise<Record<string, number>> {
+  const conn = await getDb();
+  const out: Record<string, number> = {};
+  if (conn) {
+    const sql = year
+      ? 'SELECT nombre, elo_actual FROM elo_jugadores WHERE anio = ?'
+      : 'SELECT nombre, elo_actual FROM elo_jugadores';
+    const res = await conn.query(sql, year ? [year] : []);
+    for (const row of res.values ?? []) {
+      out[String(row.nombre)] = Number(row.elo_actual ?? 0);
+    }
+  }
+  return out;
+}
 function hashCode(s: string): number {
   let h = 0;
   for (let i = 0; i < s.length; i++) {

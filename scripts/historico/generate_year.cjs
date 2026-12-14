@@ -139,18 +139,35 @@ async function scrapeYear(year) {
   // Jugadores argentinos: top valores del año
   const jugadores_argentinos = [];
   try {
-    const pUrl = `${BASE}/spieler-statistik/wertvollstespieler/marktwertetop/land_id/9/saison_id/${year}`;
+    const pUrl = `${BASE}/spieler-statistik/wertvollstespieler/marktwertetop?land_id=9&saison_id=${year}`;
     console.log(`[players] ${year}`);
     const pHtml = await fetchHtml(pUrl);
     await sleep(DELAY_MS);
-    const re = /href="[^"]*\/profil\/spieler\/\d+[^"]*"[^>]*>([^<]+)<\/a>/g;
-    let m; const seen = new Set();
-    while ((m = re.exec(pHtml)) !== null) {
-      const name = m[1].trim();
-      if (!name || seen.has(name)) continue;
-      seen.add(name);
-      jugadores_argentinos.push({ nombre: name, posicion: '', elo: 0 });
-      if (seen.size >= 40) break;
+    // parse rows
+    const tableMatch = pHtml.match(/<table[^>]*class="[^"]*items[^"]*"[^>]*>([\s\S]*?)<\/table>/i);
+    if (tableMatch) {
+      const marker = /<tr class="(odd|even)">/g;
+      const indices = [];
+      let mm;
+      while ((mm = marker.exec(pHtml)) !== null) indices.push(mm.index);
+      indices.push(pHtml.length);
+      const seen = new Set();
+      for (let i = 0; i < indices.length - 1; i++) {
+        const row = pHtml.slice(indices[i], indices[i + 1]);
+        const nameMatch = row.match(/title="([^"]+)" href="\/[^"]*\/profil\/spieler\/\d+"/);
+        if (!nameMatch) continue;
+        const name = nameMatch[1].trim();
+        if (!name || seen.has(name)) continue;
+        seen.add(name);
+        const posMatch = row.match(/<\/a><\/td><\/tr>\s*<tr><td>([^<]+)<\/td>/);
+        const posicion = posMatch ? posMatch[1].trim() : '';
+        const clubMatch = row.match(/title="([^"]+)" href="\/[^"]*\/startseite\/verein\/\d+"/);
+        const club = clubMatch ? clubMatch[1].trim() : '';
+        const valMatch = row.match(/marktwertverlauf[^>]*>([^<]+)</);
+        const valor = valMatch ? valMatch[1].trim() : '';
+        jugadores_argentinos.push({ nombre: name, posicion, club, valor, elo: 0 });
+        if (seen.size >= 40) break;
+      }
     }
     console.log(`   ${jugadores_argentinos.length} jugadores argentinos`);
   } catch (e) { console.log('   players err:', e.message); }

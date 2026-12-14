@@ -1,0 +1,26 @@
+/* Tema "Césped de fútbol de noche" — Configuración. */
+.settings-content {
+  --background: #15301b;
+  background: linear-gradient(180deg, #1e3f20 0%, #15301b 55%, #0d1a10 100%);
+}
+.settings-toolbar {
+  --background: #10240f;
+  --color: #eaf7ea;
+}
+.settings-content ion-card {
+  --background: #0d1a10;
+  --color: #eaf7ea;
+  border: 1px solid rgba(129, 199, 132, 0.38);
+}
+.settings-content ion-card-title {
+  color: #eaf7ea;
+}
+.settings-content p,
+.settings-content span,
+.settings-content strong {
+  color: #eaf7ea;
+}
+.settings-content ion-item {
+  --background: transparent;
+  --color: #eaf7ea;
+}

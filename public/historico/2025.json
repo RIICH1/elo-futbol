@@ -182,153 +182,178 @@
   ],
   "jugadores_argentinos": [
     {
-      "nombre": "Lamine Yamal",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Erling Haaland",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Michael Olise",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Kylian Mbappé",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Jude Bellingham",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Pedri",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "João Neves",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Vitinha",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Khvicha Kvaratskhelia",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Vinicius Junior",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Yan Diomande",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Désiré Doué",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Elliot Anderson",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Morgan Rogers",
-      "posicion": "",
-      "elo": 0
-    },
-    {
       "nombre": "Enzo Fernández",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Declan Rice",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Rayan Cherki",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Fermín López",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Cole Palmer",
-      "posicion": "",
-      "elo": 0
-    },
-    {
-      "nombre": "Bukayo Saka",
-      "posicion": "",
+      "posicion": "Mediocentro",
+      "club": "Manchester City",
+      "valor": "120,00 M€",
       "elo": 0
     },
     {
       "nombre": "Julián Álvarez",
-      "posicion": "",
+      "posicion": "Delantero centro",
+      "club": "Atlético de Madrid",
+      "valor": "110,00 M€",
       "elo": 0
     },
     {
-      "nombre": "Pau Cubarsí",
-      "posicion": "",
+      "nombre": "Lautaro Martínez",
+      "posicion": "Delantero centro",
+      "club": "Inter de Milán",
+      "valor": "85,00 M€",
       "elo": 0
     },
     {
-      "nombre": "Arda Güler",
-      "posicion": "",
+      "nombre": "Nico Paz",
+      "posicion": "Mediocentro ofensivo",
+      "club": "Como 1907",
+      "valor": "80,00 M€",
       "elo": 0
     },
     {
-      "nombre": "Aleksandar Pavlović",
-      "posicion": "",
+      "nombre": "Alexis Mac Allister",
+      "posicion": "Mediocentro",
+      "club": "Liverpool FC",
+      "valor": "70,00 M€",
       "elo": 0
     },
     {
-      "nombre": "Bradley Barcola",
-      "posicion": "",
+      "nombre": "Gianluca Prestianni",
+      "posicion": "Extremo derecho",
+      "club": "SL Benfica",
+      "valor": "60,00 M€",
       "elo": 0
     },
     {
-      "nombre": "S. Rochet",
-      "posicion": "",
+      "nombre": "Franco Mastantuono",
+      "posicion": "Extremo derecho",
+      "club": "Fiorentina",
+      "valor": "45,00 M€",
       "elo": 0
     },
     {
-      "nombre": "P. Velurtas",
-      "posicion": "",
+      "nombre": "Lisandro Martínez",
+      "posicion": "Defensa central",
+      "club": "Manchester United",
+      "valor": "45,00 M€",
       "elo": 0
     },
     {
-      "nombre": "M. Zalazar",
-      "posicion": "",
+      "nombre": "Valentín Barco",
+      "posicion": "Mediocentro",
+      "club": "Chelsea FC",
+      "valor": "40,00 M€",
       "elo": 0
     },
     {
-      "nombre": "T. Cardozo",
-      "posicion": "",
+      "nombre": "Giuliano Simeone",
+      "posicion": "Extremo derecho",
+      "club": "Atlético de Madrid",
+      "valor": "40,00 M€",
       "elo": 0
     },
     {
-      "nombre": "I. Russo",
-      "posicion": "",
+      "nombre": "Cristian Romero",
+      "posicion": "Defensa central",
+      "club": "Atlético de Madrid",
+      "valor": "40,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Matías Soulé",
+      "posicion": "Extremo derecho",
+      "club": "AS Roma",
+      "valor": "35,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Máximo Perrone",
+      "posicion": "Pivote",
+      "club": "Como 1907",
+      "valor": "35,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Santiago Castro",
+      "posicion": "Delantero centro",
+      "club": "AS Roma",
+      "valor": "32,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "José Manuel López",
+      "posicion": "Delantero centro",
+      "club": "SE Palmeiras",
+      "valor": "32,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Joaquín Panichelli",
+      "posicion": "Delantero centro",
+      "club": "Racing Club de Estrasburgo",
+      "valor": "25,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Equi Fernández",
+      "posicion": "Pivote",
+      "club": "Bayer 04 Leverkusen",
+      "valor": "25,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Alan Varela",
+      "posicion": "Pivote",
+      "club": "FC Oporto",
+      "valor": "25,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Exequiel Palacios",
+      "posicion": "Mediocentro",
+      "club": "Ipswich Town",
+      "valor": "25,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Alejandro Garnacho",
+      "posicion": "Extremo izquierdo",
+      "club": "Aston Villa",
+      "valor": "22,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Mateo Pellegrino",
+      "posicion": "Delantero centro",
+      "club": "Fiorentina",
+      "valor": "22,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Facundo Medina",
+      "posicion": "Defensa central",
+      "club": "Bayer 04 Leverkusen",
+      "valor": "22,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Nico González",
+      "posicion": "Extremo izquierdo",
+      "club": "Juventus de Turín",
+      "valor": "22,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Thiago Almada",
+      "posicion": "Mediocentro ofensivo",
+      "club": "CA River Plate",
+      "valor": "20,00 M€",
+      "elo": 0
+    },
+    {
+      "nombre": "Marcos Senesi",
+      "posicion": "Defensa central",
+      "club": "Tottenham Hotspur",
+      "valor": "20,00 M€",
       "elo": 0
     }
   ],

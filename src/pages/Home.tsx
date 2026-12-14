@@ -35,6 +35,7 @@ import {
   AVAILABLE_HISTORICAL_YEARS,
   eloAlCierreDeAnio,
   getAllTeamElos,
+  getAllPlayerElos,
   getAllTeams,
   importarHistorialAnual,
   getStoredPlayerElos,
@@ -188,7 +189,7 @@ const PlayerRow: React.FC<{
         style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}
       >
         <div
-          className="elo-badge"
+          className={`elo-badge ${elo > 0 ? 'positive' : elo < 0 ? 'negative' : 'neutral'}`}
           title="ELO del jugador = ELO de su club + bonus por eventos (SQLite)"
         >
           <span className="elo-value">{elo}</span>
@@ -213,8 +214,9 @@ const Home: React.FC = () => {
   const [scrapedAt, setScrapedAt] = useState<number | null>(null);
   const [confirmForceOpen, setConfirmForceOpen] = useState(false);
   const [teamElos, setTeamElos] = useState<Record<number, number>>({});
+  const [playerElos, setPlayerElos] = useState<Record<string, number>>({});
   const [teamsList, setTeamsList] = useState<TeamSummary[]>([]);
-  const [viewMode, setViewMode] = useState<'jugadores' | 'equipos'>('jugadores');
+  const [viewMode, setViewMode] = useState<'jugadores' | 'equipos' | 'selecciones'>('jugadores');
   const [selectedYear, setSelectedYear] = useState<number>(2025);
   const [storedElos, setStoredElos] = useState<Record<string, StoredPlayerElo>>({});
   const [syncing, setSyncing] = useState(false);
@@ -228,13 +230,24 @@ const Home: React.FC = () => {
   const [positionFilter, setPositionFilter] = useState<string>(DEFAULT_POSITION);
   const [sortBy, setSortBy] = useState<SortKey>('value');
 
-  const loadingRef = useRef(false);
+  useEffect(() => {
+    void (async () => {
+      const pElos = await getAllPlayerElos(selectedYear);
+      setPlayerElos(pElos);
+    })();
+  }, [selectedYear]);
 
   const loadElos = async (): Promise<void> => {
-    const [teams, stored, allTeams] = await Promise.all([getAllTeamElos(), getStoredPlayerElos(), getAllTeams()]);
+    const [teams, stored, allTeams, pElos] = await Promise.all([
+      getAllTeamElos(),
+      getStoredPlayerElos(),
+      getAllTeams(),
+      getAllPlayerElos(selectedYear),
+    ]);
     setTeamElos(teams);
     setStoredElos(stored);
     setTeamsList(allTeams);
+    setPlayerElos(pElos);
   };
 
   const applyResult = (result: Awaited<ReturnType<typeof getRanking>>) => {
@@ -244,6 +257,8 @@ const Home: React.FC = () => {
     setStale(result.stale);
     setErrorMsg(result.error ?? null);
   };
+
+  const loadingRef = useRef(false);
 
   const load = async (forceRefresh: boolean): Promise<void> => {
     // Anti doble toque / anti martillo: una sola petición en curso.
@@ -385,11 +400,13 @@ const Home: React.FC = () => {
   // ELO a mostrar: el persistido por jugador si existe; si no, el del
   // club (SQLite) derivado del clubUrl; base 1500 sin datos todavía.
   const displayElo = (p: Player): number => {
+    // Preferir ELO histórico importado (2025) por nombre.
+    if (playerElos[p.name] != null) return Math.round(playerElos[p.name]);
     const playerId = /spieler\/(\d+)/.exec(p.profileUrl)?.[1] ?? '';
     const stored = storedElos[playerId];
     if (stored) return stored.elo;
     const clubId = Number(/\/verein\/(\d+)/.exec(p.clubUrl)?.[1] ?? NaN);
-    return Number.isNaN(clubId) ? 1500 : Math.round(teamElos[clubId] ?? 1500);
+    return Number.isNaN(clubId) ? 0 : Math.round(teamElos[clubId] ?? 0);
   };
 
   // Sincroniza historial del primer jugador visible: procesa los últimos
@@ -465,7 +482,7 @@ const Home: React.FC = () => {
           </IonSelect>
           <IonSegment
             value={viewMode}
-            onIonChange={(e) => setViewMode((e.detail.value as 'jugadores' | 'equipos') ?? 'jugadores')}
+            onIonChange={(e) => setViewMode((e.detail.value as 'jugadores' | 'equipos' | 'selecciones') ?? 'jugadores')}
             style={{ flex: 1 }}
           >
             <IonSegmentButton value="jugadores">
@@ -473,6 +490,9 @@ const Home: React.FC = () => {
             </IonSegmentButton>
             <IonSegmentButton value="equipos">
               <IonLabel>Equipos</IonLabel>
+            </IonSegmentButton>
+            <IonSegmentButton value="selecciones">
+              <IonLabel>Selecciones</IonLabel>
             </IonSegmentButton>
           </IonSegment>
         </div>
@@ -644,7 +664,11 @@ const Home: React.FC = () => {
           )}
 
           {/* Lista / estados */}
-          {viewMode === 'jugadores' ? (loading && !hasData ? (
+          {viewMode === 'selecciones' ? (
+            <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '40px 24px' }}>
+              Ranking de Selecciones — Próximamente.
+            </p>
+          ) : viewMode === 'jugadores' ? (loading && !hasData ? (
             <div style={{ padding: '8px 0' }}>
               <div style={{ textAlign: 'center', padding: '8px 0 16px', color: '#B9D8BC' }}>
                 Cargando ranking…

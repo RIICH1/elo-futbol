@@ -53,15 +53,19 @@
   height: 64px;
   min-width: 64px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffe082 0%, #c9a227 55%, #8d6e00 100%);
-  color: #10240f;
-  border: 2px solid rgba(255, 224, 130, 0.85);
+  background: #1b3a1f;
+  color: #eaf7ea;
+  border: 2px solid rgba(129, 199, 132, 0.75);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
+
+.elo-badge.positive { background: #1b5e20; border-color: #81c784; }
+.elo-badge.negative { background: #5d1a1a; border-color: #ef9a9a; }
+.elo-badge.neutral { background: #5d4a1a; border-color: #ffd54f; }
 
 .elo-badge .elo-value {
   font-size: 13px;

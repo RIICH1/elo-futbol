@@ -41,6 +41,7 @@ import {
   requestNotificationPermission,
 } from '../services/notifications.service';
 import type { UpdateInfo } from '../types/github';
+import './Settings.css';
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -200,12 +201,12 @@ const Settings: React.FC = () => {
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar>
+        <IonToolbar className="settings-toolbar">
           <IonTitle>Configuración</IonTitle>
         </IonToolbar>
       </IonHeader>
 
-      <IonContent>
+      <IonContent className="settings-content">
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {/* Versión instalada */}
           <IonCard>
