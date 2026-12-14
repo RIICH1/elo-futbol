@@ -35,9 +35,13 @@ import {
   getAllTeamElos,
   getAllPlayerElos,
   getAllTeams,
+  getHistoricoJugadores,
+  getLigasHistorico,
   importarHistorialAnual,
   getStoredPlayerElos,
   getTeamEloHistory,
+  type HistoricoJugador,
+  type HistoricoLiga,
   type StoredPlayerElo,
   type TeamEloPoint,
   type TeamSummary,
@@ -224,6 +228,9 @@ const Home: React.FC = () => {
   const [yearFilter, setYearFilter] = useState('');
   const [teamPoints, setTeamPoints] = useState<TeamEloPoint[]>([]);
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null);
+  const [historicoJugadores, setHistoricoJugadores] = useState<HistoricoJugador[]>([]);
+  const [historicoLigas, setHistoricoLigas] = useState<HistoricoLiga[]>([]);
+  const [historicoEquipos, setHistoricoEquipos] = useState<TeamSummary[]>([]);
 
   const [search, setSearch] = useState('');
   const [positionFilter, setPositionFilter] = useState<string>(DEFAULT_POSITION);
@@ -260,13 +267,12 @@ const Home: React.FC = () => {
   const loadingRef = useRef(false);
 
   // Sincronizar viewMode con el query param ?view= de la URL (bottom nav).
+  // Sin query se respeta el default 'selecciones' (no se fuerza 'jugadores').
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const v = params.get('view');
     if (v === 'equipos' || v === 'selecciones' || v === 'jugadores') {
       setViewMode(v);
-    } else if (!v) {
-      setViewMode('jugadores');
     }
   }, [location.search]);
 
@@ -306,7 +312,18 @@ const Home: React.FC = () => {
      (async () => {
        // Importar historial anual primero (para que playerElos tenga datos).
        const r = await importarHistorialAnual(2025);
-       setImportStatus(r ? `Importados ${r.equipos} equipos, ${r.registros} registros` : 'Sin datos de 2025');
+       setImportStatus(
+         r
+           ? `Importados ${r.equipos} equipos, ${r.jugadores} jugadores, ${r.ligas} ligas`
+           : 'Sin datos de 2025',
+       );
+       const [ligas, histJugadores] = await Promise.all([
+         getLigasHistorico(2025),
+         getHistoricoJugadores(2025),
+       ]);
+       setHistoricoLigas(ligas);
+       setHistoricoJugadores(histJugadores);
+       setHistoricoEquipos(await getAllTeams());
        const cached = await getCachedRanking();
        if (!cancelled && cached) applyResult(cached);
        await loadElos();
@@ -472,7 +489,10 @@ const Home: React.FC = () => {
 
         <div style={{ padding: '16px' }}>
           <div style={{ marginBottom: '8px', fontSize: '12px', color: '#B9D8BC' }}>
-            Mostrando {Object.keys(playerElos).length} jugadores de {selectedYear}
+            Mostrando {selectedYear === 2025 ? historicoJugadores.length : Object.keys(playerElos).length} jugadores de {selectedYear}
+            {selectedYear === 2025
+              ? ` · ${historicoEquipos.length} equipos`
+              : ''}
             {importStatus ? ` · ${importStatus}` : ''}
           </div>
           {/* Estado de caché / actualización */}
@@ -623,26 +643,29 @@ const Home: React.FC = () => {
                 <div className="elo-badge neutral"><span className="elo-value">0</span><span className="elo-label">ELO</span></div>
               </div>
               <h3 style={{ color: '#EAF7EA', marginTop: '16px' }}>Ligas del país</h3>
-              {[
-                { name: 'Liga Profesional', torneos: ['Torneo Apertura', 'Torneo Clausura'] },
-                { name: 'Primera Nacional', torneos: [] },
-              ].map((liga) => (
-                <div key={liga.name} className="player-card" style={{ padding: '12px 16px', marginBottom: '8px' }}>
+              {(historicoLigas.length > 0
+                ? historicoLigas
+                : [
+                    { nombre: 'Liga Profesional', torneos: ['Torneo Apertura', 'Torneo Clausura'] },
+                    { nombre: 'Primera Nacional', torneos: [] },
+                  ]
+              ).map((liga: HistoricoLiga) => (
+                <div key={liga.nombre} className="player-card" style={{ padding: '12px 16px', marginBottom: '8px' }}>
                   <div
                     style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
                     onClick={() => {
                       setExpandedLigas((prev) => {
                         const next = new Set(prev);
-                        if (next.has(liga.name)) next.delete(liga.name);
-                        else next.add(liga.name);
+                        if (next.has(liga.nombre)) next.delete(liga.nombre);
+                        else next.add(liga.nombre);
                         return next;
                       });
                     }}
                   >
-                    <span style={{ color: '#EAF7EA', fontWeight: 600 }}>{liga.name}</span>
-                    <span style={{ color: '#B9D8BC' }}>{expandedLigas.has(liga.name) ? '▾' : '▸'}</span>
+                    <span style={{ color: '#EAF7EA', fontWeight: 600 }}>{liga.nombre}</span>
+                    <span style={{ color: '#B9D8BC' }}>{expandedLigas.has(liga.nombre) ? '▾' : '▸'}</span>
                   </div>
-                  {expandedLigas.has(liga.name) && liga.torneos.length > 0 && (
+                  {expandedLigas.has(liga.nombre) && liga.torneos.length > 0 && (
                     <div style={{ marginTop: '8px', paddingLeft: '12px', borderLeft: '2px solid rgba(129,199,132,0.4)' }}>
                       {liga.torneos.map((t) => (
                         <div key={t} style={{ color: '#B9D8BC', padding: '4px 0' }}>{t}</div>

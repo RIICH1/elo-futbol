@@ -2,7 +2,65 @@ import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite';
 import type { SQLiteDBConnection } from '@capacitor-community/sqlite';
 import { Preferences } from '@capacitor/preferences';
 
+import tipo2025 from '../../public/historico/2025.json';
 import type { MatchEvent } from '../types/transfermarkt';
+
+/**
+ * JSON 2025 embebido en el bundle (Vite copia `public/` a `www/` al build,
+ * pero en Capacitor/Safari web el fetch de esa ruta puede fallar por
+ * origen/ruta. Al importarlo estático queda incluido en el bundle y la
+ * importación no depende de la red.
+ */
+const HISTORICO_2025_EMBEDDED = tipo2025 as {
+  anio?: number;
+  equipos?: any[];
+  jugadores_argentinos?: any[];
+  jugadores?: any[];
+  ligas?: any[];
+};
+
+export interface HistoricoLiga {
+  nombre: string;
+  torneos: string[];
+}
+
+const HISTORICO_2025_LIGAS: HistoricoLiga[] = (HISTORICO_2025_EMBEDDED.ligas ?? []).map((l: any) => ({
+  nombre: String(l?.nombre ?? ''),
+  torneos: Array.isArray(l?.torneos) ? l.torneos.map((t: any) => String(t)) : [],
+}));
+
+export async function getLigasHistorico(year: number): Promise<HistoricoLiga[]> {
+  if (year !== 2025) return [];
+  return HISTORICO_2025_LIGAS;
+}
+
+/**
+ * Fila de jugador importado del histórico 2025 (tabla elo_jugadores).
+ */
+export interface HistoricoJugador {
+  nombre: string;
+  posicion: string;
+  club: string;
+  valor: number;
+  elo: number;
+}
+
+export async function getHistoricoJugadores(year: number): Promise<HistoricoJugador[]> {
+  const conn = await getDb();
+  if (!conn) return [];
+  const sql =
+    year != null
+      ? 'SELECT nombre, posicion, club, valor, elo_actual FROM elo_jugadores WHERE anio = ? ORDER BY elo_actual DESC, nombre ASC'
+      : 'SELECT nombre, posicion, club, valor, elo_actual FROM elo_jugadores ORDER BY elo_actual DESC, nombre ASC';
+  const res = await conn.query(sql, year != null ? [year] : []);
+  return (res.values ?? []).map((row) => ({
+    nombre: String(row.nombre ?? ''),
+    posicion: String(row.posicion ?? ''),
+    club: String(row.club ?? ''),
+    valor: Number(row.valor ?? 0),
+    elo: Number(row.elo_actual ?? 0),
+  }));
+}
 
 /**
  * ELO real de equipos (fórmula clásica) persistido en SQLite.
@@ -367,22 +425,110 @@ export const AVAILABLE_HISTORICAL_YEARS = [2025];
 
 export async function importarHistorialAnual(
   anio: number,
-): Promise<{ equipos: number; registros: number } | null> {
-  const paths = [`/historico/${anio}.json`, `./historico/${anio}.json`];
-  for (const p of paths) {
-    try {
-      const res = await fetch(p);
-      if (!res.ok) continue;
-      const json = await res.json();
-      const r = await importarHistorialDesdeJSON(json, anio);
-      console.log('[EloFutbol] Importado historial', anio, r, 'desde', p);
-      return r;
-    } catch (e) {
-      console.warn('[EloFutbol] fallo fetch', p, e);
+): Promise<{ equipos: number; jugadores: number; ligas: number; registros: number } | null> {
+  const result = { equipos: 0, jugadores: 0, ligas: 0, registros: 0 };
+
+  // 1) JSON embebido (bundle) — no depende de la red ni de la ruta en `www/`.
+  let data: any = HISTORICO_2025_EMBEDDED;
+  let origen = 'bundle(src/public/historico/2025.json)';
+
+  // 2) Si el JSON embebido no tiene equipos, se intenta la URL remota.
+  if (!Array.isArray(data?.equipos) || data.equipos.length === 0) {
+    const paths = [`/historico/${anio}.json`, `./historico/${anio}.json`];
+    let remoto: any = null;
+    let okPath = '';
+    for (const p of paths) {
+      try {
+        const res = await fetch(p);
+        if (!res.ok) {
+          console.warn(`[EloFutbol] historial ${anio}: ${p} respondió ${res.status}`);
+          continue;
+        }
+        remoto = await res.json();
+        okPath = p;
+        break;
+      } catch (e) {
+        console.warn(`[EloFutbol] fallo fetch historial ${anio} en ${p}`, e);
+      }
     }
+    if (!remoto) {
+      console.error(`[EloFutbol] No se pudo cargar el JSON ${anio}: ni bundle ni fetch`);
+      return null;
+    }
+    data = remoto;
+    origen = okPath;
   }
-  console.warn('[EloFutbol] No se pudo importar historial anual', anio);
-  return null;
+
+  const anioReal = anio ?? (typeof data?.anio === 'number' ? data.anio : 2025);
+  const conn = await getDb();
+  const equiposList: any[] = Array.isArray(data.equipos) ? data.equipos : [];
+  const jugadoresList: any[] =
+    Array.isArray(data.jugadores_argentinos) && data.jugadores_argentinos.length > 0
+      ? data.jugadores_argentinos
+      : Array.isArray(data.jugadores)
+        ? data.jugadores
+        : [];
+
+  for (const eq of equiposList) {
+    if (!eq?.nombre) continue;
+    const teamId = Math.abs(hashCode(eq.nombre)) || 1;
+    await ensureEquipo(conn, teamId, eq.nombre);
+    const eloPorAnio: Record<string, number> = eq.elo_por_anio ?? {};
+    if (typeof eq.elo === 'number' && eloPorAnio[String(anioReal)] == null) {
+      eloPorAnio[String(anioReal)] = eq.elo;
+    }
+    for (const [a, elo] of Object.entries(eloPorAnio)) {
+      if (elo == null) continue;
+      if (conn) {
+        await conn.run(
+          `INSERT OR REPLACE INTO elo_historico (equipo_id, anio, elo) VALUES (?, ?, ?)`,
+          [teamId, Number(a), Number(elo)],
+        );
+      }
+      result.registros++;
+    }
+    if (conn && (eq.v != null || eq.e != null || eq.d != null)) {
+      await conn.run('UPDATE equipos SET victorias = ?, empates = ?, derrotas = ? WHERE id = ?', [
+        Number(eq.v ?? 0),
+        Number(eq.e ?? 0),
+        Number(eq.d ?? 0),
+        teamId,
+      ]);
+    }
+    if (eq.escudo && conn) {
+      await conn.run('UPDATE equipos SET escudo = ? WHERE id = ?', [eq.escudo, teamId]);
+    }
+    result.equipos++;
+  }
+
+  // Jugadores: un solo INSERT OR REPLACE por (id, anio).
+  for (const pj of jugadoresList) {
+    if (!pj?.nombre) continue;
+    const pid = Math.abs(hashCode(pj.nombre)) || 1;
+    const eloVal = typeof pj.elo === 'number' ? pj.elo : 0;
+    if (conn) {
+      await conn.run(
+        `INSERT OR REPLACE INTO elo_jugadores (jugador_id, nombre, posicion, club, valor, elo_actual, anio)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [
+          pid,
+          pj.nombre,
+          pj.posicion ?? '',
+          pj.club ?? '',
+          Number(String(pj.valor ?? 0).replace(/[^\d.-]/g, '') || 0),
+          eloVal,
+          anioReal,
+        ],
+      );
+    }
+    result.jugadores++;
+  }
+
+  // Ligas/torneos del país (para el TreeView de Selecciones).
+  const ligas = Array.isArray(data.ligas) ? data.ligas : [];
+  result.ligas = ligas.length;
+  console.log(`[EloFutbol] Historial ${anioReal} importado desde ${origen}: equipos=${result.equipos}, jugadores=${result.jugadores}, ligas=${result.ligas}, elo_registros=${result.registros}`);
+  return result;
 }
 
 export async function getAllPlayerElos(year?: number): Promise<Record<string, number>> {
