@@ -508,6 +508,87 @@ ion-popover {
   margin: 4px 0 0;
 }
 
+/* Segmento Clubes/Selecciones en la pestaña Jugadores */
+.jugadores-segmento {
+  --background: #0d1a10;
+  margin-bottom: 12px;
+}
+
+.jugadores-segmento ion-segment-button {
+  --color: #8fae94;
+  --color-checked: #0d1a10;
+  --background-checked: #81c784;
+  --indicator-color: transparent;
+  font-size: 12px;
+}
+
+/* Alineación expandida de un partido */
+.alineacion-box {
+  background: #0a160c;
+  border: 1px solid rgba(129, 199, 132, 0.25);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: -2px 0 8px;
+}
+
+.alineacion-titulo {
+  color: #c8e6c9;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 8px 0 4px;
+}
+
+.alineacion-titulo:first-child {
+  margin-top: 0;
+}
+
+.alineacion-line {
+  color: #eaf7ea;
+  font-size: 13px;
+  padding: 2px 0;
+}
+
+.alineacion-pos {
+  color: #8fae94;
+  font-size: 11px;
+}
+
+.alineacion-suplentes {
+  color: #b9d8bc;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 2px 0;
+}
+
+.alineacion-titulo-inline {
+  color: #c8e6c9;
+  font-weight: 700;
+}
+
+.ev-gol {
+  color: #a5d6a7;
+  margin-left: 4px;
+  font-size: 11px;
+}
+
+.ev-gol ion-icon {
+  vertical-align: -2px;
+}
+
+.ev-amarilla {
+  color: #ffd54f;
+  margin-left: 4px;
+  font-size: 10px;
+}
+
+.ev-roja {
+  color: #e57373;
+  margin-left: 4px;
+  font-size: 10px;
+}
+
 /* Selector de año + partidos del año (detalle de selección) */
 .partidos-selector-row {
   display: flex;

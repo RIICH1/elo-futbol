@@ -10,6 +10,8 @@ import {
   IonPage,
   IonRefresher,
   IonRefresherContent,
+  IonSegment,
+  IonSegmentButton,
   IonSelect,
   IonSelectOption,
   IonSpinner,
@@ -20,6 +22,7 @@ import {
   arrowBackOutline,
   chevronBackOutline,
   chevronForwardOutline,
+  football,
   refreshOutline,
   trophyOutline,
 } from 'ionicons/icons';
@@ -31,13 +34,20 @@ import {
   getHistoricoEquipos,
   getHistoricoJugadores,
   escudoHistoricoRival,
+  getAlineacionesPorSeleccion,
+  getJugadoresSeleccion,
   getSelecciones,
   getTorneosNacionales,
   importarHistorialAnual,
+  importarJugadoresSeleccion,
   importarSelecciones,
   importarTorneosNacionales,
+  SELECCIONES_CON_JUGADORES,
+  type AlineacionPartido,
   type EloAnio,
   type HistoricoJugador,
+  type JugadorPartido,
+  type JugadorSeleccion,
   type LogroSeleccion,
   type PartidoSeleccion,
   type SeleccionSummary,
@@ -386,6 +396,53 @@ function formatEdad(edad: number): string {
   return `${String(edad).replace('.', ',')} años`;
 }
 
+/** Fila de jugador de selección en la subsección Selecciones de Jugadores. */
+const SeleccionPlayerRow: React.FC<{ jugador: JugadorSeleccion; escudoUrl?: string | null }> = ({
+  jugador: j,
+  escudoUrl,
+}) => {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [escudoUrl, j.tmId]);
+
+  return (
+    <IonItem className="player-card" lines="none">
+      <div slot="start" className="photo-wrap">
+        <div className="avatar-initials" aria-hidden="true">
+          {iniciales(j.nombre)}
+        </div>
+        {escudoUrl && !imgError && (
+          <img
+            className="club-shield-badge"
+            src={escudoUrl}
+            alt=""
+            loading="lazy"
+            onError={() => setImgError(true)}
+          />
+        )}
+      </div>
+      <IonLabel>
+        <h2 style={{ color: '#F5FBF5', fontWeight: 700, fontSize: '17px' }}>{j.nombre}</h2>
+        <p style={{ color: '#B9D8BC' }}>
+          {j.posicion || 'Posición s/d'}
+          {j.goles > 0 ? ` · ${j.goles} gol${j.goles === 1 ? '' : 'es'}` : ''}
+        </p>
+        <p style={{ color: '#8FAE94', fontSize: '12px' }}>
+          {j.titularidades} titularidades · {j.suplencias} suplencias
+        </p>
+      </IonLabel>
+      <div slot="end">
+        <div className="elo-badge neutral" title="Partidos jugados (muestra procesada)">
+          <span className="elo-value">{j.partidos}</span>
+          <span className="elo-label">PJ</span>
+        </div>
+      </div>
+    </IonItem>
+  );
+};
+
 function formatDelta(delta: number): string {
   const txt = String(Math.abs(delta).toFixed(1)).replace('.', ',');
   return delta > 0 ? `+${txt}` : delta < 0 ? `−${txt}` : txt;
@@ -396,23 +453,89 @@ function formatFecha(iso: string): string {
   return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : iso;
 }
 
-/** Fila de un partido histórico con su ΔELO (variación que aplicó). */
-const PartidoRow: React.FC<{ partido: PartidoSeleccion; escudoUrl?: string | null }> = ({
-  partido: p,
-  escudoUrl,
+/** Marcadores de evento de un jugador en la alineación (goles/tarjetas). */
+const EventMarkers: React.FC<{ j: JugadorPartido }> = ({ j }) => (
+  <>
+    {j.goles > 0 && (
+      <span className="ev-gol" title={`${j.goles} gol(es)`}>
+        <IonIcon icon={football} />{j.goles > 1 ? `×${j.goles}` : ''}
+      </span>
+    )}
+    {j.amarillas > 0 && <span className="ev-amarilla" title="Amarilla">■</span>}
+    {j.rojas > 0 && <span className="ev-roja" title="Roja">■</span>}
+  </>
+);
+
+const AlineacionGrupo: React.FC<{ titulo: string; jugadores: JugadorPartido[] }> = ({
+  titulo,
+  jugadores,
 }) => {
+  const titulares = jugadores.filter((j) => j.rol === 'titular');
+  const suplentes = jugadores.filter((j) => j.rol === 'suplente');
+  if (titulares.length === 0 && suplentes.length === 0) return null;
+  return (
+    <>
+      <div className="alineacion-titulo">{titulo} — Titulares</div>
+      {titulares.map((j, i) => (
+        <div key={`${j.tmId ?? j.nombre}-${i}`} className="alineacion-line">
+          <b>{j.nombre}</b>
+          {j.posicion ? <span className="alineacion-pos"> ({j.posicion})</span> : null}
+          <EventMarkers j={j} />
+        </div>
+      ))}
+      {suplentes.length > 0 && (
+        <div className="alineacion-suplentes">
+          <span className="alineacion-titulo-inline">Suplentes: </span>
+          {suplentes.map((j, i) => (
+            <span key={`${j.tmId ?? j.nombre}-${i}`}>
+              {j.nombre}
+              <EventMarkers j={j} />
+              {i < suplentes.length - 1 ? ', ' : ''}
+            </span>
+          ))}
+        </div>
+      )}
+    </>
+  );
+};
+
+/** Fila de un partido histórico con su ΔELO (variación que aplicó). */
+const PartidoRow: React.FC<{
+  partido: PartidoSeleccion;
+  escudoUrl?: string | null;
+  alineacion?: AlineacionPartido | null;
+  seleccionNombre?: string;
+}> = ({ partido: p, escudoUrl, alineacion, seleccionNombre }) => {
   const [imgError, setImgError] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     setImgError(false);
-  }, [escudoUrl]);
+    setExpanded(false);
+  }, [escudoUrl, p.fecha, p.rival]);
 
   const resClass = p.resultado === 'V' ? 'positive' : p.resultado === 'E' ? 'neutral' : 'negative';
   const deltaClass = p.deltaElo > 0 ? 'positive' : p.deltaElo < 0 ? 'negative' : 'neutral';
   const condTxt = p.condicion === 'H' ? 'Local' : p.condicion === 'A' ? 'Visitante' : 'Neutral';
 
+  const hayAlineacion = !!alineacion && (alineacion.propia.length > 0 || alineacion.rival.length > 0);
+
   return (
-    <div className="partido-row">
+    <>
+    <div
+      className="partido-row"
+      role={hayAlineacion ? 'button' : undefined}
+      tabIndex={hayAlineacion ? 0 : undefined}
+      style={hayAlineacion ? { cursor: 'pointer' } : undefined}
+      onClick={hayAlineacion ? () => setExpanded((e) => !e) : undefined}
+      onKeyDown={
+        hayAlineacion
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') setExpanded((x) => !x);
+            }
+          : undefined
+      }
+    >
       <div className="partido-escudo-wrap">
         {escudoUrl && !imgError ? (
           <img
@@ -448,7 +571,15 @@ const PartidoRow: React.FC<{ partido: PartidoSeleccion; escudoUrl?: string | nul
         {formatDelta(p.deltaElo)}
         <span className="partido-delta-label">ELO</span>
       </div>
+      {hayAlineacion && <span style={{ color: '#8FAE94' }}>{expanded ? '▾' : '▸'}</span>}
     </div>
+    {expanded && hayAlineacion && (
+      <div className="alineacion-box">
+        <AlineacionGrupo titulo={seleccionNombre || 'Selección'} jugadores={alineacion.propia} />
+        <AlineacionGrupo titulo={p.rival} jugadores={alineacion.rival} />
+      </div>
+    )}
+    </>
   );
 };
 
@@ -515,6 +646,10 @@ const Home: React.FC = () => {
   >({});
   const [partidoYear, setPartidoYear] = useState<number | null>(null);
   const [partidosVisible, setPartidosVisible] = useState(15);
+  const [jugadoresMode, setJugadoresMode] = useState<'clubes' | 'selecciones'>('clubes');
+  const [selJugId, setSelJugId] = useState<number>(SELECCIONES_CON_JUGADORES[0]?.id ?? 3437);
+  const [jugadoresSel, setJugadoresSel] = useState<JugadorSeleccion[]>([]);
+  const [alineacionesMap, setAlineacionesMap] = useState<Record<string, AlineacionPartido>>({});
 
   const [search, setSearch] = useState('');
   const [teamSearch, setTeamSearch] = useState('');
@@ -613,6 +748,14 @@ const Home: React.FC = () => {
       } catch (e) {
         console.warn('[EloFutbol] getTorneosNacionales falló', e);
       }
+      try {
+        await importarJugadoresSeleccion().catch((e: unknown) => {
+          console.warn('[EloFutbol] importación de jugadores de selección falló', e);
+          return 0;
+        });
+      } catch (e) {
+        console.warn('[EloFutbol] importarJugadoresSeleccion falló', e);
+      }
     } catch (e) {
       console.warn('[EloFutbol] getSelecciones falló', e);
     } finally {
@@ -625,6 +768,50 @@ const Home: React.FC = () => {
     // Solo al montar: las selecciones no dependen del año de clubes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Jugadores de la selección elegida en la subsección Selecciones.
+  useEffect(() => {
+    if (jugadoresMode !== 'selecciones') return;
+    let alive = true;
+    getJugadoresSeleccion(selJugId)
+      .then((list) => {
+        if (alive) setJugadoresSel(list);
+      })
+      .catch(() => {
+        if (alive) setJugadoresSel([]);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [jugadoresMode, selJugId]);
+
+  // Alineaciones por partido de la selección abierta en el detalle.
+  useEffect(() => {
+    if (!selectedSeleccion) {
+      setAlineacionesMap({});
+      return;
+    }
+    let alive = true;
+    getAlineacionesPorSeleccion(selectedSeleccion.id)
+      .then((map) => {
+        if (alive) setAlineacionesMap(map);
+      })
+      .catch(() => {
+        if (alive) setAlineacionesMap({});
+      });
+    return () => {
+      alive = false;
+    };
+  }, [selectedSeleccion]);
+
+  const jugadoresSelFiltrados = jugadoresSel.filter((j) => {
+    const q = search.trim().toLowerCase();
+    return q === '' || j.nombre.toLowerCase().includes(q);
+  });
+  const nombreSelJug =
+    SELECCIONES_CON_JUGADORES.find((s) => s.id === selJugId)?.nombre ?? '';
+  const escudoSelJug =
+    selecciones.find((s) => s.id === selJugId)?.escudo ?? null;
 
   // Al cambiar filtros/vista, volver a mostrar desde la primera página.
   useEffect(() => {
@@ -971,6 +1158,8 @@ const Home: React.FC = () => {
                           key={`${p.fecha}-${p.rival}-${p.gf}-${p.gc}-${i}`}
                           partido={p}
                           escudoUrl={escudoPorPartido(p)}
+                          alineacion={alineacionesMap[`${p.fecha}|${p.rival}`] ?? null}
+                          seleccionNombre={selectedSeleccion.nombre}
                         />
                       ))}
                       {partidosVisible < selectedGrupo.partidos.length && (
@@ -1104,6 +1293,21 @@ const Home: React.FC = () => {
 
           {viewMode === 'jugadores' && (
             <div>
+              <IonSegment
+                className="jugadores-segmento"
+                value={jugadoresMode}
+                onIonChange={(e) => setJugadoresMode((e.detail.value as 'clubes' | 'selecciones') ?? 'clubes')}
+              >
+                <IonSegmentButton value="clubes">
+                  <IonLabel>Clubes 2025</IonLabel>
+                </IonSegmentButton>
+                <IonSegmentButton value="selecciones">
+                  <IonLabel>Selecciones</IonLabel>
+                </IonSegmentButton>
+              </IonSegment>
+
+              {jugadoresMode === 'clubes' ? (
+                <>
               <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
                 Mostrando {filteredPlayers.length} de {historicoJugadores.length} jugadores ·{' '}
                 {selectedYear}
@@ -1228,6 +1432,62 @@ const Home: React.FC = () => {
                     </div>
                   )}
                 </>
+              )}
+                </>
+              ) : (
+                <div>
+                  <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
+                    {jugadoresSelFiltrados.length} jugadores · {nombreSelJug}
+                  </div>
+                  <p style={{ color: '#8FAE94', fontSize: '12px', margin: '0 0 10px' }}>
+                    Extraídos de los informes de partidos (muestra procesada).
+                  </p>
+
+                  <IonSelect
+                    className="home-select"
+                    label="Selección"
+                    labelPlacement="stacked"
+                    value={selJugId}
+                    onIonChange={(e) => setSelJugId(Number(e.detail.value))}
+                    interface="popover"
+                    style={{ marginBottom: '12px' }}
+                  >
+                    {SELECCIONES_CON_JUGADORES.map((s) => (
+                      <IonSelectOption key={s.id} value={s.id}>
+                        {s.nombre}
+                      </IonSelectOption>
+                    ))}
+                  </IonSelect>
+
+                  <div style={{ color: '#B9D8BC', fontSize: '12px', marginBottom: '4px' }}>Buscar</div>
+                  <input
+                    className="home-native-input"
+                    type="search"
+                    placeholder="Jugador"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                  />
+
+                  {jugadoresSel.length === 0 ? (
+                    <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
+                      Sin jugadores extraídos todavía para esta selección.
+                    </p>
+                  ) : jugadoresSelFiltrados.length === 0 ? (
+                    <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
+                      Sin jugadores con ese nombre.
+                    </p>
+                  ) : (
+                    <IonList lines="none" style={{ background: 'transparent', marginTop: '12px' }}>
+                      {jugadoresSelFiltrados.map((j) => (
+                        <SeleccionPlayerRow
+                          key={(j.tmId ?? j.nombre) + '-' + j.nombre}
+                          jugador={j}
+                          escudoUrl={escudoSelJug}
+                        />
+                      ))}
+                    </IonList>
+                  )}
+                </div>
               )}
             </div>
           )}

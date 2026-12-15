@@ -7,6 +7,8 @@ import seleccionesData from '../../public/historico/selecciones.json';
 import torneosNacionalesData from '../../public/historico/torneos_nacionales.json';
 import argentinaEloData from '../../public/historico/selecciones_elo/3437.json';
 import uruguayEloData from '../../public/historico/selecciones_elo/3449.json';
+import argentinaJugadoresData from '../../public/historico/seleccion_jugadores/3437.json';
+import uruguayJugadoresData from '../../public/historico/seleccion_jugadores/3449.json';
 import type { MatchEvent } from '../types/transfermarkt';
 
 /**
@@ -555,6 +557,252 @@ export async function getTorneosNacionales(): Promise<TorneoNacional[]> {
   return rows.length > 0 ? rows : torneosDesdeEmbedded();
 }
 
+// ---------------------------------------------------------------------
+// Jugadores de selección extraídos de los spielbericht (Tanda 2)
+// ---------------------------------------------------------------------
+
+/** Jugador agregado de una selección sobre los partidos procesados. */
+export interface JugadorSeleccion {
+  tmId: number | null;
+  nombre: string;
+  posicion: string | null;
+  partidos: number;
+  titularidades: number;
+  suplencias: number;
+  goles: number;
+  amarillas: number;
+  rojas: number;
+}
+
+/** Un jugador en la alineación de un partido puntual. */
+export interface JugadorPartido {
+  tmId: number | null;
+  nombre: string;
+  posicion: string | null;
+  rol: 'titular' | 'suplente';
+  goles: number;
+  amarillas: number;
+  rojas: number;
+}
+
+/** Alineaciones de ambos equipos en un partido (propia = selección abierta). */
+export interface AlineacionPartido {
+  propia: JugadorPartido[];
+  rival: JugadorPartido[];
+}
+
+const JUGADORES_EMBEDDED: any[] = [
+  argentinaJugadoresData as any,
+  uruguayJugadoresData as any,
+];
+
+/** Selecciones que ya tienen jugadores extraídos (para el selector en UI). */
+export const SELECCIONES_CON_JUGADORES: { id: number; nombre: string }[] =
+  JUGADORES_EMBEDDED.filter(
+    (d) => d && d.seleccionId != null && Array.isArray(d.jugadores) && d.jugadores.length > 0,
+  ).map((d) => ({ id: Number(d.seleccionId), nombre: String(d.nombre ?? d.seleccionId) }));
+
+function jugadorSeleccionId(seleccionId: number, tmId: number | null, nombre: string): number {
+  return Math.abs(hashCode(`${seleccionId}:${tmId ?? nombre}`)) || 1;
+}
+
+function jugadoresSeleccionDesdeEmbedded(seleccionId: number): JugadorSeleccion[] {
+  const data = JUGADORES_EMBEDDED.find((d) => Number(d?.seleccionId) === seleccionId);
+  if (!data || !Array.isArray(data.jugadores)) return [];
+  return data.jugadores.map((j: any) => ({
+    tmId: j.tmId != null ? Number(j.tmId) : null,
+    nombre: String(j.nombre ?? ''),
+    posicion: j.posicion != null ? String(j.posicion) : null,
+    partidos: Number(j.partidos ?? 0),
+    titularidades: Number(j.titularidades ?? 0),
+    suplencias: Number(j.suplencias ?? 0),
+    goles: Number(j.goles ?? 0),
+    amarillas: Number(j.amarillas ?? 0),
+    rojas: Number(j.rojas ?? 0),
+  }));
+}
+
+/**
+ * Importa jugadores y alineaciones por partido desde los JSON embebidos.
+ * Idempotente (PK determinista). El ELO de jugador queda en 0 por ahora:
+ * esta tanda solo puebla la lista y el vínculo con partidos.
+ */
+export async function importarJugadoresSeleccion(): Promise<number> {
+  const conn = await getDb();
+  if (!conn) return 0;
+  let total = 0;
+
+  // INSERT multilínea por lote: una sola sentencia cada 100 filas (el
+  // bridge por-fila tardaba minutos en emuladores/dispositivos lentos).
+  const BATCH = 100;
+  async function insertBatch(
+    table: string,
+    cols: string[],
+    rows: any[][],
+  ): Promise<void> {
+    for (let i = 0; i < rows.length; i += BATCH) {
+      const chunk = rows.slice(i, i + BATCH);
+      const one = `(${cols.map(() => '?').join(', ')})`;
+      const sql = `INSERT OR REPLACE INTO ${table} (${cols.join(', ')}) VALUES ${chunk
+        .map(() => one)
+        .join(', ')}`;
+      await conn!.run(sql, chunk.flat());
+    }
+  }
+
+  for (const data of JUGADORES_EMBEDDED) {
+    if (!data || !Array.isArray(data.jugadores)) continue;
+    const seleccionId = Number(data.seleccionId ?? 0);
+    const jugadoresRows = (data.jugadores as any[]).map((j) => {
+      const tmId = j.tmId != null ? Number(j.tmId) : null;
+      return [
+        jugadorSeleccionId(seleccionId, tmId, String(j.nombre ?? '')),
+        tmId,
+        String(j.nombre ?? ''),
+        j.posicion != null ? String(j.posicion) : null,
+        seleccionId,
+        Number(j.partidos ?? 0),
+        Number(j.titularidades ?? 0),
+        Number(j.suplencias ?? 0),
+        Number(j.goles ?? 0),
+        Number(j.amarillas ?? 0),
+        Number(j.rojas ?? 0),
+      ];
+    });
+    await insertBatch(
+      'seleccion_jugadores',
+      ['id', 'tm_id', 'nombre', 'posicion', 'seleccion_id', 'partidos', 'titularidades', 'suplencias', 'goles', 'amarillas', 'rojas'],
+      jugadoresRows,
+    );
+    total += jugadoresRows.length;
+
+    const partidoRows: any[][] = [];
+    for (const partido of (data.partidos as any[]) ?? []) {
+      const fecha = String(partido.fecha ?? '');
+      const rival = String(partido.rival ?? '');
+      const grupos: [string, any[]][] = [
+        ['propia', partido.alineacionPropia ?? []],
+        ['rival', partido.alineacionRival ?? []],
+      ];
+      for (const [lado, lista] of grupos) {
+        for (const j of lista as any[]) {
+          partidoRows.push([
+            seleccionId,
+            fecha,
+            rival,
+            j.tmId != null ? Number(j.tmId) : null,
+            String(j.nombre ?? ''),
+            j.posicion != null ? String(j.posicion) : null,
+            String(j.rol ?? 'titular'),
+            lado,
+            Number(j.goles ?? 0),
+            Number(j.amarillas ?? 0),
+            Number(j.rojas ?? 0),
+          ]);
+        }
+      }
+    }
+    await insertBatch(
+      'partido_jugadores',
+      ['seleccion_id', 'fecha', 'rival', 'tm_id', 'nombre', 'posicion', 'rol', 'lado', 'goles', 'amarillas', 'rojas'],
+      partidoRows,
+    );
+  }
+  return total;
+}
+
+/**
+ * Jugadores de una selección ordenados por partidos jugados (desc).
+ * Lee del JSON embebido si existe (misma fuente que persiste la tabla):
+ * evita depender de la cola de INSERTs de la importación inicial.
+ */
+export async function getJugadoresSeleccion(seleccionId: number): Promise<JugadorSeleccion[]> {
+  const embedded = jugadoresSeleccionDesdeEmbedded(seleccionId);
+  if (embedded.length > 0) return embedded;
+  const conn = await getDb();
+  if (!conn) return embedded;
+  const res = await conn.query(
+    'SELECT * FROM seleccion_jugadores WHERE seleccion_id = ? ORDER BY partidos DESC, nombre ASC',
+    [seleccionId],
+  );
+  const rows = (res.values ?? []).map((r: any) => ({
+    tmId: r.tm_id != null ? Number(r.tm_id) : null,
+    nombre: String(r.nombre ?? ''),
+    posicion: r.posicion != null ? String(r.posicion) : null,
+    partidos: Number(r.partidos ?? 0),
+    titularidades: Number(r.titularidades ?? 0),
+    suplencias: Number(r.suplencias ?? 0),
+    goles: Number(r.goles ?? 0),
+    amarillas: Number(r.amarillas ?? 0),
+    rojas: Number(r.rojas ?? 0),
+  }));
+  return rows.length > 0 ? rows : jugadoresSeleccionDesdeEmbedded(seleccionId);
+}
+
+function alineacionesDesdeEmbedded(
+  seleccionId: number,
+): Record<string, AlineacionPartido> {
+  const data = JUGADORES_EMBEDDED.find((d) => Number(d?.seleccionId) === seleccionId);
+  const map: Record<string, AlineacionPartido> = {};
+  const mapJugadores = (lista: any[]): JugadorPartido[] =>
+    (lista ?? []).map((j) => ({
+      tmId: j.tmId != null ? Number(j.tmId) : null,
+      nombre: String(j.nombre ?? ''),
+      posicion: j.posicion != null ? String(j.posicion) : null,
+      rol: j.rol === 'suplente' ? 'suplente' : 'titular',
+      goles: Number(j.goles ?? 0),
+      amarillas: Number(j.amarillas ?? 0),
+      rojas: Number(j.rojas ?? 0),
+    }));
+  for (const partido of (data?.partidos as any[]) ?? []) {
+    map[`${String(partido.fecha)}|${String(partido.rival)}`] = {
+      propia: mapJugadores(partido.alineacionPropia),
+      rival: mapJugadores(partido.alineacionRival),
+    };
+  }
+  return map;
+}
+
+/**
+ * Alineaciones por partido de una selección, clave `${fecha}|${rival}`.
+ * Fallback al JSON embebido si la tabla está vacía.
+ */
+export async function getAlineacionesPorSeleccion(
+  seleccionId: number,
+): Promise<Record<string, AlineacionPartido>> {
+  // Embedded primero: es la misma fuente que se persiste y responde al
+  // instante (la query a SQLite puede quedar detrás de la importación).
+  const embeddedMap = alineacionesDesdeEmbedded(seleccionId);
+  if (Object.keys(embeddedMap).length > 0) return embeddedMap;
+  const conn = await getDb();
+  if (conn) {
+    const res = await conn.query('SELECT * FROM partido_jugadores WHERE seleccion_id = ?', [
+      seleccionId,
+    ]);
+    const rows = res.values ?? [];
+    if (rows.length > 0) {
+      const map: Record<string, AlineacionPartido> = {};
+      for (const r of rows) {
+        const key = `${String(r.fecha)}|${String(r.rival)}`;
+        if (!map[key]) map[key] = { propia: [], rival: [] };
+        const jugador: JugadorPartido = {
+          tmId: r.tm_id != null ? Number(r.tm_id) : null,
+          nombre: String(r.nombre ?? ''),
+          posicion: r.posicion != null ? String(r.posicion) : null,
+          rol: r.rol === 'suplente' ? 'suplente' : 'titular',
+          goles: Number(r.goles ?? 0),
+          amarillas: Number(r.amarillas ?? 0),
+          rojas: Number(r.rojas ?? 0),
+        };
+        if (r.lado === 'rival') map[key].rival.push(jugador);
+        else map[key].propia.push(jugador);
+      }
+      return map;
+    }
+  }
+  return alineacionesDesdeEmbedded(seleccionId);
+}
+
 /**
  * Fila de jugador importado del histórico 2025 (tabla elo_jugadores).
  */
@@ -781,6 +1029,33 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
          categoria TEXT NOT NULL DEFAULT 'otra',
          logo TEXT,
          tm_id TEXT NOT NULL DEFAULT ''
+       );
+       CREATE TABLE IF NOT EXISTS seleccion_jugadores (
+         id INTEGER PRIMARY KEY,
+         tm_id INTEGER,
+         nombre TEXT NOT NULL,
+         posicion TEXT,
+         seleccion_id INTEGER NOT NULL,
+         partidos INTEGER NOT NULL DEFAULT 0,
+         titularidades INTEGER NOT NULL DEFAULT 0,
+         suplencias INTEGER NOT NULL DEFAULT 0,
+         goles INTEGER NOT NULL DEFAULT 0,
+         amarillas INTEGER NOT NULL DEFAULT 0,
+         rojas INTEGER NOT NULL DEFAULT 0
+       );
+       CREATE TABLE IF NOT EXISTS partido_jugadores (
+         seleccion_id INTEGER NOT NULL,
+         fecha TEXT NOT NULL,
+         rival TEXT NOT NULL,
+         tm_id INTEGER,
+         nombre TEXT NOT NULL,
+         posicion TEXT,
+         rol TEXT NOT NULL DEFAULT 'titular',
+         lado TEXT NOT NULL DEFAULT 'propia',
+         goles INTEGER NOT NULL DEFAULT 0,
+         amarillas INTEGER NOT NULL DEFAULT 0,
+         rojas INTEGER NOT NULL DEFAULT 0,
+         PRIMARY KEY (seleccion_id, fecha, rival, tm_id, lado)
        );`,
     );
     // Migraciones para DBs ya creadas por versiones anteriores (sin estas
