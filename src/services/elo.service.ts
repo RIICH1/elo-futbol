@@ -8,6 +8,11 @@ import torneosNacionalesData from '../../public/historico/torneos_nacionales.jso
 import argentinaEloData from '../../public/historico/selecciones_elo/3437.json';
 import uruguayEloData from '../../public/historico/selecciones_elo/3449.json';
 import brasilEloData from '../../public/historico/selecciones_elo/3439.json';
+import baseDatosIndexData from '../../public/historico/base_datos/index.json';
+import baseDatos1888Data from '../../public/historico/base_datos/1888.json';
+import baseDatos1889Data from '../../public/historico/base_datos/1889.json';
+import baseDatos1890Data from '../../public/historico/base_datos/1890.json';
+import seleccionesGlobalData from '../../public/historico/base_datos/selecciones_global.json';
 import argentinaJugadoresData from '../../public/historico/seleccion_jugadores/3437.json';
 import uruguayJugadoresData from '../../public/historico/seleccion_jugadores/3449.json';
 import banderasData from '../../public/historico/seleccion_jugadores/banderas.json';
@@ -296,33 +301,77 @@ const HISTORICOS_ELO_EMBEDDED: any[] = [
 ];
 
 /**
+ * Series del cálculo global multilateral desde 1888
+ * (`base_datos/selecciones_global.json`, generado por
+ * `scripts/historico/generate_base_datos_global.cjs`).
+ */
+const GLOBALES_ELO_EMBEDDED: any[] = Array.isArray(
+  (seleccionesGlobalData as any)?.selecciones,
+)
+  ? ((seleccionesGlobalData as any).selecciones as any[])
+  : [];
+
+/** Ids con serie individual (fuente histórica actual de ARG/URU/BRA). */
+const IDS_SERIE_INDIVIDUAL = new Set(
+  HISTORICOS_ELO_EMBEDDED.map((d) => Number((d as any)?.seleccionId ?? 0)).filter(Boolean),
+);
+
+/** Aplica un JSON histórico (individual o global) sobre su selección. */
+function aplicarUnHistorico(list: SeleccionSummary[], data: any): SeleccionSummary[] {
+  if (!data || !Array.isArray(data.elo_por_anio) || data.elo_por_anio.length === 0) {
+    return list;
+  }
+  const resumen = data.resumen ?? {};
+  const targetId = Number(data.seleccionId ?? 0);
+  if (!targetId) return list;
+  const overlay = (s: SeleccionSummary): SeleccionSummary => ({
+    ...s,
+    elo: Number(data.elo_actual ?? s.elo),
+    victorias: resumen.victorias != null ? Number(resumen.victorias) : s.victorias,
+    empates: resumen.empates != null ? Number(resumen.empates) : s.empates,
+    derrotas: resumen.derrotas != null ? Number(resumen.derrotas) : s.derrotas,
+    pj: resumen.pj != null ? Number(resumen.pj) : s.pj,
+    gf: resumen.gf != null ? Number(resumen.gf) : s.gf,
+    gc: resumen.gc != null ? Number(resumen.gc) : s.gc,
+    eloPorAnio: parseEloPorAnio(data),
+    partidos: parsePartidos(data) ?? s.partidos,
+  });
+  if (list.some((s) => s.id === targetId)) {
+    return list.map((s) => (s.id === targetId ? overlay(s) : s));
+  }
+  // Selección histórica fuera del top 50 (ej. Irlanda 3509): se agrega al
+  // ranking solo con los datos del histórico (nombre/confederación del JSON).
+  return [
+    ...list,
+    overlay({
+      id: targetId,
+      nombre: String(data.nombre ?? targetId),
+      escudo: String(data.escudo ?? ''),
+      elo: 0,
+      confederacion: String(data.confederacion ?? ''),
+    }),
+  ];
+}
+
+/**
  * Overlay del ELO histórico calculado sobre la lista base: ELO actual real
  * + V-E-D/PJ/GF/GC + serie por año + partidos. No-op por selección si su
  * JSON no trae datos.
+ *
+ * Precedencia mientras el global multilateral está incompleto (hoy solo
+ * 1888-1890, docs §5.2): las series individuales de ARG/URU/BRA mandan para
+ * esas selecciones; el global se aplica al resto (Inglaterra, Escocia,
+ * Gales, Irlanda) con su ELO al cierre del último año procesado. Cuando el
+ * global cubra la historia completa de una selección, pasa a ser su fuente.
  */
 function aplicarEloHistorico(list: SeleccionSummary[]): SeleccionSummary[] {
   let out = list;
   for (const data of HISTORICOS_ELO_EMBEDDED) {
-    if (!data || !Array.isArray(data.elo_por_anio) || data.elo_por_anio.length === 0) {
-      continue;
-    }
-    const resumen = data.resumen ?? {};
-    const targetId = Number(data.seleccionId ?? 0);
-    out = out.map((s) => {
-      if (s.id !== targetId) return s;
-      return {
-        ...s,
-        elo: Number(data.elo_actual ?? s.elo),
-        victorias: resumen.victorias != null ? Number(resumen.victorias) : s.victorias,
-        empates: resumen.empates != null ? Number(resumen.empates) : s.empates,
-        derrotas: resumen.derrotas != null ? Number(resumen.derrotas) : s.derrotas,
-        pj: resumen.pj != null ? Number(resumen.pj) : s.pj,
-        gf: resumen.gf != null ? Number(resumen.gf) : s.gf,
-        gc: resumen.gc != null ? Number(resumen.gc) : s.gc,
-        eloPorAnio: parseEloPorAnio(data),
-        partidos: parsePartidos(data) ?? s.partidos,
-      };
-    });
+    out = aplicarUnHistorico(out, data);
+  }
+  for (const data of GLOBALES_ELO_EMBEDDED) {
+    if (IDS_SERIE_INDIVIDUAL.has(Number(data?.seleccionId ?? 0))) continue;
+    out = aplicarUnHistorico(out, data);
   }
   return out;
 }
@@ -409,6 +458,35 @@ export async function importarSelecciones(anio: number = SELECCIONES_ANIO): Prom
       ],
     );
   }
+  // Global multilateral 1888+ (misma precedencia que en memoria): solo para
+  // selecciones sin serie individual; su ELO es al cierre del último año
+  // procesado en base_datos (no el actual de hoy).
+  for (const hist of GLOBALES_ELO_EMBEDDED) {
+    if (!hist || !Array.isArray(hist.elo_por_anio) || hist.elo_por_anio.length === 0) {
+      continue;
+    }
+    const targetId = Number(hist.seleccionId ?? 0);
+    if (!targetId || IDS_SERIE_INDIVIDUAL.has(targetId)) continue;
+    const r = hist.resumen ?? {};
+    await conn.run(
+      `UPDATE elo_selecciones SET elo = ?, victorias = ?, empates = ?, derrotas = ?,
+         pj = ?, gf = ?, gc = ?, elo_hist = ?, partidos_hist = ?
+       WHERE id = ? AND anio = ?`,
+      [
+        Number(hist.elo_actual ?? 0),
+        Number(r.victorias ?? 0),
+        Number(r.empates ?? 0),
+        Number(r.derrotas ?? 0),
+        Number(r.pj ?? 0),
+        Number(r.gf ?? 0),
+        Number(r.gc ?? 0),
+        JSON.stringify(hist.elo_por_anio),
+        JSON.stringify(hist.partidos ?? []),
+        targetId,
+        anio,
+      ],
+    );
+  }
   return list.length;
 }
 
@@ -438,8 +516,115 @@ export async function getEloSeleccion(nombre: string): Promise<number | null> {
   const target = nombre.trim().toLowerCase();
   if (!target) return null;
   const list = await getSelecciones();
-  const found = list.find((s) => s.nombre.trim().toLowerCase() === target);
-  return found ? found.elo : null;
+  return list.find((s) => s.nombre.trim().toLowerCase() === target)?.elo ?? null;
+}
+
+// ---------------------------------------------------------------------
+// Base de Datos: años cargados por el pipeline global multilateral
+// (scripts/historico/generate_base_datos_global.cjs). La app solo lee:
+// la carga/scrapeo ocurre en la PC con checkpoints por año.
+// ---------------------------------------------------------------------
+
+/** Resumen por año del índice de Base de Datos (`index.json` → `anios`). */
+export interface BaseDatosAnioResumen {
+  anio: number;
+  partidos: number;
+  selecciones: number;
+  /** Jugadores conocidos del año (0 = sin alineaciones en TM, ej. 1888). */
+  jugadores: number;
+  torneos: string[];
+  estado: string;
+}
+
+/** Índice general de la base (`public/historico/base_datos/index.json`). */
+export interface BaseDatosIndex {
+  version: number;
+  sistemaElo: string;
+  descripcion: string;
+  desde: number;
+  hasta: number;
+  ultimoAnioProcesado: number | null;
+  sincronizando: boolean;
+  checkpoints: Record<string, { estado: string; seleccionesScrapeadas: number }>;
+  anios: BaseDatosAnioResumen[];
+  conflictos: unknown[];
+  notas: string[];
+}
+
+/** Un partido del año en el cálculo multilateral (ΔELO de ambos lados). */
+export interface PartidoGlobal {
+  fecha: string;
+  local: { id: number; nombre: string };
+  visitante: { id: number; nombre: string };
+  golesLocal: number;
+  golesVisitante: number;
+  /** 'local' | 'neutral' según la sede publicada por TM. */
+  sede: string;
+  condicionLocal: string;
+  condicionVisitante: string;
+  torneo: string;
+  etapa: string | null;
+  /** "pen." / "pró." si TM lo indica; "" en caso contrario. */
+  detalle: string;
+  k: number;
+  multiInstancia: number;
+  deltaEloLocal: number;
+  deltaEloVisitante: number;
+  eloLocalAntes: number;
+  eloLocalDespues: number;
+  eloVisitanteAntes: number;
+  eloVisitanteDespues: number;
+}
+
+/** ELO al cierre del año de una selección dentro del cálculo global. */
+export interface SeleccionGlobalAnio {
+  id: number;
+  nombre: string;
+  eloCierre: number;
+  victorias: number;
+  empates: number;
+  derrotas: number;
+  pj: number;
+  gf: number;
+  gc: number;
+}
+
+/** Datos de un año cargado (`public/historico/base_datos/{anio}.json`). */
+export interface BaseDatosAnio {
+  anio: number;
+  sistemaElo: string;
+  partidos: PartidoGlobal[];
+  selecciones: SeleccionGlobalAnio[];
+  /** Jugadores/alineaciones del año; [] si TM no publica (1888-1890). */
+  jugadores: unknown[];
+}
+
+const BASE_DATOS_INDEX: BaseDatosIndex = baseDatosIndexData as unknown as BaseDatosIndex;
+
+/**
+ * Años embebidos en el bundle. Al procesar un año nuevo con
+ * `generate_base_datos_global.cjs --from 1888 --to AAAA`, sumar su import
+ * acá (mismo patrón que los históricos individuales).
+ */
+const BASE_DATOS_ANIOS_EMBEDDED: BaseDatosAnio[] = [
+  baseDatos1888Data as unknown as BaseDatosAnio,
+  baseDatos1889Data as unknown as BaseDatosAnio,
+  baseDatos1890Data as unknown as BaseDatosAnio,
+];
+
+/** Índice/estado general de la Base de Datos (último año, checkpoints). */
+export function getBaseDatosIndex(): BaseDatosIndex {
+  return BASE_DATOS_INDEX;
+}
+
+/** Años cargados en la Base de Datos, orden cronológico ascendente. */
+export function getBaseDatosAnios(): BaseDatosAnio[] {
+  return [...BASE_DATOS_ANIOS_EMBEDDED].sort((a, b) => a.anio - b.anio);
+}
+
+/** Datos completos de un año cargado, o null si el año no está procesado. */
+export function getBaseDatosAnio(anio: number): BaseDatosAnio | null {
+  return BASE_DATOS_ANIOS_EMBEDDED.find((d) => d?.anio === anio) ?? null;
 }
 
 // ---------------------------------------------------------------------

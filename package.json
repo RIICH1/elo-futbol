@@ -11,6 +11,7 @@
     "cap:sync": "npm run build && cap sync android",
     "release:next": "node scripts/release-next.cjs",
     "release:next:dry": "node scripts/release-next.cjs --dry-run",
+    "db:global": "node scripts/historico/generate_base_datos_global.cjs",
     "cap:open": "cap open android",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

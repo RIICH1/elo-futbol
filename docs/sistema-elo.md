@@ -1,7 +1,7 @@
 # 📘 Sistema ELO — Elo Futbol
 
 **Versión de referencia:** 1.2.20 (selecciones con historia calculada; instancia aplicada)
-**Estado:** ELO de selecciones nacionales corriendo en producción para **Argentina (1902–2025, ELO 314)** y **Uruguay (1902–2025, ELO 101)**. Ambos se calculan hoy en **serie individual con rival = 0** (simplificación documentada en §5). El sistema de clubes/liga sigue su propio camino (§6).
+**Estado:** ELO de selecciones nacionales corriendo en producción para **Argentina (1902–2025, ELO 314)** y **Uruguay (1902–2025, ELO 101)**. Ambos se calculan hoy en **serie individual con rival = 0** (simplificación documentada en §5). El **global multilateral (§5.2) arrancó desde 1888**: ya procesó 1888–1890 (4 selecciones, 18 partidos) y alimenta la pestaña **Base de Datos** y el ranking de Inglaterra/Escocia/Gales/Irlanda con su ELO al cierre de 1890, sin pisar las series individuales. El sistema de clubes/liga sigue su propio camino (§6).
 
 > ⚠️ **Importante — dos enfoques distintos:** lo que hoy está calculado es una **serie individual** (una selección a la vez contra un campo que vale 0). Sirve para ver la evolución de cada selección en el tiempo, pero **no para comparar entre selecciones**. El cálculo correcto para el ranking es el **global multilateral** (§5), que aún no se ejecutó y que cambiará los números de Argentina y Uruguay.
 
@@ -119,6 +119,8 @@ El script recalcula la serie completa desde el checkpoint (sin re-scrapear); los
 - **Resultado esperado:** los valores de Argentina y Uruguay **cambiarán** respecto a la serie individual (ganar a Brasil pesará distinto que ganar a un equipo débil). El **global será la fuente de verdad del ranking de Selecciones**; la serie individual quedará como vista histórica por selección.
 - Implementación natural: reutilizar los JSON por selección (partidos, fechas, rivales, marcadores, instancia) como fuente de partidos, consolidar un plano global, y recalcular desde el primer partido hacia adelante. Checkpoints/JSONs actuales sirven como base; **no se pierde nada**.
 
+**Estado de ejecución (1888–1890, pestaña Base de Datos):** `scripts/historico/generate_base_datos_global.cjs` scrapea el `spielplan` de TM por temporada cerrando por rivales (semillas top 50 + Irlanda 3509), canonicaliza cada partido (local/visitante + marcador; deduplicado fecha+par+marcador, con registro de conflictos) y corre el multilateral suma cero desde 1888 (base 0, K/instancia/goles/localía idénticos a la serie individual). Salida embebida: `public/historico/base_datos/index.json` (estado/checkpoints), `{anio}.json` (partidos con ΔELO bilateral + ELO al cierre) y `selecciones_global.json` (serie por selección, formato `selecciones_elo/{id}.json`). Resultado 1888–1890: 18 partidos de Inglaterra, Escocia, Gales e Irlanda (TM los lista como «Partidos amistosos», K20, sin instancia ni alineaciones → `jugadores: 0`); cierres 1890 — Inglaterra **103**, Escocia **69**, Gales **−23**, Irlanda **−149** (suma 0 entre las cuatro). Mientras el global no cubra la historia completa de ARG/URU/BRA, esas tres conservan su serie individual (precedencia documentada en `elo.service.ts`); el resto del ranking muestra el ELO global al cierre del último año procesado. Al agregar un año hay que importar su JSON en `BASE_DATOS_ANIOS_EMBEDDED` (`src/services/elo.service.ts`).
+
 ### 5.3 Regla general para clubes (Liga Argentina)
 
 Mismo criterio que el global de selecciones: **orden cronológico global de todos los partidos de los clubes**, desde el **primer partido de cada club** hacia adelante, con ELO multilateral (rival real). Para la liga completa primero se hace una **oleada de validación** (1 club, 1 década) antes de arrancar la temporada completa.
@@ -157,3 +159,16 @@ node scripts/historico/generate_seleccion_argentina.cjs --id 3449 --slug uruguay
 - Checkpoints por temporada en `scripts/historico/checkpoint/seleccion_{id}.json` (gitignoreado): si TM bloquea (403/429/captcha) el script guarda y se detiene; reejecutar reanuda.
 - Misma receta para otra selección: cambiar `SELECCION_ID`/slug y el archivo de salida `public/historico/selecciones_elo/{id}.json`.
 - El global multilateral (§5.2) se consumirá de estos mismos JSONs (partidos por selección) y recalculará la serie conjunta; los archivos individuales no se borran.
+
+```bash
+# Base de Datos global desde 1888 (scrapea las temporadas que falten y
+# recalcula el multilateral completo desde el primer partido)
+node scripts/historico/generate_base_datos_global.cjs --from 1888 --to 1890
+
+# Solo recalcular SIN re-scrapear (tras cambiar reglas/K/instancia)
+node scripts/historico/generate_base_datos_global.cjs --from 1888 --to 1890 --recalcular
+npm run db:global -- --from 1888 --to 1890
+```
+
+- Checkpoints por temporada+selección en `scripts/historico/checkpoint/base_datos_global.json` (gitignoreado); ante bloqueo guarda y se detiene (exit 2), reejecutar reanuda sin re-scrapear lo hecho.
+- La salida alimenta primero la pestaña Base de Datos; el ranking de Selecciones consume `selecciones_global.json` con la precedencia del §5.2 (individual ARG/URU/BRA hasta que el global las cubra).

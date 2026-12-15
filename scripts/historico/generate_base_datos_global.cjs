@@ -1,0 +1,758 @@
+#!/usr/bin/env node
+/**
+ * generate_base_datos_global.cjs
+ *
+ * Base de Datos global multilateral (spec ELO v2.0, docs/sistema-elo.md §5.2):
+ * junta TODOS los partidos internacionales desde 1888 hacia adelante, los
+ * ordena cronológicamente y los procesa partido a partido actualizando el
+ * ELO de AMBOS equipos con el rating real del rival en ese instante
+ * (suma cero, base 0, clamp ±5000). Nunca hacia atrás.
+ *
+ * Fuente por partido: páginas `spielplan` de Transfermarkt de cada selección
+ * (`saison_id/{anio}`). Como un partido aparece en la página de ambos
+ * equipos, se canonicaliza (local/visitante + goles) y se deduplica por
+ * fecha + par + marcador; si dos páginas cuentan el mismo partido con un
+ * marcador distinto, se registra el conflicto en `index.json` y se conserva
+ * la primera versión (orden determinista: año, id de selección).
+ *
+ * Cierre de selecciones por temporada: además de las semillas (top 50 de
+ * `public/historico/selecciones.json` + Irlanda 3509, continuidad histórica
+ * del equipo de la isla usado por TM para 1888+), todo rival que aparezca en
+ * una página se encola y se scrapea también esa temporada. Así 1888 cierra
+ * con 4 selecciones (Inglaterra, Escocia, Gales, Irlanda) y los años
+ * siguientes agregan selecciones a medida que aparecen, sin lista fija.
+ *
+ * Uso:
+ *   node scripts/historico/generate_base_datos_global.cjs --from 1888 --to 1890
+ *   node scripts/historico/generate_base_datos_global.cjs --from 1888 --to 1890 --recalcular
+ *
+ * `--recalcular` no re-scrapea: recomputa el multilateral desde el
+ * checkpoint (útil tras cambiar reglas/K/instancia).
+ *
+ * Salida (embebida en la app, pestaña Base de Datos):
+ *   public/historico/base_datos/index.json            estado + resumen por año
+ *   public/historico/base_datos/{anio}.json           partidos con ΔELO + ELO al cierre
+ *   public/historico/base_datos/selecciones_global.json  serie por selección
+ *     (mismo formato que selecciones_elo/{id}.json: elo_actual al cierre del
+ *      último año procesado, resumen, elo_por_anio, partidos)
+ *
+ * Al agregar un año nuevo hay que importar su JSON en
+ * `src/services/elo.service.ts` (BASE_DATOS_ANIOS_EMBEDDED).
+ *
+ * Checkpoints por temporada+selección en
+ * `scripts/historico/checkpoint/base_datos_global.json` (gitignoreado):
+ * ante 403/429/captcha se guarda y se detiene; reejecutar reanuda.
+ *
+ * Reglas ELO (idénticas a generate_seleccion_argentina.cjs, docs §1-2):
+ *   K por torneo (Mundial 60, continental 50, eliminatorias 40, otros 30,
+ *   amistosos 20) × instancia (final 1.5, semi 1.3, cuartos 1.2, octavos
+ *   1.1, grupos 1.0) × factor de goles (1 + 0.5·log2(gd)) × (S − E).
+ *   Localía +100 en `dr` del local (−100 del visitante); sede neutral sin
+ *   ajuste. Penales/prórroga: vale el marcador publicado por TM.
+ *   En 1888-1890 TM lista estos partidos como "Partidos amistosos" (K20)
+ *   y sin instancia ni alineaciones: `jugadores` queda en 0 y la app lo
+ *   muestra como "Sin datos de jugadores para este año".
+ *
+ * Delays: 3–5 s entre páginas (mismo ritmo probado en[generate_seleccion]).
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+const UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+const BASE = 'https://www.transfermarkt.com.ar';
+const ROOT = path.join(__dirname, '..', '..');
+const OUT_DIR = path.join(ROOT, 'public', 'historico', 'base_datos');
+const CHECKPOINT_FILE = path.join(__dirname, 'checkpoint', 'base_datos_global.json');
+const CHECKPOINT_VERSION = 1;
+const ELO_VERSION = '2.0-multilateral';
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const delay = () => sleep(3000 + Math.floor(Math.random() * 2000));
+
+class BlockedError extends Error {}
+
+const strip = (s) =>
+  s
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+async function fetchHtml(url) {
+  let res;
+  try {
+    res = await fetch(url, {
+      headers: { 'User-Agent': UA, 'Accept-Language': 'es-AR,es;q=0.9,en;q=0.8' },
+      redirect: 'follow',
+    });
+  } catch (e) {
+    throw new Error(`fetch falló (${e.message}) en ${url}`);
+  }
+  if (res.status === 403 || res.status === 429) {
+    throw new BlockedError(`HTTP ${res.status} en ${url}`);
+  }
+  if (!res.ok) throw new Error(`HTTP ${res.status} en ${url}`);
+  const html = await res.text();
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
+  const blockedLike =
+    /captcha|are you a robot|bitte bestätigen|unusual traffic/i.test(html) ||
+    (/error/i.test(title) && !/plan de encuentros/i.test(title));
+  if (blockedLike) throw new BlockedError(`posible bloqueo/captcha en ${url} (title: ${title})`);
+  return html;
+}
+
+/** K según el nombre de la competición (página en español). */
+function kPorTorneo(nombre) {
+  const n = nombre.toLowerCase();
+  if (/amistoso|friendly/.test(n)) return 20;
+  if (/eliminatorias|clasificatorias|qualif/.test(n)) return 40;
+  if (/mundo|world cup|weltmeisterschaft/.test(n)) return 60;
+  if (/copa am[eé]rica|sudamericano|eurocopa|copa oro|gold cup|africana|africa cup|asi[aá]tica|asian cup|oceania/.test(n)) return 50;
+  return 30;
+}
+
+/** "vie 22/03/2024" -> {fecha:'2024-03-22', anio:2024} */
+function parseFecha(txt) {
+  const m = txt.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (!m) return null;
+  const [, d, mo, y] = m;
+  return {
+    fecha: `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`,
+    anio: Number(y),
+  };
+}
+
+/**
+ * Extrae [{competicion, partidos:[{fecha, anio, rival, rivalId, rivalSlug,
+ * condicion, etapa, gf, gc, detalle}]}] de una página spielplan.
+ * gf/gc siempre desde el dueño de la página (igual que el script individual).
+ */
+function parseSpielplan(html) {
+  const tables = [...html.matchAll(/<table[^>]*>([\s\S]*?)<\/table>/gi)].map((m) => m[1]);
+  if (tables.length === 0) return [];
+
+  const summary = tables.find((t) => /Balance total|Resultados en casa|Partidos/.test(strip(t)));
+  const compNames = [];
+  if (summary) {
+    const rows = [...summary.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) => m[1]);
+    for (const row of rows) {
+      const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)];
+      if (cells.length > 0) continue;
+      const imgTitle = row.match(/<img[^>]+title="([^"]+)"/);
+      if (imgTitle && imgTitle[1] !== '&nbsp;') compNames.push(imgTitle[1].trim());
+    }
+  }
+
+  const matchTables = [];
+  for (const table of tables) {
+    const rows = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) => m[1]);
+    const partidos = [];
+    for (const row of rows) {
+      const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => strip(m[1]));
+      const fechaIdx = cells.findIndex((c) => /\d{1,2}\/\d{1,2}\/\d{4}/.test(c));
+      // Marcador: última celda "g:g" posterior a la fecha. Solo se excluye la
+      // celda horaria inmediata a la fecha ("10:42"): excluir todo
+      // "^\d{1,2}:\d{2}$" perdería marcadores como 2:10 (Irlanda-Escocia 1888).
+      const scoreIdx = cells.reduce((acc, c, i) => {
+        if (i <= fechaIdx) return acc;
+        if (/^\d+:\d+/.test(c) && !(i === fechaIdx + 1 && /^\d{1,2}:\d{2}$/.test(c))) return i;
+        return acc;
+      }, -1);
+      if (scoreIdx < 0) continue;
+      const f = fechaIdx >= 0 ? parseFecha(cells[fechaIdx]) : null;
+      if (!f) continue;
+      const etapa = fechaIdx > 0 && cells[0] ? cells[0] : null;
+      const condicion = cells.includes('H') ? 'H' : cells.includes('A') ? 'A' : 'N';
+      const oppLink = row.match(
+        /<a[^>]+href="([^"]*\/startseite\/verein\/(\d+)[^"]*)"[^>]*>([^<]+)<\/a>/,
+      );
+      const rivalSlug = oppLink ? (oppLink[1].split('/').filter(Boolean)[0] ?? null) : null;
+      const rival = oppLink
+        ? oppLink[3].trim()
+        : cells[condicion === 'N' ? 5 : cells.indexOf(condicion) + 3] || '';
+      const score = cells[scoreIdx].match(/^(\d+):(\d+)/);
+      if (!rival || !score) continue;
+      const detalle = cells[scoreIdx].replace(/^\d+:\d+/, '').trim();
+      // El marcador va en orden local:visitante.
+      const golesLocal = Number(score[1]);
+      const golesVisita = Number(score[2]);
+      const esLocal = condicion === 'H';
+      const gf = esLocal || condicion === 'N' ? golesLocal : golesVisita;
+      const gc = esLocal || condicion === 'N' ? golesVisita : golesLocal;
+      partidos.push({
+        fecha: f.fecha,
+        anio: f.anio,
+        rival,
+        rivalId: oppLink ? Number(oppLink[2]) : null,
+        rivalSlug,
+        condicion,
+        etapa,
+        gf,
+        gc,
+        detalle,
+      });
+    }
+    if (partidos.length > 0) matchTables.push(partidos);
+  }
+
+  return matchTables.map((partidos, i) => ({
+    nombre: compNames[i] || 'Competición',
+    partidos,
+  }));
+}
+
+function factorGoles(gf, gc) {
+  const gd = Math.abs(gf - gc);
+  if (gd === 0) return 1;
+  return 1 + 0.5 * Math.log2(gd);
+}
+
+function clampElo(elo) {
+  return Math.max(-5000, Math.min(5000, elo));
+}
+
+/** Multiplicador de K según la instancia (ver generate_seleccion_argentina). */
+function multiInstancia(etapa) {
+  const e = String(etapa ?? '').trim().toLowerCase();
+  if (!e) return 1;
+  if (/final/.test(e) && !/(octavos|cuartos|semifinal)/.test(e)) return 1.5;
+  if (/semifinal/.test(e)) return 1.3;
+  if (/cuartos/.test(e)) return 1.2;
+  if (/octavos/.test(e)) return 1.1;
+  return 1;
+}
+
+// ---------------------------------------------------------------------
+// Semillas de selecciones (cierre por temporada las amplía con rivales)
+// ---------------------------------------------------------------------
+
+// Slugs conocidos de las primeras naciones (TM ignora el slug si el id es
+// correcto, pero se conservan para trazabilidad de las URLs scrapeadas).
+const SLUG_CONOCIDO = {
+  3299: 'england',
+  3380: 'schottland',
+  3864: 'wales',
+  3509: 'irland',
+  3437: 'argentinien',
+  3449: 'uruguay',
+  3439: 'brasilien',
+};
+
+// Irlanda (3509) no está en el top 50 de selecciones.json pero es la
+// continuidad que TM usa para el equipo de la isla desde 1888.
+const EXTRA_SEEDS = [{ id: 3509, nombre: 'Irlanda', confederacion: 'UEFA' }];
+
+function cargarSemillas() {
+  const mapa = new Map();
+  try {
+    const raw = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'public', 'historico', 'selecciones.json'), 'utf8'),
+    );
+    for (const s of raw.selecciones ?? []) {
+      mapa.set(Number(s.id), {
+        slug: SLUG_CONOCIDO[Number(s.id)] ?? 'x',
+        nombre: String(s.nombre),
+        confederacion: String(s.confederacion ?? ''),
+      });
+    }
+  } catch (e) {
+    console.warn('selecciones.json ilegible, solo semillas extra:', e.message);
+  }
+  for (const s of EXTRA_SEEDS) {
+    if (!mapa.has(s.id)) {
+      mapa.set(s.id, {
+        slug: SLUG_CONOCIDO[s.id] ?? 'x',
+        nombre: s.nombre,
+        confederacion: s.confederacion,
+      });
+    }
+  }
+  return mapa;
+}
+
+function nombreDe(id, registro, fallback) {
+  return registro[String(id)]?.nombre ?? fallback ?? `Selección ${id}`;
+}
+
+// ---------------------------------------------------------------------
+// Checkpoint
+// ---------------------------------------------------------------------
+
+function loadCheckpoint() {
+  try {
+    if (fs.existsSync(CHECKPOINT_FILE)) {
+      const data = JSON.parse(fs.readFileSync(CHECKPOINT_FILE, 'utf8'));
+      if (data && data.version === CHECKPOINT_VERSION) {
+        data.naciones ??= {};
+        data.done ??= {};
+        return data;
+      }
+      console.warn('checkpoint de otra versión, arrancando de cero.');
+    }
+  } catch (e) {
+    console.warn('checkpoint ilegible, arrancando de cero:', e.message);
+  }
+  return { version: CHECKPOINT_VERSION, naciones: {}, done: {} };
+}
+
+function saveCheckpoint(cp) {
+  cp.version = CHECKPOINT_VERSION;
+  fs.mkdirSync(path.dirname(CHECKPOINT_FILE), { recursive: true });
+  fs.writeFileSync(CHECKPOINT_FILE, JSON.stringify(cp, null, 1));
+}
+
+// ---------------------------------------------------------------------
+// Canonicalización + cálculo multilateral
+// ---------------------------------------------------------------------
+
+/**
+ * Convierte los grupos por dueño (checkpoint) en partidos únicos
+ * {fecha, localId, visitanteId, golesLocal, golesVisitante, sede, torneo,
+ *  etapa, detalle, fuentes:[ids que lo reclaman]} ordenados cronológicamente.
+ */
+function canonicalizar(cp, desde, hasta) {
+  const porClave = new Map();
+  const conflictos = [];
+
+  for (let anio = desde; anio <= hasta; anio++) {
+    const porNacion = cp.done[String(anio)]?.naciones ?? {};
+    for (const ownerIdStr of Object.keys(porNacion).sort((a, b) => Number(a) - Number(b))) {
+      const ownerId = Number(ownerIdStr);
+      for (const grupo of porNacion[ownerIdStr] ?? []) {
+        for (const p of grupo.partidos) {
+          if (p.rivalId == null) continue;
+          const rivalId = Number(p.rivalId);
+          let localId, visitanteId, golesLocal, golesVisitante, sede;
+          if (p.condicion === 'H') {
+            localId = ownerId; visitanteId = rivalId;
+            golesLocal = p.gf; golesVisitante = p.gc; sede = 'local';
+          } else if (p.condicion === 'A') {
+            localId = rivalId; visitanteId = ownerId;
+            golesLocal = p.gc; golesVisitante = p.gf; sede = 'local';
+          } else {
+            // Neutral: TM publica nominal local:visitante; el dueño figura
+            // primero en su página (gf = goles del nominal local).
+            localId = ownerId; visitanteId = rivalId;
+            golesLocal = p.gf; golesVisitante = p.gc; sede = 'neutral';
+          }
+          const clave = `${p.fecha}|${localId}|${visitanteId}|${golesLocal}-${golesVisitante}|${grupo.nombre}`;
+          const ya = porClave.get(clave);
+          if (ya) {
+            if (!ya.fuentes.includes(ownerId)) ya.fuentes.push(ownerId);
+            continue;
+          }
+          // Mismo fecha+par con otro marcador/orientación: conflicto.
+          const clavePar = `${p.fecha}|${Math.min(localId, visitanteId)}-${Math.max(localId, visitanteId)}`;
+          const previo = [...porClave.values()].find((m) => m.clavePar === clavePar);
+          if (previo) {
+            conflictos.push({
+              fecha: p.fecha,
+              par: [previo.localId, previo.visitanteId],
+              conservado: `${previo.golesLocal}:${previo.golesVisitante}`,
+              descartado: `${golesLocal}:${golesVisitante}`,
+              fuenteDescartada: ownerId,
+            });
+            continue;
+          }
+          porClave.set(clave, {
+            clavePar,
+            fecha: p.fecha,
+            anio: Number(p.fecha.slice(0, 4)),
+            localId, visitanteId, golesLocal, golesVisitante, sede,
+            torneo: grupo.nombre,
+            etapa: p.etapa || null,
+            detalle: p.detalle || '',
+            fuentes: [ownerId],
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    partidos: [...porClave.values()].sort(
+      (a, b) =>
+        (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0) ||
+        a.localId - b.localId ||
+        a.visitanteId - b.visitanteId,
+    ),
+    conflictos,
+  };
+}
+
+const ronda1 = (n) => Math.round(n * 10) / 10;
+
+/**
+ * Recorrido cronológico global desde la base 0 (docs §5.2). Devuelve
+ * partidos con ΔELO de ambos lados, acumulados por selección y por año.
+ */
+function calcularMultilateral(partidosCanonicos) {
+  const elos = new Map(); // id -> rating vigente (float sin redondear)
+  const eloDe = (id) => elos.get(id) ?? 0;
+  const acumulado = new Map(); // id -> resumen global + elo_por_anio + partidos
+  const porComp = new Map(); // id -> Map(torneo -> {nombre,k,pj})
+
+  const ficha = (id) => {
+    if (!acumulado.has(id)) {
+      acumulado.set(id, {
+        id, pj: 0, victorias: 0, empates: 0, derrotas: 0, gf: 0, gc: 0,
+        eloPorAnio: new Map(), partidos: [],
+      });
+      porComp.set(id, new Map());
+    }
+    return acumulado.get(id);
+  };
+
+  const partidos = [];
+  for (const p of partidosCanonicos) {
+    const k = kPorTorneo(p.torneo);
+    const multi = multiInstancia(p.etapa);
+    const eloLocalAntes = eloDe(p.localId);
+    const eloVisitaAntes = eloDe(p.visitanteId);
+    const sLocal = p.golesLocal > p.golesVisitante ? 1 : p.golesLocal === p.golesVisitante ? 0.5 : 0;
+    const drLocal = eloLocalAntes - eloVisitaAntes + (p.sede === 'neutral' ? 0 : 100);
+    const esperadoLocal = 1 / (1 + Math.pow(10, -drLocal / 400));
+    const factor = factorGoles(p.golesLocal, p.golesVisitante);
+    // Suma cero exacta: el Δ del visitante es el opuesto (el clamp ±5000
+    // solo puede romperlo en extremos, que se registra tal cual).
+    const deltaLocal = k * multi * factor * (sLocal - esperadoLocal);
+    const nuevoLocal = clampElo(eloLocalAntes + deltaLocal);
+    const nuevoVisita = clampElo(eloVisitaAntes - deltaLocal);
+    elos.set(p.localId, nuevoLocal);
+    elos.set(p.visitanteId, nuevoVisita);
+
+    const deltaLocalReal = nuevoLocal - eloLocalAntes;
+    const deltaVisitaReal = nuevoVisita - eloVisitaAntes;
+    const multiInst = multi;
+
+    partidos.push({
+      ...p,
+      k,
+      multiInstancia: multiInst,
+      deltaEloLocal: ronda1(deltaLocalReal),
+      deltaEloVisitante: ronda1(deltaVisitaReal),
+      eloLocalAntes: Math.round(eloLocalAntes),
+      eloLocalDespues: Math.round(nuevoLocal),
+      eloVisitanteAntes: Math.round(eloVisitaAntes),
+      eloVisitanteDespues: Math.round(nuevoVisita),
+    });
+
+    const lados = [
+      { id: p.localId, otroId: p.visitanteId, gf: p.golesLocal, gc: p.golesVisitante, s: sLocal, delta: deltaLocalReal, despues: nuevoLocal, condicion: p.sede === 'neutral' ? 'N' : 'H' },
+      { id: p.visitanteId, otroId: p.localId, gf: p.golesVisitante, gc: p.golesLocal, s: 1 - sLocal, delta: deltaVisitaReal, despues: nuevoVisita, condicion: p.sede === 'neutral' ? 'N' : 'A' },
+    ];
+    for (const lado of lados) {
+      const f = ficha(lado.id);
+      f.pj++; f.gf += lado.gf; f.gc += lado.gc;
+      const res = lado.s === 1 ? 'V' : lado.s === 0.5 ? 'E' : 'D';
+      if (res === 'V') f.victorias++;
+      else if (res === 'E') f.empates++;
+      else f.derrotas++;
+      if (!f.eloPorAnio.has(p.anio)) {
+        f.eloPorAnio.set(p.anio, { anio: p.anio, elo: 0, pj: 0, victorias: 0, empates: 0, derrotas: 0, gf: 0, gc: 0 });
+      }
+      const ya = f.eloPorAnio.get(p.anio);
+      ya.pj++; ya.gf += lado.gf; ya.gc += lado.gc;
+      if (res === 'V') ya.victorias++;
+      else if (res === 'E') ya.empates++;
+      else ya.derrotas++;
+      ya.elo = Math.round(lado.despues);
+
+      f.partidos.push({
+        fecha: p.fecha,
+        rivalId: lado.otroId,
+        condicion: lado.condicion,
+        etapa: p.etapa || null,
+        torneo: p.torneo,
+        k,
+        multiInstancia: multiInst,
+        gf: lado.gf,
+        gc: lado.gc,
+        detalle: p.detalle || '',
+        resultado: res,
+        deltaElo: ronda1(lado.delta),
+        eloDespues: Math.round(lado.despues),
+      });
+
+      const mapaTor = porComp.get(lado.id);
+      if (!mapaTor.has(p.torneo)) mapaTor.set(p.torneo, { nombre: p.torneo, k, pj: 0 });
+      mapaTor.get(p.torneo).pj++;
+    }
+  }
+
+  return { partidos, acumulado, porComp, elos };
+}
+
+// ---------------------------------------------------------------------
+// Escritura de salidas
+// ---------------------------------------------------------------------
+
+function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
+  const { partidos, acumulado, porComp } = calculado;
+  const registro = cp.naciones;
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  // {anio}.json por año procesado dentro del rango.
+  const resumenAnios = [];
+  for (let anio = desde; anio <= hasta; anio++) {
+    const delAnio = partidos.filter((p) => p.anio === anio);
+    const idsEnAnio = new Set();
+    delAnio.forEach((p) => { idsEnAnio.add(p.localId); idsEnAnio.add(p.visitanteId); });
+    const seleccionesAnio = [...idsEnAnio]
+      .map((id) => {
+        const f = acumulado.get(id);
+        const ya = f?.eloPorAnio.get(anio);
+        return {
+          id,
+          nombre: nombreDe(id, registro),
+          eloCierre: ya?.elo ?? 0,
+          victorias: ya?.victorias ?? 0,
+          empates: ya?.empates ?? 0,
+          derrotas: ya?.derrotas ?? 0,
+          pj: ya?.pj ?? 0,
+          gf: ya?.gf ?? 0,
+          gc: ya?.gc ?? 0,
+        };
+      })
+      .sort((a, b) => b.eloCierre - a.eloCierre || a.nombre.localeCompare(b.nombre, 'es'));
+
+    const out = {
+      anio,
+      sistemaElo: ELO_VERSION,
+      partidos: delAnio.map((p) => ({
+        fecha: p.fecha,
+        local: { id: p.localId, nombre: nombreDe(p.localId, registro) },
+        visitante: { id: p.visitanteId, nombre: nombreDe(p.visitanteId, registro) },
+        golesLocal: p.golesLocal,
+        golesVisitante: p.golesVisitante,
+        sede: p.sede,
+        condicionLocal: p.sede === 'neutral' ? 'N' : 'H',
+        condicionVisitante: p.sede === 'neutral' ? 'N' : 'A',
+        torneo: p.torneo,
+        etapa: p.etapa || null,
+        detalle: p.detalle || '',
+        k: p.k,
+        multiInstancia: p.multiInstancia,
+        deltaEloLocal: p.deltaEloLocal,
+        deltaEloVisitante: p.deltaEloVisitante,
+        eloLocalAntes: p.eloLocalAntes,
+        eloLocalDespues: p.eloLocalDespues,
+        eloVisitanteAntes: p.eloVisitanteAntes,
+        eloVisitanteDespues: p.eloVisitanteDespues,
+        fuentes: p.fuentes,
+        alineaciones: [],
+      })),
+      selecciones: seleccionesAnio,
+      jugadores: [],
+    };
+    fs.writeFileSync(path.join(OUT_DIR, `${anio}.json`), JSON.stringify(out, null, 2) + '\n');
+    resumenAnios.push({
+      anio,
+      partidos: delAnio.length,
+      selecciones: seleccionesAnio.length,
+      jugadores: 0,
+      torneos: [...new Set(delAnio.map((p) => p.torneo))].sort(),
+      estado: 'procesado',
+    });
+    console.log(`  ${anio}: ${delAnio.length} partidos, ${seleccionesAnio.length} selecciones`);
+  }
+
+  // selecciones_global.json: serie por selección (formato selecciones_elo).
+  const seleccionesGlobal = [...acumulado.values()]
+    .sort((a, b) => a.id - b.id)
+    .map((f) => {
+      const eloPorAnio = [...f.eloPorAnio.values()].sort((a, b) => a.anio - b.anio);
+      return {
+        seleccionId: f.id,
+        nombre: nombreDe(f.id, registro),
+        confederacion: registro[String(f.id)]?.confederacion ?? '',
+        escudo: `https://img.a.transfermarkt.technology/wappen/big/${f.id}.png?lm=1`,
+        fuente: `Transfermarkt spielplan, global multilateral ${ELO_VERSION} desde ${desde} (suma cero, rival con rating real)`,
+        elo_actual: eloPorAnio.length ? eloPorAnio[eloPorAnio.length - 1].elo : 0,
+        primer_anio: eloPorAnio.length ? eloPorAnio[0].anio : null,
+        ultimo_anio: eloPorAnio.length ? eloPorAnio[eloPorAnio.length - 1].anio : null,
+        ultimo_anio_procesado: hasta,
+        resumen: {
+          pj: f.pj, victorias: f.victorias, empates: f.empates,
+          derrotas: f.derrotas, gf: f.gf, gc: f.gc,
+        },
+        elo_por_anio: eloPorAnio,
+        por_competencia: [...porComp.get(f.id).values()].sort((a, b) => b.pj - a.pj),
+        partidos: f.partidos.map((p) => ({
+          ...p,
+          rival: nombreDe(p.rivalId, registro, p.rival),
+        })),
+      };
+    });
+  fs.writeFileSync(
+    path.join(OUT_DIR, 'selecciones_global.json'),
+    JSON.stringify({ sistemaElo: ELO_VERSION, desde, hasta, selecciones: seleccionesGlobal }, null, 2) + '\n',
+  );
+
+  // index.json: estado para la pestaña Base de Datos.
+  const aniosCheckpoint = Object.keys(cp.done)
+    .map(Number)
+    .filter((a) => a >= desde && a <= hasta)
+    .sort((a, b) => a - b);
+  const index = {
+    version: 1,
+    sistemaElo: ELO_VERSION,
+    descripcion: 'ELO multilateral suma cero desde 1888: orden cronológico global, rival con rating real en cada partido, base 0, clamp ±5000.',
+    desde,
+    hasta,
+    ultimoAnioProcesado: aniosCheckpoint.length ? Math.max(...aniosCheckpoint) : null,
+    sincronizando: false,
+    checkpoints: Object.fromEntries(
+      aniosCheckpoint.map((a) => [
+        String(a),
+        {
+          estado: 'procesado',
+          seleccionesScrapeadas: Object.keys(cp.done[String(a)]?.naciones ?? {}).length,
+        },
+      ]),
+    ),
+    anios: resumenAnios,
+    conflictos,
+    notas: [
+      'TM lista los partidos 1888-1890 como "Partidos amistosos" (K20), sin instancia ni alineaciones: jugadores queda en 0 para esos años.',
+      'El orden cronológico sale de las fechas publicadas por TM; si TM corrige una fecha, recalcular con --recalcular.',
+      'El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy.',
+    ],
+    generadoEn: new Date().toISOString(),
+  };
+  fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+  console.log(`\nEscrito ${OUT_DIR} hasta ${hasta}: ${partidos.length} partidos, ${acumulado.size} selecciones`);
+}
+
+// ---------------------------------------------------------------------
+// Main
+// ---------------------------------------------------------------------
+
+function parseArgs() {
+  const args = process.argv.slice(2);
+  const out = { from: 1888, to: null, recalcular: false };
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--from') out.from = parseInt(args[++i], 10);
+    else if (args[i] === '--to') out.to = parseInt(args[++i], 10);
+    else if (args[i] === '--recalcular') out.recalcular = true;
+  }
+  out.to ??= out.from;
+  return out;
+}
+
+async function main() {
+  const { from, to, recalcular } = parseArgs();
+  if (!Number.isFinite(from) || !Number.isFinite(to) || from < 1888 || to < from) {
+    console.error('Rango inválido: usar --from 1888 --to AAAA (>=1888).');
+    process.exit(1);
+  }
+  const cp = loadCheckpoint();
+  const semillas = cargarSemillas();
+  for (const [id, datos] of semillas) {
+    cp.naciones[String(id)] ??= datos;
+  }
+  // Si el checkpoint trae años anteriores al pedido, el multilateral igual
+  // arranca desde el primero disponible (regla: nunca hacia atrás).
+  const aniosEnCp = Object.keys(cp.done).map(Number).filter(Number.isFinite);
+  const desdeCalculo = Math.min(from, ...(aniosEnCp.length ? aniosEnCp : [from]));
+  console.log(`Base de Datos global ${ELO_VERSION} ${from}–${to} (cálculo desde ${desdeCalculo}). Temporadas en checkpoint: ${aniosEnCp.length}`);
+
+  if (!recalcular) {
+    for (let anio = from; anio <= to; anio++) {
+      cp.done[String(anio)] ??= { naciones: {} };
+      const porNacion = cp.done[String(anio)].naciones;
+      // Cola de cierre: semillas + rivales descubiertos en la misma temporada.
+      const cola = [...semillas.keys()].sort((a, b) => a - b);
+      const enCola = new Set(cola);
+      const hechas = new Set(Object.keys(porNacion).map(Number));
+
+      for (let idx = 0; idx < cola.length; idx++) {
+        const id = cola[idx];
+        if (hechas.has(id)) continue;
+        const datos = cp.naciones[String(id)] ?? { slug: 'x' };
+        const url = `${BASE}/${datos.slug ?? 'x'}/spielplan/verein/${id}/saison_id/${anio}`;
+        let html;
+        try {
+          html = await fetchHtml(url);
+        } catch (e) {
+          if (e instanceof BlockedError) {
+            saveCheckpoint(cp);
+            console.error(`\nDETENIDO por bloqueo en ${anio} (selección ${id}): ${e.message}`);
+            console.error('Checkpoint guardado. Reejecutar para reanudar.');
+            process.exit(2);
+          }
+          console.warn(`  ${anio} sel ${id}: error (${e.message}), reintento en 12 s...`);
+          await sleep(12000);
+          try {
+            html = await fetchHtml(url);
+          } catch (e2) {
+            if (e2 instanceof BlockedError) {
+              saveCheckpoint(cp);
+              console.error(`\nDETENIDO por bloqueo en ${anio} (selección ${id}): ${e2.message}`);
+              process.exit(2);
+            }
+            console.warn(`  ${anio} sel ${id}: sin datos tras reintento (${e2.message}), salteando.`);
+            porNacion[String(id)] = [];
+            hechas.add(id);
+            saveCheckpoint(cp);
+            await delay();
+            continue;
+          }
+        }
+
+        const grupos = parseSpielplan(html);
+        porNacion[String(id)] = grupos;
+        // Registrar al dueño si era un rival descubierto sin nombre previo.
+        cp.naciones[String(id)] ??= {
+          slug: datos.slug ?? 'x',
+          nombre: nombreDe(id, cp.naciones),
+          confederacion: '',
+        };
+        // Descubrir rivales nuevos para cerrar la temporada.
+        for (const grupo of grupos) {
+          for (const p of grupo.partidos) {
+            if (p.rivalId == null) continue;
+            const rid = Number(p.rivalId);
+            if (!cp.naciones[String(rid)]) {
+              cp.naciones[String(rid)] = {
+                slug: p.rivalSlug ?? 'x',
+                nombre: semillas.get(rid)?.nombre ?? p.rival,
+                confederacion: semillas.get(rid)?.confederacion ?? '',
+              };
+            }
+            if (!enCola.has(rid)) {
+              enCola.add(rid);
+              cola.push(rid);
+            }
+          }
+        }
+        hechas.add(id);
+        saveCheckpoint(cp);
+        const nPartidos = grupos.reduce((n, g) => n + g.partidos.length, 0);
+        console.log(`  ${anio} sel ${id} (${cp.naciones[String(id)].nombre}): ${grupos.map((g) => `${g.nombre} (${g.partidos.length})`).join(', ') || 'sin partidos'} — ${nPartidos} fila(s)`);
+        await delay();
+      }
+      console.log(`  ${anio}: cierre con ${hechas.size} selecciones`);
+    }
+  }
+
+  const { partidos, conflictos } = canonicalizar(cp, desdeCalculo, to);
+  if (conflictos.length > 0) {
+    console.warn(`\n${conflictos.length} conflicto(s) fecha+par:`, JSON.stringify(conflictos, null, 1));
+  }
+  const calculado = calcularMultilateral(partidos);
+  // La salida cubre el rango pedido; el cálculo corrió desde desdeCalculo.
+  escribirSalidas(cp, from, to, calculado, conflictos);
+}
+
+if (require.main === module) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}
+
+module.exports = { parseSpielplan, kPorTorneo, multiInstancia, canonicalizar, calcularMultilateral };

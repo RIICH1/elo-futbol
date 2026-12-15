@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "sistemaElo": "2.0-multilateral",
+  "descripcion": "ELO multilateral suma cero desde 1888: orden cronológico global, rival con rating real en cada partido, base 0, clamp ±5000.",
+  "desde": 1888,
+  "hasta": 1890,
+  "ultimoAnioProcesado": 1890,
+  "sincronizando": false,
+  "checkpoints": {
+    "1888": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 51
+    },
+    "1889": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 51
+    },
+    "1890": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 51
+    }
+  },
+  "anios": [
+    {
+      "anio": 1888,
+      "partidos": 6,
+      "selecciones": 4,
+      "jugadores": 0,
+      "torneos": [
+        "Partidos amistosos"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1889,
+      "partidos": 6,
+      "selecciones": 4,
+      "jugadores": 0,
+      "torneos": [
+        "Partidos amistosos"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1890,
+      "partidos": 6,
+      "selecciones": 4,
+      "jugadores": 0,
+      "torneos": [
+        "Partidos amistosos"
+      ],
+      "estado": "procesado"
+    }
+  ],
+  "conflictos": [],
+  "notas": [
+    "TM lista los partidos 1888-1890 como \"Partidos amistosos\" (K20), sin instancia ni alineaciones: jugadores queda en 0 para esos años.",
+    "El orden cronológico sale de las fechas publicadas por TM; si TM corrige una fecha, recalcular con --recalcular.",
+    "El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy."
+  ],
+  "generadoEn": "2026-12-15T16:49:50.393Z"
+}

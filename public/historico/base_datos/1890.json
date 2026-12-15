@@ -1,0 +1,245 @@
+{
+  "anio": 1890,
+  "sistemaElo": "2.0-multilateral",
+  "partidos": [
+    {
+      "fecha": "1890-02-08",
+      "local": {
+        "id": 3864,
+        "nombre": "Gales"
+      },
+      "visitante": {
+        "id": 3509,
+        "nombre": "Irlanda"
+      },
+      "golesLocal": 5,
+      "golesVisitante": 2,
+      "sede": "local",
+      "condicionLocal": "H",
+      "condicionVisitante": "A",
+      "torneo": "Partidos amistosos",
+      "etapa": null,
+      "detalle": "",
+      "k": 20,
+      "multiInstancia": 1,
+      "deltaEloLocal": 8.4,
+      "deltaEloVisitante": -8.4,
+      "eloLocalAntes": -3,
+      "eloLocalDespues": 5,
+      "eloVisitanteAntes": -109,
+      "eloVisitanteDespues": -117,
+      "fuentes": [
+        3509,
+        3864
+      ],
+      "alineaciones": []
+    },
+    {
+      "fecha": "1890-03-15",
+      "local": {
+        "id": 3509,
+        "nombre": "Irlanda"
+      },
+      "visitante": {
+        "id": 3299,
+        "nombre": "Inglaterra"
+      },
+      "golesLocal": 1,
+      "golesVisitante": 9,
+      "sede": "local",
+      "condicionLocal": "H",
+      "condicionVisitante": "A",
+      "torneo": "Partidos amistosos",
+      "etapa": null,
+      "detalle": "",
+      "k": 20,
+      "multiInstancia": 1,
+      "deltaEloLocal": -19.1,
+      "deltaEloVisitante": 19.1,
+      "eloLocalAntes": -117,
+      "eloLocalDespues": -136,
+      "eloVisitanteAntes": 67,
+      "eloVisitanteDespues": 86,
+      "fuentes": [
+        3299,
+        3509
+      ],
+      "alineaciones": []
+    },
+    {
+      "fecha": "1890-03-15",
+      "local": {
+        "id": 3864,
+        "nombre": "Gales"
+      },
+      "visitante": {
+        "id": 3299,
+        "nombre": "Inglaterra"
+      },
+      "golesLocal": 1,
+      "golesVisitante": 3,
+      "sede": "local",
+      "condicionLocal": "H",
+      "condicionVisitante": "A",
+      "torneo": "Partidos amistosos",
+      "etapa": null,
+      "detalle": "",
+      "k": 20,
+      "multiInstancia": 1,
+      "deltaEloLocal": -15.8,
+      "deltaEloVisitante": 15.8,
+      "eloLocalAntes": 5,
+      "eloLocalDespues": -11,
+      "eloVisitanteAntes": 86,
+      "eloVisitanteDespues": 102,
+      "fuentes": [
+        3299,
+        3864
+      ],
+      "alineaciones": []
+    },
+    {
+      "fecha": "1890-03-22",
+      "local": {
+        "id": 3380,
+        "nombre": "Escocia"
+      },
+      "visitante": {
+        "id": 3864,
+        "nombre": "Gales"
+      },
+      "golesLocal": 5,
+      "golesVisitante": 0,
+      "sede": "local",
+      "condicionLocal": "H",
+      "condicionVisitante": "A",
+      "torneo": "Partidos amistosos",
+      "etapa": null,
+      "detalle": "",
+      "k": 20,
+      "multiInstancia": 1,
+      "deltaEloLocal": 12.5,
+      "deltaEloVisitante": -12.5,
+      "eloLocalAntes": 45,
+      "eloLocalDespues": 58,
+      "eloVisitanteAntes": -11,
+      "eloVisitanteDespues": -23,
+      "fuentes": [
+        3380,
+        3864
+      ],
+      "alineaciones": []
+    },
+    {
+      "fecha": "1890-03-29",
+      "local": {
+        "id": 3509,
+        "nombre": "Irlanda"
+      },
+      "visitante": {
+        "id": 3380,
+        "nombre": "Escocia"
+      },
+      "golesLocal": 1,
+      "golesVisitante": 4,
+      "sede": "local",
+      "condicionLocal": "H",
+      "condicionVisitante": "A",
+      "torneo": "Partidos amistosos",
+      "etapa": null,
+      "detalle": "",
+      "k": 20,
+      "multiInstancia": 1,
+      "deltaEloLocal": -13.2,
+      "deltaEloVisitante": 13.2,
+      "eloLocalAntes": -136,
+      "eloLocalDespues": -149,
+      "eloVisitanteAntes": 58,
+      "eloVisitanteDespues": 71,
+      "fuentes": [
+        3380,
+        3509
+      ],
+      "alineaciones": []
+    },
+    {
+      "fecha": "1890-04-05",
+      "local": {
+        "id": 3380,
+        "nombre": "Escocia"
+      },
+      "visitante": {
+        "id": 3299,
+        "nombre": "Inglaterra"
+      },
+      "golesLocal": 1,
+      "golesVisitante": 1,
+      "sede": "local",
+      "condicionLocal": "H",
+      "condicionVisitante": "A",
+      "torneo": "Partidos amistosos",
+      "etapa": null,
+      "detalle": "",
+      "k": 20,
+      "multiInstancia": 1,
+      "deltaEloLocal": -2,
+      "deltaEloVisitante": 2,
+      "eloLocalAntes": 71,
+      "eloLocalDespues": 69,
+      "eloVisitanteAntes": 102,
+      "eloVisitanteDespues": 103,
+      "fuentes": [
+        3299,
+        3380
+      ],
+      "alineaciones": []
+    }
+  ],
+  "selecciones": [
+    {
+      "id": 3299,
+      "nombre": "Inglaterra",
+      "eloCierre": 103,
+      "victorias": 2,
+      "empates": 1,
+      "derrotas": 0,
+      "pj": 3,
+      "gf": 13,
+      "gc": 3
+    },
+    {
+      "id": 3380,
+      "nombre": "Escocia",
+      "eloCierre": 69,
+      "victorias": 2,
+      "empates": 1,
+      "derrotas": 0,
+      "pj": 3,
+      "gf": 10,
+      "gc": 2
+    },
+    {
+      "id": 3864,
+      "nombre": "Gales",
+      "eloCierre": -23,
+      "victorias": 1,
+      "empates": 0,
+      "derrotas": 2,
+      "pj": 3,
+      "gf": 6,
+      "gc": 10
+    },
+    {
+      "id": 3509,
+      "nombre": "Irlanda",
+      "eloCierre": -149,
+      "victorias": 0,
+      "empates": 0,
+      "derrotas": 3,
+      "pj": 3,
+      "gf": 4,
+      "gc": 18
+    }
+  ],
+  "jugadores": []
+}

@@ -17,6 +17,14 @@
   font-size: 12px;
 }
 
+/* Con 5 pestañas, "Base de Datos" comparte el ancho: label apenas más
+   chico para que entre en una línea sin comprimir el resto. */
+.tab-button ion-label {
+  font-size: 11px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
 /* Pestaña activa: fondo, texto claro, ícono lleno (lo pone App.tsx) y
    peso. Se aplica por clase porque los tabs de Home comparten ruta `/`
    y el `selected` automático de Ionic no alcanza. */

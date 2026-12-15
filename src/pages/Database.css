@@ -1,0 +1,216 @@
+/* Tema "Césped de fútbol de noche" — pestaña Base de Datos. */
+
+.bd-content {
+  --background: #15301b;
+  background: linear-gradient(180deg, #1e3f20 0%, #15301b 55%, #0d1a10 100%);
+}
+
+.bd-toolbar {
+  --background: #10240f;
+  --color: #eaf7ea;
+}
+
+.bd-card {
+  background: #0d1a10;
+  border: 1px solid rgba(129, 199, 132, 0.38);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+  color: #eaf7ea;
+  padding: 16px;
+}
+
+.bd-card-title {
+  align-items: center;
+  color: #f5fbf5;
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bd-text {
+  color: #b9d8bc;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+.bd-text-sm {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.bd-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.bd-stat {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(129, 199, 132, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.bd-stat-label {
+  color: #8fae94;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bd-stat-value {
+  color: #f5fbf5;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.bd-stat-value-sm {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b9d8bc;
+}
+
+.bd-checkpoints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.bd-chip {
+  border: 1px solid rgba(129, 199, 132, 0.45);
+  border-radius: 999px;
+  background: rgba(46, 125, 50, 0.22);
+  color: #c8e6c9;
+  font-size: 11px;
+  padding: 3px 9px;
+}
+
+.bd-select {
+  --color: #eaf7ea;
+  color: #eaf7ea;
+}
+
+.bd-sin-datos {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 6px 2px;
+  text-align: center;
+}
+
+.bd-sin-datos-icon {
+  color: rgba(129, 199, 132, 0.5);
+  font-size: 34px;
+}
+
+.bd-seleccion-row {
+  align-items: center;
+  border-bottom: 1px solid rgba(129, 199, 132, 0.15);
+  display: flex;
+  gap: 12px;
+  padding: 8px 2px;
+}
+
+.bd-seleccion-row:last-of-type {
+  border-bottom: 0;
+}
+
+.bd-seleccion-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.bd-seleccion-main b {
+  color: #f5fbf5;
+  display: block;
+  font-size: 15px;
+}
+
+.bd-seleccion-sub {
+  color: #8fae94;
+  font-size: 12px;
+}
+
+.bd-elo-cierre {
+  font-size: 16px;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bd-elo-cierre.positive { color: #81c784; }
+.bd-elo-cierre.negative { color: #e57373; }
+.bd-elo-cierre.neutral { color: #d8b45a; }
+
+.bd-elo-cierre-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-left: 3px;
+  opacity: 0.75;
+}
+
+.bd-partido-row {
+  align-items: flex-start;
+  border: 1px solid rgba(129, 199, 132, 0.22);
+  border-radius: 12px;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding: 10px 12px;
+}
+
+.bd-partido-fecha {
+  color: #8fae94;
+  font-size: 11px;
+  min-width: 64px;
+  padding-top: 2px;
+  text-align: center;
+}
+
+.bd-partido-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.bd-partido-line1 {
+  color: #eaf7ea;
+  font-size: 14px;
+}
+
+.bd-partido-score {
+  font-weight: 800;
+}
+
+.bd-partido-cond {
+  color: #8fae94;
+  font-size: 11px;
+}
+
+.bd-partido-torneo {
+  color: #8fae94;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.bd-partido-deltas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 4px;
+}
+
+.bd-delta {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bd-delta.positive { color: #81c784; }
+.bd-delta.negative { color: #e57373; }
+.bd-delta.neutral { color: #d8b45a; }

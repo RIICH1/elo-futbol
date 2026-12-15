@@ -16,11 +16,14 @@ import {
   globeOutline,
   person,
   personOutline,
+  server,
+  serverOutline,
   settings,
   settingsOutline,
 } from 'ionicons/icons';
 import { Navigate, Route, useLocation } from 'react-router-dom';
 
+import Database from './pages/Database';
 import Home from './pages/Home';
 import Settings from './pages/Settings';
 
@@ -44,7 +47,7 @@ import '@ionic/react/css/display.css';
 
 setupIonicReact();
 
-type TabId = 'selecciones' | 'equipos' | 'jugadores' | 'settings';
+type TabId = 'selecciones' | 'equipos' | 'jugadores' | 'base-de-datos' | 'settings';
 
 /**
  * Los tres tabs de Home comparten la ruta `/` (se distinguen por
@@ -54,6 +57,7 @@ type TabId = 'selecciones' | 'equipos' | 'jugadores' | 'settings';
 function useActiveTab(): TabId {
   const location = useLocation();
   if (location.pathname.startsWith('/settings')) return 'settings';
+  if (location.pathname.startsWith('/base-de-datos')) return 'base-de-datos';
   const view = new URLSearchParams(location.search).get('view');
   if (view === 'equipos' || view === 'jugadores') return view;
   return 'selecciones';
@@ -94,6 +98,15 @@ const TabBar: React.FC = () => {
         <IonLabel>Jugadores</IonLabel>
       </IonTabButton>
       <IonTabButton
+        tab="base-de-datos"
+        href="/base-de-datos"
+        selected={active === 'base-de-datos'}
+        className={buttonClass('base-de-datos')}
+      >
+        <IonIcon icon={active === 'base-de-datos' ? server : serverOutline} />
+        <IonLabel>Base de Datos</IonLabel>
+      </IonTabButton>
+      <IonTabButton
         tab="settings"
         href="/settings"
         selected={active === 'settings'}
@@ -112,6 +125,7 @@ const App: React.FC = () => (
       <IonTabs>
         <IonRouterOutlet>
           <Route path="/" element={<Home />} />
+          <Route path="/base-de-datos" element={<Database />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </IonRouterOutlet>

@@ -145,13 +145,16 @@ function parseSpielplan(html) {
     const partidos = [];
     for (const row of rows) {
       const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => strip(m[1]));
-      // Marcador: última celda "g:g" que no sea la hora ("21:00" a secas).
+      const fechaIdx = cells.findIndex((c) => /\d{1,2}\/\d{1,2}\/\d{4}/.test(c));
+      // Marcador: última celda "g:g" posterior a la fecha. Solo se excluye la
+      // celda horaria inmediata a la fecha ("21:00" a secas); excluir todo
+      // "^\d{1,2}:\d{2}$" perdería marcadores como 2:10.
       const scoreIdx = cells.reduce((acc, c, i) => {
-        if (/^\d+:\d+/.test(c) && !/^\d{1,2}:\d{2}$/.test(c)) return i;
+        if (i <= fechaIdx) return acc;
+        if (/^\d+:\d+/.test(c) && !(i === fechaIdx + 1 && /^\d{1,2}:\d{2}$/.test(c))) return i;
         return acc;
       }, -1);
       if (scoreIdx < 0) continue;
-      const fechaIdx = cells.findIndex((c) => /\d{1,2}\/\d{1,2}\/\d{4}/.test(c));
       const f = fechaIdx >= 0 ? parseFecha(cells[fechaIdx]) : null;
       if (!f) continue;
       // Instancia/ronda: celda anterior a la fecha ("Grupo A", "Final", ...).
