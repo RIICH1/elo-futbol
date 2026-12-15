@@ -6,6 +6,9 @@
   --color-selected: #e8f5e9;
   --border: 0;
   border-top: 1px solid rgba(129, 199, 132, 0.35);
+  /* Siempre por encima de los overlays (z-index 1000): la barra queda
+     visible y táctil incluso con un modal abierto. */
+  z-index: 2000;
 }
 
 .tab-button {

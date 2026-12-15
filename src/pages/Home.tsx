@@ -797,20 +797,21 @@ const PartidoRow: React.FC<{
 
   const hayAlineacion = !!alineacion && (alineacion.propia.length > 0 || alineacion.rival.length > 0);
 
+  // Siempre se puede abrir el detalle del partido (con cabecera y, si
+  // existen, cronología/alineaciones/stats). Sin alineación el modal muestra
+  // los mensajes "Sin … disponible" en lugar de quedar inerte.
+  const abrir = () => onOpenPartido?.(p);
+
   return (
     <div
       className="partido-row"
-      role={hayAlineacion ? 'button' : undefined}
-      tabIndex={hayAlineacion ? 0 : undefined}
-      style={hayAlineacion ? { cursor: 'pointer' } : undefined}
-      onClick={hayAlineacion ? () => onOpenPartido?.(p) : undefined}
-      onKeyDown={
-        hayAlineacion
-          ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') onOpenPartido?.(p);
-            }
-          : undefined
-      }
+      role="button"
+      tabIndex={0}
+      style={{ cursor: 'pointer' }}
+      onClick={abrir}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') abrir();
+      }}
     >
       <div className="partido-escudo-wrap">
         {escudoUrl && !imgError && (
@@ -923,21 +924,32 @@ const Home: React.FC = () => {
   const [sortBy, setSortBy] = useState<SortKey>('elo');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  const [selected, setSelected] = useState<{
-    player: Player;
-    elo: number;
-    flagUrl?: string | null;
-  } | null>(null);
-  const [selectedPartido, setSelectedPartido] = useState<PartidoSeleccion | null>(null);
+  /**
+   * Pila de modales activos. Solo se renderiza la cima, así nunca quedan
+   * capas fantasma montadas: abrir jugador sobre partido apila y cerrar
+   * (o botón atrás) vuelve exactamente al partido.
+   */
+  type ModalEntry =
+    | { kind: 'partido'; partido: PartidoSeleccion }
+    | { kind: 'jugador'; player: Player; elo: number; flagUrl?: string | null };
 
-  // Botón atrás de Android: cierra primero la ficha, después el partido.
+  const [modalStack, setModalStack] = useState<ModalEntry[]>([]);
+  const topModal = modalStack.length > 0 ? modalStack[modalStack.length - 1] : null;
+  const selectedPartido =
+    topModal?.kind === 'partido' ? topModal.partido : null;
+
+  const pushModal = (entry: ModalEntry) =>
+    setModalStack((prev) => (prev.some((m) => m === entry) ? prev : [...prev, entry]));
+  const popModal = () =>
+    setModalStack((prev) => (prev.length > 0 ? prev.slice(0, -1) : prev));
+
+  // Botón atrás de Android: cierra la cima de la pila.
   useEffect(() => {
-    if (!selected && !selectedPartido) return;
+    if (modalStack.length === 0) return;
     let handle: { remove: () => void } | null = null;
     let cancelled = false;
     CapacitorApp.addListener('backButton', () => {
-      if (selected) setSelected(null);
-      else if (selectedPartido) setSelectedPartido(null);
+      popModal();
     }).then((h) => {
       if (cancelled) h.remove();
       else handle = h;
@@ -946,7 +958,7 @@ const Home: React.FC = () => {
       cancelled = true;
       handle?.remove();
     };
-  }, [selected, selectedPartido]);
+  }, [modalStack]);
 
   // Sincronizar viewMode con el query param ?view= de la URL (bottom nav).
   useEffect(() => {
@@ -1221,7 +1233,8 @@ const Home: React.FC = () => {
 
   const openPlayer = async (jugador: HistoricoJugador) => {
     const u = jugador.id > 0 ? await getJugadorPorId(jugador.id) : null;
-    setSelected({
+    pushModal({
+      kind: 'jugador',
       player: playerDesdeUnificado(u, toPlayer(jugador)),
       elo: Math.round(u?.eloClubes ?? jugador.elo),
       flagUrl: urlBanderaSeleccion(u?.seleccionId ?? 3437),
@@ -1256,7 +1269,8 @@ const Home: React.FC = () => {
           clubLogoUrl: escudoSel,
         }
       : fallback;
-    setSelected({
+    pushModal({
+      kind: 'jugador',
       player,
       elo: 0,
       flagUrl: urlBanderaSeleccion(u?.seleccionId ?? selJugId),
@@ -1299,7 +1313,8 @@ const Home: React.FC = () => {
           clubLogoUrl: fallback.clubLogoUrl,
         }
       : fallback;
-    setSelected({
+    pushModal({
+      kind: 'jugador',
       player,
       elo: 0,
       flagUrl: urlBanderaSeleccion(
@@ -1563,7 +1578,7 @@ const Home: React.FC = () => {
                           partido={p}
                           escudoUrl={escudoPorPartido(p)}
                           alineacion={alineacionesMap[`${p.fecha}|${p.rival}`] ?? null}
-                          onOpenPartido={setSelectedPartido}
+                          onOpenPartido={(partido) => pushModal({ kind: 'partido', partido })}
                         />
                       ))}
                       {partidosVisible < selectedGrupo.partidos.length && (
@@ -1940,38 +1955,37 @@ const Home: React.FC = () => {
         </div>
 
       </IonContent>
-        <MatchDetailModal
-          partido={selectedPartido}
-          alineacion={
-            selectedPartido
-              ? (alineacionesMap[`${selectedPartido.fecha}|${selectedPartido.rival}`] ?? null)
-              : null
-          }
-          seleccionNombre={selectedSeleccion?.nombre ?? ''}
-          escudoPropiaUrl={
-            selectedSeleccion && selectedPartido
-              ? (escudoHistoricoRival(
-                  selectedSeleccion.id,
-                  Number(selectedPartido.fecha.slice(0, 4)),
-                ) ??
-                selecciones.find((s) => s.id === selectedSeleccion.id)?.escudo ??
-                null)
-              : null
-          }
-          escudoRivalUrl={selectedPartido ? escudoPorPartido(selectedPartido) : null}
-          banderaPropiaUrl={urlBanderaSeleccion(selectedSeleccion?.id ?? null)}
-          banderaRivalUrl={urlBanderaSeleccion(selectedPartido?.rivalId ?? null)}
-          onClose={() => setSelectedPartido(null)}
-          onPlayerTap={handlePlayerTap}
-        />
-
-        <PlayerDetail
-          player={selected?.player ?? null}
-          elo={selected?.elo ?? 0}
-          flagUrl={selected?.flagUrl ?? null}
-          isOpen={selected !== null}
-          onClose={() => setSelected(null)}
-        />
+        {topModal?.kind === 'partido' && (
+          <MatchDetailModal
+            partido={topModal.partido}
+            alineacion={
+              alineacionesMap[`${topModal.partido.fecha}|${topModal.partido.rival}`] ?? null
+            }
+            seleccionNombre={selectedSeleccion?.nombre ?? ''}
+            escudoPropiaUrl={
+              selectedSeleccion
+                ? escudoHistoricoRival(
+                    selectedSeleccion.id,
+                    Number(topModal.partido.fecha.slice(0, 4)),
+                  ) ?? selecciones.find((s) => s.id === selectedSeleccion.id)?.escudo ?? null
+                : null
+            }
+            escudoRivalUrl={escudoPorPartido(topModal.partido)}
+            banderaPropiaUrl={urlBanderaSeleccion(selectedSeleccion?.id ?? null)}
+            banderaRivalUrl={urlBanderaSeleccion(topModal.partido.rivalId ?? null)}
+            onClose={() => popModal()}
+            onPlayerTap={handlePlayerTap}
+          />
+        )}
+        {topModal?.kind === 'jugador' && (
+          <PlayerDetail
+            player={topModal.player}
+            elo={topModal.elo}
+            flagUrl={topModal.flagUrl ?? null}
+            isOpen
+            onClose={() => popModal()}
+          />
+        )}
     </IonPage>
   );
 };
