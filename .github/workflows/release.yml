@@ -109,11 +109,16 @@ jobs:
             NX=$((X+1)); NY=0; NZ=0
           fi
           NEXT="${NX}.${NY}.${NZ}"
-          # Salida canónica: `next`. Se valida antes de exponerla.
-          if [ -z "$NEXT" ]; then
-            echo "ERROR: la versión calculada está vacía"
+          # Validación estricta: la versión debe ser X.Y.Z numérico, no vacía ni "..".
+          if ! [[ "$NEXT" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "ERROR: versión calculada inválida: '$NEXT' (RAW='$RAW', V='$V', X='$X' Y='$Y' Z='$Z')"
             exit 1
           fi
+          if [ "$NEXT" = "$V" ]; then
+            echo "ERROR: la próxima versión coincide con la última ($NEXT); abortando."
+            exit 1
+          fi
+          # Salida canónica: `next`. Se valida antes de exponerla.
           echo "next=$NEXT" >> "$GITHUB_OUTPUT"
           echo "version=$NEXT" >> "$GITHUB_OUTPUT"
           echo "tag=$NEXT" >> "$GITHUB_OUTPUT"
