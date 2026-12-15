@@ -33,6 +33,9 @@
  * `--seed-ids <ids,ids>` limita la cola inicial de semillas (el cierre por
  * rivales sigue activo): en 1870-1872 solo existen Inglaterra/Escocia, así
  * que no hace falta scrapear las 51 semillas esos años.
+ * `--alineaciones` baja además la formación (`aufstellung`) de cada partido
+ * canónico (checkpoint por partido en `cp.detalles`) y la embebe en la
+ * salida; combina con `--recalcular` para no re-scrapear los spielplan.
  *
  * `--recalcular` no re-scrapea: recomputa el multilateral desde el
  * checkpoint (útil tras cambiar reglas/K/instancia).
@@ -141,7 +144,9 @@ function parseFecha(txt) {
 
 /**
  * Extrae [{competicion, partidos:[{fecha, anio, rival, rivalId, rivalSlug,
- * condicion, etapa, gf, gc, detalle}]}] de una página spielplan.
+ * condicion, etapa, gf, gc, detalle, matchId}]}] de una página spielplan.
+ * `matchId` es el id del informe (`/spielbericht/index/spielbericht/{id}`),
+ * puerta a la página de formación (`/x/aufstellung/spielbericht/{id}`).
  * gf/gc siempre desde el dueño de la página (igual que el script individual).
  */
 function parseSpielplan(html) {
@@ -188,6 +193,10 @@ function parseSpielplan(html) {
         ? oppLink[3].trim()
         : cells[condicion === 'N' ? 5 : cells.indexOf(condicion) + 3] || '';
       const score = cells[scoreIdx].match(/^(\d+):(\d+)/);
+      const matchIdTxt =
+        row.match(/spielbericht\/index\/spielbericht\/(\d+)/)?.[1] ??
+        row.match(/spielbericht\/(\d+)/)?.[1] ??
+        null;
       if (!rival || !score) continue;
       const detalle = cells[scoreIdx].replace(/^\d+:\d+/, '').trim();
       // El marcador va en orden local:visitante.
@@ -204,6 +213,7 @@ function parseSpielplan(html) {
         rivalSlug,
         condicion,
         etapa,
+        matchId: matchIdTxt != null ? Number(matchIdTxt) : null,
         gf,
         gc,
         detalle,
@@ -302,6 +312,7 @@ function loadCheckpoint() {
       if (data && data.version === CHECKPOINT_VERSION) {
         data.naciones ??= {};
         data.done ??= {};
+        data.detalles ??= {};
         return data;
       }
       console.warn('checkpoint de otra versión, arrancando de cero.');
@@ -309,7 +320,7 @@ function loadCheckpoint() {
   } catch (e) {
     console.warn('checkpoint ilegible, arrancando de cero:', e.message);
   }
-  return { version: CHECKPOINT_VERSION, naciones: {}, done: {} };
+  return { version: CHECKPOINT_VERSION, naciones: {}, done: {}, detalles: {} };
 }
 
 function saveCheckpoint(cp) {
@@ -356,6 +367,7 @@ function canonicalizar(cp, desde, hasta) {
           const ya = porClave.get(clave);
           if (ya) {
             if (!ya.fuentes.includes(ownerId)) ya.fuentes.push(ownerId);
+            if (ya.matchId == null && p.matchId != null) ya.matchId = Number(p.matchId);
             continue;
           }
           // Mismo fecha+par con otro marcador/orientación: conflicto.
@@ -376,6 +388,7 @@ function canonicalizar(cp, desde, hasta) {
             fecha: p.fecha,
             anio: Number(p.fecha.slice(0, 4)),
             localId, visitanteId, golesLocal, golesVisitante, sede,
+            matchId: p.matchId != null ? Number(p.matchId) : null,
             oficial: p.fecha >= FIRST_OFFICIAL_FECHA,
             torneo: grupo.nombre,
             etapa: p.etapa || null,
@@ -515,6 +528,168 @@ function calcularMultilateral(partidosCanonicos) {
 }
 
 // ---------------------------------------------------------------------
+// Detalle por partido: alineación (`aufstellung`) de Transfermarkt
+// ---------------------------------------------------------------------
+
+/** Grupo de posición según la clase `bg_*` de la fila (respaldo del title). */
+const BG_POSICION = {
+  Torwart: 'Portero',
+  Abwehr: 'Defensa',
+  Mittelfeld: 'Mediocampista',
+  Sturm: 'Delantero',
+};
+
+function claveDetalle(p) {
+  return `${p.fecha}|${p.localId}|${p.visitanteId}`;
+}
+
+/**
+ * Parsea la página `/x/aufstellung/spielbericht/{matchId}`: cajas
+ * "Formación inicial" (titulares) y "Banquillo" (suplentes) por equipo.
+ * Devuelve [{teamId, nombre, titulares:[...], suplentes:[...]}] con
+ * {tmId, nombre, posicion, dorsal, capitan, foto} por jugador.
+ */
+function parseAufstellung(html) {
+  const headlines = [...html.matchAll(/<h2[^>]*class="content-box-headline[^>]*>([\s\S]*?)<\/h2>/g)];
+  const equipos = new Map();
+  const entrada = (teamId, nombre) => {
+    if (!equipos.has(teamId)) {
+      equipos.set(teamId, { teamId, nombre, titulares: [], suplentes: [] });
+    }
+    return equipos.get(teamId);
+  };
+
+  headlines.forEach((m, idx) => {
+    const titulo = strip(m[1]);
+    const esTitulares = /formaci[oó]n inicial/i.test(titulo);
+    const esBanquillo = /banquillo/i.test(titulo);
+    if (!esTitulares && !esBanquillo) return;
+    const desde = m.index;
+    const hasta = headlines[idx + 1]?.index ?? html.length;
+    const seg = html.slice(desde, hasta);
+    const teamIdTxt =
+      seg.slice(0, 1200).match(/startseite\/verein\/(\d+)/)?.[1] ??
+      seg.slice(0, 1200).match(/verein\/(\d+)/)?.[1];
+    if (!teamIdTxt) return;
+    const teamId = Number(teamIdTxt);
+    const nombre =
+      seg.slice(0, 1200).match(/<img[^>]+title="([^"]+)"/)?.[1] ?? `Selección ${teamId}`;
+    const eq = entrada(teamId, nombre);
+    const destino = esTitulares ? eq.titulares : eq.suplentes;
+
+    for (const rowM of seg.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      const row = rowM[1];
+      const link = row.match(/href="([^"]*\/profil\/spieler\/(\d+)[^"]*)"/);
+      if (!link) continue;
+      const nombreJug =
+        row.match(/class="wichtig"[^>]*>([^<]+)</)?.[1]?.trim() ??
+        row.match(/<img[^>]+alt="([^"]+)"/)?.[1] ??
+        '';
+      if (!nombreJug) continue;
+      const bgM = row.match(/<td[^>]*class="[^"]*bg_(\w+)[^"]*"[^>]*title="([^"]*)"/);
+      const posicion = bgM?.[2]?.trim() || BG_POSICION[bgM?.[1]] || null;
+      const dorsalTxt = row.match(/rn_nummer">\s*(\d+)\s*</)?.[1] ?? null;
+      const fotoTxt =
+        row.match(/<img[^>]+src="(https:\/\/[^"]*portrait[^"]*)"/)?.[1] ?? null;
+      destino.push({
+        tmId: Number(link[2]),
+        nombre: nombreJug,
+        posicion: posicion || null,
+        dorsal: dorsalTxt != null ? Number(dorsalTxt) : null,
+        capitan: /Capit[aá]n de equipo/.test(row),
+        foto: fotoTxt && !fotoTxt.includes('default.jpg') ? fotoTxt : null,
+      });
+    }
+  });
+
+  return [...equipos.values()];
+}
+
+/**
+ * Baja la `aufstellung` de cada partido canónico que todavía no tenga
+ * detalle guardado en el checkpoint (`cp.detalles[clave]`, clave =
+ * fecha|localId|visitanteId). El matchId sale del spielplan; si el
+ * checkpoint viejo no lo trae, se resuelve re-fetchando la página del
+ * local de esa temporada (cacheado por local+año en esta corrida).
+ */
+async function descargarDetalles(cp, partidosCanonicos) {
+  cp.detalles ??= {};
+  const cacheSpielplan = new Map();
+
+  async function matchIdDesdeSpielplan(match) {
+    const key = `${match.localId}|${match.anio}`;
+    if (!cacheSpielplan.has(key)) {
+      const datos = cp.naciones[String(match.localId)] ?? { slug: 'x' };
+      const url = `${BASE}/${datos.slug ?? 'x'}/spielplan/verein/${match.localId}/saison_id/${match.anio}`;
+      const html = await fetchHtml(url);
+      cacheSpielplan.set(key, parseSpielplan(html));
+    }
+    for (const grupo of cacheSpielplan.get(key)) {
+      for (const p of grupo.partidos) {
+        if (p.fecha === match.fecha && Number(p.rivalId) === match.visitanteId && p.matchId != null) {
+          return Number(p.matchId);
+        }
+      }
+    }
+    return null;
+  }
+
+  console.log(`\nAlineaciones (aufstellung) para ${partidosCanonicos.length} partidos…`);
+  for (const match of partidosCanonicos) {
+    const clave = claveDetalle(match);
+    const previo = cp.detalles[clave];
+    if (previo?.estado === 'ok' || previo?.estado === 'sin-alineacion') continue;
+    try {
+      let matchId = match.matchId ?? previo?.matchId ?? null;
+      if (matchId == null) {
+        await delay();
+        matchId = await matchIdDesdeSpielplan(match);
+      }
+      if (matchId == null) {
+        cp.detalles[clave] = { matchId: null, estado: 'sin-match' };
+        saveCheckpoint(cp);
+        console.warn(`  detalle ${clave}: sin matchId en el spielplan, salteando`);
+        continue;
+      }
+      await delay();
+      const html = await fetchHtml(`${BASE}/x/aufstellung/spielbericht/${matchId}`);
+      const equipos = parseAufstellung(html);
+      const deEquipo = (teamId) => equipos.find((e) => e.teamId === teamId);
+      const conRol = (lista, rol) => (lista ?? []).map((j) => ({ ...j, rol }));
+      const locE = deEquipo(match.localId);
+      const visE = deEquipo(match.visitanteId);
+      const alineaciones = {
+        local: [...conRol(locE?.titulares, 'titular'), ...conRol(locE?.suplentes, 'suplente')],
+        visitante: [
+          ...conRol(visE?.titulares, 'titular'),
+          ...conRol(visE?.suplentes, 'suplente'),
+        ],
+      };
+      const ok = alineaciones.local.length > 0 || alineaciones.visitante.length > 0;
+      cp.detalles[clave] = {
+        matchId,
+        estado: ok ? 'ok' : 'sin-alineacion',
+        alineaciones: ok ? alineaciones : null,
+      };
+      saveCheckpoint(cp);
+      console.log(
+        `  detalle ${clave} (match ${matchId}): ${alineaciones.local.length} vs ${alineaciones.visitante.length} jugadores`,
+      );
+    } catch (e) {
+      if (e instanceof BlockedError) {
+        saveCheckpoint(cp);
+        console.error(`\nDETENIDO por bloqueo en detalle ${clave}: ${e.message}`);
+        console.error('Checkpoint guardado. Reejecutar con --alineaciones para reanudar.');
+        process.exit(2);
+      }
+      console.warn(`  detalle ${clave}: error (${e.message}), queda para reintento`);
+      cp.detalles[clave] = { ...(previo ?? {}), estado: 'error' };
+      saveCheckpoint(cp);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------
 // Escritura de salidas
 // ---------------------------------------------------------------------
 
@@ -554,6 +729,50 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
       })
       .sort((a, b) => b.eloCierre - a.eloCierre || a.nombre.localeCompare(b.nombre, 'es'));
 
+    // Alineaciones guardadas (aufstellung) + jugadores agregados del año.
+    const detalleDe = (p) => cp.detalles?.[claveDetalle(p)] ?? null;
+    const jugadoresMap = new Map();
+    for (const p of delAnio) {
+      const det = detalleDe(p);
+      if (!det?.alineaciones) continue;
+      for (const [lado, selId] of [
+        ['local', p.localId],
+        ['visitante', p.visitanteId],
+      ]) {
+        for (const j of det.alineaciones[lado] ?? []) {
+          const k = `${j.tmId ?? j.nombre}|${selId}`;
+          if (!jugadoresMap.has(k)) {
+            jugadoresMap.set(k, {
+              tmId: j.tmId ?? null,
+              nombre: j.nombre,
+              posicion: j.posicion ?? null,
+              dorsal: j.dorsal ?? null,
+              capitan: Boolean(j.capitan),
+              foto: j.foto ?? null,
+              seleccionId: selId,
+              seleccionNombre: nombreDe(selId, registro),
+              partidos: 0,
+              titularidades: 0,
+              suplencias: 0,
+              goles: 0,
+              amarillas: 0,
+              rojas: 0,
+            });
+          }
+          const agg = jugadoresMap.get(k);
+          agg.partidos++;
+          if (j.rol === 'suplente') agg.suplencias++;
+          else agg.titularidades++;
+          agg.goles += Number(j.goles ?? 0);
+          agg.amarillas += Number(j.amarillas ?? 0);
+          agg.rojas += Number(j.rojas ?? 0);
+        }
+      }
+    }
+    const jugadoresAnio = [...jugadoresMap.values()].sort(
+      (a, b) => b.partidos - a.partidos || a.nombre.localeCompare(b.nombre, 'es'),
+    );
+
     const out = {
       anio,
       sistemaElo: ELO_VERSION,
@@ -581,17 +800,18 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
         eloVisitanteAntes: p.eloVisitanteAntes,
         eloVisitanteDespues: p.eloVisitanteDespues,
         fuentes: p.fuentes,
-        alineaciones: [],
+        matchId: p.matchId ?? null,
+        alineaciones: detalleDe(p)?.alineaciones ?? null,
       })),
       selecciones: seleccionesAnio,
-      jugadores: [],
+      jugadores: jugadoresAnio,
     };
     fs.writeFileSync(path.join(OUT_DIR, `${anio}.json`), JSON.stringify(out, null, 2) + '\n');
     resumenAnios.push({
       anio,
       partidos: delAnio.length,
       selecciones: seleccionesAnio.length,
-      jugadores: 0,
+      jugadores: jugadoresAnio.length,
       torneos: [...new Set(delAnio.map((p) => p.torneo))].sort(),
       estado: 'procesado',
     });
@@ -648,7 +868,7 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
   const notas = [
     'El primer partido oficial fue Escocia 0-0 Inglaterra (30/11/1872, Hamilton Crescent, Glasgow), bajo reglas de la Football Association de 1863 —no Sheffield—: K20 amistoso, localía +100 para Escocia, sin penalización por código de juego.',
     'Partidos anteriores al primer oficial que TM publique se marcan oficial:false y aplican W atenuado: ganador 0.75, perdedor 0.25, empate 0.5/0.5.',
-    'TM lista 1872 y 1888-1890 como "Partidos amistosos" (K20), sin instancia ni alineaciones: jugadores queda en 0 para esos años.',
+    'TM lista 1872 y 1888-1890 como "Partidos amistosos" (K20), sin instancia; las alineaciones salen de la pagina de formacion (aufstellung) de TM cuando existe y alimentan la pestana Jugadores de ese ano.',
     'El orden cronológico sale de las fechas publicadas por TM; si TM corrige una fecha, recalcular con --recalcular.',
     'El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy.',
   ];
@@ -688,11 +908,12 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const out = { from: 1872, to: null, recalcular: false, seedIds: null };
+  const out = { from: 1872, to: null, recalcular: false, seedIds: null, alineaciones: false };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--from') out.from = parseInt(args[++i], 10);
     else if (args[i] === '--to') out.to = parseInt(args[++i], 10);
     else if (args[i] === '--recalcular') out.recalcular = true;
+    else if (args[i] === '--alineaciones') out.alineaciones = true;
     else if (args[i] === '--seed-ids') {
       out.seedIds = new Set(
         String(args[++i]).split(',').map((s) => parseInt(s.trim(), 10)).filter(Number.isFinite),
@@ -704,7 +925,7 @@ function parseArgs() {
 }
 
 async function main() {
-  const { from, to, recalcular, seedIds } = parseArgs();
+  const { from, to, recalcular, seedIds, alineaciones } = parseArgs();
   if (!Number.isFinite(from) || !Number.isFinite(to) || from < 1870 || to < from) {
     console.error('Rango inválido: usar --from 1870 --to AAAA (>=1870).');
     process.exit(1);
@@ -800,6 +1021,14 @@ async function main() {
       }
       console.log(`  ${anio}: cierre con ${hechas.size} selecciones`);
     }
+  }
+
+  // Alineaciones (aufstellung) de todos los partidos canónicos del
+  // checkpoint: se puede pedir solo, junto al scrapeo o con --recalcular.
+  if (alineaciones) {
+    const previos = canonicalizar(cp, desdeCalculo, to).partidos;
+    await descargarDetalles(cp, previos);
+    saveCheckpoint(cp);
   }
 
   const { partidos, conflictos } = canonicalizar(cp, desdeCalculo, to);

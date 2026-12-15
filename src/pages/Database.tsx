@@ -20,7 +20,9 @@ import {
   getBaseDatosAnios,
   setAnioBaseDatosActual,
   urlBanderaSeleccion,
+  type AlineacionPartido,
   type BaseDatosAnio,
+  type JugadorAlineacionGlobal,
   type PartidoGlobal,
   type PartidoSeleccion,
 } from '../services/elo.service';
@@ -73,6 +75,27 @@ function partidoSeleccionDe(p: PartidoGlobal): PartidoSeleccion {
     resultado: p.golesLocal > p.golesVisitante ? 'V' : p.golesLocal === p.golesVisitante ? 'E' : 'D',
     deltaElo: p.deltaEloLocal,
     eloDespues: p.eloLocalDespues,
+  };
+}
+
+/** Alineación real de TM (aufstellung) adaptada al detalle compartido. */
+function alineacionDe(p: PartidoGlobal): AlineacionPartido | null {
+  if (!p.alineaciones) return null;
+  const map = (lista: JugadorAlineacionGlobal[]) =>
+    lista.map((j) => ({
+      tmId: j.tmId,
+      nombre: j.nombre,
+      posicion: j.posicion,
+      foto: j.foto,
+      rol: j.rol,
+      goles: 0,
+      amarillas: 0,
+      rojas: 0,
+    }));
+  return {
+    propia: map(p.alineaciones.local),
+    rival: map(p.alineaciones.visitante),
+    eventos: [],
   };
 }
 
@@ -239,7 +262,7 @@ const Database: React.FC = () => {
       {partidoSel && (
         <MatchDetailModal
           partido={partidoSeleccionDe(partidoSel)}
-          alineacion={null}
+          alineacion={alineacionDe(partidoSel)}
           seleccionNombre={partidoSel.local.nombre}
           escudoPropiaUrl={escudoDe(partidoSel.local.id, datosAnio?.anio ?? selectedYear)}
           escudoRivalUrl={escudoDe(partidoSel.visitante.id, datosAnio?.anio ?? selectedYear)}

@@ -54,7 +54,7 @@
       "anio": 1872,
       "partidos": 1,
       "selecciones": 2,
-      "jugadores": 0,
+      "jugadores": 22,
       "torneos": [
         "Partidos amistosos"
       ],
@@ -64,7 +64,7 @@
       "anio": 1888,
       "partidos": 6,
       "selecciones": 4,
-      "jugadores": 0,
+      "jugadores": 92,
       "torneos": [
         "Partidos amistosos"
       ],
@@ -74,7 +74,7 @@
       "anio": 1889,
       "partidos": 6,
       "selecciones": 4,
-      "jugadores": 0,
+      "jugadores": 103,
       "torneos": [
         "Partidos amistosos"
       ],
@@ -84,7 +84,7 @@
       "anio": 1890,
       "partidos": 6,
       "selecciones": 4,
-      "jugadores": 0,
+      "jugadores": 101,
       "torneos": [
         "Partidos amistosos"
       ],
@@ -95,10 +95,10 @@
   "notas": [
     "El primer partido oficial fue Escocia 0-0 Inglaterra (30/11/1872, Hamilton Crescent, Glasgow), bajo reglas de la Football Association de 1863 —no Sheffield—: K20 amistoso, localía +100 para Escocia, sin penalización por código de juego.",
     "Partidos anteriores al primer oficial que TM publique se marcan oficial:false y aplican W atenuado: ganador 0.75, perdedor 0.25, empate 0.5/0.5.",
-    "TM lista 1872 y 1888-1890 como \"Partidos amistosos\" (K20), sin instancia ni alineaciones: jugadores queda en 0 para esos años.",
+    "TM lista 1872 y 1888-1890 como \"Partidos amistosos\" (K20), sin instancia; las alineaciones salen de la pagina de formacion (aufstellung) de TM cuando existe y alimentan la pestana Jugadores de ese ano.",
     "El orden cronológico sale de las fechas publicadas por TM; si TM corrige una fecha, recalcular con --recalcular.",
     "El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy.",
     "Hueco sin procesar 1873-1887: el ELO posterior se recomputará desde el primer partido cuando se carguen."
   ],
-  "generadoEn": "2026-12-15T17:27:02.547Z"
+  "generadoEn": "2026-12-15T19:12:04.218Z"
 }

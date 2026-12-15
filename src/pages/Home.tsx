@@ -617,7 +617,11 @@ export const MatchDetailModal: React.FC<{
                 ))}
               </div>
             ) : (
-              <p className="sin-datos">Sin cronología detallada todavía.</p>
+              <p className="sin-datos">
+                {p.gf === 0 && p.gc === 0
+                  ? 'Sin eventos registrados en el partido'
+                  : 'Sin cronología detallada todavía.'}
+              </p>
             )}
 
             <h3 className="detalle-section-title">Alineaciones</h3>

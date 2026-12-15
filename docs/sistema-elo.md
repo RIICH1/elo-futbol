@@ -124,7 +124,8 @@ El script recalcula la serie completa desde el checkpoint (sin re-scrapear); los
 - **1872 — primer oficial, reglas FA:** Escocia 0–0 Inglaterra (30/11/1872, Hamilton Crescent, Glasgow) se jugó bajo las reglas de la **Football Association (1863), no Sheffield** —eran otro código, para otros partidos—: **sin penalización alguna por "reglas Sheffield"**. K20 (TM lo lista como amistoso), sede real con localía +100 para Escocia, sin penales/prórroga: `dr = 0−0+100`, W=0.5/0.5 → ΔELO **−2,8/+2,8** (Escocia cierra 1872 en −3, Inglaterra en +3).
 - **No oficiales (anteriores al 30/11/1872):** si TM los publica (en el `spielplan` actual **no hay partidos en 1870–1871**: páginas vacías verificadas el 2026-12-15), se marcan `oficial:false` y usan **W atenuado hacia el empate: ganador 0.75, perdedor 0.25, empate 0.5/0.5** (así mueven muy poco el ELO; invertir ganador/perdedor premiaría al perdedor con ΔELO positivo). Los oficiales mantienen W según marcador publicado (1/0.5/0).
 - **Hueco 1873–1887:** años con partidos en TM (ej. Inglaterra 4–2 Escocia, 08/03/1873) pero **aún no cargados**: el ELO 1888+ vigente se recomputará desde 1872 cuando se procesen (`index.json` → `aniosSinProcesar`).
-- Resultado vigente: 19 partidos (1872 + 1888–1890) de Inglaterra, Escocia, Gales e Irlanda, todos «Partidos amistosos» K20 sin instancia ni alineaciones → `jugadores: 0`; cierres 1890 — Inglaterra **105**, Escocia **67**, Gales **−23**, Irlanda **−149** (suma 0 entre las cuatro; Inglaterra/Escocia se movieron +2/−2 al anteponer el empate de 1872).
+- Resultado vigente: 19 partidos (1872 + 1888–1890) de Inglaterra, Escocia, Gales e Irlanda, todos «Partidos amistosos» K20 sin instancia; cierres 1890 — Inglaterra **105**, Escocia **67**, Gales **−23**, Irlanda **−149** (suma 0 entre las cuatro; Inglaterra/Escocia se movieron +2/−2 al anteponer el empate de 1872).
+- **Alineaciones reales:** con `--alineaciones`, el pipeline baja la página de formación de TM (`/x/aufstellung/spielbericht/{matchId}`, el `matchId` sale del enlace del `spielplan`) y guarda titulares/suplentes con posición cruda de TM, dorsal, capitán y foto por partido (`alineaciones` en `{anio}.json`, checkpoint `cp.detalles`). Los 19 partidos cargados traen formación completa (1872: los 11+11 reales, Gardner/Barker incluidos; jugadores distintos por año: 1872: 22, 1888: 92, 1889: 103, 1890: 101), que alimenta el modal de partido y la pestaña Jugadores de ese año.
 
 **Escudos históricos por época** (`escudoHistorico(seleccionId, anio)` en `elo.service.ts`, usado en lista de partidos y modal; fallback al escudo actual si no hay mapeo):
 
@@ -133,7 +134,14 @@ El script recalcula la serie completa desde el checkpoint (sin re-scrapear); los
 | Escocia (3380) | 1872–1881 | León rampante **blanco** sobre oro (bordado en 1872; el rojo se documenta desde 1875 y domina en los 80) |
 | Inglaterra (3299) | 1872–1948 | **Tres leones azules sobre plata con corona**, sin rosas Tudor (llegaron en 1949) |
 
-Commons no publica archivos de escudo 1872 sueltos: los assets locales (`public/historico/escudos/`) son recreaciones recoloreadas desde heráldica medieval de Wikimedia Commons («Royal arms of England» / «Royal Arms of the Kingdom of Scotland») al blasón de época, con la procedencia escrita en el propio SVG.
+Commons no publica archivos de escudo 1872 sueltos: los assets locales son recreaciones recoloreadas desde heráldica medieval de Wikimedia Commons al blasón de época, con la procedencia escrita en el propio SVG:
+
+| Archivo local | Deriva de (Wikimedia Commons) | Recoloreo |
+|---|---|---|
+| `public/historico/escudos/escudo-escocia-1872-1881.svg` | «Royal Arms of the Kingdom of Scotland.svg» | León rojo → **blanco** sobre el campo dorado heráldico |
+| `public/historico/escudos/escudo-inglaterra-1872-1948.svg` | «Royal arms of England.svg» | Campo rojo → **plata**, leones dorados → **azules** (lenguas rojas), corona agregada sobre el escudo; sin rosas Tudor |
+
+**No sale ningún escudo histórico de una URL de Transfermarkt**: los `wappen` de TM son los diseños actuales y solo se usan como fallback fuera de rango (`escudoDe`/`escudoPorPartido`: primero `escudoHistorico`, después el escudo actual del ranking). En 1872 el modal muestra siempre el asset local.
 
 Mientras el global no cubra la historia completa de ARG/URU/BRA, esas tres conservan su serie individual (precedencia documentada en `elo.service.ts`); el resto del ranking muestra el ELO global al cierre del último año procesado. Al agregar un año hay que importar su JSON en `BASE_DATOS_ANIOS_EMBEDDED` (`src/services/elo.service.ts`).
 

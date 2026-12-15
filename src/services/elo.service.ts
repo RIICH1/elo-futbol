@@ -560,6 +560,18 @@ export interface BaseDatosIndex {
   notas: string[];
 }
 
+/** Jugador de una alineación global (formación de TM, `aufstellung`). */
+export interface JugadorAlineacionGlobal {
+  tmId: number | null;
+  nombre: string;
+  /** Posición cruda de TM (Portero, Defensa central, Mediapunta…). */
+  posicion: string | null;
+  dorsal: number | null;
+  capitan: boolean;
+  foto: string | null;
+  rol: 'titular' | 'suplente';
+}
+
 /** Un partido del año en el cálculo multilateral (ΔELO de ambos lados). */
 export interface PartidoGlobal {
   fecha: string;
@@ -589,6 +601,10 @@ export interface PartidoGlobal {
   eloLocalDespues: number;
   eloVisitanteAntes: number;
   eloVisitanteDespues: number;
+  /** Id del informe en TM (puerta a la formación); null si no se resolvió. */
+  matchId: number | null;
+  /** Alineaciones reales de TM (`aufstellung`); null si TM no las publica. */
+  alineaciones: { local: JugadorAlineacionGlobal[]; visitante: JugadorAlineacionGlobal[] } | null;
 }
 
 /** ELO al cierre del año de una selección dentro del cálculo global. */
@@ -1066,12 +1082,12 @@ export function normalizarPosicion(raw: string | null | undefined): PosicionJuga
   if (/portero|arquero/.test(p)) return 'Arquero';
   if (/lateral izquierdo/.test(p)) return 'Lateral izquierdo';
   if (/lateral derecho/.test(p)) return 'Lateral derecho';
-  if (/mediocentro ofensivo|media punta|^mp$/.test(p)) return 'Mediocentro ofensivo';
+  if (/mediocentro ofensivo|mediapunta|media punta|^mp$/.test(p)) return 'Mediocentro ofensivo';
   if (/pivote|volante defensivo|contenci[oó]n/.test(p)) return 'Pivote';
   if (/extremo izquierdo|^ei$/.test(p)) return 'Extremo izquierdo';
   if (/extremo derecho|^ed$/.test(p)) return 'Extremo derecho';
   if (/defensa central/.test(p) || p === 'defensa' || p === 'dc') return 'Defensa central';
-  if (/mediocentro|mediocampista/.test(p)) return 'Mediocentro';
+  if (/mediocentro|mediocampista|centrocampista/.test(p)) return 'Mediocentro';
   if (/delantero|^del$|centrodelantero/.test(p)) return 'Delantero centro';
   if (/defensa/.test(p)) return 'Defensa central';
   return null;
