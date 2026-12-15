@@ -33,22 +33,8 @@
   white-space: nowrap;
 }
 
-/* El rótulo más largo del nav va apenas más chico para entrar entero
-   (después de la regla general: misma especificidad, gana la última),
-   con padding horizontal mínimo vía variables de Ionic. */
-.app-tab-bar .tab-button.tab-competiciones {
-  --padding-start: 1px;
-  --padding-end: 1px;
-}
-
-.app-tab-bar .tab-button.tab-competiciones ion-label {
-  font-size: 6.5px !important;
-  letter-spacing: -0.5px;
-}
-
 /* Pestaña activa: fondo, texto claro, ícono lleno (lo pone App.tsx) y
-   peso. Se aplica por clase porque los tabs de Home comparten ruta `/`
-   y el `selected` automático de Ionic no alcanza. */
+   peso. Se aplica por clase además del `selected` de Ionic. */
 .tab-button.tab-active,
 .tab-button.tab-selected {
   --color: #e8f5e9;

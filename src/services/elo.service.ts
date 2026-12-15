@@ -587,6 +587,10 @@ export interface PartidoGlobal {
   fecha: string;
   /** 'club' = torneo oficial de clubes (pool ELO separado, docs §10); 'seleccion' o ausente en años anteriores a esa carga. */
   clase?: 'seleccion' | 'club';
+  /** Alcance heredado de su competición (nunca del equipo local): ver `clasificarTorneo`. */
+  scope?: CompeticionScope;
+  /** Confederación de la competición; null si es mundial/intercontinental. */
+  continent?: ContinenteCodigo | null;
   local: { id: number; nombre: string };
   visitante: { id: number; nombre: string };
   golesLocal: number;
@@ -841,7 +845,124 @@ export function getLigas(): LigaResumen[] {
   return [...conDatos, ...sinDatos];
 }
 
-/** Un torneo continental informativo (sin ELO cargado todavía). */
+// ---------------------------------------------------------------------
+// Clubes (pestaña Clubes): pool ELO de clubes 1888–1890, separado del
+// de selecciones (clubes_global.json, docs §10). Es la única fuente con
+// partidos/competiciones/GF-GC cargados por club.
+// ---------------------------------------------------------------------
+
+/** Un club del ranking de Clubes (ELO propio, separado del de selecciones). */
+export interface ClubResumen {
+  clubId: number;
+  nombre: string;
+  elo: number;
+  victorias: number;
+  empates: number;
+  derrotas: number;
+  pj: number;
+  gf: number;
+  gc: number;
+  escudo: string;
+  primerAnio: number;
+  ultimoAnio: number;
+}
+
+/** Detalle de un club: resumen + competiciones jugadas + partidos (perspectiva del club). */
+export interface ClubDetalle extends ClubResumen {
+  competiciones: { nombre: string; pj: number; k: number }[];
+  partidos: PartidoSeleccion[];
+}
+
+function clubCrudoPorId(clubId: number): any | null {
+  const clubes: any[] = Array.isArray((clubesGlobalData as any)?.clubes)
+    ? ((clubesGlobalData as any).clubes as any[])
+    : [];
+  return clubes.find((c) => Number(c.clubId) === clubId) ?? null;
+}
+
+function clubResumenDesdeCrudo(c: any): ClubResumen {
+  const r = c.resumen ?? {};
+  const clubId = Number(c.clubId ?? 0);
+  return {
+    clubId,
+    nombre: String(c.nombre ?? clubId),
+    elo: Number(c.elo_actual ?? 0),
+    victorias: Number(r.victorias ?? 0),
+    empates: Number(r.empates ?? 0),
+    derrotas: Number(r.derrotas ?? 0),
+    pj: Number(r.pj ?? 0),
+    gf: Number(r.gf ?? 0),
+    gc: Number(r.gc ?? 0),
+    escudo: escudoPorClubId(clubId),
+    primerAnio: Number(c.primer_anio ?? 0),
+    ultimoAnio: Number(c.ultimo_anio_procesado ?? c.ultimo_anio ?? 0),
+  };
+}
+
+/** Ranking de clubes por ELO descendente (desempate por nombre). */
+export function getClubesRanking(): ClubResumen[] {
+  const clubes: any[] = Array.isArray((clubesGlobalData as any)?.clubes)
+    ? ((clubesGlobalData as any).clubes as any[])
+    : [];
+  return clubes
+    .map(clubResumenDesdeCrudo)
+    .filter((c) => c.nombre)
+    .sort((a, b) => b.elo - a.elo || a.nombre.localeCompare(b.nombre, 'es'));
+}
+
+/** Detalle de un club con sus competiciones y partidos (orden cronológico asc). */
+export function getClubDetalle(clubId: number): ClubDetalle | null {
+  const crudo = clubCrudoPorId(clubId);
+  if (!crudo) return null;
+  const partidos: PartidoSeleccion[] = ((crudo.partidos as any[]) ?? [])
+    .filter((p) => p && p.fecha && p.rival)
+    .map((p) => ({
+      fecha: String(p.fecha),
+      rival: String(p.rival),
+      rivalId: p.rivalId != null ? Number(p.rivalId) : null,
+      condicion: String(p.condicion ?? 'N'),
+      etapa: p.etapa != null ? String(p.etapa) : null,
+      torneo: String(p.torneo ?? ''),
+      gf: Number(p.gf ?? 0),
+      gc: Number(p.gc ?? 0),
+      detalle: String(p.detalle ?? ''),
+      oficial: p.oficial !== false,
+      w: p.w != null ? Number(p.w) : undefined,
+      resultado: (p.resultado === 'V' || p.resultado === 'E' || p.resultado === 'D'
+        ? p.resultado
+        : Number(p.gf ?? 0) > Number(p.gc ?? 0)
+          ? 'V'
+          : Number(p.gf ?? 0) === Number(p.gc ?? 0)
+            ? 'E'
+            : 'D') as PartidoSeleccion['resultado'],
+      deltaElo: Number(p.deltaElo ?? 0),
+      eloDespues: Number(p.eloDespues ?? 0),
+    }))
+    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+  return {
+    ...clubResumenDesdeCrudo(crudo),
+    competiciones: ((crudo.por_competencia as any[]) ?? []).map((x) => ({
+      nombre: String(x?.nombre ?? ''),
+      pj: Number(x?.pj ?? 0),
+      k: Number(x?.k ?? 0),
+    })),
+    partidos,
+  };
+}
+
+/** Alcance de una competición (Esqueleto Modal §10): nunca se deduce del equipo local. */
+export type CompeticionScope = 'continental' | 'intercontinental' | 'world';
+
+/** Confederación dueña de una competición continental; null en mundiales/intercontinentales. */
+export type ContinenteCodigo = 'UEFA' | 'CONMEBOL' | 'CONCACAF' | 'CAF' | 'AFC' | 'OFC';
+
+/** Scope + continente de una competición o partido. */
+export interface ScopeContinente {
+  scope: CompeticionScope;
+  continent: ContinenteCodigo | null;
+}
+
+/** Una competición del modelo §10 (scope + continent obligatorios según alcance). */
 export interface TorneoContinental {
   nombre: string;
   /** URL del logo verificada (Wikimedia/Transfermarkt CDN); null = fallback a ícono. */
@@ -850,14 +971,151 @@ export interface TorneoContinental {
   monocromo?: boolean;
   /** `selecciones`: participantes = selecciones de la confederación. `clubes`: equipos (sin datos cargados por ahora). */
   tipo: 'selecciones' | 'clubes';
+  /** Alcance: continental lleva `continent`; world/intercontinental llevan null (van en Mundo). */
+  scope: CompeticionScope;
+  continent: ContinenteCodigo | null;
 }
 
-/** Competiciones intercontinentales/mundiales (sin ELO cargado todavía). */
-export const COMPETICIONES_INTERCONTINENTALES: TorneoContinental[] = [
-  { nombre: 'Copa del Mundo', logo: null, tipo: 'selecciones' },
-  { nombre: 'Mundial de Clubes', logo: null, tipo: 'clubes' },
-  { nombre: 'Copa Intercontinental', logo: null, tipo: 'clubes' },
+/** Competiciones de alcance mundial/intercontinental (pestaña Mundo, §3; sin ELO cargado todavía). */
+export const COMPETICIONES_MUNDO: TorneoContinental[] = [
+  { nombre: 'Copa del Mundo', logo: null, tipo: 'selecciones', scope: 'world', continent: null },
+  { nombre: 'Copa Confederaciones', logo: null, tipo: 'selecciones', scope: 'world', continent: null },
+  { nombre: 'Finalissima CONMEBOL-UEFA', logo: null, tipo: 'selecciones', scope: 'intercontinental', continent: null },
+  { nombre: 'Copa Intercontinental', logo: null, tipo: 'clubes', scope: 'intercontinental', continent: null },
+  { nombre: 'Mundial de Clubes', logo: null, tipo: 'clubes', scope: 'world', continent: null },
+  { nombre: 'Amistosos intercontinentales', logo: null, tipo: 'selecciones', scope: 'intercontinental', continent: null },
 ];
+
+/** @deprecated Usar `COMPETICIONES_MUNDO` (mismo contenido, modelo §10). */
+export const COMPETICIONES_INTERCONTINENTALES: TorneoContinental[] = COMPETICIONES_MUNDO;
+
+function normalizarTexto(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+/**
+ * Clasifica un torneo por nombre (y, para amistosos, por las confederaciones
+ * de ambos equipos): el scope/continent sale de la COMPETICIÓN, nunca del
+ * local. Mapeo de lo ya cargado 1888–1890: FA Cup, Football League (First
+ * Division), SFA Cup y British Home Championship son continentales UEFA;
+ * un amistoso entre dos confederaciones distintas es intercontinental (Mundo)
+ * y entre equipos de la misma confederación es continental de esa
+ * confederación.
+ */
+export function clasificarTorneo(
+  nombreTorneo: string | null | undefined,
+  confLocal?: string | null,
+  confVisitante?: string | null,
+): ScopeContinente {
+  const n = normalizarTexto(String(nombreTorneo ?? ''));
+  const conf = (c?: string | null): ContinenteCodigo | null => {
+    const v = String(c ?? '').trim().toUpperCase();
+    return (['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'] as ContinenteCodigo[]).includes(v as ContinenteCodigo)
+      ? (v as ContinenteCodigo)
+      : null;
+  };
+  const cl = conf(confLocal);
+  const cv = conf(confVisitante);
+
+  if (/home championship/.test(n)) return { scope: 'continental', continent: 'UEFA' };
+  if (/fa cup|sfa cup|first division|football league/.test(n)) {
+    return { scope: 'continental', continent: 'UEFA' };
+  }
+  if (/amistoso|friendly/.test(n)) {
+    if (cl && cv && cl !== cv) return { scope: 'intercontinental', continent: null };
+    const unica = cl ?? cv;
+    return unica
+      ? { scope: 'continental', continent: unica }
+      : { scope: 'intercontinental', continent: null };
+  }
+  if (/mundial de clubes|club world cup/.test(n)) return { scope: 'world', continent: null };
+  if (/copa del mundo|world cup|copa confederaciones|confederations cup/.test(n)) {
+    return { scope: 'world', continent: null };
+  }
+  if (/finalissima|copa intercontinental|intercontinental cup/.test(n)) {
+    return { scope: 'intercontinental', continent: null };
+  }
+  // Desconocido: si se conocen ambas confederaciones y difieren es
+  // intercontinental; si coinciden, continental de esa confederación.
+  if (cl && cv && cl !== cv) return { scope: 'intercontinental', continent: null };
+  if (cl ?? cv) return { scope: 'continental', continent: (cl ?? cv) as ContinenteCodigo };
+  return { scope: 'intercontinental', continent: null };
+}
+
+/** Aliases TM ↔ nombre de competición de la UI (para casar partidos cargados). */
+const ALIAS_COMPETICION: Record<string, string[]> = {
+  'copa del mundo': ['copa del mundo', 'world cup', 'mundial'],
+  'copa confederaciones': ['copa confederaciones', 'confederations cup'],
+  'finalissima conmebol-uefa': ['finalissima'],
+  'copa intercontinental': ['copa intercontinental', 'intercontinental cup'],
+  'mundial de clubes': ['mundial de clubes', 'club world cup'],
+  'amistosos intercontinentales': ['amistoso', 'friendly'],
+  eurocopa: ['eurocopa', 'european championship', 'europeo'],
+  'uefa nations league': ['nations league', 'liga de naciones'],
+  'champions league': ['champions league', 'champions'],
+  'europa league': ['europa league'],
+  'conference league': ['conference league'],
+  'copa america': ['copa america', 'american championship'],
+  'copa libertadores': ['libertadores'],
+  'copa sudamericana': ['sudamericana'],
+  'recopa sudamericana': ['recopa'],
+  'copa oro': ['copa oro', 'gold cup'],
+  'liga de campeones concacaf': ['concacaf champions', 'liga de campeones concacaf'],
+  'copa centroamericana': ['centroamericana', 'central american cup'],
+  'copa africana de naciones': ['copa africana', 'africa cup of nations', 'copa de naciones africana'],
+  'liga de campeones caf': ['caf champions', 'liga de campeones caf'],
+  'copa confederacion caf': ['caf confederation', 'copa confederacion caf'],
+  'copa asiatica': ['copa asiatica', 'asian cup'],
+  'liga de campeones afc': ['afc champions', 'liga de campeones afc'],
+  'copa afc': ['copa afc', 'afc cup'],
+  'copa de naciones de ofc': ['copa de naciones de ofc', 'ofc nations cup'],
+  'liga de campeones ofc': ['ofc champions', 'liga de campeones ofc'],
+};
+
+/** ¿El torneo de un partido cargado corresponde a esta competición de la UI? */
+export function esTorneoDeCompeticion(nombreTorneoPartido: string, nombreCompeticion: string): boolean {
+  const clave = normalizarTexto(nombreCompeticion);
+  const partido = normalizarTexto(nombreTorneoPartido);
+  const aliases = ALIAS_COMPETICION[clave];
+  if (aliases) {
+    // "Mundial" a secas no debe casar con Mundial de Clubes ni viceversa.
+    return aliases.some((a) => {
+      if (a === 'mundial' && /clubes/.test(partido)) return false;
+      if (a === 'mundial de clubes' && !/clubes/.test(partido)) return false;
+      return partido.includes(a);
+    });
+  }
+  return partido === clave || partido.includes(clave) || clave.includes(partido);
+}
+
+/** Enriquece un partido global con scope/continent heredados de su competición. */
+export function enriquecerPartidoGlobal<P extends PartidoGlobal>(
+  partido: P,
+  confPorId: Map<number, string>,
+): P & ScopeContinente {
+  const sc = clasificarTorneo(
+    partido.torneo,
+    confPorId.get(partido.local.id) ?? null,
+    confPorId.get(partido.visitante.id) ?? null,
+  );
+  return { ...partido, scope: sc.scope, continent: sc.continent };
+}
+
+/** Todos los partidos de los años embebidos (para Mundo/Continente/Datos). */
+export function getTodosLosPartidosBaseDatos(): (PartidoGlobal & { anio: number })[] {
+  const out: (PartidoGlobal & { anio: number })[] = [];
+  for (const datos of BASE_DATOS_ANIOS_EMBEDDED) {
+    for (const p of datos.partidos ?? []) {
+      const anio = Number(String(p.fecha ?? '').slice(0, 4)) || datos.anio;
+      out.push({ ...p, anio });
+    }
+  }
+  return out.sort((a, b) => a.fecha.localeCompare(b.fecha));
+}
 
 /** Un continente/confederación con su ELO ponderado y sus selecciones (§11). */
 export interface ContinenteResumen {
@@ -898,15 +1156,17 @@ const CONTINENTES_BASE: {
     escudo:
       'https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/UEFA_full_logo.svg/1280px-UEFA_full_logo.svg.png',
     torneos: [
-      { nombre: 'Eurocopa', logo: TM_LOGO('euro'), tipo: 'selecciones' },
-      { nombre: 'UEFA Nations League', logo: TM_LOGO('unla'), tipo: 'selecciones' },
-      { nombre: 'Champions League', logo: TM_LOGO('cl'), monocromo: true, tipo: 'clubes' },
+      { nombre: 'Eurocopa', logo: TM_LOGO('euro'), tipo: 'selecciones', scope: 'continental', continent: 'UEFA' },
+      { nombre: 'UEFA Nations League', logo: TM_LOGO('unla'), tipo: 'selecciones', scope: 'continental', continent: 'UEFA' },
+      { nombre: 'Champions League', logo: TM_LOGO('cl'), monocromo: true, tipo: 'clubes', scope: 'continental', continent: 'UEFA' },
       {
         nombre: 'Europa League',
         logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/UEFA_Europa_League_logo_%282024_version%29.svg/960px-UEFA_Europa_League_logo_%282024_version%29.svg.png',
         tipo: 'clubes',
+        scope: 'continental',
+        continent: 'UEFA',
       },
-      { nombre: 'Conference League', logo: null, tipo: 'clubes' },
+      { nombre: 'Conference League', logo: null, tipo: 'clubes', scope: 'continental', continent: 'UEFA' },
     ],
   },
   {
@@ -915,15 +1175,17 @@ const CONTINENTES_BASE: {
     escudo:
       'https://thumb.wikimedia.org/wikipedia/en/thumb/a/a8/CONMEBOL_logo_%282017%29.svg/1280px-CONMEBOL_logo_%282017%29.svg.png',
     torneos: [
-      { nombre: 'Copa América', logo: null, tipo: 'selecciones' },
+      { nombre: 'Copa América', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'CONMEBOL' },
       {
         nombre: 'Copa Libertadores',
         logo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/a/a1/Copa_Libertadores_logo.svg/1280px-Copa_Libertadores_logo.svg.png',
         monocromo: true,
         tipo: 'clubes',
+        scope: 'continental',
+        continent: 'CONMEBOL',
       },
-      { nombre: 'Copa Sudamericana', logo: null, tipo: 'clubes' },
-      { nombre: 'Recopa Sudamericana', logo: null, tipo: 'clubes' },
+      { nombre: 'Copa Sudamericana', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONMEBOL' },
+      { nombre: 'Recopa Sudamericana', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONMEBOL' },
     ],
   },
   {
@@ -937,9 +1199,11 @@ const CONTINENTES_BASE: {
         nombre: 'Copa Oro',
         logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Concacaf_Gold_Cup_2021.svg/960px-Concacaf_Gold_Cup_2021.svg.png',
         tipo: 'selecciones',
+        scope: 'continental',
+        continent: 'CONCACAF',
       },
-      { nombre: 'Liga de Campeones CONCACAF', logo: null, tipo: 'clubes' },
-      { nombre: 'Copa Centroamericana', logo: null, tipo: 'clubes' },
+      { nombre: 'Liga de Campeones CONCACAF', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONCACAF' },
+      { nombre: 'Copa Centroamericana', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONCACAF' },
     ],
   },
   {
@@ -949,9 +1213,9 @@ const CONTINENTES_BASE: {
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Caf_llogo.svg/960px-Caf_llogo.svg.png',
     escudoMonocromo: true,
     torneos: [
-      { nombre: 'Copa Africana de Naciones', logo: null, tipo: 'selecciones' },
-      { nombre: 'Liga de Campeones CAF', logo: null, tipo: 'clubes' },
-      { nombre: 'Copa Confederación CAF', logo: null, tipo: 'clubes' },
+      { nombre: 'Copa Africana de Naciones', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'CAF' },
+      { nombre: 'Liga de Campeones CAF', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CAF' },
+      { nombre: 'Copa Confederación CAF', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CAF' },
     ],
   },
   {
@@ -961,9 +1225,9 @@ const CONTINENTES_BASE: {
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Asian_Football_Confederation_emblem.svg/960px-Asian_Football_Confederation_emblem.svg.png',
     escudoMonocromo: true,
     torneos: [
-      { nombre: 'Copa Asiática', logo: null, tipo: 'selecciones' },
-      { nombre: 'Liga de Campeones AFC', logo: null, tipo: 'clubes' },
-      { nombre: 'Copa AFC', logo: null, tipo: 'clubes' },
+      { nombre: 'Copa Asiática', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'AFC' },
+      { nombre: 'Liga de Campeones AFC', logo: null, tipo: 'clubes', scope: 'continental', continent: 'AFC' },
+      { nombre: 'Copa AFC', logo: null, tipo: 'clubes', scope: 'continental', continent: 'AFC' },
     ],
   },
   {
@@ -973,8 +1237,8 @@ const CONTINENTES_BASE: {
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Oceania_Football_Confederation_logo.svg/1280px-Oceania_Football_Confederation_logo.svg.png',
     escudoMonocromo: true,
     torneos: [
-      { nombre: 'Copa de Naciones de OFC', logo: null, tipo: 'selecciones' },
-      { nombre: 'Liga de Campeones OFC', logo: null, tipo: 'clubes' },
+      { nombre: 'Copa de Naciones de OFC', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'OFC' },
+      { nombre: 'Liga de Campeones OFC', logo: null, tipo: 'clubes', scope: 'continental', continent: 'OFC' },
     ],
   },
 ];
@@ -1573,6 +1837,81 @@ export async function getJugadoresGlobal(
       b.goles - a.goles ||
       a.nombre.localeCompare(b.nombre, 'es'),
   );
+}
+
+/**
+ * Secciones de la pestaña Jugadores (Esqueleto Modal §7): agrupación por
+ * posición en 4 bloques fijos, sin filtro. Cada posición canónica cae en
+ * exactamente una sección.
+ */
+export const GRUPOS_POSICION: { titulo: string; posiciones: PosicionJugador[] }[] = [
+  { titulo: 'Arquero', posiciones: ['Arquero'] },
+  { titulo: 'Defensa', posiciones: ['Defensa central', 'Lateral izquierdo', 'Lateral derecho'] },
+  { titulo: 'Mediocampista', posiciones: ['Pivote', 'Mediocentro', 'Mediocentro ofensivo'] },
+  { titulo: 'Delantero', posiciones: ['Extremo izquierdo', 'Extremo derecho', 'Delantero centro'] },
+];
+
+/** Jugadores de un año agrupados por sección de posición (Arquero, Defensa, Mediocampista, Delantero). */
+export async function getJugadoresAgrupados(
+  anio: number,
+): Promise<{ titulo: string; jugadores: JugadorGlobal[] }[]> {
+  const grupos: { titulo: string; jugadores: JugadorGlobal[] }[] = [];
+  for (const grupo of GRUPOS_POSICION) {
+    const listas = await Promise.all(grupo.posiciones.map((p) => getJugadoresGlobal(anio, p)));
+    const jugadores = listas.flat().sort(
+      (a, b) =>
+        b.eloGlobal - a.eloGlobal ||
+        b.partidos - a.partidos ||
+        b.goles - a.goles ||
+        a.nombre.localeCompare(b.nombre, 'es'),
+    );
+    grupos.push({ titulo: grupo.titulo, jugadores });
+  }
+  return grupos;
+}
+
+/** Un partido jugado por un jugador (con su alineación si está cargada). */
+export interface PartidoDeJugador {
+  partido: PartidoSeleccion;
+  alineacion: AlineacionPartido | null;
+  seleccionId: number;
+  seleccionNombre: string;
+}
+
+/**
+ * Partidos del jugador (por id TM) en las muestras de selección con
+ * alineaciones cargadas (ARG/URU): cruza la alineación propia embebida con
+ * la serie histórica de esa selección. Orden descendente por fecha.
+ */
+export function getPartidosDeJugador(tmId: number): PartidoDeJugador[] {
+  if (!tmId || tmId <= 0) return [];
+  const out: PartidoDeJugador[] = [];
+  for (const data of JUGADORES_EMBEDDED) {
+    if (!data || !Array.isArray(data.partidos)) continue;
+    const seleccionId = Number(data.seleccionId ?? 0);
+    const seleccionNombre = String(data.nombre ?? '');
+    const historico = HISTORICOS_ELO_EMBEDDED.find(
+      (h) => Number((h as any)?.seleccionId ?? 0) === seleccionId,
+    );
+    const partidosHist = new Map<string, PartidoSeleccion>(
+      (parsePartidos(historico ?? {}) ?? []).map((p) => [`${p.fecha}|${p.rival}`, p]),
+    );
+    const alineaciones = alineacionesDesdeEmbedded(seleccionId);
+    for (const partido of data.partidos as any[]) {
+      const propia: any[] = Array.isArray(partido.alineacionPropia) ? partido.alineacionPropia : [];
+      if (!propia.some((j) => Number(j?.tmId) === tmId)) continue;
+      const clave = `${String(partido.fecha)}|${String(partido.rival)}`;
+      const hist = partidosHist.get(clave);
+      if (!hist) continue;
+      out.push({
+        partido: hist,
+        alineacion: alineaciones[clave] ?? null,
+        seleccionId,
+        seleccionNombre,
+      });
+    }
+  }
+  return out.sort((a, b) => b.partido.fecha.localeCompare(a.partido.fecha));
 }
 
 /**

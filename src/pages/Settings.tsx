@@ -202,7 +202,7 @@ const Settings: React.FC = () => {
     <IonPage>
       <IonHeader>
         <IonToolbar className="settings-toolbar">
-          <IonTitle>Configuración</IonTitle>
+          <IonTitle>Opciones</IonTitle>
         </IonToolbar>
       </IonHeader>
 

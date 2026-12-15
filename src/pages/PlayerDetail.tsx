@@ -17,6 +17,7 @@ import {
   getCurvaEloJugador,
   getTeamEloHistory,
   type CurvaEloJugador,
+  type PartidoDeJugador,
   type TeamEloPoint,
 } from '../services/elo.service';
 import { anioNacimientoDesdeEdad } from '../services/eloJugadorCurva';
@@ -38,6 +39,15 @@ interface PlayerDetailProps {
   flagUrl?: string | null;
   isOpen: boolean;
   onClose: () => void;
+  /** Partidos jugados cargados (nivel siguiente del Esqueleto Jugadores). */
+  partidos?: PartidoDeJugador[];
+  /** Abre el Modal de Partido como nivel siguiente (reemplaza esta ficha). */
+  onOpenPartido?: (item: PartidoDeJugador) => void;
+}
+
+function formatFechaCorta(iso: string): string {
+  const partes = iso.split('-');
+  return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : iso;
 }
 
 const EVENT_LABELS: Record<string, string> = {
@@ -177,7 +187,15 @@ const Skeletons: React.FC = () => (
   </div>
 );
 
-const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, flagUrl, isOpen, onClose }) => {
+const PlayerDetail: React.FC<PlayerDetailProps> = ({
+  player,
+  elo,
+  flagUrl,
+  isOpen,
+  onClose,
+  partidos,
+  onOpenPartido,
+}) => {
   const [stats, setStats] = useState<PlayerStat[] | null>(null);
   const [statsError, setStatsError] = useState<string | null>(null);
   const [summary, setSummary] = useState<PlayerRecentEventsSummary | null>(null);
@@ -428,6 +446,41 @@ const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, flagUrl, isOpe
                 </>
               )}
             </div>
+
+            {/* Partidos jugados (Esqueleto Jugadores, nivel 2) */}
+            {partidos && partidos.length > 0 && onOpenPartido && (
+              <div className="detail-section">
+                <h3>Partidos jugados</h3>
+                {partidos.map((item, i) => (
+                  <div
+                    key={`${item.partido.fecha}-${item.partido.rival}-${i}`}
+                    className="partido-row"
+                    role="button"
+                    tabIndex={0}
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => onOpenPartido(item)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') onOpenPartido(item);
+                    }}
+                  >
+                    <div className="partido-fecha">{formatFechaCorta(item.partido.fecha)}</div>
+                    <div className="partido-main">
+                      <div className="partido-line1">
+                        <b>{item.seleccionNombre}</b>{' '}
+                        <span className="partido-score">
+                          {item.partido.gf}-{item.partido.gc}
+                        </span>{' '}
+                        vs <b>{item.partido.rival}</b>
+                      </div>
+                      <div className="partido-torneo">
+                        {item.partido.torneo}
+                        {item.partido.etapa ? ` · ${item.partido.etapa}` : ''}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {/* Últimos partidos: eventos del jugador */}
             <div className="detail-section">

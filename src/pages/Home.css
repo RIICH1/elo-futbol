@@ -80,29 +80,6 @@
   opacity: 0.75;
 }
 
-/* Buscador nativo: ion-input pinta label/placeholder negros desde su
-   shadow DOM en tema oscuro; un <input> propio se estila directo. */
-.home-native-input {
-  width: 100%;
-  box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(129, 199, 132, 0.35);
-  border-radius: 12px;
-  color: #eaf7ea;
-  padding: 12px 14px;
-  font-size: 16px;
-  outline: none;
-}
-
-.home-native-input::placeholder {
-  color: #a8c3ad;
-  opacity: 1;
-}
-
-.home-native-input:focus {
-  border-color: rgba(129, 199, 132, 0.85);
-}
-
 .home-select {
   --color: #eaf7ea;
   color: #eaf7ea;
