@@ -75,7 +75,7 @@ Android actualiza in-place solo si el APK nuevo está firmado con **la misma key
 - El workflow usa una **salida canónica `next`** (`id: ver` → `steps.ver.outputs.next`) en todos los pasos (commit, tag, APK, release). No se pasan versiones por variables de shell entre steps.
 - El cálculo de la versión se basa **siempre en el último tag semántico de `origin`** (no en `versionName` de `build.gradle`), para no desfasar si un bump quedó sin tag.
 - Si el tag calculado ya existe, el workflow aborta sin publicar.
-- Runner `ubuntu-latest`: Node 20, JDK 17 (temurin) y Android SDK vía `android-actions/setup-android@v3` (solo `platform-tools`; `log-accepted-android-sdk-licenses: false`). Ojo: la acción se nombra con `android-actions/` (plural y con guion); `android/setup-android` no existe.
+- Runner `ubuntu-latest`: **Node 24** (Capacitor CLI 9.x requiere Node >=24; con Node 20 el `cap sync` falla con "requires NodeJS >=24.0.0"), JDK 17 (temurin) y Android SDK vía `android-actions/setup-android@v3` (solo `platform-tools`; `log-accepted-android-sdk-licenses: false`). Ojo: la acción se nombra con `android-actions/` (plural y con guion); `android/setup-android` no existe.
 - Errores comunes:
   - `fatal: '' is not a valid tag name` / `versión calculada inválida: '.'` → el parseo del tag fallaba (tags legados `1.2.10`–`1.2.20` con Z multi-dígito y split bash frágil). Corregido con Opción A: se filtran solo tags estrictos `^\d+\.\d\.\d$` y el cálculo es en Node; aborta sin commit/tag si `NEXT` no es válido o ya existe.
   - `Unable to resolve action android/setup-android` → nombre incorrecto; usar `android-actions/setup-android`.
