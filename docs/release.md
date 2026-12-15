@@ -75,6 +75,11 @@ Android actualiza in-place solo si el APK nuevo está firmado con **la misma key
 
 ## Notas técnicas
 
-- El workflow usa `softprops/action-gh-release@v2` y verifica el asset con `gh release view`.
-- Runner `ubuntu-latest`: Node 20, JDK 17 (temurin) y Android SDK vía `android-actions/setup-android@v3` (solo `platform-tools`; acepta licencias con `log-accepted-android-sdk-licenses: false`). Ojo: la acción se nombra con `android-actions/` (plural y con guion); `android/setup-android` no existe.
+- El workflow usa una **salida canónica `next`** (`id: ver` → `steps.ver.outputs.next`) en todos los pasos (commit, tag, APK, release). No se pasan versiones por variables de shell entre steps.
+- El cálculo de la versión se basa **siempre en el último tag semántico de `origin`** (no en `versionName` de `build.gradle`), para no desfasar si un bump quedó sin tag.
+- Si el tag calculado ya existe, el workflow aborta sin publicar.
+- Runner `ubuntu-latest`: Node 20, JDK 17 (temurin) y Android SDK vía `android-actions/setup-android@v3` (solo `platform-tools`; `log-accepted-android-sdk-licenses: false`). Ojo: la acción se nombra con `android-actions/` (plural y con guion); `android/setup-android` no existe.
+- Errores comunes:
+  - `fatal: '' is not a valid tag name` → la salida `next` llegó vacía; revisá que el step de cálculo tenga `id: ver` y escriba `next=...` en `$GITHUB_OUTPUT`, y que los pasos siguientes usen `steps.ver.outputs.next`.
+  - `Unable to resolve action android/setup-android` → nombre incorrecto; usar `android-actions/setup-android`.
 - El bump de gradle se hace con `node` (regex sobre `versionCode`/`versionName`).
