@@ -7,6 +7,7 @@ import seleccionesData from '../../public/historico/selecciones.json';
 import torneosNacionalesData from '../../public/historico/torneos_nacionales.json';
 import argentinaEloData from '../../public/historico/selecciones_elo/3437.json';
 import uruguayEloData from '../../public/historico/selecciones_elo/3449.json';
+import brasilEloData from '../../public/historico/selecciones_elo/3439.json';
 import argentinaJugadoresData from '../../public/historico/seleccion_jugadores/3437.json';
 import uruguayJugadoresData from '../../public/historico/seleccion_jugadores/3449.json';
 import banderasData from '../../public/historico/seleccion_jugadores/banderas.json';
@@ -286,9 +287,13 @@ function parseEloPorAnio(row: any): EloAnio[] | undefined {
 
 /**
  * Históricos ELO calculados embebidos, uno por selección procesada
- * (hoy: Argentina 3437 y Uruguay 3449).
+ * (Argentina 3437, Uruguay 3449, Brasil 3439).
  */
-const HISTORICOS_ELO_EMBEDDED: any[] = [argentinaEloData as any, uruguayEloData as any];
+const HISTORICOS_ELO_EMBEDDED: any[] = [
+  argentinaEloData as any,
+  uruguayEloData as any,
+  brasilEloData as any,
+];
 
 /**
  * Overlay del ELO histórico calculado sobre la lista base: ELO actual real
