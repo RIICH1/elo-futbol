@@ -21,11 +21,12 @@
  *   - Base 0, clamp ±5000. Rival siempre con ELO 0 (seguimiento de una sola
  *     selección: el rating acumula resultados contra el campo).
  *   - K por torneo: Mundial 60, Copa América/continental 50, Eliminatorias 40,
- *     otros torneos 30, amistosos 20.
+ *     otros torneos 30, amistosos 20. Multiplicado por la instancia: final ×1,5,
+ *     semifinal ×1,3, cuartos ×1,2, octavos ×1,1, fase de grupos ×1,0.
  *   - dr = elo - 0 + (local ? +100 : visitante ? -100 : 0)
  *   - E = 1 / (1 + 10^(-dr/400)); S = 1 / 0.5 / 0 (victoria en penales = 1).
  *   - Ajuste por diferencia de goles: factor = gd==0 ? 1 : 1 + 0.5*log2(gd).
- *   - delta = K * factor * (S - E)
+ *   - delta = K * instancia * factor * (S - E)
  *
  * Delays: 3–5 s entre temporadas (TM no bloqueó a ese ritmo en las pruebas;
  * ante 403/429/captcha se guarda el checkpoint y se detiene).
@@ -54,6 +55,7 @@ function parseArgs() {
     else if (args[i] === '--id') out.id = parseInt(args[++i], 10);
     else if (args[i] === '--slug') out.slug = args[++i];
     else if (args[i] === '--nombre') out.nombre = args[++i];
+    else if (args[i] === '--recalcular') out.recalcular = true;
   }
   return out;
 }
@@ -199,6 +201,24 @@ function clampElo(elo) {
   return Math.max(-5000, Math.min(5000, elo));
 }
 
+/**
+ * Multiplicador de K según la instancia (ronda) del partido.
+ * Fase de grupos / ronda regular ×1,0; octavos ×1,1; cuartos ×1,2;
+ * semifinales ×1,3; final ×1,5. El tercer puesto se trata como ronda
+ * regular (×1,0).
+ */
+function multiInstancia(etapa) {
+  const e = String(etapa ?? '').trim().toLowerCase();
+  if (!e) return 1;
+  // Se evalúa de más específica a más genérica: "Octavos de final" y
+  // "Cuartos de final" no deben caer en el ×1,5 de una final pura.
+  if (/final/.test(e) && !/(octavos|cuartos|semifinal)/.test(e)) return 1.5;
+  if (/semifinal/.test(e)) return 1.3;
+  if (/cuartos/.test(e)) return 1.2;
+  if (/octavos/.test(e)) return 1.1;
+  return 1;
+}
+
 /** Procesa todos los partidos en orden cronológico y arma la salida. */
 function calcularElo(partidosPorCompeticion) {
   const todos = [];
@@ -223,10 +243,11 @@ function calcularElo(partidosPorCompeticion) {
 
   for (const p of todos) {
     const s = p.gf > p.gc ? 1 : p.gf === p.gc ? 0.5 : 0;
+    const multi = multiInstancia(p.etapa);
     const dr = elo + (p.condicion === 'H' ? 100 : p.condicion === 'A' ? -100 : 0);
     const esperado = 1 / (1 + Math.pow(10, -dr / 400));
     const eloAntes = elo;
-    elo = clampElo(elo + p.k * factorGoles(p.gf, p.gc) * (s - esperado));
+    elo = clampElo(elo + p.k * multi * factorGoles(p.gf, p.gc) * (s - esperado));
     partidos.push({
       fecha: p.fecha,
       rival: p.rival,
@@ -234,6 +255,8 @@ function calcularElo(partidosPorCompeticion) {
       condicion: p.condicion,
       etapa: p.etapa || null,
       torneo: p.torneo,
+      k: p.k,
+      multiInstancia: multi,
       gf: p.gf,
       gc: p.gc,
       detalle: p.detalle || '',
@@ -300,7 +323,7 @@ function saveCheckpoint(cp) {
 }
 
 async function main() {
-  const { from, to, id, slug, nombre } = parseArgs();
+  const { from, to, id, slug, nombre, recalcular } = parseArgs();
   SELECCION_ID = id;
   SELECCION_SLUG = slug;
   SELECCION_NOMBRE = nombre;
@@ -308,6 +331,17 @@ async function main() {
   CHECKPOINT_FILE = path.join(__dirname, 'checkpoint', `seleccion_${SELECCION_ID}.json`);
   const cp = loadCheckpoint();
   console.log(`${SELECCION_NOMBRE} (${SELECCION_ID}) ${from}–${to}. Temporadas ya hechas: ${Object.keys(cp.done).length}`);
+
+  // --recalcular: no re-scrapea, solo recalcula la serie desde el checkpoint.
+  if (recalcular) {
+    const grupos = [];
+    for (let anio = from; anio <= to; anio++) {
+      const gs = cp.done[String(anio)];
+      if (Array.isArray(gs)) grupos.push(...gs);
+    }
+    calcularYGuardar(grupos);
+    process.exit(0);
+  }
 
   for (let anio = from; anio <= to; anio++) {
     if (cp.done[String(anio)]) {
@@ -357,6 +391,10 @@ async function main() {
     if (Array.isArray(gs)) grupos.push(...gs);
   }
 
+  calcularYGuardar(grupos);
+}
+
+function calcularYGuardar(grupos) {
   const { elo, resumen, partidos, eloPorAnio, porTorneo, recientes } = calcularElo(grupos);
   const aniosConDatos = eloPorAnio.map((y) => y.anio);
 

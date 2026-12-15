@@ -7,7 +7,6 @@ import {
   IonItem,
   IonLabel,
   IonList,
-  IonModal,
   IonPage,
   IonRefresher,
   IonRefresherContent,
@@ -29,6 +28,7 @@ import {
   swapHorizontal,
   trophyOutline,
 } from 'ionicons/icons';
+import { App as CapacitorApp } from '@capacitor/app';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -37,12 +37,16 @@ import {
   getHistoricoEquipos,
   getHistoricoJugadores,
   escudoHistoricoRival,
+  escudoPorClubId,
+  fotoJugador,
   getAlineacionesPorSeleccion,
   getJugadoresSeleccion,
   getSelecciones,
   getTorneosNacionales,
+  getJugadorPorId,
   importarHistorialAnual,
   importarJugadoresSeleccion,
+  importarJugadoresUnificado,
   importarSelecciones,
   importarTorneosNacionales,
   SELECCIONES_CON_JUGADORES,
@@ -134,12 +138,13 @@ const HistoricoPlayerRow: React.FC<{
     setPhotoError(false);
   }, [jugador.escudoUrl, jugador.id]);
 
-  // Retrato TM por id (sin sufijo de versión; si TM no lo sirve, se oculta
-  // y queda solo el escudo del club — sin círculo de iniciales).
+  // Retrato por id TM: primero el mapa versionado scrapeado (og:image);
+  // si no está, intento versionless y al fallar queda solo el escudo.
   const fotoUrl =
-    jugador.id > 0
+    fotoJugador(jugador.id) ??
+    (jugador.id > 0
       ? `https://img.a.transfermarkt.technology/portrait/medium/${jugador.id}.png`
-      : '';
+      : '');
   const banderaUrl = urlBanderaSeleccion(3437);
 
   return (
@@ -434,7 +439,8 @@ const SeleccionPlayerRow: React.FC<{
   jugador: JugadorSeleccion;
   escudoUrl?: string | null;
   banderaUrl?: string | null;
-}> = ({ jugador: j, escudoUrl, banderaUrl }) => {
+  onOpen?: (j: JugadorSeleccion) => void;
+}> = ({ jugador: j, escudoUrl, banderaUrl, onOpen }) => {
   const [imgError, setImgError] = useState(false);
   const [photoError, setPhotoError] = useState(false);
 
@@ -443,14 +449,22 @@ const SeleccionPlayerRow: React.FC<{
     setPhotoError(false);
   }, [escudoUrl, j.tmId, j.foto]);
 
+  const fotoSelUrl = j.foto ?? fotoJugador(j.tmId);
+
   return (
-    <IonItem className="player-card" lines="none">
+    <IonItem
+      className="player-card"
+      lines="none"
+      button={!!onOpen}
+      detail={false}
+      onClick={onOpen ? () => onOpen(j) : undefined}
+    >
       <div slot="start" className="photo-wrap">
-        {j.foto && !photoError ? (
+        {fotoSelUrl && !photoError ? (
           <>
             <img
               className="player-photo"
-              src={j.foto}
+              src={fotoSelUrl}
               alt=""
               loading="lazy"
               onError={() => setPhotoError(true)}
@@ -481,7 +495,7 @@ const SeleccionPlayerRow: React.FC<{
           {j.nombre}
         </h2>
         <p style={{ color: '#B9D8BC' }}>
-          {j.posicion || 'Posición s/d'}
+          {formatPosicion(j.posicion)}
           {j.goles > 0 ? ` · ${j.goles} gol${j.goles === 1 ? '' : 'es'}` : ''}
         </p>
         <p style={{ color: '#8FAE94', fontSize: '12px' }}>
@@ -497,6 +511,17 @@ const SeleccionPlayerRow: React.FC<{
     </IonItem>
   );
 };
+
+const POSICION_LABEL: Record<string, string> = {
+  DEL: 'Delantero',
+  POR: 'Portero',
+  CEN: 'Defensa central',
+};
+
+function formatPosicion(pos: string | null | undefined): string {
+  if (!pos) return 'Posición s/d';
+  return POSICION_LABEL[pos] ?? pos;
+}
 
 function formatDelta(delta: number): string {
   const txt = String(Math.abs(delta).toFixed(1)).replace('.', ',');
@@ -623,8 +648,16 @@ const MatchDetailModal: React.FC<{
   const eventos = alineacion?.eventos ?? [];
   const estadisticas = alineacion?.estadisticas ?? null;
 
+  if (!p) return null;
+
   return (
-    <IonModal isOpen={p !== null} onDidDismiss={onClose}>
+    <div
+      className="overlay-root open"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="overlay-panel">
       <IonHeader>
         <IonToolbar className="home-toolbar">
           <IonTitle>Partido</IonTitle>
@@ -740,7 +773,8 @@ const MatchDetailModal: React.FC<{
           </div>
         )}
       </IonContent>
-    </IonModal>
+      </div>
+    </div>
   );
 };
 
@@ -896,6 +930,24 @@ const Home: React.FC = () => {
   } | null>(null);
   const [selectedPartido, setSelectedPartido] = useState<PartidoSeleccion | null>(null);
 
+  // Botón atrás de Android: cierra primero la ficha, después el partido.
+  useEffect(() => {
+    if (!selected && !selectedPartido) return;
+    let handle: { remove: () => void } | null = null;
+    let cancelled = false;
+    CapacitorApp.addListener('backButton', () => {
+      if (selected) setSelected(null);
+      else if (selectedPartido) setSelectedPartido(null);
+    }).then((h) => {
+      if (cancelled) h.remove();
+      else handle = h;
+    });
+    return () => {
+      cancelled = true;
+      handle?.remove();
+    };
+  }, [selected, selectedPartido]);
+
   // Sincronizar viewMode con el query param ?view= de la URL (bottom nav).
   useEffect(() => {
     const v = new URLSearchParams(location.search).get('view');
@@ -987,6 +1039,10 @@ const Home: React.FC = () => {
       try {
         await importarJugadoresSeleccion().catch((e: unknown) => {
           console.warn('[EloFutbol] importación de jugadores de selección falló', e);
+          return 0;
+        });
+        await importarJugadoresUnificado().catch((e: unknown) => {
+          console.warn('[EloFutbol] importación de jugadores unificados falló', e);
           return 0;
         });
       } catch (e) {
@@ -1136,19 +1192,84 @@ const Home: React.FC = () => {
     setSortBy('elo');
   };
 
-  const openPlayer = (jugador: HistoricoJugador) => {
+  /** Construye el Player de la ficha desde el registro unificado por id TM. */
+  const playerDesdeUnificado = (
+    u: Awaited<ReturnType<typeof getJugadorPorId>>,
+    fallback: Player,
+  ): Player => {
+    if (!u) return fallback;
+    return {
+      ...fallback,
+      name: u.nombre || fallback.name,
+      position: u.posicion ?? fallback.position,
+      normalizedPosition: u.posicion ?? fallback.normalizedPosition,
+      club: u.clubActual ?? fallback.club,
+      clubUrl: u.clubId
+        ? `https://www.transfermarkt.com.ar/club/startseite/verein/${u.clubId}`
+        : fallback.clubUrl,
+      clubLogoUrl: u.clubId ? escudoPorClubId(u.clubId) : fallback.clubLogoUrl,
+      nationality: u.nacionalidad ?? fallback.nationality,
+      value: u.valorTexto ?? fallback.value,
+      valueEur: u.valorEur ?? fallback.valueEur,
+      photoUrl: u.fotoUrl ?? fallback.photoUrl,
+      profileUrl:
+        u.tmId > 0
+          ? `https://www.transfermarkt.com.ar/jugador/profil/spieler/${u.tmId}`
+          : fallback.profileUrl,
+    };
+  };
+
+  const openPlayer = async (jugador: HistoricoJugador) => {
+    const u = jugador.id > 0 ? await getJugadorPorId(jugador.id) : null;
     setSelected({
-      player: toPlayer(jugador),
-      elo: Math.round(jugador.elo),
-      flagUrl: urlBanderaSeleccion(3437),
+      player: playerDesdeUnificado(u, toPlayer(jugador)),
+      elo: Math.round(u?.eloClubes ?? jugador.elo),
+      flagUrl: urlBanderaSeleccion(u?.seleccionId ?? 3437),
     });
   };
 
-  /** Tocar un jugador en la alineación abre su ficha (encima del modal del partido). */
-  const handlePlayerTap = (j: JugadorPartido, lado: 'propia' | 'rival') => {
+  /** Apertura por id desde la lista de Selecciones (registro unificado). */
+  const openJugadorSeleccion = async (j: JugadorSeleccion) => {
+    const u = j.tmId != null ? await getJugadorPorId(j.tmId) : null;
+    const escudoSel =
+      selecciones.find((s) => s.id === selJugId)?.escudo ?? escudoSelJug ?? '';
+    const fallback: Player = {
+      name: j.nombre,
+      age: '',
+      position: j.posicion ?? '',
+      normalizedPosition: j.posicion ?? '',
+      club: nombreSelJug,
+      clubUrl: `https://www.transfermarkt.com.ar/x/startseite/verein/${selJugId}`,
+      clubLogoUrl: escudoSel,
+      nationality: nombreSelJug,
+      value: '',
+      valueEur: null,
+      photoUrl: j.foto ?? fotoJugador(j.tmId) ?? '',
+      profileUrl:
+        j.tmId != null ? `https://www.transfermarkt.com.ar/jugador/profil/spieler/${j.tmId}` : '',
+    };
+    const player = u
+      ? {
+          ...playerDesdeUnificado(u, fallback),
+          // La ficha de selección manda: club = la selección, no el club de liga.
+          club: nombreSelJug,
+          clubLogoUrl: escudoSel,
+        }
+      : fallback;
+    setSelected({
+      player,
+      elo: 0,
+      flagUrl: urlBanderaSeleccion(u?.seleccionId ?? selJugId),
+    });
+  };
+
+  /** Tocar un jugador en la alineación abre su ficha por id (encima del partido). */
+  const handlePlayerTap = async (j: JugadorPartido, lado: 'propia' | 'rival') => {
     if (!selectedPartido || !selectedSeleccion) return;
     const esPropia = lado === 'propia';
-    const player: Player = {
+    const anio = Number(selectedPartido.fecha.slice(0, 4)) || 0;
+    const u = j.tmId != null ? await getJugadorPorId(j.tmId) : null;
+    const fallback: Player = {
       name: j.nombre,
       age: '',
       position: j.posicion ?? '',
@@ -1159,22 +1280,30 @@ const Home: React.FC = () => {
       }`,
       clubLogoUrl:
         (esPropia
-          ? (escudoHistoricoRival(selectedSeleccion.id, Number(selectedPartido.fecha.slice(0, 4))) ??
+          ? (escudoHistoricoRival(selectedSeleccion.id, anio) ??
             selecciones.find((s) => s.id === selectedSeleccion.id)?.escudo ??
             '')
           : (escudoPorPartido(selectedPartido) ?? '')) || '',
       nationality: esPropia ? selectedSeleccion.nombre : selectedPartido.rival,
       value: '',
       valueEur: null,
-      photoUrl: j.foto ?? '',
+      photoUrl: j.foto ?? fotoJugador(j.tmId) ?? '',
       profileUrl:
-        j.tmId != null ? `https://www.transfermarkt.com.ar/x/profil/spieler/${j.tmId}` : '',
+        j.tmId != null ? `https://www.transfermarkt.com.ar/jugador/profil/spieler/${j.tmId}` : '',
     };
+    const player = u
+      ? {
+          ...playerDesdeUnificado(u, fallback),
+          // En contexto partido manda la selección del partido, no el club de liga.
+          club: fallback.club,
+          clubLogoUrl: fallback.clubLogoUrl,
+        }
+      : fallback;
     setSelected({
       player,
       elo: 0,
       flagUrl: urlBanderaSeleccion(
-        esPropia ? selectedSeleccion.id : selectedPartido.rivalId ?? null,
+        u?.seleccionId ?? (esPropia ? selectedSeleccion.id : selectedPartido.rivalId ?? null),
       ),
     });
   };
@@ -1759,6 +1888,7 @@ const Home: React.FC = () => {
                           jugador={j}
                           escudoUrl={escudoSelJug}
                           banderaUrl={urlBanderaSeleccion(selJugId)}
+                          onOpen={openJugadorSeleccion}
                         />
                       ))}
                     </IonList>
@@ -1809,6 +1939,7 @@ const Home: React.FC = () => {
           )}
         </div>
 
+      </IonContent>
         <MatchDetailModal
           partido={selectedPartido}
           alineacion={
@@ -1841,7 +1972,6 @@ const Home: React.FC = () => {
           isOpen={selected !== null}
           onClose={() => setSelected(null)}
         />
-      </IonContent>
     </IonPage>
   );
 };

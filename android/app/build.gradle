@@ -9,14 +9,20 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
-// Firma de release: credenciales SOLO en android/local.properties (gitignored).
-// Claves esperadas: RELEASE_STORE_FILE, RELEASE_STORE_PASSWORD,
-// RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD. Nunca commitear el .keystore
-// ni esas contraseñas: sin la misma keystore no hay actualización in-place.
+// Firma de release: credenciales en android/local.properties (gitignored) y/o
+// variables de entorno (GitHub Actions). Claves esperadas:
+//   local.properties: RELEASE_STORE_FILE, RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD
+//   env: KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+// Nunca commitear el .keystore ni esas contraseñas: sin la misma keystore no
+// hay actualización in-place.
 def releaseSigningProps = new Properties()
 def releaseSigningPropsFile = rootProject.file("local.properties")
 if (releaseSigningPropsFile.exists()) {
     releaseSigningProps.load(new FileInputStream(releaseSigningPropsFile))
+}
+def envProp = { String name, String fallback ->
+    def v = System.getenv(name)
+    (v != null && v != "") ? v : releaseSigningProps.getProperty(name, fallback)
 }
 
 android {
@@ -36,10 +42,11 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file(releaseSigningProps.getProperty("RELEASE_STORE_FILE", "elo-futbol-release.keystore"))
-            storePassword releaseSigningProps.getProperty("RELEASE_STORE_PASSWORD", "")
-            keyAlias releaseSigningProps.getProperty("RELEASE_KEY_ALIAS", "elo-futbol")
-            keyPassword releaseSigningProps.getProperty("RELEASE_KEY_PASSWORD", "")
+            storeFile file(/* path puede venir de la env (Actions) o de local.properties */
+                envProp("KEYSTORE_PATH", releaseSigningProps.getProperty("RELEASE_STORE_FILE", "elo-futbol-release.keystore")))
+            storePassword envProp("KEYSTORE_PASSWORD", releaseSigningProps.getProperty("RELEASE_STORE_PASSWORD", ""))
+            keyAlias envProp("KEY_ALIAS", releaseSigningProps.getProperty("RELEASE_KEY_ALIAS", "elo-futbol"))
+            keyPassword envProp("KEY_PASSWORD", releaseSigningProps.getProperty("RELEASE_KEY_PASSWORD", ""))
         }
     }
     buildTypes {

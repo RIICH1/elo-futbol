@@ -1,23 +1,40 @@
 # 📘 Sistema ELO — Elo Futbol
 
-**Versión de referencia:** 1.2.14+ (selecciones con historia calculada)
-**Estado:** ELO de selecciones nacionales corriendo en producción para Argentina (1902–2025). El resto de los sistemas (equipos de liga y jugadores) se documenta en [`sistema elo.md`](<sistema elo.md>) y sigue su propio roadmap.
+**Versión de referencia:** 1.2.20 (selecciones con historia calculada; instancia aplicada)
+**Estado:** ELO de selecciones nacionales corriendo en producción para **Argentina (1902–2025, ELO 314)** y **Uruguay (1902–2025, ELO 101)**. Ambos se calculan hoy en **serie individual con rival = 0** (simplificación documentada en §5). El sistema de clubes/liga sigue su propio camino (§6).
+
+> ⚠️ **Importante — dos enfoques distintos:** lo que hoy está calculado es una **serie individual** (una selección a la vez contra un campo que vale 0). Sirve para ver la evolución de cada selección en el tiempo, pero **no para comparar entre selecciones**. El cálculo correcto para el ranking es el **global multilateral** (§5), que aún no se ejecutó y que cambiará los números de Argentina y Uruguay.
 
 ---
 
-## 1. Lo que ya corre hoy (selecciones)
+## 1. Estado actual (selecciones) — serie individual
 
-### Fórmula base
+### Datos hoy existentes
+
+Fuente única: `spielplan` de Transfermarkt (`verein/{id}`), temporadas completas en orden cronológico ascendente, con checkpoints por temporada (`scripts/historico/generate_seleccion_argentina.cjs`).
+
+| Dato | Argentina (3437) | Uruguay (3449) |
+|---|---|---|
+| Rango con datos | **1902–2025** | **1902–2025** |
+| Partidos (PJ) | **989** | **896** |
+| Victorias / Empates / Derrotas | **562 / 216 / 211** | **400 / 196 / 300** |
+| Goles a favor / en contra | **1939 / 1054** | **1466 / 1160** |
+| ELO actual (serie individual) | **314** | **101** |
+| Desglose K | 489 amistosos (K20) · 169 eliminatorias (K40) · 89 Copa América (K50) · 88 Mundiales (K60) · resto otros (K30) | (mismo esquema de K por torneo) |
+
+Salida: `public/historico/selecciones_elo/{id}.json` con `elo_actual`, `resumen` (V-E-D/PJ/GF/GC), `elo_por_anio` (ELO al cierre de cada año con partidos), `por_competencia`, `partidos` (lista completa con ΔELO y `multiInstancia` por partido) y `partidos_recientes`.
+
+### Fórmula aplicada hoy (serie individual)
 
 ```
-Rn = clamp(Ro + K × factor_goles × (W − We), −5000, +5000)
+Rn = clamp(Ro + K × instancia × factor_goles × (W − We), −5000, +5000)
 We = 1 / (1 + 10^(−dr/400))
-dr = Ro − Rrival + ajuste_localía
+dr = Ro − Rrival + ajuste_localía        # Rrival = 0 en la serie individual
 W  = 1 (victoria) · 0.5 (empate) · 0 (derrota)
 ```
 
-- **Rival siempre en 0**: hoy se sigue a **una sola selección** — su rating acumula resultados contra el campo (todos los rivales valen 0 para el cálculo). Es una simplificación deliberada hasta procesar a las 50 selecciones; ver «Lo que falta» §4.3.
-- **Clamp ±5000** después de cada partido. Ningún equipo real se acerca a los bordes con estos K.
+- **Rival siempre en 0**: cada selección se sigue sola; todos sus rivales valen 0 para el cálculo. Es una simplificación deliberada hasta ejecutar el global multilateral (§5). **Consecuencia:** ganarle a Brasil y a un equipo débil mueve casi igual (solo cambia por localía y goles).
+- **Clamp ±5000** después de cada partido.
 
 ### Escala
 
@@ -27,7 +44,7 @@ W  = 1 (victoria) · 0.5 (empate) · 0 (derrota)
 | Techo | **+5000** |
 | Piso | **−5000** |
 
-### K por tipo de torneo (clasificado por el nombre de la competición en TM)
+### K por tipo de torneo (por el nombre de la competición en TM)
 
 | Torneo | K |
 |---|---|
@@ -39,80 +56,104 @@ W  = 1 (victoria) · 0.5 (empate) · 0 (derrota)
 
 ### Ajustes actuales
 
-- **Localía**: `+100` al local dentro de `dr` (si la selección sigue es visitante, `−100`). En sedes neutrales TM igual marca un H/A nominal y se aplica tal cual (ver limitación en §4).
-- **Diferencia de goles**: multiplicador `factor = 1` si hay empate; si no, `1 + 0.5·log2(gd)` (gd=1 → ×1,0 · gd=2 → ×1,5 · gd=3 → ×1,79 · gd=4 → ×2,0).
+- **Localía**: `+100` al local dentro de `dr` (si la selección sigue es visitante, `−100`). En sedes neutrales TM igual marca un H/A nominal y se aplica tal cual (ver limitación en §7.4).
+- **Diferencia de goles**: `factor = 1` si hay empate; si no, `1 + 0.5·log2(gd)` (gd=1 → ×1,0 · gd=2 → ×1,5 · gd=3 → ×1,79 · gd=4 → ×2,0).
 - **Penales**: TM publica el marcador sin penales (ej. `5:3 pen.`). Se cuenta como **victoria** (`W=1`) con la diferencia de ese marcador.
 - **Prórroga**: TM incluye los goles del alargue en el marcador (ej. `1:0 pró.`). Se usa tal cual.
 - **Deduplicación**: partidos repetidos en la misma página de TM (misma fecha + rival + marcador + condición) se cuentan una sola vez.
 
-### Datos que hoy existen (Argentina)
-
-Fuente única: `spielplan` de Transfermarkt (`verein/3437`), temporadas completas en orden cronológico ascendente, con checkpoints por temporada (`scripts/historico/generate_seleccion_argentina.cjs`).
-
-| Dato | Valor |
-|---|---|
-| Rango con datos | **1902–2025** (1901 no tiene partidos en TM) |
-| Partidos (PJ) | **989** |
-| Victorias / Empates / Derrotas | **562 / 216 / 211** |
-| Goles a favor / en contra | **1939 / 1054** |
-| ELO actual | **306** |
-| Máximo histórico | **317** (cierre de 2022) |
-| Mínimo histórico | **−10** (cierre de 1989) |
-| Desglose | 489 amistosos (K20) · 169 eliminatorias (K40) · 89 Copa América (K50) · 88 Mundiales (K60) · resto otros torneos (K30) |
-
-Salida: `public/historico/selecciones_elo/3437.json` con `elo_actual`, `resumen` (V-E-D/PJ/GF/GC), `elo_por_anio` (ELO al cierre de cada año con partidos), `por_competencia`, `partidos` (lista completa con ΔELO por partido, ver §3) y `partidos_recientes`.
-
-### Persistencia
-
-- Tabla `elo_selecciones` (+ columnas `victorias`, `empates`, `derrotas`, `pj`, `gf`, `gc`, `elo_hist`, `partidos_hist`).
-- `importarSelecciones()` es idempotente y **nunca pisa el ELO** salvo el bloque histórico explícito de Argentina desde `3437.json`.
-- `getEloSeleccion(nombre)` devuelve el ELO actual (real para Argentina, 0 para el resto hasta procesarlas).
-
 ---
 
-## 2. Instancia (grupos vs. eliminación directa) — ⏳ pendiente de implementar
+## 2. Instancia (grupos vs. eliminación directa) — ✅ implementado
 
-Hoy el K depende **solo del torneo**, no de la instancia. Ganar un partido de grupos de un Mundial y una final del Mundial mueven lo mismo (salvo diferencia de goles). Eso no es justo y la mejora ya está diseñada:
+El K depende del torneo **y de la instancia** de cada partido. La instancia se parsea por partido desde la celda de ronda del `spielplan` de TM (`Grupo A`, `Cuartos de final`, `Semifinales`, `Final`, …) y se guarda en cada partido como `etapa`.
 
-**Multiplicadores propuestos sobre el K del torneo:**
+**Multiplicadores sobre el K del torneo:**
 
 | Instancia | Multiplicador |
 |---|---|
-| Final | **×1,5** |
-| Semifinal | **×1,3** |
+| Final (incl. `Final - Ida/Vuelta`, `Final de las eliminatorias`) | **×1,5** |
+| Semifinales / `Semifinal - Ida/Vuelta` | **×1,3** |
 | Cuartos de final | **×1,2** |
 | Octavos / Ronda de 16 | **×1,1** |
-| Fase de grupos / ronda regular | **×1,0** |
+| Fase de grupos / ronda regular (`Grupo A`, `Grupo 1`…) | **×1,0** |
 
-La instancia **ya se parsea** por partido desde la celda de ronda del `spielplan` de TM (`Grupo A`, `Cuartos de final`, `Semifinales`, `Final`, …) y se guarda en cada partido del JSON. Falta aplicarla al cálculo: cuando se implemente, hay que **recalcular toda la serie** desde el checkpoint (el script ya lo soporta: no re-scrapea, recalcula desde los partidos guardados) y los valores históricos cambiarán levemente. Hasta entonces, ΔELO en la app = K de torneo × factor de goles × (W − We), sin multiplicador de instancia.
+El patrón se evalúa **por nombre de etapa**, de más específica a más genérica, para que `Octavos de final` y `Cuartos de final` no colen en el ×1,5 de una final pura. El tercer puesto se trata como ronda regular (×1,0).
+
+El script recalcula la serie completa desde el checkpoint (sin re-scrapear); los valores históricos cambian levemente (Argentina 306 → 314, Uruguay 106 → 101). Cada partido del JSON exporta además `k` y `multiInstancia` para trazabilidad.
 
 ---
 
 ## 3. Cómo se ve en la app
 
-- **Lista de Selecciones**: ordenada por ELO descendente (desempate por nombre). Argentina #1 con 306; el resto en 0 hasta procesarlas.
-- **Detalle**: cabecera (escudo, nombre, confederación, FIFA, ELO en texto) → **Rendimiento histórico** (V-E-D · PJ · GF/GC + gráfica SVG 1902–2025) → **Partidos** → Plantilla → Torneos → Logros → Historia.
-- **Partidos**: lista paginada (20 por vez, «Mostrar más») desde el más reciente hacia atrás, con fecha, rival, condición (local/visitante), resultado, torneo, instancia (o «—») y **ΔELO** del partido (+ verde / − rojo). El ΔELO es la variación que ese partido aplicó en el momento en que se jugó, sobre la serie tal como quedó calculada.
+- **Lista de Selecciones**: ordenada por ELO descendente (desempate por nombre). Hoy Argentina #1 con 314 y Uruguay con 101; el resto en 0 hasta procesarlas (serie individual).
+- **Detalle**: cabecera (escudo, nombre, confederación, FIFA, ELO) → **Rendimiento histórico** (V-E-D · PJ · GF/GC + gráfica SVG 1902–2025) → **Partidos** → Plantilla → Torneos → Logros → Historia.
+- **Partidos**: lista paginada (20 por vez, «Mostrar más») desde lo más reciente hacia atrás, con fecha, rival, condición (local/visitante), resultado, torneo, instancia (o «—») y **ΔELO** (+ verde / − rojo). El ΔELO es la variación que ese partido aplicó en el momento, sobre la serie calculada.
 
 ---
 
 ## 4. Lo que falta para que sea justo
 
-1. **K por instancia** (§2): aplicar multiplicadores por ronda y recalcular.
+1. **K por instancia** (§2): ✅ implementado y recalculado (Argentina 306 → 314; Uruguay 106 → 101).
 2. **Penales**: hoy una serie de penales vale como victoria plena. Candidato: `W=0,75` para ganador por penales y `0,25` para el perdedor (reparto del punto), en vez de 1/0.
-3. **Rivales con rating propio**: hoy todo rival vale 0, así que ganarle a Brasil y a un equipo débil mueve casi igual (solo cambia por localía y goles). Al procesar las 50 selecciones, el diseño natural es un ELO **multilateral**: el `Rrival` de cada partido sale de la serie histórica de esa rival en ese momento (interpolando entre años). Eso requiere procesar a todas y recalcular en conjunto, partido a partido a nivel global.
-4. **Sede neutral**: en Mundiales/Copas América TM marca H/A nominal y hoy recibe el ±100 completo. Candidato: detectar torneos en sede neutral y anular el ajuste de localía (o reducirlo).
+3. **Rivales con rating propio / cálculo global multilateral** (§5): hoy todo rival vale 0. Es el gran cambio pendiente: requiere procesar las 50 selecciones y recalcular en conjunto.
+4. **Sede neutral**: en Mundiales/Copas América TM marca H/A nominal y hoy recibe el ±100 completo. Candidato: detectar torneos en sede neutral y anular/reducir el ajuste de localía.
 5. **Prórroga**: hoy el marcador con alargue vale igual que uno de 90'. Candidato: tratar el empate en 90' que se define en prórroga como victoria atenuada.
-6. **Inactividad**: sin decaimiento por años sin jugar (EEUU/Argentina tuvieron años sin partidos en el medio; el rating queda congelado, lo cual es aceptable para una primera versión).
+6. **Inactividad**: sin decaimiento por años sin jugar (el rating queda congelado; aceptable para una primera versión).
 
 ---
 
-## 5. Reproducibilidad
+## 5. Cómo sigue el ELO: de la serie individual al global multilateral
+
+### 5.1 Serie individual (lo que hay hoy)
+
+- Se procesa **una selección a la vez**, en orden cronológico ascendente, con **rival = 0**.
+- Sirve para ver la **evolución temporal** de una selección (gráfica, ΔELO por partido, rendimiento).
+- **No sirve para comparar selecciones**: como todos los rivales valen 0, Argentina 314 y Uruguay 101 no son una comparación justa entre ellos (cada uno se "jugó" contra un campo de fuerza 0).
+
+### 5.2 Cálculo global multilateral (próximo paso, pendiente)
+
+- **Un solo recorrido**: juntar **todos los partidos de las 50 selecciones**, ordenarlos por **fecha** y procesarlos **partido a partido**, actualizando el ELO de **ambos equipos** con su rating real (`Rrival` = la rating de la rival en ese instante).
+- **Regla de tiempo: siempre del primer partido hacia adelante.** Se procesa en orden cronológico (pasado → presente). **Nunca se calcula hacia atrás**; ir hacia atrás solo sirve para **mostrar** datos históricos ya calculados, no para recalcular.
+- El `Rrival` de cada partido sale de la rating de esa rival **en ese momento** (si es su primera vez que aparece, arranca en la base/0 o en un valor de arranque definido).
+- **Resultado esperado:** los valores de Argentina y Uruguay **cambiarán** respecto a la serie individual (ganar a Brasil pesará distinto que ganar a un equipo débil). El **global será la fuente de verdad del ranking de Selecciones**; la serie individual quedará como vista histórica por selección.
+- Implementación natural: reutilizar los JSON por selección (partidos, fechas, rivales, marcadores, instancia) como fuente de partidos, consolidar un plano global, y recalcular desde el primer partido hacia adelante. Checkpoints/JSONs actuales sirven como base; **no se pierde nada**.
+
+### 5.3 Regla general para clubes (Liga Argentina)
+
+Mismo criterio que el global de selecciones: **orden cronológico global de todos los partidos de los clubes**, desde el **primer partido de cada club** hacia adelante, con ELO multilateral (rival real). Para la liga completa primero se hace una **oleada de validación** (1 club, 1 década) antes de arrancar la temporada completa.
+
+---
+
+## 6. Clubes (Liga Argentina) — estado y plan
+
+- Los equipos de liga y jugadores se documentan aparte y siguen su propio roadmap; el criterio de cálculo es el del §5.3 (global cronológico multilateral).
+- Plan: validación con 1 club y 1 década antes de la liga completa.
+
+---
+
+## 7. Limitaciones conocidas
+
+1. **Rival = 0** (serie individual): no permite comparar selecciones; se corrige con el global (§5.2).
+2. **Penales**: victoria plena en vez de reparto 0,75/0,25.
+3. **Sede neutral**: TM marca H/A nominal y se aplica ±100 completo.
+4. **Prórroga**: el marcador con alargue vale igual que uno de 90'.
+5. **Inactividad**: sin decaimiento por años sin jugar.
+
+---
+
+## 8. Reproducibilidad
 
 ```bash
 # Corrida completa (o reanudación desde checkpoint) — ~10 min con delays de 3–5 s
 node scripts/historico/generate_seleccion_argentina.cjs --from 1901 --to 2025
+
+# Recalcular la serie desde el checkpoint SIN re-scrapear (aplica los
+# multiplicadores de instancia actuales; útil tras cambiar reglas/ELO)
+node scripts/historico/generate_seleccion_argentina.cjs --recalcular --from 1901 --to 2025
+node scripts/historico/generate_seleccion_argentina.cjs --id 3449 --slug uruguay --nombre Uruguay --recalcular --from 1901 --to 2025
 ```
 
-- Checkpoints por temporada en `scripts/historico/checkpoint/seleccion_3437.json` (gitignoreado): si TM bloquea (403/429/captcha) el script guarda y se detiene; reejecutar reanuda.
+- Checkpoints por temporada en `scripts/historico/checkpoint/seleccion_{id}.json` (gitignoreado): si TM bloquea (403/429/captcha) el script guarda y se detiene; reejecutar reanuda.
 - Misma receta para otra selección: cambiar `SELECCION_ID`/slug y el archivo de salida `public/historico/selecciones_elo/{id}.json`.
+- El global multilateral (§5.2) se consumirá de estos mismos JSONs (partidos por selección) y recalculará la serie conjunta; los archivos individuales no se borran.

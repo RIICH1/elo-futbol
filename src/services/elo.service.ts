@@ -10,6 +10,16 @@ import uruguayEloData from '../../public/historico/selecciones_elo/3449.json';
 import argentinaJugadoresData from '../../public/historico/seleccion_jugadores/3437.json';
 import uruguayJugadoresData from '../../public/historico/seleccion_jugadores/3449.json';
 import banderasData from '../../public/historico/seleccion_jugadores/banderas.json';
+import jugadoresFotosData from '../../public/historico/jugadores_fotos.json';
+
+/** Retratos versionados por id TM (og:image de cada ficha), scrapeados una vez. */
+const FOTO_POR_TM_ID: Record<string, string> = (jugadoresFotosData as any).fotos ?? {};
+
+/** Foto conocida de un jugador por su id TM (mapa scrapeado), o null. */
+export function fotoJugador(tmId: number | null | undefined): string | null {
+  if (tmId == null) return null;
+  return FOTO_POR_TM_ID[String(tmId)] ?? null;
+}
 
 /** Ids de bandera TM (flagge) por id de selección, verificados en las fichas. */
 const BANDERA_ID_POR_SELECCION: Record<string, number> = banderasData as Record<string, number>;
@@ -883,6 +893,192 @@ export async function getAlineacionesPorSeleccion(
   return alineacionesDesdeEmbedded(seleccionId);
 }
 
+// ---------------------------------------------------------------------
+// Jugador unificado por id TM (clubes 2025 + selecciones en un registro)
+// ---------------------------------------------------------------------
+
+/**
+ * Registro único de jugador por id de Transfermarkt. Clubes y Selecciones
+ * leen de acá: mismo id = mismo jugador, sin duplicar por nombre (hay
+ * homónimos reales, ej. dos Santiago Sosa con ids distintos).
+ */
+export interface JugadorUnificado {
+  tmId: number;
+  nombre: string;
+  posicion: string | null;
+  clubActual: string | null;
+  clubId: string | null;
+  seleccionId: number | null;
+  nacionalidad: string | null;
+  fotoUrl: string | null;
+  valorTexto: string | null;
+  valorEur: number | null;
+  eloClubes: number | null;
+  pjSeleccion: number;
+  titularidadesSeleccion: number;
+  suplenciasSeleccion: number;
+  golesSeleccion: number;
+  amarillasSeleccion: number;
+  rojasSeleccion: number;
+}
+
+/** Fusiona las fuentes embebidas por tmId (2025 clubes + muestras de selección). */
+function buildJugadoresUnificados(): JugadorUnificado[] {
+  const map = new Map<number, JugadorUnificado>();
+  const get = (tmId: number): JugadorUnificado => {
+    if (!map.has(tmId)) {
+      map.set(tmId, {
+        tmId,
+        nombre: '',
+        posicion: null,
+        clubActual: null,
+        clubId: null,
+        seleccionId: null,
+        nacionalidad: null,
+        fotoUrl: null,
+        valorTexto: null,
+        valorEur: null,
+        eloClubes: null,
+        pjSeleccion: 0,
+        titularidadesSeleccion: 0,
+        suplenciasSeleccion: 0,
+        golesSeleccion: 0,
+        amarillasSeleccion: 0,
+        rojasSeleccion: 0,
+      });
+    }
+    return map.get(tmId)!;
+  };
+
+  // Clubes 2025 (dataset de argentinos en el mundo).
+  const clubes: any[] =
+    (HISTORICO_2025_EMBEDDED.jugadores_argentinos as any[]) ??
+    (HISTORICO_2025_EMBEDDED.jugadores as any[]) ??
+    [];
+  for (const j of clubes) {
+    const tmId = Number(j.id);
+    if (!tmId || !j.nombre) continue;
+    const u = get(tmId);
+    u.nombre = String(j.nombre);
+    u.posicion = j.posicion != null ? String(j.posicion) : u.posicion;
+    u.clubActual = j.club != null ? String(j.club) : u.clubActual;
+    u.clubId = j.clubId != null ? String(j.clubId) : u.clubId;
+    u.nacionalidad = 'Argentina';
+    u.valorTexto = j.valor != null ? String(j.valor) : u.valorTexto;
+    u.valorEur = j.valorEur != null ? Number(j.valorEur) : u.valorEur;
+    u.eloClubes = j.elo != null ? Number(j.elo) : u.eloClubes;
+    u.fotoUrl = u.fotoUrl ?? fotoJugador(tmId);
+  }
+
+  // Muestras de selección (agregados por jugador propio).
+  for (const data of JUGADORES_EMBEDDED) {
+    if (!data || !Array.isArray(data.jugadores)) continue;
+    const seleccionId = Number(data.seleccionId ?? 0);
+    const selNombre = String(data.nombre ?? '');
+    for (const j of data.jugadores as any[]) {
+      const tmId = j.tmId != null ? Number(j.tmId) : 0;
+      if (!tmId) continue;
+      const u = get(tmId);
+      if (String(j.nombre ?? '').length > u.nombre.length) u.nombre = String(j.nombre);
+      if (!u.posicion && j.posicion) u.posicion = String(j.posicion);
+      u.seleccionId = seleccionId;
+      if (!u.nacionalidad) u.nacionalidad = selNombre || null;
+      if (j.foto) u.fotoUrl = String(j.foto);
+      else u.fotoUrl = u.fotoUrl ?? fotoJugador(tmId);
+      u.pjSeleccion = Number(j.partidos ?? 0);
+      u.titularidadesSeleccion = Number(j.titularidades ?? 0);
+      u.suplenciasSeleccion = Number(j.suplencias ?? 0);
+      u.golesSeleccion = Number(j.goles ?? 0);
+      u.amarillasSeleccion = Number(j.amarillas ?? 0);
+      u.rojasSeleccion = Number(j.rojas ?? 0);
+    }
+  }
+
+  return [...map.values()];
+}
+
+let jugadoresUnificadosCache: JugadorUnificado[] | null = null;
+function jugadoresUnificadosEmbedded(): JugadorUnificado[] {
+  if (!jugadoresUnificadosCache) {
+    jugadoresUnificadosCache = buildJugadoresUnificados();
+  }
+  return jugadoresUnificadosCache;
+}
+
+/** Importa la tabla unificada `jugadores` desde las fuentes embebidas. */
+export async function importarJugadoresUnificado(): Promise<number> {
+  const conn = await getDb();
+  if (!conn) return 0;
+  const list = jugadoresUnificadosEmbedded();
+  const BATCH = 100;
+  for (let i = 0; i < list.length; i += BATCH) {
+    const chunk = list.slice(i, i + BATCH);
+    const cols =
+      'tm_id, nombre, posicion, club_actual, club_id, seleccion_id, nacionalidad, foto_url, valor_texto, valor_eur, elo_clubes, pj_seleccion, titularidades_seleccion, suplencias_seleccion, goles_seleccion, amarillas_seleccion, rojas_seleccion';
+    const one = `(${cols.split(',').map(() => '?').join(', ')})`;
+    const sql = `INSERT OR REPLACE INTO jugadores (${cols}) VALUES ${chunk.map(() => one).join(', ')}`;
+    const params = chunk.flatMap((u) => [
+      u.tmId,
+      u.nombre,
+      u.posicion,
+      u.clubActual,
+      u.clubId,
+      u.seleccionId,
+      u.nacionalidad,
+      u.fotoUrl,
+      u.valorTexto,
+      u.valorEur,
+      u.eloClubes,
+      u.pjSeleccion,
+      u.titularidadesSeleccion,
+      u.suplenciasSeleccion,
+      u.golesSeleccion,
+      u.amarillasSeleccion,
+      u.rojasSeleccion,
+    ]);
+    await conn.run(sql, params);
+  }
+  return list.length;
+}
+
+/**
+ * Jugador unificado por id TM exacto (DB primero, embebido si no está).
+ * Es la única vía para abrir fichas: nunca por nombre.
+ */
+export async function getJugadorPorId(tmId: number): Promise<JugadorUnificado | null> {
+  const conn = await getDb();
+  if (conn) {
+    try {
+      const res = await conn.query('SELECT * FROM jugadores WHERE tm_id = ?', [tmId]);
+      const r = (res.values ?? [])[0];
+      if (r) {
+        return {
+          tmId: Number(r.tm_id),
+          nombre: String(r.nombre ?? ''),
+          posicion: r.posicion != null ? String(r.posicion) : null,
+          clubActual: r.club_actual != null ? String(r.club_actual) : null,
+          clubId: r.club_id != null ? String(r.club_id) : null,
+          seleccionId: r.seleccion_id != null ? Number(r.seleccion_id) : null,
+          nacionalidad: r.nacionalidad != null ? String(r.nacionalidad) : null,
+          fotoUrl: r.foto_url != null ? String(r.foto_url) : null,
+          valorTexto: r.valor_texto != null ? String(r.valor_texto) : null,
+          valorEur: r.valor_eur != null ? Number(r.valor_eur) : null,
+          eloClubes: r.elo_clubes != null ? Number(r.elo_clubes) : null,
+          pjSeleccion: Number(r.pj_seleccion ?? 0),
+          titularidadesSeleccion: Number(r.titularidades_seleccion ?? 0),
+          suplenciasSeleccion: Number(r.suplencias_seleccion ?? 0),
+          golesSeleccion: Number(r.goles_seleccion ?? 0),
+          amarillasSeleccion: Number(r.amarillas_seleccion ?? 0),
+          rojasSeleccion: Number(r.rojas_seleccion ?? 0),
+        };
+      }
+    } catch {
+      /* tabla aún no migrada en esta DB: sigue el embebido */
+    }
+  }
+  return jugadoresUnificadosEmbedded().find((u) => u.tmId === tmId) ?? null;
+}
+
 /**
  * Fila de jugador importado del histórico 2025 (tabla elo_jugadores).
  */
@@ -1146,6 +1342,25 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
          eventos TEXT,
          estadisticas TEXT,
          PRIMARY KEY (seleccion_id, fecha, rival)
+       );
+       CREATE TABLE IF NOT EXISTS jugadores (
+         tm_id INTEGER PRIMARY KEY,
+         nombre TEXT NOT NULL,
+         posicion TEXT,
+         club_actual TEXT,
+         club_id TEXT,
+         seleccion_id INTEGER,
+         nacionalidad TEXT,
+         foto_url TEXT,
+         valor_texto TEXT,
+         valor_eur REAL,
+         elo_clubes REAL,
+         pj_seleccion INTEGER NOT NULL DEFAULT 0,
+         titularidades_seleccion INTEGER NOT NULL DEFAULT 0,
+         suplencias_seleccion INTEGER NOT NULL DEFAULT 0,
+         goles_seleccion INTEGER NOT NULL DEFAULT 0,
+         amarillas_seleccion INTEGER NOT NULL DEFAULT 0,
+         rojas_seleccion INTEGER NOT NULL DEFAULT 0
        );`,
     );
     // Migraciones para DBs ya creadas por versiones anteriores (sin estas

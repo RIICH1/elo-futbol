@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "cap:sync": "npm run build && cap sync android",
+    "release:next": "node scripts/release-next.cjs",
+    "release:next:dry": "node scripts/release-next.cjs --dry-run",
     "cap:open": "cap open android",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

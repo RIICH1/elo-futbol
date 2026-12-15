@@ -6,7 +6,6 @@ import {
   IonContent,
   IonHeader,
   IonIcon,
-  IonModal,
   IonText,
   IonTitle,
   IonToolbar,
@@ -178,8 +177,16 @@ const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, flagUrl, isOpe
   const showClubLogo = !!player?.clubLogoUrl && !clubLogoError;
   const showPhoto = !!player?.photoUrl && !photoError;
 
+  if (!isOpen) return null;
+
   return (
-    <IonModal isOpen={isOpen} onDidDismiss={onClose}>
+    <div
+      className="overlay-root open"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="overlay-panel">
       <IonHeader>
         <IonToolbar className="home-toolbar">
           <IonTitle>{player?.name ?? 'Detalle'}</IonTitle>
@@ -337,7 +344,8 @@ const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, flagUrl, isOpe
           </div>
         )}
       </IonContent>
-    </IonModal>
+      </div>
+    </div>
   );
 };
 
