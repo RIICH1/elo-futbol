@@ -40,6 +40,13 @@ export function urlBanderaSeleccion(seleccionId: number | null | undefined): str
     : null;
 }
 import type { MatchEvent } from '../types/transfermarkt';
+import {
+  calcularCurvaEloJugador,
+  type CurvaEloJugador,
+  type EloJugadorAnioBase,
+} from './eloJugadorCurva';
+
+export type { CurvaEloJugador, EloJugadorAnioDinamico } from './eloJugadorCurva';
 
 /**
  * JSON 2025 embebido en el bundle (Vite copia `public/` a `www/` al build,
@@ -537,6 +544,8 @@ export interface BaseDatosAnioResumen {
   anio: number;
   partidos: number;
   selecciones: number;
+  /** Clubes con partidos de torneos oficiales ese año (docs §10); ausente en años viejos. */
+  clubes?: number;
   /** Jugadores conocidos del año (0 = sin alineaciones en TM, ej. 1888). */
   jugadores: number;
   torneos: string[];
@@ -575,6 +584,8 @@ export interface JugadorAlineacionGlobal {
 /** Un partido del año en el cálculo multilateral (ΔELO de ambos lados). */
 export interface PartidoGlobal {
   fecha: string;
+  /** 'club' = torneo oficial de clubes (pool ELO separado, docs §10); 'seleccion' o ausente en años anteriores a esa carga. */
+  clase?: 'seleccion' | 'club';
   local: { id: number; nombre: string };
   visitante: { id: number; nombre: string };
   golesLocal: number;
@@ -620,12 +631,17 @@ export interface SeleccionGlobalAnio {
   gc: number;
 }
 
+/** ELO al cierre del año de un club dentro del multilateral de clubes (§10). Misma forma que SeleccionGlobalAnio. */
+export type ClubGlobalAnio = SeleccionGlobalAnio;
+
 /** Datos de un año cargado (`public/historico/base_datos/{anio}.json`). */
 export interface BaseDatosAnio {
   anio: number;
   sistemaElo: string;
   partidos: PartidoGlobal[];
   selecciones: SeleccionGlobalAnio[];
+  /** ELO de clubes al cierre del año; ausente en años cargados antes de §10 (ej. 1872). */
+  clubes?: ClubGlobalAnio[];
   /** Jugadores/alineaciones del año; [] si TM no publica (1888-1890). */
   jugadores: unknown[];
 }
@@ -1203,6 +1219,87 @@ export async function getJugadoresGlobal(
       b.goles - a.goles ||
       a.nombre.localeCompare(b.nombre, 'es'),
   );
+}
+
+/**
+ * Peak ELO + ELO dinámico con curva de edad de un jugador (docs §9).
+ *
+ * Serie BASE anual derivada de los datos ya embebidos, sin tabla nueva:
+ * para jugadores de las muestras de selección con alineaciones cargadas
+ * (ARG/URU, partidos 2021/22–2025), por cada año con partidos del jugador:
+ *
+ *   eloBase(anio) = ELO de su selección al cierre del año (elo_por_anio del
+ *                   histórico 3437/3449)
+ *                 + bonus por tarjetas del jugador ese año
+ *                   (amarilla/roja de BONUS_EVENTOS, tope anual [-30, +15];
+ *                    los goles no suman bonus: hoy no hay bonus por gol)
+ *
+ * y `pj` = apariciones en alineación propia ese año. Es la misma definición
+ * de ELO de jugador que usa el resto de la app (equipo + bonus, §9); todavía
+ * NO existe un ELO individual v2.0 de rendimiento por partido para jugadores.
+ * La ventana es la muestra cargada: años sin partidos del jugador dentro de
+ * esa ventana cuentan como inactividad, y ≥2 hasta el último año de la
+ * muestra se leen como retiro de esa serie (el ELO queda congelado).
+ *
+ * `anioNacimiento`: las fichas de selección embebidas no traen fecha de
+ * nacimiento, así que la edad (y por lo tanto el decaimiento por edad y la
+ * edad del pico) solo se activa cuando el llamador la conoce (ej. la edad
+ * del ranking en vivo de clubes). Sin ese dato: pico/inactividad/retiro sí
+ * se calculan, pero con tasa de edad 0 y `edadPico = null`.
+ *
+ * Devuelve null si el jugador no está en las muestras propias cargadas o si
+ * tiene menos de 2 años con partidos (UI: "Sin datos suficientes").
+ */
+export function getCurvaEloJugador(
+  tmId: number,
+  anioNacimiento: number | null = null,
+): CurvaEloJugador | null {
+  if (!tmId || tmId <= 0) return null;
+
+  for (const data of JUGADORES_EMBEDDED) {
+    if (!data || !Array.isArray(data.partidos)) continue;
+    const seleccionId = Number(data.seleccionId ?? 0);
+    const historico = HISTORICOS_ELO_EMBEDDED.find(
+      (h) => Number((h as any)?.seleccionId ?? 0) === seleccionId,
+    );
+    const cierrePorAnio = new Map<number, number>(
+      (parseEloPorAnio(historico ?? {}) ?? []).map((y) => [y.anio, y.elo]),
+    );
+
+    const porAnio = new Map<number, { pj: number; amarillas: number; rojas: number }>();
+    let cierreMuestra = 0;
+    for (const partido of data.partidos as any[]) {
+      const anio = Number(String(partido?.fecha ?? '').slice(0, 4)) || 0;
+      if (!anio) continue;
+      cierreMuestra = Math.max(cierreMuestra, anio);
+      for (const j of (partido.alineacionPropia as any[]) ?? []) {
+        if (Number(j?.tmId) !== tmId) continue;
+        const fila = porAnio.get(anio) ?? { pj: 0, amarillas: 0, rojas: 0 };
+        fila.pj += 1;
+        fila.amarillas += Number(j.amarillas ?? 0);
+        fila.rojas += Number(j.rojas ?? 0);
+        porAnio.set(anio, fila);
+      }
+    }
+    if (porAnio.size === 0) continue;
+
+    const serieBase: EloJugadorAnioBase[] = [...porAnio.entries()]
+      .filter(([anio]) => cierrePorAnio.has(anio))
+      .map(([anio, fila]) => {
+        const bonusRaw =
+          fila.amarillas * BONUS_EVENTOS.yellow_card + fila.rojas * BONUS_EVENTOS.red_card;
+        const bonus = Math.max(-30, Math.min(15, bonusRaw));
+        return { anio, elo: (cierrePorAnio.get(anio) ?? 0) + bonus, pj: fila.pj };
+      })
+      .sort((a, b) => a.anio - b.anio);
+
+    return calcularCurvaEloJugador({
+      serieBase,
+      anioNacimiento,
+      anioCierreSerie: cierreMuestra > 0 ? cierreMuestra : null,
+    });
+  }
+  return null;
 }
 
 const BD_ANIO_KEY = 'elo-futbol:bd-anio';

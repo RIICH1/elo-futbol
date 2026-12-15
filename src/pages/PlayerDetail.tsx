@@ -14,9 +14,12 @@ import { closeOutline, personCircleOutline } from 'ionicons/icons';
 
 import {
   BONUS_EVENTOS,
+  getCurvaEloJugador,
   getTeamEloHistory,
+  type CurvaEloJugador,
   type TeamEloPoint,
 } from '../services/elo.service';
+import { anioNacimientoDesdeEdad } from '../services/eloJugadorCurva';
 import {
   fetchPlayerRecentEvents,
   getPlayerStats,
@@ -101,6 +104,64 @@ const EloGraph: React.FC<{ points: TeamEloPoint[]; current: number }> = ({
   );
 };
 
+/**
+ * Gráfica anual del ELO dinámico del jugador (Peak ELO + curva de edad, §9).
+ * El punto del pico va dorado y más grande; si está retirado, los años
+ * posteriores al último activo quedan planos (congelados).
+ */
+const PlayerEloGraph: React.FC<{ curva: CurvaEloJugador }> = ({ curva }) => {
+  const data = curva.eloPorAnio;
+  const W = 320;
+  const H = 110;
+  const PAD = 14;
+  const values = data.map((d) => d.elo);
+  const rawMin = Math.min(...values);
+  const rawMax = Math.max(...values);
+  const span = rawMax - rawMin || 10;
+  const min = rawMin - span * 0.15;
+  const max = rawMax + Math.max(span * 0.15, 5);
+  const coords = data.map((d, i) => {
+    const x = data.length === 1 ? W / 2 : PAD + (i * (W - 2 * PAD)) / (data.length - 1);
+    const y = H - PAD - ((d.elo - min) / (max - min)) * (H - 2 * PAD);
+    return { x, y, ...d };
+  });
+  const polyline = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      width="100%"
+      height={H}
+      role="img"
+      aria-label={`Curva anual de ELO del jugador. Pico ${Math.round(curva.eloPico)} en ${curva.anioPico}`}
+    >
+      {coords.length > 1 && (
+        <polyline points={polyline} fill="none" stroke="#81C784" strokeWidth="2.5" />
+      )}
+      {coords.map((c) => {
+        const esPico = c.anio === curva.anioPico && c.elo === curva.eloPico;
+        return (
+          <circle
+            key={c.anio}
+            cx={c.x}
+            cy={c.y}
+            r={esPico ? 5.5 : 3}
+            fill={esPico ? '#FFD54F' : '#81C784'}
+            stroke={esPico ? '#0d1a10' : 'none'}
+            strokeWidth={esPico ? 1.5 : 0}
+          >
+            <title>
+              {c.anio}: ELO {Math.round(c.elo)}
+              {c.edad != null ? ` (${c.edad} años)` : ''}
+              {esPico ? ' — Peak ELO' : ''}
+              {c.congelado ? ' — congelado (retirado)' : ''}
+            </title>
+          </circle>
+        );
+      })}
+    </svg>
+  );
+};
+
 const Skeletons: React.FC = () => (
   <div aria-busy="true">
     {[0, 1, 2].map((i) => (
@@ -122,6 +183,7 @@ const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, flagUrl, isOpe
   const [summary, setSummary] = useState<PlayerRecentEventsSummary | null>(null);
   const [eventsError, setEventsError] = useState<string | null>(null);
   const [history, setHistory] = useState<TeamEloPoint[]>([]);
+  const [curva, setCurva] = useState<CurvaEloJugador | null>(null);
   const [clubLogoError, setClubLogoError] = useState(false);
   const [photoError, setPhotoError] = useState(false);
 
@@ -133,8 +195,22 @@ const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, flagUrl, isOpe
     setSummary(null);
     setEventsError(null);
     setHistory([]);
+    setCurva(null);
     setClubLogoError(false);
     setPhotoError(false);
+
+    // Peak ELO + curva de edad (§9): determinista desde las muestras
+    // embebidas. El año de nacimiento solo se deriva si esta apertura trae
+    // edad (ranking en vivo); desde alineaciones de selección viene s/d.
+    const tmIdLocal = Number(/spieler\/(\d+)/.exec(player.profileUrl)?.[1] ?? NaN);
+    const edadLocal = Number.parseInt((player.age ?? '').trim(), 10);
+    const anioNacLocal = anioNacimientoDesdeEdad(
+      Number.isNaN(edadLocal) ? null : edadLocal,
+      new Date().getFullYear(),
+    );
+    if (!Number.isNaN(tmIdLocal)) {
+      setCurva(getCurvaEloJugador(tmIdLocal, anioNacLocal));
+    }
 
     getPlayerStats(player)
       .then((data) => {
@@ -249,10 +325,62 @@ const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, flagUrl, isOpe
                   </IonBadge>
                 </div>
               </div>
-              <div className="elo-badge elo-badge-lg" title="ELO del jugador">
-                <span className="elo-value">{elo}</span>
+              <div
+                className="elo-badge elo-badge-lg"
+                title={
+                  curva
+                    ? 'ELO actual del jugador (dinámico, con curva de edad)'
+                    : 'ELO del jugador'
+                }
+              >
+                <span className="elo-value">
+                  {curva ? Math.round(curva.eloActual) : Math.round(elo)}
+                </span>
                 <span className="elo-label">ELO</span>
               </div>
+            </div>
+
+            {/* Peak ELO + ELO dinámico con curva de edad (§9) */}
+            <div className="detail-section">
+              <h3>ELO del jugador — Pico y curva de edad</h3>
+              {curva ? (
+                <>
+                  <div className="elo-pico-grid">
+                    <div className="elo-pico-card elo-pico-card-pico">
+                      <span className="elo-pico-valor">{Math.round(curva.eloPico)}</span>
+                      <span className="elo-pico-label">ELO Pico</span>
+                      <span className="elo-pico-sub">
+                        {curva.anioPico}
+                        {curva.edadPico != null ? ` · ${curva.edadPico} años` : ''}
+                        {!curva.retirado ? ' · aún en progreso' : ''}
+                      </span>
+                    </div>
+                    <div className="elo-pico-card elo-pico-card-actual">
+                      <span className="elo-pico-valor">{Math.round(curva.eloActual)}</span>
+                      <span className="elo-pico-label">ELO Actual</span>
+                      <span className="elo-pico-sub">
+                        {curva.retirado
+                          ? `congelado al cierre de ${curva.anioCongelado}`
+                          : `${curva.eloPorAnio[0].anio} → ${curva.eloPorAnio[curva.eloPorAnio.length - 1].anio}`}
+                      </span>
+                    </div>
+                  </div>
+                  <PlayerEloGraph curva={curva} />
+                  <div className="detail-caption">
+                    {curva.retirado
+                      ? `Retirado — ELO congelado al cierre de ${curva.anioCongelado}. El Peak ELO (${Math.round(curva.eloPico)} en ${curva.anioPico}${curva.edadPico != null ? `, a los ${curva.edadPico} años` : ''}) queda como su mejor marca.`
+                      : `Curva anual con decaimiento por edad e inactividad (§9). El punto dorado es el Peak ELO.`}
+                    {curva.edadPico == null
+                      ? ' Sin año de nacimiento cargado: no se muestra la edad del pico ni se aplica decaimiento por edad.'
+                      : ''}
+                  </div>
+                </>
+              ) : (
+                <p className="detail-caption" style={{ margin: 0 }}>
+                  Sin datos suficientes para Peak ELO y curva de edad (se calcula para jugadores
+                  de selección con alineaciones cargadas —ARG/URU— y al menos 2 años con partidos).
+                </p>
+              )}
             </div>
 
             {/* Evolución del ELO del equipo */}

@@ -29,6 +29,20 @@
  *   node scripts/historico/generate_base_datos_global.cjs --from 1870 --to 1872 --seed-ids 3299,3380
  *   node scripts/historico/generate_base_datos_global.cjs --from 1888 --to 1890
  *   node scripts/historico/generate_base_datos_global.cjs --from 1870 --to 1890 --recalcular
+ *   node scripts/historico/generate_base_datos_global.cjs --from 1888 --to 1890 --clubes
+ *
+ * `--clubes` scrapea además los torneos oficiales de clubes con página
+ * `gesamtspielplan` en TM (FA Cup FAC, SFA Cup SFA y First Division EFD1;
+ * la Football Alliance NO existe como competición en TM — verificado: el
+ * spielplan 1889/90 de The Wednesday solo lista FA Cup). Sus temporadas
+ * (saison_id) van de `from-1` a `to-1` porque una temporada cruza el cambio
+ * de año (semis/final caen en el año calendario siguiente). Los clubes
+ * corren su PROPIO multilateral suma cero en paralelo (nunca juegan contra
+ * selecciones, así que los pools no se mezclan ni se pisan ratings) y
+ * salen en los mismos `{anio}.json` con `clase:'club'` + lista `clubes`
+ * de ELO al cierre, además de `clubes_global.json`. Sin `--clubes` no se
+ * scrapea nada nuevo, pero el cálculo de clubes ya presente en el
+ * checkpoint se sigue emitiendo en cada corrida.
  *
  * `--seed-ids <ids,ids>` limita la cola inicial de semillas (el cierre por
  * rivales sigue activo): en 1870-1872 solo existen Inglaterra/Escocia, así
@@ -124,6 +138,13 @@ async function fetchHtml(url) {
 /** K según el nombre de la competición (página en español). */
 function kPorTorneo(nombre) {
   const n = nombre.toLowerCase();
+  // El British Home Championship (1884+) no es competición de TM: sus
+  // partidos aparecen en los spielplan como amistosos. Se rotulan con ese
+  // nombre en la salida (ver canonicalizar) pero conservan K20, así los
+  // ratings de selecciones 1888-1890 no cambian.
+  if (/home championship/.test(n)) return 20;
+  // Torneos oficiales de clubes (docs §10): bucket "otros torneos" K30.
+  if (/fa cup|sfa cup|first division/.test(n)) return 30;
   if (/amistoso|friendly/.test(n)) return 20;
   if (/eliminatorias|clasificatorias|qualif/.test(n)) return 40;
   if (/mundo|world cup|weltmeisterschaft/.test(n)) return 60;
@@ -228,6 +249,175 @@ function parseSpielplan(html) {
   }));
 }
 
+// ---------------------------------------------------------------------
+// Torneos oficiales de clubes 1870-1890 (páginas gesamtspielplan de TM)
+// ---------------------------------------------------------------------
+
+/**
+ * Competiciones de clubes verificadas en TM para la época (docs §10):
+ * - FAC (FA Cup): gesamtspielplan desde 1872/73 al menos; ronda real con
+ *   36 partidos en 1889/90 (sin qualifying rounds).
+ * - SFA (SFA Cup): ~126 partidos jugados en 1888/89 (+13 filas `-:-` sin
+ *   jugar, se descartan contándolas).
+ * - EFD1 (First Division -91/92): la Football League desde 1888/89.
+ * La Football Alliance (1889-92) NO está en TM como competición.
+ * `desdeSaison` = primera saison_id a scrapear si el rango pedido la cubre.
+ */
+const TORNEOS_CLUBES = [
+  { codigo: 'FAC', tipo: 'pokalwettbewerb', slug: 'fa-cup', nombre: 'FA Cup', desdeSaison: 1871 },
+  { codigo: 'SFA', tipo: 'pokalwettbewerb', slug: 'sfa-cup', nombre: 'SFA Cup', desdeSaison: 1873 },
+  { codigo: 'EFD1', tipo: 'wettbewerb', slug: 'premier-league', nombre: 'First Division (- 91/92)', desdeSaison: 1888 },
+];
+
+const TORNEO_CLUB_POR_CODIGO = Object.fromEntries(TORNEOS_CLUBES.map((t) => [t.codigo, t]));
+
+/**
+ * Parsea una página `gesamtspielplan` de una competición de clubes.
+ * Estructura verificada en TM (FAC 1889/90, EFD1 1888/89, SFA 1888/89):
+ * una tabla por jornada (liga) o por grupo de rondas (copas); la fecha va
+ * en la primera fila de cada grupo y se hereda a las siguientes; las filas
+ * de un solo texto son encabezados de ronda ("1ª Ronda", "Final"...) o de
+ * fecha. Filas `-:-` = sin jugar (se cuentan en `sinJugar` y se descartan).
+ *
+ * Corrección de fechas: TM publica años imposibles (ej. la 3ª ronda de la
+ * FA Cup 1889/90 figura el 15/02/1880). Si el año cae fuera de la ventana
+ * de la temporada [saison, saison+1], se recalcula (mes >= 9 -> saison;
+ * resto -> saison+1) y queda registrada en `correcciones`.
+ *
+ * Devuelve { partidos:[{fecha, anio, localId, localNombre, visitanteId,
+ * visitanteNombre, golesLocal, golesVisitante, etapa, matchId}],
+ * sinJugar, correcciones }.
+ */
+function parseGesamtspielplan(html, saison) {
+  const stripLocal = strip;
+  const partidos = [];
+  const correcciones = [];
+  let sinJugar = 0;
+
+  const corregirFecha = (fecha) => {
+    const y = Number(fecha.slice(0, 4));
+    if (y >= saison && y <= saison + 1) return fecha;
+    const mes = Number(fecha.slice(5, 7));
+    const yNuevo = mes >= 9 ? saison : saison + 1;
+    const corregida = `${yNuevo}${fecha.slice(4)}`;
+    correcciones.push(`${fecha} -> ${corregida}`);
+    return corregida;
+  };
+
+  const tables = [...html.matchAll(/<table[^>]*>([\s\S]*?)<\/table>/gi)].map((m) => m[1]);
+  for (const table of tables) {
+    let fechaActual = null;
+    let etapaActual = null;
+    for (const rowM of table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      const row = rowM[1];
+      const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((c) => stripLocal(c[1]));
+      if (cells.length === 0) continue;
+
+      const fechaMatch = cells.join(' ').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (fechaMatch) {
+        fechaActual = corregirFecha(
+          `${fechaMatch[3]}-${fechaMatch[2].padStart(2, '0')}-${fechaMatch[1].padStart(2, '0')}`,
+        );
+      }
+      const textos = cells.filter(Boolean);
+      if (textos.length === 1 && /ronda|final|cuartos|octavos|semifinal|eliminatorias/i.test(textos[0])) {
+        etapaActual = textos[0];
+      }
+
+      const scoreIdx = cells.findIndex((c) => /^\d+:\d+$/.test(c));
+      if (scoreIdx < 0) {
+        if (cells.includes('-:-')) sinJugar++;
+        continue;
+      }
+      if (cells[0] && /ronda|final|cuartos|octavos|semifinal|eliminatorias/i.test(cells[0]) && !/\d{4}/.test(cells[0])) {
+        etapaActual = cells[0];
+      }
+      const fecha = fechaActual;
+      if (!fecha) continue;
+
+      const equipos = [];
+      for (const m of row.matchAll(/href="[^"]*\/verein\/(\d+)[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
+        const id = Number(m[1]);
+        const nombre = stripLocal(m[2]).replace(/^\((\d+)\.\)\s*/, '');
+        const previo = equipos.find((e) => e.id === id);
+        // El primer enlace de un equipo puede ser solo el escudo (sin
+        // texto): se conserva el nombre más largo entre sus enlaces.
+        if (!previo) equipos.push({ id, nombre });
+        else if (nombre.length > previo.nombre.length) previo.nombre = nombre;
+      }
+      if (equipos.length < 2) continue;
+      const local = equipos[0];
+      const visitante = equipos.find((e) => e.id !== local.id);
+      if (!visitante) continue;
+
+      const score = cells[scoreIdx].match(/^(\d+):(\d+)$/);
+      const matchIdTxt = row.match(/spielbericht\/index\/spielbericht\/(\d+)/)?.[1] ??
+        row.match(/spielbericht\/(\d+)/)?.[1] ?? null;
+      partidos.push({
+        fecha,
+        anio: Number(fecha.slice(0, 4)),
+        localId: local.id,
+        localNombre: local.nombre || `Club ${local.id}`,
+        visitanteId: visitante.id,
+        visitanteNombre: visitante.nombre || `Club ${visitante.id}`,
+        golesLocal: Number(score[1]),
+        golesVisitante: Number(score[2]),
+        etapa: etapaActual,
+        matchId: matchIdTxt != null ? Number(matchIdTxt) : null,
+      });
+    }
+  }
+  return { partidos, sinJugar, correcciones };
+}
+
+/**
+ * Partidos únicos de clubes desde el checkpoint (`cp.torneosClubes`),
+ * en orden cronológico, con el formato que consume `calcularMultilateral`
+ * (sede local, oficiales, clase 'club').
+ */
+function canonicalizarClubes(cp) {
+  const porClave = new Map();
+  const correcciones = [];
+  for (const codigo of Object.keys(cp.torneosClubes ?? {}).sort()) {
+    const tor = TORNEO_CLUB_POR_CODIGO[codigo];
+    if (!tor) continue;
+    for (const saison of Object.keys(cp.torneosClubes[codigo]).sort((a, b) => Number(a) - Number(b))) {
+      const datos = cp.torneosClubes[codigo][saison] ?? {};
+      for (const c of datos.correcciones ?? []) correcciones.push(`${codigo} ${saison}: ${c}`);
+      for (const p of datos.partidos ?? []) {
+        const clave = `${codigo}|${p.fecha}|${p.localId}|${p.visitanteId}|${p.golesLocal}-${p.golesVisitante}`;
+        if (porClave.has(clave)) continue;
+        porClave.set(clave, {
+          clavePar: clave,
+          fecha: p.fecha,
+          anio: Number(p.fecha.slice(0, 4)),
+          localId: p.localId,
+          visitanteId: p.visitanteId,
+          golesLocal: p.golesLocal,
+          golesVisitante: p.golesVisitante,
+          sede: 'local',
+          matchId: p.matchId != null ? Number(p.matchId) : null,
+          oficial: true,
+          torneo: tor.nombre,
+          etapa: p.etapa || null,
+          detalle: '',
+          fuentes: [p.localId, p.visitanteId],
+          clase: 'club',
+        });
+      }
+    }
+  }
+  return {
+    partidos: [...porClave.values()].sort(
+      (a, b) =>
+        (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0) ||
+        a.localId - b.localId ||
+        a.visitanteId - b.visitanteId,
+    ),
+    correcciones,
+  };
+}
+
 function factorGoles(gf, gc) {
   const gd = Math.abs(gf - gc);
   if (gd === 0) return 1;
@@ -313,6 +503,8 @@ function loadCheckpoint() {
         data.naciones ??= {};
         data.done ??= {};
         data.detalles ??= {};
+        data.torneosClubes ??= {};
+        data.clubes ??= {};
         return data;
       }
       console.warn('checkpoint de otra versión, arrancando de cero.');
@@ -320,7 +512,7 @@ function loadCheckpoint() {
   } catch (e) {
     console.warn('checkpoint ilegible, arrancando de cero:', e.message);
   }
-  return { version: CHECKPOINT_VERSION, naciones: {}, done: {}, detalles: {} };
+  return { version: CHECKPOINT_VERSION, naciones: {}, done: {}, detalles: {}, torneosClubes: {}, clubes: {} };
 }
 
 function saveCheckpoint(cp) {
@@ -338,6 +530,26 @@ function saveCheckpoint(cp) {
  * {fecha, localId, visitanteId, golesLocal, golesVisitante, sede, torneo,
  *  etapa, detalle, fuentes:[ids que lo reclaman]} ordenados cronológicamente.
  */
+/** Selecciones del Reino Unido (British Home Championship, 1884+). */
+const IDS_BRITANICAS = new Set([3299, 3380, 3864, 3509]);
+
+/**
+ * Nombre a mostrar del torneo: los partidos entre selecciones británicas
+ * desde 1884 son el British Home Championship, aunque TM los liste como
+ * amistosos. Solo cambia la etiqueta (K20 se conserva en kPorTorneo).
+ */
+function nombreTorneoMostrado(nombre, idA, idB, fecha) {
+  if (
+    /amistoso|friendly/i.test(nombre) &&
+    IDS_BRITANICAS.has(idA) &&
+    IDS_BRITANICAS.has(idB) &&
+    fecha >= '1884-01-01'
+  ) {
+    return 'British Home Championship';
+  }
+  return nombre;
+}
+
 function canonicalizar(cp, desde, hasta) {
   const porClave = new Map();
   const conflictos = [];
@@ -390,7 +602,7 @@ function canonicalizar(cp, desde, hasta) {
             localId, visitanteId, golesLocal, golesVisitante, sede,
             matchId: p.matchId != null ? Number(p.matchId) : null,
             oficial: p.fecha >= FIRST_OFFICIAL_FECHA,
-            torneo: grupo.nombre,
+            torneo: nombreTorneoMostrado(grupo.nombre, localId, visitanteId, p.fecha),
             etapa: p.etapa || null,
             detalle: p.detalle || '',
             fuentes: [ownerId],
@@ -693,22 +905,32 @@ async function descargarDetalles(cp, partidosCanonicos) {
 // Escritura de salidas
 // ---------------------------------------------------------------------
 
-function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
+function escribirSalidas(cp, desde, hasta, calculado, conflictos, calculadoClubes = null, correccionesClubes = []) {
   const { partidos, acumulado, porComp } = calculado;
+  const partidosClubes = calculadoClubes?.partidos ?? [];
   const registro = cp.naciones;
+  const nombreClub = (id) => cp.clubes?.[String(id)]?.nombre ?? nombreDe(id, registro);
+  const nombreEquipo = (id, clase) => (clase === 'club' ? nombreClub(id) : nombreDe(id, registro));
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
   // {anio}.json solo por años CON partidos dentro del rango (un año
   // scrapeado sin partidos — ej. 1870-1871 — queda en checkpoints, no
-  // genera archivo vacío en la app).
-  const aniosConPartidos = Object.keys(cp.done)
-    .map(Number)
-    .filter((a) => a >= desde && a <= hasta && partidos.some((p) => p.anio === a))
-    .sort((a, b) => a - b);
+  // genera archivo vacío en la app). Unión selecciones + clubes.
+  const aniosSet = new Set();
+  for (const p of [...partidos, ...partidosClubes]) {
+    if (p.anio >= desde && p.anio <= hasta) aniosSet.add(p.anio);
+  }
+  const aniosConPartidos = [...aniosSet].sort((a, b) => a - b);
   const desdeSalida = aniosConPartidos.length ? aniosConPartidos[0] : desde;
   const resumenAnios = [];
   for (const anio of aniosConPartidos) {
     const delAnio = partidos.filter((p) => p.anio === anio);
+    const delAnioClub = partidosClubes.filter((p) => p.anio === anio);
+    const todosDelAnio = [...delAnio, ...delAnioClub].sort(
+      (a, b) =>
+        (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0) ||
+        String(a.torneo).localeCompare(String(b.torneo), 'es'),
+    );
     const idsEnAnio = new Set();
     delAnio.forEach((p) => { idsEnAnio.add(p.localId); idsEnAnio.add(p.visitanteId); });
     const seleccionesAnio = [...idsEnAnio]
@@ -729,10 +951,32 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
       })
       .sort((a, b) => b.eloCierre - a.eloCierre || a.nombre.localeCompare(b.nombre, 'es'));
 
+    const idsClubEnAnio = new Set();
+    delAnioClub.forEach((p) => { idsClubEnAnio.add(p.localId); idsClubEnAnio.add(p.visitanteId); });
+    const clubesAnio = calculadoClubes
+      ? [...idsClubEnAnio]
+          .map((id) => {
+            const f = calculadoClubes.acumulado.get(id);
+            const ya = f?.eloPorAnio.get(anio);
+            return {
+              id,
+              nombre: nombreClub(id),
+              eloCierre: ya?.elo ?? 0,
+              victorias: ya?.victorias ?? 0,
+              empates: ya?.empates ?? 0,
+              derrotas: ya?.derrotas ?? 0,
+              pj: ya?.pj ?? 0,
+              gf: ya?.gf ?? 0,
+              gc: ya?.gc ?? 0,
+            };
+          })
+          .sort((a, b) => b.eloCierre - a.eloCierre || a.nombre.localeCompare(b.nombre, 'es'))
+      : [];
+
     // Alineaciones guardadas (aufstellung) + jugadores agregados del año.
     const detalleDe = (p) => cp.detalles?.[claveDetalle(p)] ?? null;
     const jugadoresMap = new Map();
-    for (const p of delAnio) {
+    for (const p of todosDelAnio) {
       const det = detalleDe(p);
       if (!det?.alineaciones) continue;
       for (const [lado, selId] of [
@@ -750,7 +994,10 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
               capitan: Boolean(j.capitan),
               foto: j.foto ?? null,
               seleccionId: selId,
-              seleccionNombre: nombreDe(selId, registro),
+              seleccionNombre: nombreEquipo(selId, p.clase),
+              equipoId: selId,
+              equipoNombre: nombreEquipo(selId, p.clase),
+              clase: p.clase === 'club' ? 'club' : 'seleccion',
               partidos: 0,
               titularidades: 0,
               suplencias: 0,
@@ -776,10 +1023,11 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
     const out = {
       anio,
       sistemaElo: ELO_VERSION,
-      partidos: delAnio.map((p) => ({
+      partidos: todosDelAnio.map((p) => ({
         fecha: p.fecha,
-        local: { id: p.localId, nombre: nombreDe(p.localId, registro) },
-        visitante: { id: p.visitanteId, nombre: nombreDe(p.visitanteId, registro) },
+        clase: p.clase === 'club' ? 'club' : 'seleccion',
+        local: { id: p.localId, nombre: nombreEquipo(p.localId, p.clase) },
+        visitante: { id: p.visitanteId, nombre: nombreEquipo(p.visitanteId, p.clase) },
         golesLocal: p.golesLocal,
         golesVisitante: p.golesVisitante,
         sede: p.sede,
@@ -804,18 +1052,22 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
         alineaciones: detalleDe(p)?.alineaciones ?? null,
       })),
       selecciones: seleccionesAnio,
+      clubes: clubesAnio,
       jugadores: jugadoresAnio,
     };
     fs.writeFileSync(path.join(OUT_DIR, `${anio}.json`), JSON.stringify(out, null, 2) + '\n');
     resumenAnios.push({
       anio,
-      partidos: delAnio.length,
+      partidos: todosDelAnio.length,
       selecciones: seleccionesAnio.length,
+      clubes: clubesAnio.length,
       jugadores: jugadoresAnio.length,
-      torneos: [...new Set(delAnio.map((p) => p.torneo))].sort(),
+      torneos: [...new Set(todosDelAnio.map((p) => p.torneo))].sort(),
       estado: 'procesado',
     });
-    console.log(`  ${anio}: ${delAnio.length} partidos, ${seleccionesAnio.length} selecciones`);
+    console.log(
+      `  ${anio}: ${todosDelAnio.length} partidos (${delAnio.length} selecciones, ${delAnioClub.length} clubes), ${seleccionesAnio.length} selecciones, ${clubesAnio.length} clubes`,
+    );
   }
 
   // selecciones_global.json: serie por selección (formato selecciones_elo).
@@ -850,6 +1102,39 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
     JSON.stringify({ sistemaElo: ELO_VERSION, desde: desdeSalida, hasta, selecciones: seleccionesGlobal }, null, 2) + '\n',
   );
 
+  // clubes_global.json: serie por club (formato equivalente al de
+  // selecciones, pool separado). Solo si hay torneos de clubes cargados.
+  if (calculadoClubes && partidosClubes.length > 0) {
+    const clubesGlobal = [...calculadoClubes.acumulado.values()]
+      .sort((a, b) => a.id - b.id)
+      .map((f) => {
+        const eloPorAnio = [...f.eloPorAnio.values()].sort((a, b) => a.anio - b.anio);
+        return {
+          clubId: f.id,
+          nombre: nombreClub(f.id),
+          fuente: `Transfermarkt gesamtspielplan, multilateral de clubes ${ELO_VERSION} (suma cero, K30 torneos oficiales + instancia)`,
+          elo_actual: eloPorAnio.length ? eloPorAnio[eloPorAnio.length - 1].elo : 0,
+          primer_anio: eloPorAnio.length ? eloPorAnio[0].anio : null,
+          ultimo_anio: eloPorAnio.length ? eloPorAnio[eloPorAnio.length - 1].anio : null,
+          ultimo_anio_procesado: hasta,
+          resumen: {
+            pj: f.pj, victorias: f.victorias, empates: f.empates,
+            derrotas: f.derrotas, gf: f.gf, gc: f.gc,
+          },
+          elo_por_anio: eloPorAnio,
+          por_competencia: [...calculadoClubes.porComp.get(f.id).values()].sort((a, b) => b.pj - a.pj),
+          partidos: f.partidos.map((p) => ({
+            ...p,
+            rival: nombreClub(p.rivalId),
+          })),
+        };
+      });
+    fs.writeFileSync(
+      path.join(OUT_DIR, 'clubes_global.json'),
+      JSON.stringify({ sistemaElo: ELO_VERSION, desde: desdeSalida, hasta, clubes: clubesGlobal }, null, 2) + '\n',
+    );
+  }
+
   // index.json: estado para la pestaña Base de Datos.
   const aniosCheckpoint = Object.keys(cp.done)
     .map(Number)
@@ -868,7 +1153,8 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
   const notas = [
     'El primer partido oficial fue Escocia 0-0 Inglaterra (30/11/1872, Hamilton Crescent, Glasgow), bajo reglas de la Football Association de 1863 —no Sheffield—: K20 amistoso, localía +100 para Escocia, sin penalización por código de juego.',
     'Partidos anteriores al primer oficial que TM publique se marcan oficial:false y aplican W atenuado: ganador 0.75, perdedor 0.25, empate 0.5/0.5.',
-    'TM lista 1872 y 1888-1890 como "Partidos amistosos" (K20), sin instancia; las alineaciones salen de la pagina de formacion (aufstellung) de TM cuando existe y alimentan la pestana Jugadores de ese ano.',
+    'TM lista 1872 y 1888-1890 como "Partidos amistosos" (K20), sin instancia; las alineaciones salen de la pagina de formacion (aufstellung) de TM cuando existe y alimentan la pestana Jugadores de ese ano. Los cruces entre Inglaterra, Escocia, Gales e Irlanda desde 1884 son el British Home Championship: se rotulan con ese nombre pero conservan K20 para no alterar la serie de selecciones.',
+    'Torneos de clubes (FA Cup, SFA Cup, First Division): multilateral propio suma cero con K30 e instancia, clase club en los partidos; no mezclan con el ELO de selecciones. Las fechas de TM fuera de la ventana de la temporada se corrigen y quedan en correcciones (ej. FA Cup 1889/90: 15/02/1880 -> 15/02/1890). La Football Alliance no existe en TM y no se carga.',
     'El orden cronológico sale de las fechas publicadas por TM; si TM corrige una fecha, recalcular con --recalcular.',
     'El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy.',
   ];
@@ -895,11 +1181,22 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
     ),
     anios: resumenAnios,
     conflictos,
+    correcciones: correccionesClubes,
+    torneosClubes: Object.fromEntries(
+      TORNEOS_CLUBES.map((t) => [
+        t.codigo,
+        {
+          nombre: t.nombre,
+          temporadas: Object.keys(cp.torneosClubes?.[t.codigo] ?? {}).map(Number).sort((a, b) => a - b),
+          partidos: partidosClubes.filter((p) => p.torneo === t.nombre).length,
+        },
+      ]),
+    ),
     notas,
     generadoEn: new Date().toISOString(),
   };
   fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify(index, null, 2) + '\n');
-  console.log(`\nEscrito ${OUT_DIR} hasta ${hasta}: ${partidos.length} partidos, ${acumulado.size} selecciones`);
+  console.log(`\nEscrito ${OUT_DIR} hasta ${hasta}: ${partidos.length} partidos de selecciones, ${partidosClubes.length} de clubes, ${acumulado.size} selecciones`);
 }
 
 // ---------------------------------------------------------------------
@@ -908,12 +1205,13 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const out = { from: 1872, to: null, recalcular: false, seedIds: null, alineaciones: false };
+  const out = { from: 1872, to: null, recalcular: false, seedIds: null, alineaciones: false, clubes: false };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--from') out.from = parseInt(args[++i], 10);
     else if (args[i] === '--to') out.to = parseInt(args[++i], 10);
     else if (args[i] === '--recalcular') out.recalcular = true;
     else if (args[i] === '--alineaciones') out.alineaciones = true;
+    else if (args[i] === '--clubes') out.clubes = true;
     else if (args[i] === '--seed-ids') {
       out.seedIds = new Set(
         String(args[++i]).split(',').map((s) => parseInt(s.trim(), 10)).filter(Number.isFinite),
@@ -925,7 +1223,7 @@ function parseArgs() {
 }
 
 async function main() {
-  const { from, to, recalcular, seedIds, alineaciones } = parseArgs();
+  const { from, to, recalcular, seedIds, alineaciones, clubes: clubesFlag } = parseArgs();
   if (!Number.isFinite(from) || !Number.isFinite(to) || from < 1870 || to < from) {
     console.error('Rango inválido: usar --from 1870 --to AAAA (>=1870).');
     process.exit(1);
@@ -1023,10 +1321,70 @@ async function main() {
     }
   }
 
+  // Torneos oficiales de clubes (gesamtspielplan): temporadas
+  // [from-1, to-1] recortadas por el inicio de cada competición. Una
+  // temporada cruza el cambio de año, así que el año calendario `to`
+  // queda completo con la saison `to-1` (finales en `to`). Combinable
+  // con --recalcular: sin el flag no se scrapea, pero lo ya guardado en
+  // el checkpoint se calcula igual más abajo.
+  if (clubesFlag) {
+    cp.torneosClubes ??= {};
+    cp.clubes ??= {};
+    for (const tor of TORNEOS_CLUBES) {
+      const desdeSaison = Math.max(tor.desdeSaison, from - 1);
+      for (let saison = desdeSaison; saison <= to - 1; saison++) {
+        cp.torneosClubes[tor.codigo] ??= {};
+        if (cp.torneosClubes[tor.codigo][String(saison)]) continue;
+        const url = `${BASE}/${tor.slug}/gesamtspielplan/${tor.tipo}/${tor.codigo}/saison_id/${saison}`;
+        const intentar = async () => {
+          const html = await fetchHtml(url);
+          return parseGesamtspielplan(html, saison);
+        };
+        let datos;
+        try {
+          datos = await intentar();
+        } catch (e) {
+          if (e instanceof BlockedError) {
+            saveCheckpoint(cp);
+            console.error(`\nDETENIDO por bloqueo en ${tor.codigo} saison ${saison}: ${e.message}`);
+            console.error('Checkpoint guardado. Reejecutar con --clubes para reanudar.');
+            process.exit(2);
+          }
+          console.warn(`  ${tor.codigo} ${saison}: error (${e.message}), reintento en 12 s...`);
+          await sleep(12000);
+          try {
+            datos = await intentar();
+          } catch (e2) {
+            if (e2 instanceof BlockedError) {
+              saveCheckpoint(cp);
+              console.error(`\nDETENIDO por bloqueo en ${tor.codigo} saison ${saison}: ${e2.message}`);
+              process.exit(2);
+            }
+            console.warn(`  ${tor.codigo} ${saison}: sin datos tras reintento (${e2.message}), salteando.`);
+            datos = { partidos: [], sinJugar: 0, correcciones: [], error: e2.message };
+          }
+        }
+        cp.torneosClubes[tor.codigo][String(saison)] = datos;
+        for (const p of datos.partidos) {
+          cp.clubes[String(p.localId)] ??= { nombre: p.localNombre };
+          cp.clubes[String(p.visitanteId)] ??= { nombre: p.visitanteNombre };
+        }
+        saveCheckpoint(cp);
+        console.log(
+          `  ${tor.codigo} ${saison}/${saison + 1}: ${datos.partidos.length} partidos jugados, ${datos.sinJugar} sin jugar, ${datos.correcciones.length} fecha(s) corregida(s)`,
+        );
+        await delay();
+      }
+    }
+  }
+
   // Alineaciones (aufstellung) de todos los partidos canónicos del
   // checkpoint: se puede pedir solo, junto al scrapeo o con --recalcular.
   if (alineaciones) {
-    const previos = canonicalizar(cp, desdeCalculo, to).partidos;
+    const previos = [
+      ...canonicalizar(cp, desdeCalculo, to).partidos,
+      ...canonicalizarClubes(cp).partidos,
+    ];
     await descargarDetalles(cp, previos);
     saveCheckpoint(cp);
   }
@@ -1036,8 +1394,16 @@ async function main() {
     console.warn(`\n${conflictos.length} conflicto(s) fecha+par:`, JSON.stringify(conflictos, null, 1));
   }
   const calculado = calcularMultilateral(partidos);
+  // Pool separado de clubes: mismo multilateral suma cero, sin cruzar con
+  // selecciones (nunca juegan entre sí; así los ratings vigentes no cambian).
+  const { partidos: partidosClubesCanon, correcciones: correccionesClubes } = canonicalizarClubes(cp);
+  const calculadoClubes = partidosClubesCanon.length > 0 ? calcularMultilateral(partidosClubesCanon) : null;
+  if (correccionesClubes.length > 0) {
+    console.warn(`\n${correccionesClubes.length} fecha(s) de clubes corregida(s) por ventana de temporada:`);
+    for (const c of correccionesClubes) console.warn(`  ${c}`);
+  }
   // La salida cubre el rango pedido; el cálculo corrió desde desdeCalculo.
-  escribirSalidas(cp, from, to, calculado, conflictos);
+  escribirSalidas(cp, from, to, calculado, conflictos, calculadoClubes, correccionesClubes);
 }
 
 if (require.main === module) {
@@ -1047,4 +1413,13 @@ if (require.main === module) {
   });
 }
 
-module.exports = { parseSpielplan, kPorTorneo, multiInstancia, canonicalizar, calcularMultilateral };
+module.exports = {
+  parseSpielplan,
+  parseGesamtspielplan,
+  kPorTorneo,
+  multiInstancia,
+  canonicalizar,
+  canonicalizarClubes,
+  calcularMultilateral,
+  nombreTorneoMostrado,
+};

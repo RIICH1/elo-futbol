@@ -641,7 +641,7 @@ export const MatchDetailModal: React.FC<{
                 />
               </div>
             ) : (
-              <p className="sin-datos">Sin alineación disponible para este partido.</p>
+              <p className="sin-datos">Sin datos de jugadores para este partido.</p>
             )}
 
             <h3 className="detalle-section-title">Estadísticas</h3>

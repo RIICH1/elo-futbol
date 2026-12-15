@@ -210,14 +210,31 @@ const Database: React.FC = () => {
           {datosAnio && datosAnio.partidos.length > 0 ? (
             <div className="bd-card">
               <div className="bd-card-title">Partidos de {datosAnio.anio}</div>
-              {datosAnio.partidos.map((p, i) => (
-                <PartidoGlobalRow
-                  key={`${p.fecha}-${p.local.id}-${p.visitante.id}-${p.golesLocal}-${p.golesVisitante}-${i}`}
-                  partido={p}
-                  anio={datosAnio.anio}
-                  onOpen={setPartidoSel}
-                />
-              ))}
+              {(() => {
+                // Agrupar por torneo (conserva orden cronológico dentro de
+                // cada grupo): Home Championship, FA Cup, liga, etc. (§10).
+                const grupos = new Map<string, PartidoGlobal[]>();
+                for (const p of datosAnio.partidos) {
+                  const lista = grupos.get(p.torneo) ?? [];
+                  lista.push(p);
+                  grupos.set(p.torneo, lista);
+                }
+                return [...grupos.entries()].map(([torneo, lista]) => (
+                  <div key={torneo}>
+                    <div className="bd-torneo-title">
+                      {torneo} · {lista.length} {lista.length === 1 ? 'partido' : 'partidos'}
+                    </div>
+                    {lista.map((p, i) => (
+                      <PartidoGlobalRow
+                        key={`${p.fecha}-${p.local.id}-${p.visitante.id}-${p.golesLocal}-${p.golesVisitante}-${torneo}-${i}`}
+                        partido={p}
+                        anio={datosAnio.anio}
+                        onOpen={setPartidoSel}
+                      />
+                    ))}
+                  </div>
+                ));
+              })()}
             </div>
           ) : (
             datosAnio && (
@@ -254,6 +271,37 @@ const Database: React.FC = () => {
               >
                 Ver ranking de Selecciones
               </IonButton>
+            </div>
+          )}
+
+          {datosAnio && (datosAnio.clubes?.length ?? 0) > 0 && (
+            <div className="bd-card">
+              <div className="bd-card-title">ELO de clubes al cierre de {datosAnio.anio}</div>
+              <p className="bd-text bd-text-sm">
+                Torneos oficiales de clubes (FA Cup, SFA Cup, First Division): ELO propio por
+                club, separado del de selecciones (§10).
+              </p>
+              {datosAnio.clubes!.map((s) => (
+                <div key={s.id} className="bd-seleccion-row">
+                  <img
+                    className="bd-escudo"
+                    src={escudoDe(s.id, datosAnio.anio)}
+                    alt=""
+                    loading="lazy"
+                    onError={ocultarImg}
+                  />
+                  <div className="bd-seleccion-main">
+                    <b>{s.nombre}</b>
+                    <span className="bd-seleccion-sub">
+                      V{s.victorias} E{s.empates} D{s.derrotas} · {s.pj} PJ · GF {s.gf} · GC {s.gc}
+                    </span>
+                  </div>
+                  <span className={`bd-elo-cierre ${eloClass(s.eloCierre)}`}>
+                    {s.eloCierre}
+                    <span className="bd-elo-cierre-label">ELO</span>
+                  </span>
+                </div>
+              ))}
             </div>
           )}
         </div>

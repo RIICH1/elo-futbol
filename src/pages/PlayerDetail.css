@@ -84,6 +84,54 @@
   font-size: 19px;
 }
 
+/* Peak ELO + ELO Actual (curva de edad, §9) */
+.elo-pico-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.elo-pico-card {
+  background: #122417;
+  border: 1px solid rgba(129, 199, 132, 0.35);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.elo-pico-card-pico {
+  border-color: rgba(255, 213, 79, 0.75);
+  background: #1d1a0e;
+}
+
+.elo-pico-valor {
+  display: block;
+  color: #f5fbf5;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.elo-pico-card-pico .elo-pico-valor {
+  color: #ffd54f;
+}
+
+.elo-pico-label {
+  display: block;
+  color: #eaf7ea;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.elo-pico-sub {
+  display: block;
+  color: #8fae94;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
 .stat-row {
   display: grid;
   grid-template-columns: 1.6fr 0.7fr 0.6fr 0.8fr 0.9fr;

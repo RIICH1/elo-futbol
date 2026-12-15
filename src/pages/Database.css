@@ -29,6 +29,18 @@
   margin-bottom: 10px;
 }
 
+.bd-torneo-title {
+  color: #ffd54f;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin: 12px 0 6px;
+}
+
+.bd-torneo-title:first-of-type {
+  margin-top: 0;
+}
+
 .bd-text {
   color: #b9d8bc;
   font-size: 14px;

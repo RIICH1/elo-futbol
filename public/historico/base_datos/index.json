@@ -1,8 +1,8 @@
 {
   "version": 1,
   "sistemaElo": "2.0-multilateral",
-  "descripcion": "ELO multilateral suma cero desde 1872: orden cronológico global, rival con rating real en cada partido, base 0, clamp ±5000.",
-  "desde": 1872,
+  "descripcion": "ELO multilateral suma cero desde 1888: orden cronológico global, rival con rating real en cada partido, base 0, clamp ±5000.",
+  "desde": 1888,
   "hasta": 1890,
   "aniosSinProcesar": [
     1873,
@@ -24,18 +24,6 @@
   "ultimoAnioProcesado": 1890,
   "sincronizando": false,
   "checkpoints": {
-    "1870": {
-      "estado": "procesado",
-      "seleccionesScrapeadas": 2
-    },
-    "1871": {
-      "estado": "procesado",
-      "seleccionesScrapeadas": 2
-    },
-    "1872": {
-      "estado": "procesado",
-      "seleccionesScrapeadas": 2
-    },
     "1888": {
       "estado": "procesado",
       "seleccionesScrapeadas": 51
@@ -51,54 +39,89 @@
   },
   "anios": [
     {
-      "anio": 1872,
-      "partidos": 1,
-      "selecciones": 2,
-      "jugadores": 22,
-      "torneos": [
-        "Partidos amistosos"
-      ],
-      "estado": "procesado"
-    },
-    {
       "anio": 1888,
-      "partidos": 6,
+      "partidos": 245,
       "selecciones": 4,
+      "clubes": 165,
       "jugadores": 92,
       "torneos": [
-        "Partidos amistosos"
+        "British Home Championship",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "SFA Cup"
       ],
       "estado": "procesado"
     },
     {
       "anio": 1889,
-      "partidos": 6,
+      "partidos": 344,
       "selecciones": 4,
+      "clubes": 182,
       "jugadores": 103,
       "torneos": [
-        "Partidos amistosos"
+        "British Home Championship",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "SFA Cup"
       ],
       "estado": "procesado"
     },
     {
       "anio": 1890,
-      "partidos": 6,
+      "partidos": 77,
       "selecciones": 4,
+      "clubes": 36,
       "jugadores": 101,
       "torneos": [
-        "Partidos amistosos"
+        "British Home Championship",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "SFA Cup"
       ],
       "estado": "procesado"
     }
   ],
   "conflictos": [],
+  "correcciones": [
+    "FAC 1889: 1880-02-15 -> 1890-02-15",
+    "FAC 1889: 1880-02-15 -> 1890-02-15"
+  ],
+  "torneosClubes": {
+    "FAC": {
+      "nombre": "FA Cup",
+      "temporadas": [
+        1887,
+        1888,
+        1889
+      ],
+      "partidos": 216
+    },
+    "SFA": {
+      "nombre": "SFA Cup",
+      "temporadas": [
+        1887,
+        1888,
+        1889
+      ],
+      "partidos": 447
+    },
+    "EFD1": {
+      "nombre": "First Division (- 91/92)",
+      "temporadas": [
+        1888,
+        1889
+      ],
+      "partidos": 264
+    }
+  },
   "notas": [
     "El primer partido oficial fue Escocia 0-0 Inglaterra (30/11/1872, Hamilton Crescent, Glasgow), bajo reglas de la Football Association de 1863 —no Sheffield—: K20 amistoso, localía +100 para Escocia, sin penalización por código de juego.",
     "Partidos anteriores al primer oficial que TM publique se marcan oficial:false y aplican W atenuado: ganador 0.75, perdedor 0.25, empate 0.5/0.5.",
-    "TM lista 1872 y 1888-1890 como \"Partidos amistosos\" (K20), sin instancia; las alineaciones salen de la pagina de formacion (aufstellung) de TM cuando existe y alimentan la pestana Jugadores de ese ano.",
+    "TM lista 1872 y 1888-1890 como \"Partidos amistosos\" (K20), sin instancia; las alineaciones salen de la pagina de formacion (aufstellung) de TM cuando existe y alimentan la pestana Jugadores de ese ano. Los cruces entre Inglaterra, Escocia, Gales e Irlanda desde 1884 son el British Home Championship: se rotulan con ese nombre pero conservan K20 para no alterar la serie de selecciones.",
+    "Torneos de clubes (FA Cup, SFA Cup, First Division): multilateral propio suma cero con K30 e instancia, clase club en los partidos; no mezclan con el ELO de selecciones. Las fechas de TM fuera de la ventana de la temporada se corrigen y quedan en correcciones (ej. FA Cup 1889/90: 15/02/1880 -> 15/02/1890). La Football Alliance no existe en TM y no se carga.",
     "El orden cronológico sale de las fechas publicadas por TM; si TM corrige una fecha, recalcular con --recalcular.",
     "El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy.",
     "Hueco sin procesar 1873-1887: el ELO posterior se recomputará desde el primer partido cuando se carguen."
   ],
-  "generadoEn": "2026-12-15T19:12:04.218Z"
+  "generadoEn": "2026-12-15T20:21:18.332Z"
 }
