@@ -80,6 +80,7 @@ Android actualiza in-place solo si el APK nuevo está firmado con **la misma key
 - Si el tag calculado ya existe, el workflow aborta sin publicar.
 - Runner `ubuntu-latest`: Node 20, JDK 17 (temurin) y Android SDK vía `android-actions/setup-android@v3` (solo `platform-tools`; `log-accepted-android-sdk-licenses: false`). Ojo: la acción se nombra con `android-actions/` (plural y con guion); `android/setup-android` no existe.
 - Errores comunes:
-  - `fatal: '' is not a valid tag name` → la salida `next` llegó vacía; revisá que el step de cálculo tenga `id: ver` y escriba `next=...` en `$GITHUB_OUTPUT`, y que los pasos siguientes usen `steps.ver.outputs.next`.
+  - `fatal: '' is not a valid tag name` → la salida `next` llegó vacía; el workflow valida ahora el formato `X.Y.Z` con regex **antes** de commiteear/tag y aborta si no es válido (evita commits `chore: release ..`).
   - `Unable to resolve action android/setup-android` → nombre incorrecto; usar `android-actions/setup-android`.
+  - `non-fast-forward` al pushear el bump → `main` divergió (p. ej. commit de release previo); forzar `git push --force origin main:main` solo si el commit remoto a descartar es sin tag/sin release.
 - El bump de gradle se hace con `node` (regex sobre `versionCode`/`versionName`).
