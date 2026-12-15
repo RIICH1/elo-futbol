@@ -1,6 +1,6 @@
 {
   "sistemaElo": "2.0-multilateral",
-  "desde": 1888,
+  "desde": 1872,
   "hasta": 1890,
   "selecciones": [
     {
@@ -8,23 +8,33 @@
       "nombre": "Inglaterra",
       "confederacion": "UEFA",
       "escudo": "https://img.a.transfermarkt.technology/wappen/big/3299.png?lm=1",
-      "fuente": "Transfermarkt spielplan, global multilateral 2.0-multilateral desde 1888 (suma cero, rival con rating real)",
-      "elo_actual": 103,
-      "primer_anio": 1888,
+      "fuente": "Transfermarkt spielplan, global multilateral 2.0-multilateral desde 1872 (suma cero, rival con rating real)",
+      "elo_actual": 105,
+      "primer_anio": 1872,
       "ultimo_anio": 1890,
       "ultimo_anio_procesado": 1890,
       "resumen": {
-        "pj": 9,
+        "pj": 10,
         "victorias": 7,
-        "empates": 1,
+        "empates": 2,
         "derrotas": 1,
         "gf": 40,
         "gc": 10
       },
       "elo_por_anio": [
         {
+          "anio": 1872,
+          "elo": 3,
+          "pj": 1,
+          "victorias": 0,
+          "empates": 1,
+          "derrotas": 0,
+          "gf": 0,
+          "gc": 0
+        },
+        {
           "anio": 1888,
-          "elo": 62,
+          "elo": 65,
           "pj": 3,
           "victorias": 3,
           "empates": 0,
@@ -34,7 +44,7 @@
         },
         {
           "anio": 1889,
-          "elo": 67,
+          "elo": 69,
           "pj": 3,
           "victorias": 2,
           "empates": 0,
@@ -44,7 +54,7 @@
         },
         {
           "anio": 1890,
-          "elo": 103,
+          "elo": 105,
           "pj": 3,
           "victorias": 2,
           "empates": 1,
@@ -57,10 +67,28 @@
         {
           "nombre": "Partidos amistosos",
           "k": 20,
-          "pj": 9
+          "pj": 10
         }
       ],
       "partidos": [
+        {
+          "fecha": "1872-11-30",
+          "rivalId": 3380,
+          "condicion": "A",
+          "etapa": null,
+          "torneo": "Partidos amistosos",
+          "k": 20,
+          "multiInstancia": 1,
+          "gf": 0,
+          "gc": 0,
+          "detalle": "",
+          "oficial": true,
+          "w": 0.5,
+          "resultado": "E",
+          "deltaElo": 2.8,
+          "eloDespues": 3,
+          "rival": "Escocia"
+        },
         {
           "fecha": "1888-02-04",
           "rivalId": 3864,
@@ -72,9 +100,11 @@
           "gf": 5,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 14.4,
-          "eloDespues": 14,
+          "deltaElo": 14.2,
+          "eloDespues": 17,
           "rival": "Gales"
         },
         {
@@ -88,9 +118,11 @@
           "gf": 5,
           "gc": 0,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 27.7,
-          "eloDespues": 42,
+          "deltaElo": 27.4,
+          "eloDespues": 44,
           "rival": "Escocia"
         },
         {
@@ -104,9 +136,11 @@
           "gf": 5,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 20.3,
-          "eloDespues": 62,
+          "deltaElo": 20.2,
+          "eloDespues": 65,
           "rival": "Irlanda"
         },
         {
@@ -120,9 +154,11 @@
           "gf": 4,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 9.8,
-          "eloDespues": 72,
+          "deltaElo": 9.7,
+          "eloDespues": 74,
           "rival": "Gales"
         },
         {
@@ -136,9 +172,11 @@
           "gf": 6,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 8.5,
-          "eloDespues": 81,
+          "deltaElo": 8.4,
+          "eloDespues": 83,
           "rival": "Irlanda"
         },
         {
@@ -152,9 +190,11 @@
           "gf": 2,
           "gc": 3,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -14.1,
-          "eloDespues": 67,
+          "deltaElo": -14.2,
+          "eloDespues": 69,
           "rival": "Escocia"
         },
         {
@@ -168,9 +208,11 @@
           "gf": 9,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 19.1,
-          "eloDespues": 86,
+          "deltaElo": 19,
+          "eloDespues": 87,
           "rival": "Irlanda"
         },
         {
@@ -184,9 +226,11 @@
           "gf": 3,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
           "deltaElo": 15.8,
-          "eloDespues": 102,
+          "eloDespues": 103,
           "rival": "Gales"
         },
         {
@@ -200,9 +244,11 @@
           "gf": 1,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 0.5,
           "resultado": "E",
-          "deltaElo": 2,
-          "eloDespues": 103,
+          "deltaElo": 1.9,
+          "eloDespues": 105,
           "rival": "Escocia"
         }
       ]
@@ -212,23 +258,33 @@
       "nombre": "Escocia",
       "confederacion": "UEFA",
       "escudo": "https://img.a.transfermarkt.technology/wappen/big/3380.png?lm=1",
-      "fuente": "Transfermarkt spielplan, global multilateral 2.0-multilateral desde 1888 (suma cero, rival con rating real)",
-      "elo_actual": 69,
-      "primer_anio": 1888,
+      "fuente": "Transfermarkt spielplan, global multilateral 2.0-multilateral desde 1872 (suma cero, rival con rating real)",
+      "elo_actual": 67,
+      "primer_anio": 1872,
       "ultimo_anio": 1890,
       "ultimo_anio_procesado": 1890,
       "resumen": {
-        "pj": 9,
+        "pj": 10,
         "victorias": 6,
-        "empates": 2,
+        "empates": 3,
         "derrotas": 1,
         "gf": 35,
         "gc": 12
       },
       "elo_por_anio": [
         {
+          "anio": 1872,
+          "elo": -3,
+          "pj": 1,
+          "victorias": 0,
+          "empates": 1,
+          "derrotas": 0,
+          "gf": 0,
+          "gc": 0
+        },
+        {
           "anio": 1888,
-          "elo": 19,
+          "elo": 16,
           "pj": 3,
           "victorias": 2,
           "empates": 0,
@@ -238,7 +294,7 @@
         },
         {
           "anio": 1889,
-          "elo": 45,
+          "elo": 43,
           "pj": 3,
           "victorias": 2,
           "empates": 1,
@@ -248,7 +304,7 @@
         },
         {
           "anio": 1890,
-          "elo": 69,
+          "elo": 67,
           "pj": 3,
           "victorias": 2,
           "empates": 1,
@@ -261,10 +317,28 @@
         {
           "nombre": "Partidos amistosos",
           "k": 20,
-          "pj": 9
+          "pj": 10
         }
       ],
       "partidos": [
+        {
+          "fecha": "1872-11-30",
+          "rivalId": 3299,
+          "condicion": "H",
+          "etapa": null,
+          "torneo": "Partidos amistosos",
+          "k": 20,
+          "multiInstancia": 1,
+          "gf": 0,
+          "gc": 0,
+          "detalle": "",
+          "oficial": true,
+          "w": 0.5,
+          "resultado": "E",
+          "deltaElo": -2.8,
+          "eloDespues": -3,
+          "rival": "Inglaterra"
+        },
         {
           "fecha": "1888-03-10",
           "rivalId": 3864,
@@ -276,9 +350,11 @@
           "gf": 5,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 14.7,
-          "eloDespues": 15,
+          "deltaElo": 14.9,
+          "eloDespues": 12,
           "rival": "Gales"
         },
         {
@@ -292,9 +368,11 @@
           "gf": 0,
           "gc": 5,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -27.7,
-          "eloDespues": -13,
+          "deltaElo": -27.4,
+          "eloDespues": -15,
           "rival": "Inglaterra"
         },
         {
@@ -308,9 +386,11 @@
           "gf": 10,
           "gc": 2,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 31.5,
-          "eloDespues": 19,
+          "deltaElo": 31.6,
+          "eloDespues": 16,
           "rival": "Irlanda"
         },
         {
@@ -324,9 +404,11 @@
           "gf": 7,
           "gc": 0,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 11.6,
-          "eloDespues": 30,
+          "deltaElo": 11.7,
+          "eloDespues": 28,
           "rival": "Irlanda"
         },
         {
@@ -340,9 +422,11 @@
           "gf": 3,
           "gc": 2,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 14.1,
-          "eloDespues": 44,
+          "deltaElo": 14.2,
+          "eloDespues": 42,
           "rival": "Inglaterra"
         },
         {
@@ -356,9 +440,11 @@
           "gf": 0,
           "gc": 0,
           "detalle": "",
+          "oficial": true,
+          "w": 0.5,
           "resultado": "E",
           "deltaElo": 1.1,
-          "eloDespues": 45,
+          "eloDespues": 43,
           "rival": "Gales"
         },
         {
@@ -372,9 +458,11 @@
           "gf": 5,
           "gc": 0,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 12.5,
-          "eloDespues": 58,
+          "deltaElo": 12.6,
+          "eloDespues": 56,
           "rival": "Gales"
         },
         {
@@ -388,9 +476,11 @@
           "gf": 4,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
-          "deltaElo": 13.2,
-          "eloDespues": 71,
+          "deltaElo": 13.3,
+          "eloDespues": 69,
           "rival": "Irlanda"
         },
         {
@@ -404,9 +494,11 @@
           "gf": 1,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 0.5,
           "resultado": "E",
-          "deltaElo": -2,
-          "eloDespues": 69,
+          "deltaElo": -1.9,
+          "eloDespues": 67,
           "rival": "Inglaterra"
         }
       ]
@@ -416,7 +508,7 @@
       "nombre": "Irlanda",
       "confederacion": "UEFA",
       "escudo": "https://img.a.transfermarkt.technology/wappen/big/3509.png?lm=1",
-      "fuente": "Transfermarkt spielplan, global multilateral 2.0-multilateral desde 1888 (suma cero, rival con rating real)",
+      "fuente": "Transfermarkt spielplan, global multilateral 2.0-multilateral desde 1872 (suma cero, rival con rating real)",
       "elo_actual": -149,
       "primer_anio": 1888,
       "ultimo_anio": 1890,
@@ -480,6 +572,8 @@
           "gf": 0,
           "gc": 11,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
           "deltaElo": -20.7,
           "eloDespues": -21,
@@ -496,8 +590,10 @@
           "gf": 2,
           "gc": 10,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -31.5,
+          "deltaElo": -31.6,
           "eloDespues": -52,
           "rival": "Escocia"
         },
@@ -512,8 +608,10 @@
           "gf": 1,
           "gc": 5,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -20.3,
+          "deltaElo": -20.2,
           "eloDespues": -73,
           "rival": "Inglaterra"
         },
@@ -528,8 +626,10 @@
           "gf": 1,
           "gc": 6,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -8.5,
+          "deltaElo": -8.4,
           "eloDespues": -81,
           "rival": "Inglaterra"
         },
@@ -544,8 +644,10 @@
           "gf": 0,
           "gc": 7,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -11.6,
+          "deltaElo": -11.7,
           "eloDespues": -93,
           "rival": "Escocia"
         },
@@ -560,6 +662,8 @@
           "gf": 1,
           "gc": 3,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
           "deltaElo": -16.1,
           "eloDespues": -109,
@@ -576,6 +680,8 @@
           "gf": 2,
           "gc": 5,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
           "deltaElo": -8.4,
           "eloDespues": -117,
@@ -592,8 +698,10 @@
           "gf": 1,
           "gc": 9,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -19.1,
+          "deltaElo": -19,
           "eloDespues": -136,
           "rival": "Inglaterra"
         },
@@ -608,8 +716,10 @@
           "gf": 1,
           "gc": 4,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -13.2,
+          "deltaElo": -13.3,
           "eloDespues": -149,
           "rival": "Escocia"
         }
@@ -620,7 +730,7 @@
       "nombre": "Gales",
       "confederacion": "UEFA",
       "escudo": "https://img.a.transfermarkt.technology/wappen/big/3864.png?lm=1",
-      "fuente": "Transfermarkt spielplan, global multilateral 2.0-multilateral desde 1888 (suma cero, rival con rating real)",
+      "fuente": "Transfermarkt spielplan, global multilateral 2.0-multilateral desde 1872 (suma cero, rival con rating real)",
       "elo_actual": -23,
       "primer_anio": 1888,
       "ultimo_anio": 1890,
@@ -684,8 +794,10 @@
           "gf": 1,
           "gc": 5,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -14.4,
+          "deltaElo": -14.2,
           "eloDespues": -14,
           "rival": "Inglaterra"
         },
@@ -700,6 +812,8 @@
           "gf": 11,
           "gc": 0,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
           "deltaElo": 20.7,
           "eloDespues": 6,
@@ -716,8 +830,10 @@
           "gf": 1,
           "gc": 5,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -14.7,
+          "deltaElo": -14.9,
           "eloDespues": -8,
           "rival": "Escocia"
         },
@@ -732,8 +848,10 @@
           "gf": 1,
           "gc": 4,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -9.8,
+          "deltaElo": -9.7,
           "eloDespues": -18,
           "rival": "Inglaterra"
         },
@@ -748,6 +866,8 @@
           "gf": 0,
           "gc": 0,
           "detalle": "",
+          "oficial": true,
+          "w": 0.5,
           "resultado": "E",
           "deltaElo": -1.1,
           "eloDespues": -19,
@@ -764,6 +884,8 @@
           "gf": 3,
           "gc": 1,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
           "deltaElo": 16.1,
           "eloDespues": -3,
@@ -780,6 +902,8 @@
           "gf": 5,
           "gc": 2,
           "detalle": "",
+          "oficial": true,
+          "w": 1,
           "resultado": "V",
           "deltaElo": 8.4,
           "eloDespues": 5,
@@ -796,9 +920,11 @@
           "gf": 1,
           "gc": 3,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
           "deltaElo": -15.8,
-          "eloDespues": -11,
+          "eloDespues": -10,
           "rival": "Inglaterra"
         },
         {
@@ -812,8 +938,10 @@
           "gf": 0,
           "gc": 5,
           "detalle": "",
+          "oficial": true,
+          "w": 0,
           "resultado": "D",
-          "deltaElo": -12.5,
+          "deltaElo": -12.6,
           "eloDespues": -23,
           "rival": "Escocia"
         }

@@ -1,12 +1,41 @@
 {
   "version": 1,
   "sistemaElo": "2.0-multilateral",
-  "descripcion": "ELO multilateral suma cero desde 1888: orden cronológico global, rival con rating real en cada partido, base 0, clamp ±5000.",
-  "desde": 1888,
+  "descripcion": "ELO multilateral suma cero desde 1872: orden cronológico global, rival con rating real en cada partido, base 0, clamp ±5000.",
+  "desde": 1872,
   "hasta": 1890,
+  "aniosSinProcesar": [
+    1873,
+    1874,
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880,
+    1881,
+    1882,
+    1883,
+    1884,
+    1885,
+    1886,
+    1887
+  ],
   "ultimoAnioProcesado": 1890,
   "sincronizando": false,
   "checkpoints": {
+    "1870": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 2
+    },
+    "1871": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 2
+    },
+    "1872": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 2
+    },
     "1888": {
       "estado": "procesado",
       "seleccionesScrapeadas": 51
@@ -21,6 +50,16 @@
     }
   },
   "anios": [
+    {
+      "anio": 1872,
+      "partidos": 1,
+      "selecciones": 2,
+      "jugadores": 0,
+      "torneos": [
+        "Partidos amistosos"
+      ],
+      "estado": "procesado"
+    },
     {
       "anio": 1888,
       "partidos": 6,
@@ -54,9 +93,12 @@
   ],
   "conflictos": [],
   "notas": [
-    "TM lista los partidos 1888-1890 como \"Partidos amistosos\" (K20), sin instancia ni alineaciones: jugadores queda en 0 para esos años.",
+    "El primer partido oficial fue Escocia 0-0 Inglaterra (30/11/1872, Hamilton Crescent, Glasgow), bajo reglas de la Football Association de 1863 —no Sheffield—: K20 amistoso, localía +100 para Escocia, sin penalización por código de juego.",
+    "Partidos anteriores al primer oficial que TM publique se marcan oficial:false y aplican W atenuado: ganador 0.75, perdedor 0.25, empate 0.5/0.5.",
+    "TM lista 1872 y 1888-1890 como \"Partidos amistosos\" (K20), sin instancia ni alineaciones: jugadores queda en 0 para esos años.",
     "El orden cronológico sale de las fechas publicadas por TM; si TM corrige una fecha, recalcular con --recalcular.",
-    "El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy."
+    "El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy.",
+    "Hueco sin procesar 1873-1887: el ELO posterior se recomputará desde el primer partido cuando se carguen."
   ],
-  "generadoEn": "2026-12-15T16:49:50.393Z"
+  "generadoEn": "2026-12-15T17:27:02.547Z"
 }

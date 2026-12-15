@@ -58,6 +58,7 @@ const PartidoGlobalRow: React.FC<{ partido: PartidoGlobal }> = ({ partido: p }) 
         {p.torneo}
         {p.etapa ? ` · ${p.etapa}` : ''}
         {p.sede === 'neutral' ? ' · sede neutral' : ''}
+        {p.oficial === false ? ' · No oficial (W atenuado)' : ''}
       </div>
       <div className="bd-partido-deltas">
         <span className={`bd-delta ${deltaClass(p.deltaEloLocal)}`}>
@@ -133,8 +134,8 @@ const Database: React.FC = () => {
               ))}
             </div>
             <p className="bd-text bd-text-sm">
-              La carga la hace el script en la PC desde 1888 con checkpoints por año; la app solo
-              lee estos datos embebidos.
+              La carga la hace el script en la PC desde {index.desde} con checkpoints por año; la app
+              solo lee estos datos embebidos.
             </p>
           </div>
 

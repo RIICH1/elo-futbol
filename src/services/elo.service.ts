@@ -9,6 +9,7 @@ import argentinaEloData from '../../public/historico/selecciones_elo/3437.json';
 import uruguayEloData from '../../public/historico/selecciones_elo/3449.json';
 import brasilEloData from '../../public/historico/selecciones_elo/3439.json';
 import baseDatosIndexData from '../../public/historico/base_datos/index.json';
+import baseDatos1872Data from '../../public/historico/base_datos/1872.json';
 import baseDatos1888Data from '../../public/historico/base_datos/1888.json';
 import baseDatos1889Data from '../../public/historico/base_datos/1889.json';
 import baseDatos1890Data from '../../public/historico/base_datos/1890.json';
@@ -140,6 +141,10 @@ export interface PartidoSeleccion {
   gc: number;
   /** "pen." / "pró." si TM lo indica; "" en caso contrario. */
   detalle: string;
+  /** false si el partido es anterior al primer oficial (1872-11-30). */
+  oficial?: boolean;
+  /** W aplicado a esta selección (1/0.5/0 oficial; 0.75/0.25 si no oficial). */
+  w?: number;
   resultado: 'V' | 'E' | 'D';
   /** Variación de ELO que aplicó este partido (1 decimal). */
   deltaElo: number;
@@ -251,6 +256,8 @@ function parsePartidos(row: any): PartidoSeleccion[] | undefined {
       gf: Number(p.gf ?? 0),
       gc: Number(p.gc ?? 0),
       detalle: String(p.detalle ?? ''),
+      oficial: p.oficial !== false,
+      w: p.w != null ? Number(p.w) : undefined,
       resultado: (p.resultado === 'V' || p.resultado === 'E' || p.resultado === 'D'
         ? p.resultado
         : p.gf > p.gc
@@ -546,6 +553,8 @@ export interface BaseDatosIndex {
   ultimoAnioProcesado: number | null;
   sincronizando: boolean;
   checkpoints: Record<string, { estado: string; seleccionesScrapeadas: number }>;
+  /** Años entre el primero y el último sin procesar (huecos de la cadena). */
+  aniosSinProcesar: number[];
   anios: BaseDatosAnioResumen[];
   conflictos: unknown[];
   notas: string[];
@@ -560,6 +569,12 @@ export interface PartidoGlobal {
   golesVisitante: number;
   /** 'local' | 'neutral' según la sede publicada por TM. */
   sede: string;
+  /** false si es anterior al primer oficial (30/11/1872): W atenuado. */
+  oficial: boolean;
+  /** W aplicado al local (1/0.5/0 oficial; 0.75/0.5/0.25 si no oficial). */
+  wLocal: number;
+  /** W aplicado al visitante (complemento del local). */
+  wVisitante: number;
   condicionLocal: string;
   condicionVisitante: string;
   torneo: string;
@@ -607,6 +622,7 @@ const BASE_DATOS_INDEX: BaseDatosIndex = baseDatosIndexData as unknown as BaseDa
  * acá (mismo patrón que los históricos individuales).
  */
 const BASE_DATOS_ANIOS_EMBEDDED: BaseDatosAnio[] = [
+  baseDatos1872Data as unknown as BaseDatosAnio,
   baseDatos1888Data as unknown as BaseDatosAnio,
   baseDatos1889Data as unknown as BaseDatosAnio,
   baseDatos1890Data as unknown as BaseDatosAnio,
@@ -728,15 +744,37 @@ export async function getTorneosPorSeleccion(
 
 /** Todos los torneos nacionales cargados (para agrupar por selección en UI). */
 /**
- * Escudos históricos verificados por selección y rango de años (archivos de
- * Wikimedia Commons con fecha de uso documentada). Lo que no está acá cae
- * al escudo actual del ranking. Hoy: Argentina 1958–1965 (escudo de las
- * Copas del Mundo 1958/62, sin laureles) y 1976–1981 (primer escudo en la
- * camiseta, diseño de Norberto Rud, antes de los laureles de 1982).
+ * Escudos históricos verificados por selección y rango de años. Lo que no
+ * está acá cae al escudo actual del ranking. Hoy:
+ * - Inglaterra 1872–1948: tres leones azules sobre plata con corona, sin
+ *   rosas Tudor (llegaron en 1949). Asset local
+ *   `/historico/escudos/escudo-inglaterra-1872-1948.svg`, recreación
+ *   recoloreada desde "Royal arms of England.svg" de Wikimedia Commons al
+ *   blasón pre-1949 de la FA (ver comentario en el propio SVG).
+ * - Escocia 1872–1881: león rampante blanco (bordado en 1872 por Marion
+ *   Wotherspoon para Queen's Park; el rojo se documenta desde 1875 y se
+ *   generaliza en los 80). Asset local, mismo criterio de recreación.
+ * - Argentina 1958–1965 (escudo de las Copas del Mundo 1958/62, sin
+ *   laureles) y 1976–1981 (primer escudo en la camiseta, diseño de
+ *   Norberto Rud, antes de los laureles de 1982), archivos de Commons.
  * Uruguay: sin archivo histórico verificado todavía (las 4 estrellas se
  * agregaron en los 90 y hubo rediseño en 2017; se usa el actual).
  */
 const ESCUDOS_HISTORICOS: Record<number, { desde: number; hasta: number; url: string }[]> = {
+  3299: [
+    {
+      desde: 1872,
+      hasta: 1948,
+      url: '/historico/escudos/escudo-inglaterra-1872-1948.svg',
+    },
+  ],
+  3380: [
+    {
+      desde: 1872,
+      hasta: 1881,
+      url: '/historico/escudos/escudo-escocia-1872-1881.svg',
+    },
+  ],
   3437: [
     {
       desde: 1958,
@@ -760,6 +798,17 @@ export function escudoHistoricoRival(rivalId: number | null | undefined, anio: n
   const rangos = ESCUDOS_HISTORICOS[rivalId];
   if (!rangos) return null;
   return rangos.find((r) => anio >= r.desde && anio <= r.hasta)?.url ?? null;
+}
+
+/**
+ * Escudo histórico de una selección para un año dado (propio o rival), o
+ * null si no hay mapeo verificado para ese rango (fallback: escudo actual).
+ */
+export function escudoHistorico(
+  seleccionId: number | null | undefined,
+  anio: number,
+): string | null {
+  return escudoHistoricoRival(seleccionId, anio);
 }
 
 export async function getTorneosNacionales(): Promise<TorneoNacional[]> {

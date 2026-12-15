@@ -1,7 +1,7 @@
 # 📘 Sistema ELO — Elo Futbol
 
 **Versión de referencia:** 1.2.20 (selecciones con historia calculada; instancia aplicada)
-**Estado:** ELO de selecciones nacionales corriendo en producción para **Argentina (1902–2025, ELO 314)** y **Uruguay (1902–2025, ELO 101)**. Ambos se calculan hoy en **serie individual con rival = 0** (simplificación documentada en §5). El **global multilateral (§5.2) arrancó desde 1888**: ya procesó 1888–1890 (4 selecciones, 18 partidos) y alimenta la pestaña **Base de Datos** y el ranking de Inglaterra/Escocia/Gales/Irlanda con su ELO al cierre de 1890, sin pisar las series individuales. El sistema de clubes/liga sigue su propio camino (§6).
+**Estado:** ELO de selecciones nacionales corriendo en producción para **Argentina (1902–2025, ELO 314)** y **Uruguay (1902–2025, ELO 101)**. Ambos se calculan hoy en **serie individual con rival = 0** (simplificación documentada en §5). El **global multilateral (§5.2) arrancó en 1872** (primer oficial, reglas FA): procesó 1872 y 1888–1890 (4 selecciones, 19 partidos; hueco 1873–1887 aún sin cargar) y alimenta la pestaña **Base de Datos** y el ranking de Inglaterra/Escocia/Gales/Irlanda con su ELO al cierre de 1890, sin pisar las series individuales. El sistema de clubes/liga sigue su propio camino (§6).
 
 > ⚠️ **Importante — dos enfoques distintos:** lo que hoy está calculado es una **serie individual** (una selección a la vez contra un campo que vale 0). Sirve para ver la evolución de cada selección en el tiempo, pero **no para comparar entre selecciones**. El cálculo correcto para el ranking es el **global multilateral** (§5), que aún no se ejecutó y que cambiará los números de Argentina y Uruguay.
 
@@ -119,7 +119,23 @@ El script recalcula la serie completa desde el checkpoint (sin re-scrapear); los
 - **Resultado esperado:** los valores de Argentina y Uruguay **cambiarán** respecto a la serie individual (ganar a Brasil pesará distinto que ganar a un equipo débil). El **global será la fuente de verdad del ranking de Selecciones**; la serie individual quedará como vista histórica por selección.
 - Implementación natural: reutilizar los JSON por selección (partidos, fechas, rivales, marcadores, instancia) como fuente de partidos, consolidar un plano global, y recalcular desde el primer partido hacia adelante. Checkpoints/JSONs actuales sirven como base; **no se pierde nada**.
 
-**Estado de ejecución (1888–1890, pestaña Base de Datos):** `scripts/historico/generate_base_datos_global.cjs` scrapea el `spielplan` de TM por temporada cerrando por rivales (semillas top 50 + Irlanda 3509), canonicaliza cada partido (local/visitante + marcador; deduplicado fecha+par+marcador, con registro de conflictos) y corre el multilateral suma cero desde 1888 (base 0, K/instancia/goles/localía idénticos a la serie individual). Salida embebida: `public/historico/base_datos/index.json` (estado/checkpoints), `{anio}.json` (partidos con ΔELO bilateral + ELO al cierre) y `selecciones_global.json` (serie por selección, formato `selecciones_elo/{id}.json`). Resultado 1888–1890: 18 partidos de Inglaterra, Escocia, Gales e Irlanda (TM los lista como «Partidos amistosos», K20, sin instancia ni alineaciones → `jugadores: 0`); cierres 1890 — Inglaterra **103**, Escocia **69**, Gales **−23**, Irlanda **−149** (suma 0 entre las cuatro). Mientras el global no cubra la historia completa de ARG/URU/BRA, esas tres conservan su serie individual (precedencia documentada en `elo.service.ts`); el resto del ranking muestra el ELO global al cierre del último año procesado. Al agregar un año hay que importar su JSON en `BASE_DATOS_ANIOS_EMBEDDED` (`src/services/elo.service.ts`).
+**Estado de ejecución (1872 y 1888–1890, pestaña Base de Datos):** `scripts/historico/generate_base_datos_global.cjs` scrapea el `spielplan` de TM por temporada cerrando por rivales (semillas top 50 + Irlanda 3509; `--seed-ids` para acotar la cola inicial), canonicaliza cada partido (local/visitante + marcador; deduplicado fecha+par+marcador, con registro de conflictos) y corre el multilateral suma cero desde el primer partido (base 0, K/instancia/goles/localía idénticos a la serie individual). Salida embebida: `public/historico/base_datos/index.json` (estado/checkpoints/huecos), `{anio}.json` solo de años con partidos (partidos con ΔELO bilateral, `oficial` y W aplicado + ELO al cierre) y `selecciones_global.json` (serie por selección, formato `selecciones_elo/{id}.json`).
+
+- **1872 — primer oficial, reglas FA:** Escocia 0–0 Inglaterra (30/11/1872, Hamilton Crescent, Glasgow) se jugó bajo las reglas de la **Football Association (1863), no Sheffield** —eran otro código, para otros partidos—: **sin penalización alguna por "reglas Sheffield"**. K20 (TM lo lista como amistoso), sede real con localía +100 para Escocia, sin penales/prórroga: `dr = 0−0+100`, W=0.5/0.5 → ΔELO **−2,8/+2,8** (Escocia cierra 1872 en −3, Inglaterra en +3).
+- **No oficiales (anteriores al 30/11/1872):** si TM los publica (en el `spielplan` actual **no hay partidos en 1870–1871**: páginas vacías verificadas el 2026-12-15), se marcan `oficial:false` y usan **W atenuado hacia el empate: ganador 0.75, perdedor 0.25, empate 0.5/0.5** (así mueven muy poco el ELO; invertir ganador/perdedor premiaría al perdedor con ΔELO positivo). Los oficiales mantienen W según marcador publicado (1/0.5/0).
+- **Hueco 1873–1887:** años con partidos en TM (ej. Inglaterra 4–2 Escocia, 08/03/1873) pero **aún no cargados**: el ELO 1888+ vigente se recomputará desde 1872 cuando se procesen (`index.json` → `aniosSinProcesar`).
+- Resultado vigente: 19 partidos (1872 + 1888–1890) de Inglaterra, Escocia, Gales e Irlanda, todos «Partidos amistosos» K20 sin instancia ni alineaciones → `jugadores: 0`; cierres 1890 — Inglaterra **105**, Escocia **67**, Gales **−23**, Irlanda **−149** (suma 0 entre las cuatro; Inglaterra/Escocia se movieron +2/−2 al anteponer el empate de 1872).
+
+**Escudos históricos por época** (`escudoHistorico(seleccionId, anio)` en `elo.service.ts`, usado en lista de partidos y modal; fallback al escudo actual si no hay mapeo):
+
+| Selección | Años | Escudo |
+|---|---|---|
+| Escocia (3380) | 1872–1881 | León rampante **blanco** sobre oro (bordado en 1872; el rojo se documenta desde 1875 y domina en los 80) |
+| Inglaterra (3299) | 1872–1948 | **Tres leones azules sobre plata con corona**, sin rosas Tudor (llegaron en 1949) |
+
+Commons no publica archivos de escudo 1872 sueltos: los assets locales (`public/historico/escudos/`) son recreaciones recoloreadas desde heráldica medieval de Wikimedia Commons («Royal arms of England» / «Royal Arms of the Kingdom of Scotland») al blasón de época, con la procedencia escrita en el propio SVG.
+
+Mientras el global no cubra la historia completa de ARG/URU/BRA, esas tres conservan su serie individual (precedencia documentada en `elo.service.ts`); el resto del ranking muestra el ELO global al cierre del último año procesado. Al agregar un año hay que importar su JSON en `BASE_DATOS_ANIOS_EMBEDDED` (`src/services/elo.service.ts`).
 
 ### 5.3 Regla general para clubes (Liga Argentina)
 
@@ -161,13 +177,17 @@ node scripts/historico/generate_seleccion_argentina.cjs --id 3449 --slug uruguay
 - El global multilateral (§5.2) se consumirá de estos mismos JSONs (partidos por selección) y recalculará la serie conjunta; los archivos individuales no se borran.
 
 ```bash
-# Base de Datos global desde 1888 (scrapea las temporadas que falten y
-# recalcula el multilateral completo desde el primer partido)
+# Inicios: 1870-1872 solo con Inglaterra/Escocia (TM no publica 1870-71)
+node scripts/historico/generate_base_datos_global.cjs --from 1870 --to 1872 --seed-ids 3299,3380
+
+# Base de Datos global (scrapea las temporadas que falten y recalcula el
+# multilateral completo desde el primer partido)
 node scripts/historico/generate_base_datos_global.cjs --from 1888 --to 1890
 
-# Solo recalcular SIN re-scrapear (tras cambiar reglas/K/instancia)
-node scripts/historico/generate_base_datos_global.cjs --from 1888 --to 1890 --recalcular
-npm run db:global -- --from 1888 --to 1890
+# Solo recalcular SIN re-scrapear la cadena completa 1872→último año
+# (tras cambiar reglas/K/instancia o sumar un año al checkpoint)
+node scripts/historico/generate_base_datos_global.cjs --from 1870 --to 1890 --recalcular
+npm run db:global -- --from 1870 --to 1890 --recalcular
 ```
 
 - Checkpoints por temporada+selección en `scripts/historico/checkpoint/base_datos_global.json` (gitignoreado); ante bloqueo guarda y se detiene (exit 2), reejecutar reanuda sin re-scrapear lo hecho.

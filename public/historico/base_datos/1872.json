@@ -1,0 +1,66 @@
+{
+  "anio": 1872,
+  "sistemaElo": "2.0-multilateral",
+  "partidos": [
+    {
+      "fecha": "1872-11-30",
+      "local": {
+        "id": 3380,
+        "nombre": "Escocia"
+      },
+      "visitante": {
+        "id": 3299,
+        "nombre": "Inglaterra"
+      },
+      "golesLocal": 0,
+      "golesVisitante": 0,
+      "sede": "local",
+      "oficial": true,
+      "wLocal": 0.5,
+      "wVisitante": 0.5,
+      "condicionLocal": "H",
+      "condicionVisitante": "A",
+      "torneo": "Partidos amistosos",
+      "etapa": null,
+      "detalle": "",
+      "k": 20,
+      "multiInstancia": 1,
+      "deltaEloLocal": -2.8,
+      "deltaEloVisitante": 2.8,
+      "eloLocalAntes": 0,
+      "eloLocalDespues": -3,
+      "eloVisitanteAntes": 0,
+      "eloVisitanteDespues": 3,
+      "fuentes": [
+        3299,
+        3380
+      ],
+      "alineaciones": []
+    }
+  ],
+  "selecciones": [
+    {
+      "id": 3299,
+      "nombre": "Inglaterra",
+      "eloCierre": 3,
+      "victorias": 0,
+      "empates": 1,
+      "derrotas": 0,
+      "pj": 1,
+      "gf": 0,
+      "gc": 0
+    },
+    {
+      "id": 3380,
+      "nombre": "Escocia",
+      "eloCierre": -3,
+      "victorias": 0,
+      "empates": 1,
+      "derrotas": 0,
+      "pj": 1,
+      "gf": 0,
+      "gc": 0
+    }
+  ],
+  "jugadores": []
+}

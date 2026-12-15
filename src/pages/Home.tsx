@@ -697,6 +697,7 @@ const MatchDetailModal: React.FC<{
             <p className="pd-meta">
               {formatFecha(p.fecha)} · {p.torneo}
               {p.etapa ? ` · ${p.etapa}` : ''}
+              {p.oficial === false ? ' · No oficial (W atenuado)' : ''}
               {' · '}
               <span className={`partido-delta ${deltaClass}`}>
                 ΔELO {formatDelta(p.deltaElo)}
@@ -838,6 +839,7 @@ const PartidoRow: React.FC<{
         <div className="partido-torneo">
           {p.torneo}
           {p.etapa ? ` · ${p.etapa}` : ' · —'}
+          {p.oficial === false ? ' · No oficial (W atenuado)' : ''}
         </div>
       </div>
       <div className={`partido-delta ${deltaClass}`} title="Variación de ELO de este partido">

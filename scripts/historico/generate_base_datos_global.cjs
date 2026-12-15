@@ -3,10 +3,13 @@
  * generate_base_datos_global.cjs
  *
  * Base de Datos global multilateral (spec ELO v2.0, docs/sistema-elo.md §5.2):
- * junta TODOS los partidos internacionales desde 1888 hacia adelante, los
- * ordena cronológicamente y los procesa partido a partido actualizando el
- * ELO de AMBOS equipos con el rating real del rival en ese instante
- * (suma cero, base 0, clamp ±5000). Nunca hacia atrás.
+ * junta TODOS los partidos internacionales desde 1872 (primer oficial:
+ * Escocia 0-0 Inglaterra, 30/11/1872, reglas FA — no Sheffield) hacia
+ * adelante, los ordena cronológicamente y los procesa partido a partido
+ * actualizando el ELO de AMBOS equipos con el rating real del rival en
+ * ese instante (suma cero, base 0, clamp ±5000). Nunca hacia atrás.
+ * Partidos anteriores al primer oficial que TM publique (ej. 1870-1871)
+ * se marcan `oficial:false` y usan W atenuado (ver Reglas ELO abajo).
  *
  * Fuente por partido: páginas `spielplan` de Transfermarkt de cada selección
  * (`saison_id/{anio}`). Como un partido aparece en la página de ambos
@@ -23,8 +26,13 @@
  * siguientes agregan selecciones a medida que aparecen, sin lista fija.
  *
  * Uso:
+ *   node scripts/historico/generate_base_datos_global.cjs --from 1870 --to 1872 --seed-ids 3299,3380
  *   node scripts/historico/generate_base_datos_global.cjs --from 1888 --to 1890
- *   node scripts/historico/generate_base_datos_global.cjs --from 1888 --to 1890 --recalcular
+ *   node scripts/historico/generate_base_datos_global.cjs --from 1870 --to 1890 --recalcular
+ *
+ * `--seed-ids <ids,ids>` limita la cola inicial de semillas (el cierre por
+ * rivales sigue activo): en 1870-1872 solo existen Inglaterra/Escocia, así
+ * que no hace falta scrapear las 51 semillas esos años.
  *
  * `--recalcular` no re-scrapea: recomputa el multilateral desde el
  * checkpoint (útil tras cambiar reglas/K/instancia).
@@ -49,7 +57,11 @@
  *   1.1, grupos 1.0) × factor de goles (1 + 0.5·log2(gd)) × (S − E).
  *   Localía +100 en `dr` del local (−100 del visitante); sede neutral sin
  *   ajuste. Penales/prórroga: vale el marcador publicado por TM.
- *   En 1888-1890 TM lista estos partidos como "Partidos amistosos" (K20)
+ *   Oficialidad: fecha < 1872-11-30 => `oficial:false` (W atenuado hacia el
+ *   empate: ganador 0.75, perdedor 0.25, empate 0.5/0.5 — invertir esos
+ *   valores premiaría al perdedor con ΔELO positivo). Oficiales: 1/0.5/0
+ *   según el marcador publicado por TM.
+ *   En 1872 y 1888-1890 TM lista estos partidos como "Partidos amistosos" (K20)
  *   y sin instancia ni alineaciones: `jugadores` queda en 0 y la app lo
  *   muestra como "Sin datos de jugadores para este año".
  *
@@ -67,6 +79,8 @@ const OUT_DIR = path.join(ROOT, 'public', 'historico', 'base_datos');
 const CHECKPOINT_FILE = path.join(__dirname, 'checkpoint', 'base_datos_global.json');
 const CHECKPOINT_VERSION = 1;
 const ELO_VERSION = '2.0-multilateral';
+/** Primer partido internacional oficial (Escocia 0-0 Inglaterra, reglas FA). */
+const FIRST_OFFICIAL_FECHA = '1872-11-30';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const delay = () => sleep(3000 + Math.floor(Math.random() * 2000));
@@ -362,6 +376,7 @@ function canonicalizar(cp, desde, hasta) {
             fecha: p.fecha,
             anio: Number(p.fecha.slice(0, 4)),
             localId, visitanteId, golesLocal, golesVisitante, sede,
+            oficial: p.fecha >= FIRST_OFFICIAL_FECHA,
             torneo: grupo.nombre,
             etapa: p.etapa || null,
             detalle: p.detalle || '',
@@ -412,7 +427,13 @@ function calcularMultilateral(partidosCanonicos) {
     const multi = multiInstancia(p.etapa);
     const eloLocalAntes = eloDe(p.localId);
     const eloVisitaAntes = eloDe(p.visitanteId);
-    const sLocal = p.golesLocal > p.golesVisitante ? 1 : p.golesLocal === p.golesVisitante ? 0.5 : 0;
+    // W (S en la fórmula): oficial vale el marcador (1/0.5/0). No oficial
+    // (< 1872-11-30) se atenúa hacia el empate: ganador 0.75, perdedor 0.25.
+    const esOficial = p.oficial !== false;
+    let sLocal;
+    if (p.golesLocal === p.golesVisitante) sLocal = 0.5;
+    else if (esOficial) sLocal = p.golesLocal > p.golesVisitante ? 1 : 0;
+    else sLocal = p.golesLocal > p.golesVisitante ? 0.75 : 0.25;
     const drLocal = eloLocalAntes - eloVisitaAntes + (p.sede === 'neutral' ? 0 : 100);
     const esperadoLocal = 1 / (1 + Math.pow(10, -drLocal / 400));
     const factor = factorGoles(p.golesLocal, p.golesVisitante);
@@ -430,6 +451,9 @@ function calcularMultilateral(partidosCanonicos) {
 
     partidos.push({
       ...p,
+      oficial: esOficial,
+      wLocal: sLocal,
+      wVisitante: 1 - sLocal,
       k,
       multiInstancia: multiInst,
       deltaEloLocal: ronda1(deltaLocalReal),
@@ -447,7 +471,9 @@ function calcularMultilateral(partidosCanonicos) {
     for (const lado of lados) {
       const f = ficha(lado.id);
       f.pj++; f.gf += lado.gf; f.gc += lado.gc;
-      const res = lado.s === 1 ? 'V' : lado.s === 0.5 ? 'E' : 'D';
+      // El resultado V/E/D sale del marcador, no de W (en no oficiales el
+      // ganador tiene W=0.75 pero sigue siendo victoria).
+      const res = lado.gf > lado.gc ? 'V' : lado.gf === lado.gc ? 'E' : 'D';
       if (res === 'V') f.victorias++;
       else if (res === 'E') f.empates++;
       else f.derrotas++;
@@ -472,6 +498,8 @@ function calcularMultilateral(partidosCanonicos) {
         gf: lado.gf,
         gc: lado.gc,
         detalle: p.detalle || '',
+        oficial: esOficial,
+        w: lado.s,
         resultado: res,
         deltaElo: ronda1(lado.delta),
         eloDespues: Math.round(lado.despues),
@@ -495,9 +523,16 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
   const registro = cp.naciones;
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
-  // {anio}.json por año procesado dentro del rango.
+  // {anio}.json solo por años CON partidos dentro del rango (un año
+  // scrapeado sin partidos — ej. 1870-1871 — queda en checkpoints, no
+  // genera archivo vacío en la app).
+  const aniosConPartidos = Object.keys(cp.done)
+    .map(Number)
+    .filter((a) => a >= desde && a <= hasta && partidos.some((p) => p.anio === a))
+    .sort((a, b) => a - b);
+  const desdeSalida = aniosConPartidos.length ? aniosConPartidos[0] : desde;
   const resumenAnios = [];
-  for (let anio = desde; anio <= hasta; anio++) {
+  for (const anio of aniosConPartidos) {
     const delAnio = partidos.filter((p) => p.anio === anio);
     const idsEnAnio = new Set();
     delAnio.forEach((p) => { idsEnAnio.add(p.localId); idsEnAnio.add(p.visitanteId); });
@@ -529,6 +564,9 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
         golesLocal: p.golesLocal,
         golesVisitante: p.golesVisitante,
         sede: p.sede,
+        oficial: p.oficial !== false,
+        wLocal: p.wLocal,
+        wVisitante: p.wVisitante,
         condicionLocal: p.sede === 'neutral' ? 'N' : 'H',
         condicionVisitante: p.sede === 'neutral' ? 'N' : 'A',
         torneo: p.torneo,
@@ -570,7 +608,7 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
         nombre: nombreDe(f.id, registro),
         confederacion: registro[String(f.id)]?.confederacion ?? '',
         escudo: `https://img.a.transfermarkt.technology/wappen/big/${f.id}.png?lm=1`,
-        fuente: `Transfermarkt spielplan, global multilateral ${ELO_VERSION} desde ${desde} (suma cero, rival con rating real)`,
+        fuente: `Transfermarkt spielplan, global multilateral ${ELO_VERSION} desde ${desdeSalida} (suma cero, rival con rating real)`,
         elo_actual: eloPorAnio.length ? eloPorAnio[eloPorAnio.length - 1].elo : 0,
         primer_anio: eloPorAnio.length ? eloPorAnio[0].anio : null,
         ultimo_anio: eloPorAnio.length ? eloPorAnio[eloPorAnio.length - 1].anio : null,
@@ -589,7 +627,7 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
     });
   fs.writeFileSync(
     path.join(OUT_DIR, 'selecciones_global.json'),
-    JSON.stringify({ sistemaElo: ELO_VERSION, desde, hasta, selecciones: seleccionesGlobal }, null, 2) + '\n',
+    JSON.stringify({ sistemaElo: ELO_VERSION, desde: desdeSalida, hasta, selecciones: seleccionesGlobal }, null, 2) + '\n',
   );
 
   // index.json: estado para la pestaña Base de Datos.
@@ -597,12 +635,33 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
     .map(Number)
     .filter((a) => a >= desde && a <= hasta)
     .sort((a, b) => a - b);
+  // Huecos entre el primer año del checkpoint y `hasta` que nunca se
+  // scrapearon (ej. 1873-1887): la cadena los necesita; al cargarlos hay
+  // que recalcular todo desde el primer partido.
+  const primerAnioCp = Object.keys(cp.done).map(Number).filter(Number.isFinite).sort((a, b) => a - b)[0];
+  const huecos = [];
+  if (primerAnioCp != null) {
+    for (let a = primerAnioCp; a <= hasta; a++) {
+      if (!cp.done[String(a)]) huecos.push(a);
+    }
+  }
+  const notas = [
+    'El primer partido oficial fue Escocia 0-0 Inglaterra (30/11/1872, Hamilton Crescent, Glasgow), bajo reglas de la Football Association de 1863 —no Sheffield—: K20 amistoso, localía +100 para Escocia, sin penalización por código de juego.',
+    'Partidos anteriores al primer oficial que TM publique se marcan oficial:false y aplican W atenuado: ganador 0.75, perdedor 0.25, empate 0.5/0.5.',
+    'TM lista 1872 y 1888-1890 como "Partidos amistosos" (K20), sin instancia ni alineaciones: jugadores queda en 0 para esos años.',
+    'El orden cronológico sale de las fechas publicadas por TM; si TM corrige una fecha, recalcular con --recalcular.',
+    'El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy.',
+  ];
+  if (huecos.length > 0) {
+    notas.push(`Hueco sin procesar ${huecos[0]}-${huecos[huecos.length - 1]}: el ELO posterior se recomputará desde el primer partido cuando se carguen.`);
+  }
   const index = {
     version: 1,
     sistemaElo: ELO_VERSION,
-    descripcion: 'ELO multilateral suma cero desde 1888: orden cronológico global, rival con rating real en cada partido, base 0, clamp ±5000.',
-    desde,
+    descripcion: `ELO multilateral suma cero desde ${desdeSalida}: orden cronológico global, rival con rating real en cada partido, base 0, clamp ±5000.`,
+    desde: desdeSalida,
     hasta,
+    aniosSinProcesar: huecos,
     ultimoAnioProcesado: aniosCheckpoint.length ? Math.max(...aniosCheckpoint) : null,
     sincronizando: false,
     checkpoints: Object.fromEntries(
@@ -616,11 +675,7 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
     ),
     anios: resumenAnios,
     conflictos,
-    notas: [
-      'TM lista los partidos 1888-1890 como "Partidos amistosos" (K20), sin instancia ni alineaciones: jugadores queda en 0 para esos años.',
-      'El orden cronológico sale de las fechas publicadas por TM; si TM corrige una fecha, recalcular con --recalcular.',
-      'El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy.',
-    ],
+    notas,
     generadoEn: new Date().toISOString(),
   };
   fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify(index, null, 2) + '\n');
@@ -633,20 +688,25 @@ function escribirSalidas(cp, desde, hasta, calculado, conflictos) {
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const out = { from: 1888, to: null, recalcular: false };
+  const out = { from: 1872, to: null, recalcular: false, seedIds: null };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--from') out.from = parseInt(args[++i], 10);
     else if (args[i] === '--to') out.to = parseInt(args[++i], 10);
     else if (args[i] === '--recalcular') out.recalcular = true;
+    else if (args[i] === '--seed-ids') {
+      out.seedIds = new Set(
+        String(args[++i]).split(',').map((s) => parseInt(s.trim(), 10)).filter(Number.isFinite),
+      );
+    }
   }
   out.to ??= out.from;
   return out;
 }
 
 async function main() {
-  const { from, to, recalcular } = parseArgs();
-  if (!Number.isFinite(from) || !Number.isFinite(to) || from < 1888 || to < from) {
-    console.error('Rango inválido: usar --from 1888 --to AAAA (>=1888).');
+  const { from, to, recalcular, seedIds } = parseArgs();
+  if (!Number.isFinite(from) || !Number.isFinite(to) || from < 1870 || to < from) {
+    console.error('Rango inválido: usar --from 1870 --to AAAA (>=1870).');
     process.exit(1);
   }
   const cp = loadCheckpoint();
@@ -665,7 +725,10 @@ async function main() {
       cp.done[String(anio)] ??= { naciones: {} };
       const porNacion = cp.done[String(anio)].naciones;
       // Cola de cierre: semillas + rivales descubiertos en la misma temporada.
-      const cola = [...semillas.keys()].sort((a, b) => a - b);
+      // `--seed-ids` limita la cola inicial (útil en 1870-1872: solo ENG/SCO).
+      const cola = [...semillas.keys()]
+        .filter((id) => !seedIds || seedIds.has(id))
+        .sort((a, b) => a - b);
       const enCola = new Set(cola);
       const hechas = new Set(Object.keys(porNacion).map(Number));
 
