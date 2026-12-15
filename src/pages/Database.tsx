@@ -9,17 +9,22 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
-import { personOutline, serverOutline } from 'ionicons/icons';
+import { chevronForwardOutline } from 'ionicons/icons';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import {
+  escudoHistorico,
+  getAnioBaseDatosActual,
   getBaseDatosAnio,
   getBaseDatosAnios,
-  getBaseDatosIndex,
+  setAnioBaseDatosActual,
+  urlBanderaSeleccion,
   type BaseDatosAnio,
   type PartidoGlobal,
+  type PartidoSeleccion,
 } from '../services/elo.service';
+import { MatchDetailModal } from './Home';
 
 import './Database.css';
 
@@ -42,16 +47,71 @@ function eloClass(elo: number): string {
   return elo > 0 ? 'positive' : elo < 0 ? 'negative' : 'neutral';
 }
 
-const PartidoGlobalRow: React.FC<{ partido: PartidoGlobal }> = ({ partido: p }) => (
-  <div className="bd-partido-row">
+/** Escudo de una selección en un año: histórico verificado o el actual. */
+function escudoDe(id: number, anio: number): string {
+  return escudoHistorico(id, anio) ?? `https://img.a.transfermarkt.technology/wappen/big/${id}.png?lm=1`;
+}
+
+function ocultarImg(e: React.SyntheticEvent<HTMLImageElement>) {
+  e.currentTarget.style.display = 'none';
+}
+
+/** Adapta un partido global al detalle compartido (propia = local). */
+function partidoSeleccionDe(p: PartidoGlobal): PartidoSeleccion {
+  return {
+    fecha: p.fecha,
+    rival: p.visitante.nombre,
+    rivalId: p.visitante.id,
+    condicion: p.condicionLocal,
+    etapa: p.etapa,
+    torneo: p.torneo,
+    gf: p.golesLocal,
+    gc: p.golesVisitante,
+    detalle: p.detalle,
+    oficial: p.oficial,
+    w: p.wLocal,
+    resultado: p.golesLocal > p.golesVisitante ? 'V' : p.golesLocal === p.golesVisitante ? 'E' : 'D',
+    deltaElo: p.deltaEloLocal,
+    eloDespues: p.eloLocalDespues,
+  };
+}
+
+const PartidoGlobalRow: React.FC<{
+  partido: PartidoGlobal;
+  anio: number;
+  onOpen: (p: PartidoGlobal) => void;
+}> = ({ partido: p, anio, onOpen }) => (
+  <div
+    className="bd-partido-row bd-partido-row-tap"
+    role="button"
+    tabIndex={0}
+    onClick={() => onOpen(p)}
+    onKeyDown={(e) => {
+      if (e.key === 'Enter' || e.key === ' ') onOpen(p);
+    }}
+  >
     <div className="bd-partido-fecha">{formatFecha(p.fecha)}</div>
     <div className="bd-partido-main">
       <div className="bd-partido-line1">
-        <b>{p.local.nombre}</b>{' '}
+        <img
+          className="bd-escudo"
+          src={escudoDe(p.local.id, anio)}
+          alt=""
+          loading="lazy"
+          onError={ocultarImg}
+        />
+        <b>{p.local.nombre}</b>
         <span className="bd-partido-score">
           {p.golesLocal}–{p.golesVisitante}
-        </span>{' '}
+        </span>
         <b>{p.visitante.nombre}</b>
+        <img
+          className="bd-escudo"
+          src={escudoDe(p.visitante.id, anio)}
+          alt=""
+          loading="lazy"
+          onError={ocultarImg}
+        />
         {p.detalle ? <span className="bd-partido-cond"> {p.detalle}</span> : null}
       </div>
       <div className="bd-partido-torneo">
@@ -69,26 +129,29 @@ const PartidoGlobalRow: React.FC<{ partido: PartidoGlobal }> = ({ partido: p }) 
         </span>
       </div>
     </div>
+    <IonIcon icon={chevronForwardOutline} className="bd-partido-chevron" aria-hidden="true" />
   </div>
 );
 
 /**
- * Pestaña Base de Datos: cerebro de la app. Solo lectura — la carga desde
- * 1888 la hace `generate_base_datos_global.cjs` en la PC (checkpoints por
- * año) y acá se consulta qué hay cargado y cómo quedó distribuido el ELO.
+ * Pestaña Base de Datos: por año, sus partidos (con detalle al tocarlos) y
+ * el ELO de las selecciones al cierre de ese año.
  */
 const Database: React.FC = () => {
   const navigate = useNavigate();
-  const index = useMemo(() => getBaseDatosIndex(), []);
   const aniosDisponibles = useMemo(() => getBaseDatosAnios(), []);
-  const [selectedYear, setSelectedYear] = useState<number>(() => aniosDisponibles[0]?.anio ?? 0);
+  const [selectedYear, setSelectedYear] = useState<number>(() => {
+    const guardado = getAnioBaseDatosActual();
+    return guardado != null && aniosDisponibles.some((a) => a.anio === guardado)
+      ? guardado
+      : (aniosDisponibles[0]?.anio ?? 0);
+  });
+  const [partidoSel, setPartidoSel] = useState<PartidoGlobal | null>(null);
 
   const datosAnio: BaseDatosAnio | null = useMemo(
     () => (selectedYear ? getBaseDatosAnio(selectedYear) : null),
     [selectedYear],
   );
-  const resumenAnio = index.anios.find((a) => a.anio === selectedYear) ?? null;
-  const sinJugadores = !datosAnio || datosAnio.jugadores.length === 0;
 
   return (
     <IonPage>
@@ -100,54 +163,18 @@ const Database: React.FC = () => {
 
       <IonContent className="bd-content">
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          {/* Estado general */}
           <div className="bd-card">
-            <div className="bd-card-title">
-              <IonIcon icon={serverOutline} aria-hidden="true" /> Estado de la base
-            </div>
-            <p className="bd-text">{index.descripcion}</p>
-            <div className="bd-grid">
-              <div className="bd-stat">
-                <div className="bd-stat-label">Primer año</div>
-                <div className="bd-stat-value">{index.desde}</div>
-              </div>
-              <div className="bd-stat">
-                <div className="bd-stat-label">Último año procesado</div>
-                <div className="bd-stat-value">{index.ultimoAnioProcesado ?? '—'}</div>
-              </div>
-              <div className="bd-stat">
-                <div className="bd-stat-label">Sistema ELO</div>
-                <div className="bd-stat-value">{index.sistemaElo}</div>
-              </div>
-              <div className="bd-stat">
-                <div className="bd-stat-label">Sincronización</div>
-                <div className="bd-stat-value">
-                  {index.sincronizando ? 'Sincronizando…' : 'Embebida (sin sincronizar)'}
-                </div>
-              </div>
-            </div>
-            <div className="bd-checkpoints">
-              {Object.entries(index.checkpoints).map(([anio, cp]) => (
-                <span key={anio} className="bd-chip">
-                  {anio} · {cp.estado} · {cp.seleccionesScrapeadas} selecciones scrapeadas
-                </span>
-              ))}
-            </div>
-            <p className="bd-text bd-text-sm">
-              La carga la hace el script en la PC desde {index.desde} con checkpoints por año; la app
-              solo lee estos datos embebidos.
-            </p>
-          </div>
-
-          {/* Selector de año */}
-          <div className="bd-card">
-            <div className="bd-card-title">Año cargado</div>
+            <div className="bd-card-title">Año</div>
             <IonSelect
               className="bd-select"
               value={selectedYear}
-              onIonChange={(e) => setSelectedYear(Number(e.detail.value))}
+              onIonChange={(e) => {
+                const anio = Number(e.detail.value);
+                setSelectedYear(anio);
+                setAnioBaseDatosActual(anio);
+              }}
               interface="popover"
-              aria-label="Año de la Base de Datos"
+              aria-label="Año"
             >
               {aniosDisponibles.map((a) => (
                 <IonSelectOption key={a.anio} value={a.anio}>
@@ -155,54 +182,33 @@ const Database: React.FC = () => {
                 </IonSelectOption>
               ))}
             </IonSelect>
-
-            {datosAnio && resumenAnio ? (
-              <>
-                <div className="bd-grid" style={{ marginTop: '12px' }}>
-                  <div className="bd-stat">
-                    <div className="bd-stat-label">Partidos cargados</div>
-                    <div className="bd-stat-value">{resumenAnio.partidos}</div>
-                  </div>
-                  <div className="bd-stat">
-                    <div className="bd-stat-label">Selecciones con ELO</div>
-                    <div className="bd-stat-value">{resumenAnio.selecciones}</div>
-                  </div>
-                  <div className="bd-stat">
-                    <div className="bd-stat-label">Jugadores</div>
-                    <div className="bd-stat-value">{resumenAnio.jugadores}</div>
-                  </div>
-                  <div className="bd-stat">
-                    <div className="bd-stat-label">Torneos</div>
-                    <div className="bd-stat-value bd-stat-value-sm">
-                      {resumenAnio.torneos.join(', ') || '—'}
-                    </div>
-                  </div>
-                </div>
-
-                {sinJugadores && (
-                  <div className="bd-sin-datos" role="status">
-                    <IonIcon icon={personOutline} className="bd-sin-datos-icon" aria-hidden="true" />
-                    <p className="bd-text" style={{ margin: 0 }}>
-                      Sin datos de jugadores para este año
-                    </p>
-                    <p className="bd-text bd-text-sm" style={{ margin: 0 }}>
-                      Transfermarkt no publica alineaciones para {selectedYear}; este año alimenta
-                      Selecciones y Partidos, no la pestaña Jugadores.
-                    </p>
-                  </div>
-                )}
-              </>
-            ) : (
-              <p className="bd-text">Todavía no hay datos cargados para este año.</p>
-            )}
           </div>
 
-          {/* ELO al cierre del año */}
+          {datosAnio && datosAnio.partidos.length > 0 ? (
+            <div className="bd-card">
+              <div className="bd-card-title">Partidos de {datosAnio.anio}</div>
+              {datosAnio.partidos.map((p, i) => (
+                <PartidoGlobalRow
+                  key={`${p.fecha}-${p.local.id}-${p.visitante.id}-${p.golesLocal}-${p.golesVisitante}-${i}`}
+                  partido={p}
+                  anio={datosAnio.anio}
+                  onOpen={setPartidoSel}
+                />
+              ))}
+            </div>
+          ) : (
+            datosAnio && (
+              <div className="bd-card">
+                <p className="bd-text" style={{ margin: 0 }}>
+                  Sin partidos para este año.
+                </p>
+              </div>
+            )
+          )}
+
           {datosAnio && datosAnio.selecciones.length > 0 && (
             <div className="bd-card">
-              <div className="bd-card-title">
-                Selecciones al cierre de {datosAnio.anio} (ELO multilateral)
-              </div>
+              <div className="bd-card-title">ELO al cierre de {datosAnio.anio}</div>
               {datosAnio.selecciones.map((s) => (
                 <div key={s.id} className="bd-seleccion-row">
                   <div className="bd-seleccion-main">
@@ -227,45 +233,22 @@ const Database: React.FC = () => {
               </IonButton>
             </div>
           )}
-
-          {/* Partidos del año */}
-          {datosAnio && datosAnio.partidos.length > 0 && (
-            <div className="bd-card">
-              <div className="bd-card-title">Partidos de {datosAnio.anio}</div>
-              {datosAnio.partidos.map((p, i) => (
-                <PartidoGlobalRow
-                  key={`${p.fecha}-${p.local.id}-${p.visitante.id}-${p.golesLocal}-${p.golesVisitante}-${i}`}
-                  partido={p}
-                />
-              ))}
-              <IonButton
-                color="success"
-                fill="outline"
-                style={{ marginTop: '12px' }}
-                onClick={() => navigate('/?view=jugadores')}
-              >
-                Ver Jugadores
-              </IonButton>
-            </div>
-          )}
-
-          {index.notas.length > 0 && (
-            <div className="bd-card">
-              <div className="bd-card-title">Notas</div>
-              {index.notas.map((nota, i) => (
-                <p key={i} className="bd-text bd-text-sm" style={{ margin: '4px 0' }}>
-                  {nota}
-                </p>
-              ))}
-              {index.conflictos.length > 0 && (
-                <p className="bd-text bd-text-sm" style={{ margin: '4px 0' }}>
-                  Conflictos entre páginas de TM: {index.conflictos.length} (ver index.json).
-                </p>
-              )}
-            </div>
-          )}
         </div>
       </IonContent>
+
+      {partidoSel && (
+        <MatchDetailModal
+          partido={partidoSeleccionDe(partidoSel)}
+          alineacion={null}
+          seleccionNombre={partidoSel.local.nombre}
+          escudoPropiaUrl={escudoDe(partidoSel.local.id, datosAnio?.anio ?? selectedYear)}
+          escudoRivalUrl={escudoDe(partidoSel.visitante.id, datosAnio?.anio ?? selectedYear)}
+          banderaPropiaUrl={urlBanderaSeleccion(partidoSel.local.id)}
+          banderaRivalUrl={urlBanderaSeleccion(partidoSel.visitante.id)}
+          onClose={() => setPartidoSel(null)}
+          onPlayerTap={() => {}}
+        />
+      )}
     </IonPage>
   );
 };

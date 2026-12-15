@@ -1034,6 +1034,182 @@ export async function getJugadoresSeleccion(seleccionId: number): Promise<Jugado
   return rows.length > 0 ? rows : jugadoresSeleccionDesdeEmbedded(seleccionId);
 }
 
+/**
+ * Posiciones reales del ranking de Jugadores (ELO global individual por
+ * puesto). Sin comodín "todas": el ELO de jugador se define por posición.
+ */
+export const POSICIONES_JUGADOR = [
+  'Arquero',
+  'Defensa central',
+  'Lateral izquierdo',
+  'Lateral derecho',
+  'Pivote',
+  'Mediocentro',
+  'Mediocentro ofensivo',
+  'Extremo izquierdo',
+  'Extremo derecho',
+  'Delantero centro',
+] as const;
+
+export type PosicionJugador = (typeof POSICIONES_JUGADOR)[number];
+
+/**
+ * Mapea la posición cruda de TM (nombres completos o códigos como DEL, MP,
+ * EI, ED) a la posición canónica de la UI. Null si no mapea a ninguna.
+ * Aproximaciones documentadas: "Defensa"/"DC" genéricos → Defensa central;
+ * "Mediocampista" genérico → Mediocentro; "DEL"/"Delantero" → Delantero centro.
+ */
+export function normalizarPosicion(raw: string | null | undefined): PosicionJugador | null {
+  if (!raw) return null;
+  const p = raw.trim().toLowerCase();
+  if (!p) return null;
+  if (/portero|arquero/.test(p)) return 'Arquero';
+  if (/lateral izquierdo/.test(p)) return 'Lateral izquierdo';
+  if (/lateral derecho/.test(p)) return 'Lateral derecho';
+  if (/mediocentro ofensivo|media punta|^mp$/.test(p)) return 'Mediocentro ofensivo';
+  if (/pivote|volante defensivo|contenci[oó]n/.test(p)) return 'Pivote';
+  if (/extremo izquierdo|^ei$/.test(p)) return 'Extremo izquierdo';
+  if (/extremo derecho|^ed$/.test(p)) return 'Extremo derecho';
+  if (/defensa central/.test(p) || p === 'defensa' || p === 'dc') return 'Defensa central';
+  if (/mediocentro|mediocampista/.test(p)) return 'Mediocentro';
+  if (/delantero|^del$|centrodelantero/.test(p)) return 'Delantero centro';
+  if (/defensa/.test(p)) return 'Defensa central';
+  return null;
+}
+
+/** Año de las plantillas de selecciones ya extraídas (ARG/URU). */
+export const ANIO_JUGADORES_SELECCIONES = 2025;
+
+/** Jugador para el ranking global por año/posición (pestaña Jugadores). */
+export interface JugadorGlobal {
+  tmId: number | null;
+  nombre: string;
+  /** Posición canónica (ver POSICIONES_JUGADOR). */
+  posicion: PosicionJugador;
+  posicionRaw: string | null;
+  seleccionId: number | null;
+  seleccionNombre: string;
+  foto: string | null;
+  partidos: number;
+  titularidades: number;
+  suplencias: number;
+  goles: number;
+  amarillas: number;
+  rojas: number;
+  /**
+   * ELO global individual por posición. Todavía no hay fórmula de ELO de
+   * jugadores calculada (define goles/tarjetas/minutos/posición por
+   * partido): hoy vale 0 y el orden lo desempata PJ/goles. Nunca es el
+   * ELO normalizado por valor de mercado de clubes.
+   */
+  eloGlobal: number;
+}
+
+/** Años seleccionables en Jugadores: los de Base de Datos + plantillas 2025. */
+export function getAniosJugadores(): number[] {
+  const anios = new Set<number>(getBaseDatosAnios().map((a) => a.anio));
+  anios.add(ANIO_JUGADORES_SELECCIONES);
+  return [...anios].sort((a, b) => a - b);
+}
+
+/**
+ * Jugadores de un año y una posición ordenados por ELO global individual
+ * (desc; desempate PJ/goles/nombre).
+ * - Años de Base de Datos: desde `jugadores` del año (alineaciones
+ *   futuras; hoy [] → lista vacía y la UI muestra "sin datos").
+ * - 2025: plantillas de selecciones extraídas (ARG/URU), ELO global 0.
+ */
+export async function getJugadoresGlobal(
+  anio: number,
+  posicion: string,
+): Promise<JugadorGlobal[]> {
+  const canon = normalizarPosicion(posicion);
+  if (!canon) return [];
+  let lista: JugadorGlobal[] = [];
+
+  if (anio === ANIO_JUGADORES_SELECCIONES) {
+    const porSeleccion = await Promise.all(
+      SELECCIONES_CON_JUGADORES.map(async (s) => {
+        const jugadores = await getJugadoresSeleccion(s.id);
+        return jugadores
+          .filter((j) => normalizarPosicion(j.posicion) === canon)
+          .map(
+            (j): JugadorGlobal => ({
+              tmId: j.tmId,
+              nombre: j.nombre,
+              posicion: canon,
+              posicionRaw: j.posicion,
+              seleccionId: s.id,
+              seleccionNombre: s.nombre,
+              foto: j.foto ?? fotoJugador(j.tmId),
+              partidos: j.partidos,
+              titularidades: j.titularidades,
+              suplencias: j.suplencias,
+              goles: j.goles,
+              amarillas: j.amarillas,
+              rojas: j.rojas,
+              eloGlobal: 0,
+            }),
+          );
+      }),
+    );
+    lista = porSeleccion.flat();
+  } else {
+    const datos = getBaseDatosAnio(anio);
+    const crudos: any[] = Array.isArray(datos?.jugadores) ? (datos!.jugadores as any[]) : [];
+    lista = crudos
+      .map((r) => {
+        const posRaw = r?.posicion ?? r?.position ?? null;
+        return {
+          tmId: r?.tmId != null ? Number(r.tmId) : r?.id != null ? Number(r.id) : null,
+          nombre: String(r?.nombre ?? r?.name ?? ''),
+          posicion: normalizarPosicion(posRaw),
+          posicionRaw: posRaw != null ? String(posRaw) : null,
+          seleccionId: r?.seleccionId != null ? Number(r.seleccionId) : null,
+          seleccionNombre: String(r?.seleccionNombre ?? r?.seleccion ?? ''),
+          foto: r?.foto != null ? String(r.foto) : r?.photoUrl != null ? String(r.photoUrl) : null,
+          partidos: Number(r?.partidos ?? r?.pj ?? 0),
+          titularidades: Number(r?.titularidades ?? 0),
+          suplencias: Number(r?.suplencias ?? 0),
+          goles: Number(r?.goles ?? 0),
+          amarillas: Number(r?.amarillas ?? 0),
+          rojas: Number(r?.rojas ?? 0),
+          eloGlobal: Number(r?.eloGlobal ?? r?.elo ?? 0),
+        } as JugadorGlobal;
+      })
+      .filter((j) => j.nombre && j.posicion === canon);
+  }
+
+  return lista.sort(
+    (a, b) =>
+      b.eloGlobal - a.eloGlobal ||
+      b.partidos - a.partidos ||
+      b.goles - a.goles ||
+      a.nombre.localeCompare(b.nombre, 'es'),
+  );
+}
+
+const BD_ANIO_KEY = 'elo-futbol:bd-anio';
+
+/** Año elegido en Base de Datos/Jugadores (compartido entre ambas pantallas). */
+export function getAnioBaseDatosActual(): number | null {
+  try {
+    const v = localStorage.getItem(BD_ANIO_KEY);
+    const n = v ? parseInt(v, 10) : NaN;
+    return Number.isFinite(n) ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setAnioBaseDatosActual(anio: number): void {
+  try {
+    localStorage.setItem(BD_ANIO_KEY, String(anio));
+  } catch {
+    // Sin storage (modo privado): el año solo vive en estado de pantalla.
+  }
+}
+
 function alineacionesDesdeEmbedded(
   seleccionId: number,
 ): Record<string, AlineacionPartido> {

@@ -166,6 +166,28 @@
   padding: 10px 12px;
 }
 
+.bd-partido-row-tap {
+  cursor: pointer;
+}
+
+.bd-partido-row-tap:active {
+  background: rgba(46, 125, 50, 0.25);
+}
+
+.bd-partido-chevron {
+  align-self: center;
+  color: #8fae94;
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+
+.bd-escudo {
+  flex: 0 0 auto;
+  height: 26px;
+  object-fit: contain;
+  width: 26px;
+}
+
 .bd-partido-fecha {
   color: #8fae94;
   font-size: 11px;
@@ -180,8 +202,12 @@
 }
 
 .bd-partido-line1 {
+  align-items: center;
   color: #eaf7ea;
+  display: flex;
+  flex-wrap: wrap;
   font-size: 14px;
+  gap: 4px;
 }
 
 .bd-partido-score {

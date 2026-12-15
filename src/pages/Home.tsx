@@ -10,8 +10,6 @@ import {
   IonPage,
   IonRefresher,
   IonRefresherContent,
-  IonSegment,
-  IonSegmentButton,
   IonSelect,
   IonSelectOption,
   IonSpinner,
@@ -24,6 +22,7 @@ import {
   chevronForwardOutline,
   closeOutline,
   football,
+  personOutline,
   refreshOutline,
   swapHorizontal,
   trophyOutline,
@@ -35,12 +34,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import {
   AVAILABLE_HISTORICAL_YEARS,
   getHistoricoEquipos,
-  getHistoricoJugadores,
   escudoHistoricoRival,
   escudoPorClubId,
   fotoJugador,
   getAlineacionesPorSeleccion,
-  getJugadoresSeleccion,
+  getAnioBaseDatosActual,
+  getAniosJugadores,
+  getJugadoresGlobal,
   getSelecciones,
   getTorneosNacionales,
   getJugadorPorId,
@@ -49,13 +49,13 @@ import {
   importarJugadoresUnificado,
   importarSelecciones,
   importarTorneosNacionales,
-  SELECCIONES_CON_JUGADORES,
+  POSICIONES_JUGADOR,
+  setAnioBaseDatosActual,
   urlBanderaSeleccion,
   type AlineacionPartido,
   type EloAnio,
-  type HistoricoJugador,
+  type JugadorGlobal,
   type JugadorPartido,
-  type JugadorSeleccion,
   type LogroSeleccion,
   type PartidoSeleccion,
   type SeleccionSummary,
@@ -67,11 +67,7 @@ import type { Player } from '../types/transfermarkt';
 
 import './Home.css';
 
-type SortKey = 'elo' | 'value' | 'name';
 type ViewMode = 'selecciones' | 'equipos' | 'jugadores';
-
-/** Cuántos jugadores se renderizan por vez (el filtro sigue sobre los 500). */
-const PAGE_SIZE = 100;
 
 function iniciales(nombre: string): string {
   return nombre
@@ -96,56 +92,27 @@ function escudoSmall(url: string): string {
   return url.replace('/wappen/big/', '/wappen/small/');
 }
 
-/**
- * Adapta un jugador histórico (SQLite/JSON) al tipo `Player` que usa el
- * detalle. El histórico no trae foto ni edad: quedan vacíos y el detalle
- * muestra los fallbacks existentes ("Edad s/d", avatar con iniciales).
- */
-function toPlayer(j: HistoricoJugador): Player {
-  return {
-    name: j.nombre,
-    age: '',
-    position: j.posicion,
-    normalizedPosition: j.posicion,
-    club: j.club,
-    clubUrl: j.clubId
-      ? `https://www.transfermarkt.com.ar/club/startseite/verein/${j.clubId}`
-      : '',
-    clubLogoUrl: j.escudoUrl,
-    nationality: 'Argentina',
-    value: j.valorTexto,
-    valueEur: j.valor > 0 ? j.valor : null,
-    photoUrl: '',
-    profileUrl:
-      j.id > 0 ? `https://www.transfermarkt.com.ar/jugador/profil/spieler/${j.id}` : '',
-  };
-}
-
 // --------------------------------------------------------------------
 // Filas
 // --------------------------------------------------------------------
 
-const HistoricoPlayerRow: React.FC<{
-  jugador: HistoricoJugador;
+/** Fila del ranking de Jugadores: ELO global individual por posición. */
+const JugadorGlobalRow: React.FC<{
+  jugador: JugadorGlobal;
   rank: number;
-  onOpen: (jugador: HistoricoJugador) => void;
-}> = ({ jugador, rank, onOpen }) => {
+  escudoUrl?: string | null;
+  banderaUrl?: string | null;
+  onOpen: (jugador: JugadorGlobal) => void;
+}> = ({ jugador: j, rank, escudoUrl, banderaUrl, onOpen }) => {
   const [shieldError, setShieldError] = useState(false);
   const [photoError, setPhotoError] = useState(false);
 
   useEffect(() => {
     setShieldError(false);
     setPhotoError(false);
-  }, [jugador.escudoUrl, jugador.id]);
+  }, [escudoUrl, j.tmId, j.foto]);
 
-  // Retrato por id TM: primero el mapa versionado scrapeado (og:image);
-  // si no está, intento versionless y al fallar queda solo el escudo.
-  const fotoUrl =
-    fotoJugador(jugador.id) ??
-    (jugador.id > 0
-      ? `https://img.a.transfermarkt.technology/portrait/medium/${jugador.id}.png`
-      : '');
-  const banderaUrl = urlBanderaSeleccion(3437);
+  const fotoUrl = j.foto ?? fotoJugador(j.tmId);
 
   return (
     <IonItem
@@ -153,7 +120,7 @@ const HistoricoPlayerRow: React.FC<{
       lines="none"
       button
       detail={false}
-      onClick={() => onOpen(jugador)}
+      onClick={() => onOpen(j)}
     >
       <span className="rank-tag">#{rank}</span>
       <div slot="start" className="photo-wrap">
@@ -166,20 +133,20 @@ const HistoricoPlayerRow: React.FC<{
               loading="lazy"
               onError={() => setPhotoError(true)}
             />
-            {jugador.escudoUrl && !shieldError && (
+            {escudoUrl && !shieldError && (
               <img
                 className="club-shield-badge"
-                src={jugador.escudoUrl}
+                src={escudoUrl}
                 alt=""
                 loading="lazy"
                 onError={() => setShieldError(true)}
               />
             )}
           </>
-        ) : jugador.escudoUrl && !shieldError ? (
+        ) : escudoUrl && !shieldError ? (
           <img
             className="club-shield-solo"
-            src={jugador.escudoUrl}
+            src={escudoUrl}
             alt=""
             loading="lazy"
             onError={() => setShieldError(true)}
@@ -190,18 +157,23 @@ const HistoricoPlayerRow: React.FC<{
       <IonLabel>
         <h2 style={{ color: '#F5FBF5', fontWeight: 700, fontSize: '17px' }}>
           {banderaUrl && <img className="bandera-img" src={banderaUrl} alt="" loading="lazy" />}
-          {jugador.nombre}
+          {j.nombre}
         </h2>
-        <p style={{ color: '#B9D8BC' }}>{jugador.posicion || 'Posición s/d'}</p>
         <p style={{ color: '#B9D8BC' }}>
-          {jugador.club || 'Club s/d'}
-          {jugador.valorTexto ? ` • ${jugador.valorTexto}` : ''}
+          {j.posicion}
+          {j.seleccionNombre ? ` · ${j.seleccionNombre}` : ''}
+        </p>
+        <p style={{ color: '#8FAE94', fontSize: '12px' }}>
+          {j.partidos} PJ{j.goles > 0 ? ` · ${j.goles} gol${j.goles === 1 ? '' : 'es'}` : ''}
         </p>
       </IonLabel>
 
       <div slot="end">
-        <div className={`elo-badge ${eloClass(jugador.elo)}`} title="ELO histórico del jugador">
-          <span className="elo-value">{Math.round(jugador.elo)}</span>
+        <div
+          className={`elo-badge ${eloClass(j.eloGlobal)}`}
+          title="ELO global individual por posición"
+        >
+          <span className="elo-value">{Math.round(j.eloGlobal)}</span>
           <span className="elo-label">ELO</span>
         </div>
       </div>
@@ -434,95 +406,6 @@ function formatEdad(edad: number): string {
   return `${String(edad).replace('.', ',')} años`;
 }
 
-/** Fila de jugador de selección en la subsección Selecciones de Jugadores. */
-const SeleccionPlayerRow: React.FC<{
-  jugador: JugadorSeleccion;
-  escudoUrl?: string | null;
-  banderaUrl?: string | null;
-  onOpen?: (j: JugadorSeleccion) => void;
-}> = ({ jugador: j, escudoUrl, banderaUrl, onOpen }) => {
-  const [imgError, setImgError] = useState(false);
-  const [photoError, setPhotoError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-    setPhotoError(false);
-  }, [escudoUrl, j.tmId, j.foto]);
-
-  const fotoSelUrl = j.foto ?? fotoJugador(j.tmId);
-
-  return (
-    <IonItem
-      className="player-card"
-      lines="none"
-      button={!!onOpen}
-      detail={false}
-      onClick={onOpen ? () => onOpen(j) : undefined}
-    >
-      <div slot="start" className="photo-wrap">
-        {fotoSelUrl && !photoError ? (
-          <>
-            <img
-              className="player-photo"
-              src={fotoSelUrl}
-              alt=""
-              loading="lazy"
-              onError={() => setPhotoError(true)}
-            />
-            {escudoUrl && !imgError && (
-              <img
-                className="club-shield-badge"
-                src={escudoUrl}
-                alt=""
-                loading="lazy"
-                onError={() => setImgError(true)}
-              />
-            )}
-          </>
-        ) : escudoUrl && !imgError ? (
-          <img
-            className="club-shield-solo"
-            src={escudoUrl}
-            alt=""
-            loading="lazy"
-            onError={() => setImgError(true)}
-          />
-        ) : null}
-      </div>
-      <IonLabel>
-        <h2 style={{ color: '#F5FBF5', fontWeight: 700, fontSize: '17px' }}>
-          {banderaUrl && <img className="bandera-img" src={banderaUrl} alt="" loading="lazy" />}
-          {j.nombre}
-        </h2>
-        <p style={{ color: '#B9D8BC' }}>
-          {formatPosicion(j.posicion)}
-          {j.goles > 0 ? ` · ${j.goles} gol${j.goles === 1 ? '' : 'es'}` : ''}
-        </p>
-        <p style={{ color: '#8FAE94', fontSize: '12px' }}>
-          {j.titularidades} titularidades · {j.suplencias} suplencias
-        </p>
-      </IonLabel>
-      <div slot="end">
-        <div className="elo-badge neutral" title="Partidos jugados (muestra procesada)">
-          <span className="elo-value">{j.partidos}</span>
-          <span className="elo-label">PJ</span>
-        </div>
-      </div>
-    </IonItem>
-  );
-};
-
-const POSICION_LABEL: Record<string, string> = {
-  DEL: 'Delantero',
-  POR: 'Portero',
-  CEN: 'Defensa central',
-};
-
-function formatPosicion(pos: string | null | undefined): string {
-  if (!pos) return 'Posición s/d';
-  return POSICION_LABEL[pos] ?? pos;
-}
-
 function formatDelta(delta: number): string {
   const txt = String(Math.abs(delta).toFixed(1)).replace('.', ',');
   return delta > 0 ? `+${txt}` : delta < 0 ? `−${txt}` : txt;
@@ -621,8 +504,9 @@ const AlineacionGrupo: React.FC<{
   );
 };
 
-/** Pantalla dedicada de un partido: cabecera, cronología, alineaciones y stats. */
-const MatchDetailModal: React.FC<{
+/** Pantalla dedicada de un partido: cabecera, cronología, alineaciones y stats.
+ * Exportada: la reutiliza la pestaña Base de Datos para sus partidos. */
+export const MatchDetailModal: React.FC<{
   partido: PartidoSeleccion | null;
   alineacion: AlineacionPartido | null;
   seleccionNombre: string;
@@ -901,7 +785,6 @@ const Home: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [historicoJugadores, setHistoricoJugadores] = useState<HistoricoJugador[]>([]);
   const [historicoEquipos, setHistoricoEquipos] = useState<TeamSummary[]>([]);
   const [expandedTorneo, setExpandedTorneo] = useState<string | null>(null);
 
@@ -914,17 +797,21 @@ const Home: React.FC = () => {
   >({});
   const [partidoYear, setPartidoYear] = useState<number | null>(null);
   const [partidosVisible, setPartidosVisible] = useState(15);
-  const [jugadoresMode, setJugadoresMode] = useState<'clubes' | 'selecciones'>('clubes');
-  const [selJugId, setSelJugId] = useState<number>(SELECCIONES_CON_JUGADORES[0]?.id ?? 3437);
-  const [jugadoresSel, setJugadoresSel] = useState<JugadorSeleccion[]>([]);
+  // Jugadores: ELO global individual por posición. El año arranca en el
+  // elegido en Base de Datos (compartido vía servicio/localStorage).
+  const aniosJugadores = useMemo(() => getAniosJugadores(), []);
+  const [jugadoresAnio, setJugadoresAnio] = useState<number>(() => {
+    const guardado = getAnioBaseDatosActual();
+    return guardado != null && getAniosJugadores().includes(guardado)
+      ? guardado
+      : (getAniosJugadores()[0] ?? 1872);
+  });
+  const [jugadoresPosicion, setJugadoresPosicion] = useState<string>(POSICIONES_JUGADOR[0]);
+  const [jugadoresGlobal, setJugadoresGlobal] = useState<JugadorGlobal[]>([]);
+  const [jugadoresGlobalLoading, setJugadoresGlobalLoading] = useState(false);
   const [alineacionesMap, setAlineacionesMap] = useState<Record<string, AlineacionPartido>>({});
 
-  const [search, setSearch] = useState('');
   const [teamSearch, setTeamSearch] = useState('');
-  const [positionFilter, setPositionFilter] = useState('');
-  const [teamFilter, setTeamFilter] = useState('');
-  const [sortBy, setSortBy] = useState<SortKey>('elo');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   /**
    * Pila de modales activos. Solo se renderiza la cima, así nunca quedan
@@ -988,18 +875,7 @@ const Home: React.FC = () => {
           `[EloFutbol] Historial ${selectedYear}: ${r.equipos} equipos, ${r.jugadores} jugadores, ${r.ligas} ligas`,
         );
       }
-      // allSettled: que una consulta falle no debe vaciar las demás vistas.
-      const [jugR, eqR] = await Promise.allSettled([
-        getHistoricoJugadores(selectedYear),
-        getHistoricoEquipos(selectedYear),
-      ]);
-      if (jugR.status === 'fulfilled') setHistoricoJugadores(jugR.value);
-      else console.warn('[EloFutbol] getHistoricoJugadores falló', jugR.reason);
-      if (eqR.status === 'fulfilled') setHistoricoEquipos(eqR.value);
-      else console.warn('[EloFutbol] getHistoricoEquipos falló', eqR.reason);
-      if (jugR.status === 'rejected' && eqR.status === 'rejected') {
-        throw jugR.reason;
-      }
+      setHistoricoEquipos(await getHistoricoEquipos(selectedYear));
     } catch (e) {
       setLoadError(
         e instanceof Error ? e.message : 'No se pudieron cargar los datos del año.',
@@ -1075,21 +951,25 @@ const Home: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Jugadores de la selección elegida en la subsección Selecciones.
+  // Jugadores del año/posición elegidos (ELO global individual).
   useEffect(() => {
-    if (jugadoresMode !== 'selecciones') return;
+    if (viewMode !== 'jugadores') return;
     let alive = true;
-    getJugadoresSeleccion(selJugId)
+    setJugadoresGlobalLoading(true);
+    getJugadoresGlobal(jugadoresAnio, jugadoresPosicion)
       .then((list) => {
-        if (alive) setJugadoresSel(list);
+        if (alive) setJugadoresGlobal(list);
       })
       .catch(() => {
-        if (alive) setJugadoresSel([]);
+        if (alive) setJugadoresGlobal([]);
+      })
+      .finally(() => {
+        if (alive) setJugadoresGlobalLoading(false);
       });
     return () => {
       alive = false;
     };
-  }, [jugadoresMode, selJugId]);
+  }, [viewMode, jugadoresAnio, jugadoresPosicion]);
 
   // Alineaciones por partido de la selección abierta en el detalle.
   useEffect(() => {
@@ -1110,62 +990,6 @@ const Home: React.FC = () => {
     };
   }, [selectedSeleccion]);
 
-  const jugadoresSelFiltrados = jugadoresSel.filter((j) => {
-    const q = search.trim().toLowerCase();
-    return q === '' || j.nombre.toLowerCase().includes(q);
-  });
-  const nombreSelJug =
-    SELECCIONES_CON_JUGADORES.find((s) => s.id === selJugId)?.nombre ?? '';
-  const escudoSelJug =
-    selecciones.find((s) => s.id === selJugId)?.escudo ?? null;
-
-  // Al cambiar filtros/vista, volver a mostrar desde la primera página.
-  useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [search, positionFilter, teamFilter, sortBy, viewMode]);
-
-  const positionOptions = useMemo(() => {
-    const set = new Set<string>();
-    historicoJugadores.forEach((j) => {
-      if (j.posicion) set.add(j.posicion);
-    });
-    return [...set].sort((a, b) => a.localeCompare(b, 'es'));
-  }, [historicoJugadores]);
-
-  const clubOptions = useMemo(() => {
-    const set = new Set<string>();
-    historicoJugadores.forEach((j) => {
-      if (j.club) set.add(j.club);
-    });
-    return [...set].sort((a, b) => a.localeCompare(b, 'es'));
-  }, [historicoJugadores]);
-
-  const filteredPlayers = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    const filtered = historicoJugadores.filter((j) => {
-      const matchesSearch =
-        query.length === 0 ||
-        j.nombre.toLowerCase().includes(query) ||
-        j.club.toLowerCase().includes(query) ||
-        j.posicion.toLowerCase().includes(query);
-      const matchesPosition = positionFilter === '' || j.posicion === positionFilter;
-      const matchesTeam = teamFilter === '' || j.club === teamFilter;
-      return matchesSearch && matchesPosition && matchesTeam;
-    });
-
-    return [...filtered].sort((a, b) => {
-      if (sortBy === 'value') {
-        return b.valor - a.valor || b.elo - a.elo;
-      }
-      if (sortBy === 'name') {
-        return a.nombre.localeCompare(b.nombre, 'es');
-      }
-      return (
-        b.elo - a.elo || b.valor - a.valor || a.nombre.localeCompare(b.nombre, 'es')
-      );
-    });
-  }, [historicoJugadores, search, positionFilter, teamFilter, sortBy]);
-
   const filteredTeams = useMemo(() => {
     const query = teamSearch.trim().toLowerCase();
     const list =
@@ -1185,8 +1009,6 @@ const Home: React.FC = () => {
     );
   }, [selecciones, seleccionSearch]);
 
-  const visiblePlayers = filteredPlayers.slice(0, visibleCount);
-
   const handlePullRefresh = async (event: {
     detail: { complete: () => void };
   }) => {
@@ -1197,13 +1019,6 @@ const Home: React.FC = () => {
   const handleRefreshButton = () => {
     void cargarHistorico();
     void cargarSelecciones();
-  };
-
-  const limpiarFiltrosJugadores = () => {
-    setSearch('');
-    setPositionFilter('');
-    setTeamFilter('');
-    setSortBy('elo');
   };
 
   /** Construye el Player de la ficha desde el registro unificado por id TM. */
@@ -1233,30 +1048,23 @@ const Home: React.FC = () => {
     };
   };
 
-  const openPlayer = async (jugador: HistoricoJugador) => {
-    const u = jugador.id > 0 ? await getJugadorPorId(jugador.id) : null;
-    pushModal({
-      kind: 'jugador',
-      player: playerDesdeUnificado(u, toPlayer(jugador)),
-      elo: Math.round(u?.eloClubes ?? jugador.elo),
-      flagUrl: urlBanderaSeleccion(u?.seleccionId ?? 3437),
-    });
-  };
-
-  /** Apertura por id desde la lista de Selecciones (registro unificado). */
-  const openJugadorSeleccion = async (j: JugadorSeleccion) => {
+  /** Apertura por id desde el ranking global (registro unificado). */
+  const openJugadorGlobal = async (j: JugadorGlobal) => {
     const u = j.tmId != null ? await getJugadorPorId(j.tmId) : null;
     const escudoSel =
-      selecciones.find((s) => s.id === selJugId)?.escudo ?? escudoSelJug ?? '';
+      selecciones.find((s) => s.id === j.seleccionId)?.escudo ?? '';
     const fallback: Player = {
       name: j.nombre,
       age: '',
-      position: j.posicion ?? '',
-      normalizedPosition: j.posicion ?? '',
-      club: nombreSelJug,
-      clubUrl: `https://www.transfermarkt.com.ar/x/startseite/verein/${selJugId}`,
+      position: j.posicion,
+      normalizedPosition: j.posicion,
+      club: j.seleccionNombre,
+      clubUrl:
+        j.seleccionId != null
+          ? `https://www.transfermarkt.com.ar/x/startseite/verein/${j.seleccionId}`
+          : '',
       clubLogoUrl: escudoSel,
-      nationality: nombreSelJug,
+      nationality: j.seleccionNombre,
       value: '',
       valueEur: null,
       photoUrl: j.foto ?? fotoJugador(j.tmId) ?? '',
@@ -1267,15 +1075,15 @@ const Home: React.FC = () => {
       ? {
           ...playerDesdeUnificado(u, fallback),
           // La ficha de selección manda: club = la selección, no el club de liga.
-          club: nombreSelJug,
+          club: j.seleccionNombre,
           clubLogoUrl: escudoSel,
         }
       : fallback;
     pushModal({
       kind: 'jugador',
       player,
-      elo: 0,
-      flagUrl: urlBanderaSeleccion(u?.seleccionId ?? selJugId),
+      elo: Math.round(j.eloGlobal),
+      flagUrl: urlBanderaSeleccion(u?.seleccionId ?? j.seleccionId),
     });
   };
 
@@ -1714,35 +1522,6 @@ const Home: React.FC = () => {
 
           {viewMode === 'jugadores' && (
             <div>
-              <IonSegment
-                className="jugadores-segmento"
-                value={jugadoresMode}
-                onIonChange={(e) => setJugadoresMode((e.detail.value as 'clubes' | 'selecciones') ?? 'clubes')}
-              >
-                <IonSegmentButton value="clubes">
-                  <IonLabel>Clubes 2025</IonLabel>
-                </IonSegmentButton>
-                <IonSegmentButton value="selecciones">
-                  <IonLabel>Selecciones</IonLabel>
-                </IonSegmentButton>
-              </IonSegment>
-
-              {jugadoresMode === 'clubes' ? (
-                <>
-              <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
-                Mostrando {filteredPlayers.length} de {historicoJugadores.length} jugadores ·{' '}
-                {selectedYear}
-              </div>
-
-              <div style={{ color: '#B9D8BC', fontSize: '12px', marginBottom: '4px' }}>Buscar</div>
-              <input
-                className="home-native-input"
-                type="search"
-                placeholder="Jugador o club"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-
               <div
                 style={{
                   display: 'grid',
@@ -1754,163 +1533,71 @@ const Home: React.FC = () => {
               >
                 <IonSelect
                   className="home-select"
-                  label="Posición"
+                  label="Año"
                   labelPlacement="stacked"
-                  value={positionFilter}
-                  onIonChange={(e) => setPositionFilter(e.detail.value ?? '')}
+                  value={jugadoresAnio}
+                  onIonChange={(e) => {
+                    const anio = Number(e.detail.value);
+                    setJugadoresAnio(anio);
+                    setAnioBaseDatosActual(anio);
+                  }}
                   interface="popover"
                 >
-                  <IonSelectOption value="">Todas las posiciones</IonSelectOption>
-                  {positionOptions.map((p) => (
+                  {aniosJugadores.map((a) => (
+                    <IonSelectOption key={a} value={a}>
+                      {a}
+                    </IonSelectOption>
+                  ))}
+                </IonSelect>
+
+                <IonSelect
+                  className="home-select"
+                  label="Posición"
+                  labelPlacement="stacked"
+                  value={jugadoresPosicion}
+                  onIonChange={(e) => setJugadoresPosicion(e.detail.value ?? POSICIONES_JUGADOR[0])}
+                  interface="popover"
+                >
+                  {POSICIONES_JUGADOR.map((p) => (
                     <IonSelectOption key={p} value={p}>
                       {p}
                     </IonSelectOption>
                   ))}
                 </IonSelect>
-
-                <IonSelect
-                  className="home-select"
-                  label="Equipo"
-                  labelPlacement="stacked"
-                  value={teamFilter}
-                  onIonChange={(e) => setTeamFilter(e.detail.value ?? '')}
-                  interface="popover"
-                >
-                  <IonSelectOption value="">Todos los clubes</IonSelectOption>
-                  {clubOptions.map((c) => (
-                    <IonSelectOption key={c} value={c}>
-                      {c}
-                    </IonSelectOption>
-                  ))}
-                </IonSelect>
-
-                <IonSelect
-                  className="home-select"
-                  label="Ordenar por"
-                  labelPlacement="stacked"
-                  value={sortBy}
-                  onIonChange={(e) => setSortBy((e.detail.value as SortKey) ?? 'elo')}
-                  interface="popover"
-                  style={{ gridColumn: '1 / -1' }}
-                >
-                  <IonSelectOption value="elo">ELO (mayor primero)</IonSelectOption>
-                  <IonSelectOption value="value">Valor de mercado</IonSelectOption>
-                  <IonSelectOption value="name">Nombre</IonSelectOption>
-                </IonSelect>
               </div>
 
-              {loading && historicoJugadores.length === 0 ? (
-                <div style={{ padding: '8px 0' }} aria-busy="true">
-                  <div style={{ textAlign: 'center', padding: '8px 0 16px', color: '#B9D8BC' }}>
-                    Cargando jugadores…
-                  </div>
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <div key={i} className="skel-card">
-                      <div className="skel skel-circle" />
-                      <div className="skel-lines">
-                        <div className="skel skel-bar" style={{ width: '55%' }} />
-                        <div className="skel skel-bar" style={{ width: '80%' }} />
-                        <div className="skel skel-bar" style={{ width: '40%' }} />
-                      </div>
-                      <div className="skel skel-elo" />
-                    </div>
-                  ))}
-                </div>
-              ) : historicoJugadores.length === 0 ? (
+              <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
+                {jugadoresGlobal.length} jugadores · {jugadoresPosicion} · {jugadoresAnio}
+              </div>
+
+              {jugadoresGlobalLoading ? (
                 <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
-                  Sin datos de {selectedYear} todavía.
+                  Cargando jugadores…
                 </p>
-              ) : filteredPlayers.length === 0 ? (
-                <div style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
-                  <p>Sin resultados para esos filtros.</p>
-                  <IonButton color="success" onClick={limpiarFiltrosJugadores}>
-                    Limpiar filtros
-                  </IonButton>
-                </div>
-              ) : (
-                <>
-                  <IonList lines="none" style={{ background: 'transparent' }}>
-                    {visiblePlayers.map((jugador, index) => (
-                      <HistoricoPlayerRow
-                        key={`${jugador.id}-${jugador.nombre}`}
-                        jugador={jugador}
-                        rank={index + 1}
-                        onOpen={openPlayer}
-                      />
-                    ))}
-                  </IonList>
-                  {visiblePlayers.length < filteredPlayers.length && (
-                    <div style={{ textAlign: 'center', padding: '8px 0 16px' }}>
-                      <IonButton
-                        color="success"
-                        fill="outline"
-                        onClick={() =>
-                          setVisibleCount((c) => c + PAGE_SIZE)
-                        }
-                      >
-                        Mostrar más ({visiblePlayers.length} de {filteredPlayers.length})
-                      </IonButton>
-                    </div>
-                  )}
-                </>
-              )}
-                </>
-              ) : (
-                <div>
-                  <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
-                    {jugadoresSelFiltrados.length} jugadores · {nombreSelJug}
-                  </div>
-                  <p style={{ color: '#8FAE94', fontSize: '12px', margin: '0 0 10px' }}>
-                    Extraídos de los informes de partidos (muestra procesada).
+              ) : jugadoresGlobal.length === 0 ? (
+                <div className="sin-datos-box">
+                  <IonIcon icon={personOutline} className="sin-datos-icon" />
+                  <p className="sin-datos">Sin datos de jugadores para este año</p>
+                  <p className="sin-datos">
+                    Todavía no hay alineaciones cargadas para {jugadoresPosicion} en{' '}
+                    {jugadoresAnio}.
                   </p>
-
-                  <IonSelect
-                    className="home-select"
-                    label="Selección"
-                    labelPlacement="stacked"
-                    value={selJugId}
-                    onIonChange={(e) => setSelJugId(Number(e.detail.value))}
-                    interface="popover"
-                    style={{ marginBottom: '12px' }}
-                  >
-                    {SELECCIONES_CON_JUGADORES.map((s) => (
-                      <IonSelectOption key={s.id} value={s.id}>
-                        {s.nombre}
-                      </IonSelectOption>
-                    ))}
-                  </IonSelect>
-
-                  <div style={{ color: '#B9D8BC', fontSize: '12px', marginBottom: '4px' }}>Buscar</div>
-                  <input
-                    className="home-native-input"
-                    type="search"
-                    placeholder="Jugador"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-
-                  {jugadoresSel.length === 0 ? (
-                    <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
-                      Sin jugadores extraídos todavía para esta selección.
-                    </p>
-                  ) : jugadoresSelFiltrados.length === 0 ? (
-                    <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
-                      Sin jugadores con ese nombre.
-                    </p>
-                  ) : (
-                    <IonList lines="none" style={{ background: 'transparent', marginTop: '12px' }}>
-                      {jugadoresSelFiltrados.map((j) => (
-                        <SeleccionPlayerRow
-                          key={(j.tmId ?? j.nombre) + '-' + j.nombre}
-                          jugador={j}
-                          escudoUrl={escudoSelJug}
-                          banderaUrl={urlBanderaSeleccion(selJugId)}
-                          onOpen={openJugadorSeleccion}
-                        />
-                      ))}
-                    </IonList>
-                  )}
                 </div>
+              ) : (
+                <IonList lines="none" style={{ background: 'transparent' }}>
+                  {jugadoresGlobal.map((j, index) => (
+                    <JugadorGlobalRow
+                      key={`${j.seleccionId ?? 's'}-${j.tmId ?? j.nombre}`}
+                      jugador={j}
+                      rank={index + 1}
+                      escudoUrl={
+                        selecciones.find((s) => s.id === j.seleccionId)?.escudo ?? null
+                      }
+                      banderaUrl={urlBanderaSeleccion(j.seleccionId)}
+                      onOpen={openJugadorGlobal}
+                    />
+                  ))}
+                </IonList>
               )}
             </div>
           )}
