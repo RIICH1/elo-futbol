@@ -10,6 +10,8 @@ import {
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import {
+  earth,
+  earthOutline,
   football,
   footballOutline,
   globe,
@@ -20,11 +22,15 @@ import {
   serverOutline,
   settings,
   settingsOutline,
+  trophy,
+  trophyOutline,
 } from 'ionicons/icons';
 import { Navigate, Route, useLocation } from 'react-router-dom';
 
+import Continentes from './pages/Continentes';
 import Database from './pages/Database';
 import Home from './pages/Home';
+import Competiciones from './pages/Competiciones';
 import Settings from './pages/Settings';
 
 import './App.css';
@@ -47,20 +53,31 @@ import '@ionic/react/css/display.css';
 
 setupIonicReact();
 
-type TabId = 'selecciones' | 'equipos' | 'jugadores' | 'base-de-datos' | 'settings';
+type TabId =
+  | 'continentes'
+  | 'competiciones'
+  | 'selecciones'
+  | 'equipos'
+  | 'jugadores'
+  | 'base-de-datos'
+  | 'settings';
 
 /**
- * Los tres tabs de Home comparten la ruta `/` (se distinguen por
- * `?view=`), así que el `selected` automático de Ionic no puede saber
- * cuál está activo. Se deriva de la URL actual y se marca a mano.
+ * Cada tab tiene su propia ruta (las tres vistas de Home conservan además
+ * su `?view=` interno). Compartir `/` entre tabs rompía la navegación de
+ * Ionic al volver desde otra pestaña (quedaba cacheada la página raíz).
+ * Arranque: `/` redirige a Continentes.
  */
 function useActiveTab(): TabId {
   const location = useLocation();
+  if (location.pathname.startsWith('/continentes')) return 'continentes';
+  if (location.pathname.startsWith('/competiciones') || location.pathname.startsWith('/ligas')) return 'competiciones';
   if (location.pathname.startsWith('/settings')) return 'settings';
   if (location.pathname.startsWith('/base-de-datos')) return 'base-de-datos';
-  const view = new URLSearchParams(location.search).get('view');
-  if (view === 'equipos' || view === 'jugadores') return view;
-  return 'selecciones';
+  if (location.pathname.startsWith('/equipos')) return 'equipos';
+  if (location.pathname.startsWith('/jugadores')) return 'jugadores';
+  if (location.pathname.startsWith('/selecciones')) return 'selecciones';
+  return 'continentes';
 }
 
 const TabBar: React.FC = () => {
@@ -71,17 +88,35 @@ const TabBar: React.FC = () => {
   return (
     <IonTabBar slot="bottom" className="app-tab-bar">
       <IonTabButton
+        tab="continentes"
+        href="/continentes"
+        selected={active === 'continentes'}
+        className={buttonClass('continentes')}
+      >
+        <IonIcon icon={active === 'continentes' ? earth : earthOutline} />
+        <IonLabel>Contin.</IonLabel>
+      </IonTabButton>
+      <IonTabButton
+        tab="competiciones"
+        href="/competiciones"
+        selected={active === 'competiciones'}
+        className={`${buttonClass('competiciones')} tab-competiciones`}
+      >
+        <IonIcon icon={active === 'competiciones' ? trophy : trophyOutline} />
+        <IonLabel>Competiciones</IonLabel>
+      </IonTabButton>
+      <IonTabButton
         tab="selecciones"
-        href="/?view=selecciones"
+        href="/selecciones?view=selecciones"
         selected={active === 'selecciones'}
         className={buttonClass('selecciones')}
       >
         <IonIcon icon={active === 'selecciones' ? globe : globeOutline} />
-        <IonLabel>Selecciones</IonLabel>
+        <IonLabel>Selec.</IonLabel>
       </IonTabButton>
       <IonTabButton
         tab="equipos"
-        href="/?view=equipos"
+        href="/equipos?view=equipos"
         selected={active === 'equipos'}
         className={buttonClass('equipos')}
       >
@@ -90,12 +125,12 @@ const TabBar: React.FC = () => {
       </IonTabButton>
       <IonTabButton
         tab="jugadores"
-        href="/?view=jugadores"
+        href="/jugadores?view=jugadores"
         selected={active === 'jugadores'}
         className={buttonClass('jugadores')}
       >
         <IonIcon icon={active === 'jugadores' ? person : personOutline} />
-        <IonLabel>Jugadores</IonLabel>
+        <IonLabel>Jugad.</IonLabel>
       </IonTabButton>
       <IonTabButton
         tab="base-de-datos"
@@ -104,7 +139,7 @@ const TabBar: React.FC = () => {
         className={buttonClass('base-de-datos')}
       >
         <IonIcon icon={active === 'base-de-datos' ? server : serverOutline} />
-        <IonLabel>Base de Datos</IonLabel>
+        <IonLabel>B.Datos</IonLabel>
       </IonTabButton>
       <IonTabButton
         tab="settings"
@@ -124,10 +159,16 @@ const App: React.FC = () => (
     <IonReactRouter>
       <IonTabs>
         <IonRouterOutlet>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Navigate to="/continentes" replace />} />
+          <Route path="/selecciones" element={<Home />} />
+          <Route path="/equipos" element={<Home />} />
+          <Route path="/jugadores" element={<Home />} />
+          <Route path="/continentes" element={<Continentes />} />
+          <Route path="/competiciones" element={<Competiciones />} />
+          <Route path="/ligas" element={<Navigate to="/competiciones" replace />} />
           <Route path="/base-de-datos" element={<Database />} />
           <Route path="/settings" element={<Settings />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/continentes" replace />} />
         </IonRouterOutlet>
 
         <TabBar />

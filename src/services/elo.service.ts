@@ -14,6 +14,7 @@ import baseDatos1888Data from '../../public/historico/base_datos/1888.json';
 import baseDatos1889Data from '../../public/historico/base_datos/1889.json';
 import baseDatos1890Data from '../../public/historico/base_datos/1890.json';
 import seleccionesGlobalData from '../../public/historico/base_datos/selecciones_global.json';
+import clubesGlobalData from '../../public/historico/base_datos/clubes_global.json';
 import argentinaJugadoresData from '../../public/historico/seleccion_jugadores/3437.json';
 import uruguayJugadoresData from '../../public/historico/seleccion_jugadores/3449.json';
 import banderasData from '../../public/historico/seleccion_jugadores/banderas.json';
@@ -673,6 +674,359 @@ export function getBaseDatosAnios(): BaseDatosAnio[] {
 /** Datos completos de un año cargado, o null si el año no está procesado. */
 export function getBaseDatosAnio(anio: number): BaseDatosAnio | null {
   return BASE_DATOS_ANIOS_EMBEDDED.find((d) => d?.anio === anio) ?? null;
+}
+
+// ---------------------------------------------------------------------
+// Continentes y Ligas (pantallas nuevas, docs §11)
+// ELO propio por promedio ponderado (PJ) de sus selecciones/equipos,
+// base 0, clamp ±5000. El peso por torneo de abajo es ESTRUCTURA para
+// un recálculo futuro: todavía NO multiplica ningún K existente.
+// ---------------------------------------------------------------------
+
+export type CategoriaPesoTorneo =
+  | 'champions'
+  | 'continental-secundaria'
+  | 'liga-local'
+  | 'copa-nacional'
+  | 'supercopa'
+  | 'otra';
+
+/** Estructura de peso/K por tipo de torneo (§11). No aplicada aún. */
+export interface PesoTorneoInfo {
+  categoria: CategoriaPesoTorneo;
+  /** K base sugerido para el próximo recálculo. */
+  kBase: number;
+  /** Multiplicador sugerido sobre el K del partido. */
+  peso: number;
+}
+
+export const PESO_POR_CATEGORIA: Record<CategoriaPesoTorneo, PesoTorneoInfo> = {
+  champions: { categoria: 'champions', kBase: 60, peso: 1.5 },
+  'continental-secundaria': { categoria: 'continental-secundaria', kBase: 50, peso: 1.3 },
+  'liga-local': { categoria: 'liga-local', kBase: 40, peso: 1.0 },
+  'copa-nacional': { categoria: 'copa-nacional', kBase: 30, peso: 0.9 },
+  supercopa: { categoria: 'supercopa', kBase: 20, peso: 0.8 },
+  otra: { categoria: 'otra', kBase: 30, peso: 1.0 },
+};
+
+/** Clasifica un torneo por nombre y devuelve su peso/K estructural (§11). */
+export function pesoTorneo(nombre: string | null | undefined): PesoTorneoInfo {
+  const n = String(nombre ?? '').toLowerCase();
+  if (/champions|libertadores/.test(n)) return PESO_POR_CATEGORIA.champions;
+  if (/europa league|sudamericana|conference league|concacaf.*campeones/.test(n)) {
+    return PESO_POR_CATEGORIA['continental-secundaria'];
+  }
+  if (/supercopa|super cup|recopa/.test(n)) return PESO_POR_CATEGORIA.supercopa;
+  if (/fa cup|sfa cup|scottish cup|copa nacional|national cup|coppa|pokal/.test(n)) {
+    return PESO_POR_CATEGORIA['copa-nacional'];
+  }
+  if (
+    /first division|premier|la liga|serie a|bundesliga|ligue|brasileir|profesional|liga/.test(n)
+  ) {
+    return PESO_POR_CATEGORIA['liga-local'];
+  }
+  return PESO_POR_CATEGORIA.otra;
+}
+
+function eloPromedioPonderado(items: { elo: number; peso: number }[]): number {
+  if (items.length === 0) return 0;
+  const sumaPesos = items.reduce((a, i) => a + Math.max(0, i.peso), 0);
+  const crudo =
+    sumaPesos > 0
+      ? items.reduce((a, i) => a + i.elo * Math.max(0, i.peso), 0) / sumaPesos
+      : items.reduce((a, i) => a + i.elo, 0) / items.length;
+  return Math.round(Math.max(-5000, Math.min(5000, crudo)));
+}
+
+/** Un equipo dentro del detalle de una liga (stats solo en ese torneo). */
+export interface EquipoLiga {
+  clubId: number;
+  nombre: string;
+  elo: number;
+  victorias: number;
+  empates: number;
+  derrotas: number;
+  pj: number;
+  gf: number;
+  gc: number;
+}
+
+/** Una liga (con datos de clubes cargados o placeholder moderno sin datos). */
+export interface LigaResumen {
+  /** Código de competición TM ("FAC"/"SFA"/"EFD1") o slug del placeholder. */
+  codigo: string;
+  nombre: string;
+  pais: string;
+  confederacion: string;
+  /** ELO de liga ponderado por PJ (§11); null = sin datos cargados todavía. */
+  elo: number | null;
+  cantidadEquipos: number;
+  torneosAsociados: string[];
+  equipos: EquipoLiga[];
+  conDatos: boolean;
+}
+
+const LIGAS_CLUBES_DEFS: { torneo: string; codigo: string; nombre: string; pais: string }[] = [
+  { torneo: 'FA Cup', codigo: 'FAC', nombre: 'FA Cup', pais: 'Inglaterra' },
+  { torneo: 'First Division (- 91/92)', codigo: 'EFD1', nombre: 'Football League First Division', pais: 'Inglaterra' },
+  { torneo: 'SFA Cup', codigo: 'SFA', nombre: 'SFA Cup', pais: 'Escocia' },
+];
+
+const LIGAS_SIN_DATOS: { codigo: string; nombre: string; pais: string; confederacion: string }[] = [
+  { codigo: 'GB1', nombre: 'Premier League', pais: 'Inglaterra', confederacion: 'UEFA' },
+  { codigo: 'ES1', nombre: 'La Liga', pais: 'España', confederacion: 'UEFA' },
+  { codigo: 'IT1', nombre: 'Serie A', pais: 'Italia', confederacion: 'UEFA' },
+  { codigo: 'DE1', nombre: 'Bundesliga', pais: 'Alemania', confederacion: 'UEFA' },
+  { codigo: 'FR1', nombre: 'Ligue 1', pais: 'Francia', confederacion: 'UEFA' },
+  { codigo: 'CL1', nombre: 'Liga Profesional Argentina', pais: 'Argentina', confederacion: 'CONMEBOL' },
+  { codigo: 'BR1', nombre: 'Brasileirão Série A', pais: 'Brasil', confederacion: 'CONMEBOL' },
+];
+
+/**
+ * Ligas con ELO propio (§11): las de clubes ya cargadas (1888–1890, pool
+ * `clubes_global.json`) con ELO = promedio ponderado por PJ en ese torneo
+ * de los ELO globales de sus clubes (clamp ±5000), ordenadas por ELO desc;
+ * después las modernas sin datos (`elo: null`), por nombre.
+ */
+export function getLigas(): LigaResumen[] {
+  const clubes: any[] = Array.isArray((clubesGlobalData as any)?.clubes)
+    ? ((clubesGlobalData as any).clubes as any[])
+    : [];
+
+  const conDatos: LigaResumen[] = LIGAS_CLUBES_DEFS.map((def) => {
+    const equipos: EquipoLiga[] = [];
+    for (const c of clubes) {
+      const comp = ((c.por_competencia as any[]) ?? []).find((x: any) => x?.nombre === def.torneo);
+      if (!comp) continue;
+      let victorias = 0, empates = 0, derrotas = 0, gf = 0, gc = 0, pj = 0;
+      for (const p of (c.partidos as any[]) ?? []) {
+        if (p?.torneo !== def.torneo) continue;
+        pj++;
+        gf += Number(p.gf ?? 0);
+        gc += Number(p.gc ?? 0);
+        if (p.resultado === 'V') victorias++;
+        else if (p.resultado === 'E') empates++;
+        else if (p.resultado === 'D') derrotas++;
+      }
+      equipos.push({
+        clubId: Number(c.clubId ?? 0),
+        nombre: String(c.nombre ?? c.clubId ?? ''),
+        elo: Number(c.elo_actual ?? 0),
+        victorias, empates, derrotas, pj, gf, gc,
+      });
+    }
+    equipos.sort((a, b) => b.elo - a.elo || a.nombre.localeCompare(b.nombre, 'es'));
+    return {
+      codigo: def.codigo,
+      nombre: def.nombre,
+      pais: def.pais,
+      confederacion: 'UEFA',
+      elo: equipos.length > 0 ? eloPromedioPonderado(equipos.map((e) => ({ elo: e.elo, peso: e.pj }))) : null,
+      cantidadEquipos: equipos.length,
+      torneosAsociados: [def.torneo],
+      equipos,
+      conDatos: equipos.length > 0,
+    };
+  }).sort((a, b) => (b.elo ?? -Infinity) - (a.elo ?? -Infinity) || a.nombre.localeCompare(b.nombre, 'es'));
+
+  const sinDatos: LigaResumen[] = LIGAS_SIN_DATOS.map((l) => ({
+    ...l,
+    elo: null,
+    cantidadEquipos: 0,
+    torneosAsociados: [l.nombre],
+    equipos: [],
+    conDatos: false,
+  })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+  return [...conDatos, ...sinDatos];
+}
+
+/** Un torneo continental informativo (sin ELO cargado todavía). */
+export interface TorneoContinental {
+  nombre: string;
+  /** URL del logo verificada (Wikimedia/Transfermarkt CDN); null = fallback a ícono. */
+  logo: string | null;
+  /** Logo de una sola tinta oscura: se muestra en blanco puro sobre el tema oscuro. */
+  monocromo?: boolean;
+  /** `selecciones`: participantes = selecciones de la confederación. `clubes`: equipos (sin datos cargados por ahora). */
+  tipo: 'selecciones' | 'clubes';
+}
+
+/** Competiciones intercontinentales/mundiales (sin ELO cargado todavía). */
+export const COMPETICIONES_INTERCONTINENTALES: TorneoContinental[] = [
+  { nombre: 'Copa del Mundo', logo: null, tipo: 'selecciones' },
+  { nombre: 'Mundial de Clubes', logo: null, tipo: 'clubes' },
+  { nombre: 'Copa Intercontinental', logo: null, tipo: 'clubes' },
+];
+
+/** Un continente/confederación con su ELO ponderado y sus selecciones (§11). */
+export interface ContinenteResumen {
+  confederacion: string;
+  nombre: string;
+  /** Escudo/logo de la confederación (URL verificada); null = fallback a ícono. */
+  escudo: string | null;
+  /** Escudo de una sola tinta oscura: se muestra en blanco puro (sin caja). */
+  escudoMonocromo?: boolean;
+  /** ELO de continente: promedio ponderado por PJ de sus selecciones (clamp ±5000). */
+  elo: number;
+  cantidadSelecciones: number;
+  cantidadLigas: number;
+  selecciones: SeleccionSummary[];
+  ligas: LigaResumen[];
+  /** Torneos continentales informativos (sin ELO cargado todavía). */
+  torneosContinentales: TorneoContinental[];
+}
+
+// Emblemas verificados visualmente uno por uno (2026-12-15): logos de
+// confederación desde Wikimedia (en/commons) y logos de torneo desde el
+// CDN de Transfermarkt (patrón logo/homepageWappen150x150/{código}.png,
+// mismo host que los escudos de clubes) o Wikimedia. Los que no se
+// pudieron verificar quedan en null y la UI muestra el ícono.
+const TM_LOGO = (codigo: string) =>
+  `https://img.a.transfermarkt.technology/logo/homepageWappen150x150/${codigo}.png`;
+
+const CONTINENTES_BASE: {
+  confederacion: string;
+  nombre: string;
+  escudo: string;
+  escudoMonocromo?: boolean;
+  torneos: TorneoContinental[];
+}[] = [
+  {
+    confederacion: 'UEFA',
+    nombre: 'UEFA (Europa)',
+    escudo:
+      'https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/UEFA_full_logo.svg/1280px-UEFA_full_logo.svg.png',
+    torneos: [
+      { nombre: 'Eurocopa', logo: TM_LOGO('euro'), tipo: 'selecciones' },
+      { nombre: 'UEFA Nations League', logo: TM_LOGO('unla'), tipo: 'selecciones' },
+      { nombre: 'Champions League', logo: TM_LOGO('cl'), monocromo: true, tipo: 'clubes' },
+      {
+        nombre: 'Europa League',
+        logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/UEFA_Europa_League_logo_%282024_version%29.svg/960px-UEFA_Europa_League_logo_%282024_version%29.svg.png',
+        tipo: 'clubes',
+      },
+      { nombre: 'Conference League', logo: null, tipo: 'clubes' },
+    ],
+  },
+  {
+    confederacion: 'CONMEBOL',
+    nombre: 'CONMEBOL (Sudamérica)',
+    escudo:
+      'https://thumb.wikimedia.org/wikipedia/en/thumb/a/a8/CONMEBOL_logo_%282017%29.svg/1280px-CONMEBOL_logo_%282017%29.svg.png',
+    torneos: [
+      { nombre: 'Copa América', logo: null, tipo: 'selecciones' },
+      {
+        nombre: 'Copa Libertadores',
+        logo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/a/a1/Copa_Libertadores_logo.svg/1280px-Copa_Libertadores_logo.svg.png',
+        monocromo: true,
+        tipo: 'clubes',
+      },
+      { nombre: 'Copa Sudamericana', logo: null, tipo: 'clubes' },
+      { nombre: 'Recopa Sudamericana', logo: null, tipo: 'clubes' },
+    ],
+  },
+  {
+    confederacion: 'CONCACAF',
+    nombre: 'CONCACAF (Norte/Centroamérica y Caribe)',
+    escudo:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Concacaf_logo.svg/1280px-Concacaf_logo.svg.png',
+    escudoMonocromo: true,
+    torneos: [
+      {
+        nombre: 'Copa Oro',
+        logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Concacaf_Gold_Cup_2021.svg/960px-Concacaf_Gold_Cup_2021.svg.png',
+        tipo: 'selecciones',
+      },
+      { nombre: 'Liga de Campeones CONCACAF', logo: null, tipo: 'clubes' },
+      { nombre: 'Copa Centroamericana', logo: null, tipo: 'clubes' },
+    ],
+  },
+  {
+    confederacion: 'CAF',
+    nombre: 'CAF (África)',
+    escudo:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Caf_llogo.svg/960px-Caf_llogo.svg.png',
+    escudoMonocromo: true,
+    torneos: [
+      { nombre: 'Copa Africana de Naciones', logo: null, tipo: 'selecciones' },
+      { nombre: 'Liga de Campeones CAF', logo: null, tipo: 'clubes' },
+      { nombre: 'Copa Confederación CAF', logo: null, tipo: 'clubes' },
+    ],
+  },
+  {
+    confederacion: 'AFC',
+    nombre: 'AFC (Asia)',
+    escudo:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Asian_Football_Confederation_emblem.svg/960px-Asian_Football_Confederation_emblem.svg.png',
+    escudoMonocromo: true,
+    torneos: [
+      { nombre: 'Copa Asiática', logo: null, tipo: 'selecciones' },
+      { nombre: 'Liga de Campeones AFC', logo: null, tipo: 'clubes' },
+      { nombre: 'Copa AFC', logo: null, tipo: 'clubes' },
+    ],
+  },
+  {
+    confederacion: 'OFC',
+    nombre: 'OFC (Oceanía)',
+    escudo:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Oceania_Football_Confederation_logo.svg/1280px-Oceania_Football_Confederation_logo.svg.png',
+    escudoMonocromo: true,
+    torneos: [
+      { nombre: 'Copa de Naciones de OFC', logo: null, tipo: 'selecciones' },
+      { nombre: 'Liga de Campeones OFC', logo: null, tipo: 'clubes' },
+    ],
+  },
+];
+
+/**
+ * Continentes con ELO propio (§11): selecciones agrupadas por confederación
+ * desde el ranking ya cargado (ordenadas por ELO desc) y ligas de
+ * `getLigas()` de esa confederación. OFC sin selecciones en el top 50 sale
+ * igual, con "Sin selecciones cargadas todavía" en su detalle.
+ */
+export async function getContinentes(): Promise<ContinenteResumen[]> {
+  const [selecciones, ligas] = await Promise.all([getSelecciones(), Promise.resolve(getLigas())]);
+  const construir = (
+    confederacion: string,
+    nombre: string,
+    escudo: string | null,
+    torneos: TorneoContinental[],
+    escudoMonocromo = false,
+  ): ContinenteResumen => {
+    const sels = selecciones
+      .filter((s) => String(s.confederacion ?? '').trim().toUpperCase() === confederacion)
+      .sort((a, b) => b.elo - a.elo || a.nombre.localeCompare(b.nombre, 'es'));
+    const ligasConf = ligas.filter((l) => l.confederacion === confederacion);
+    return {
+      confederacion,
+      nombre,
+      escudo,
+      escudoMonocromo,
+      elo: eloPromedioPonderado(sels.map((s) => ({ elo: s.elo, peso: s.pj ?? 0 }))),
+      cantidadSelecciones: sels.length,
+      cantidadLigas: ligasConf.length,
+      selecciones: sels,
+      ligas: ligasConf,
+      torneosContinentales: torneos,
+    };
+  };
+
+  const conocidos = new Set(CONTINENTES_BASE.map((c) => c.confederacion));
+  const extras = [...new Set(selecciones.map((s) => String(s.confederacion ?? '').trim().toUpperCase()).filter(Boolean))]
+    .filter((c) => !conocidos.has(c))
+    .sort()
+    .map((c) => construir(c, c, null, []));
+
+  // Orden estable por confederación (UEFA, CONMEBOL, CONCACAF, CAF, AFC,
+  // OFC), no por ELO: el ELO de continente depende de la cobertura cargada
+  // (§11) y cambiaría de orden a medida que se carguen más selecciones.
+  return [
+    ...CONTINENTES_BASE.map((c) =>
+      construir(c.confederacion, c.nombre, c.escudo, c.torneos, c.escudoMonocromo ?? false),
+    ),
+    ...extras,
+  ];
 }
 
 // ---------------------------------------------------------------------

@@ -1,0 +1,175 @@
+/* Pantallas Continentes y Ligas: mismo tema que Base de Datos. */
+
+.ct-content,
+.lg-content {
+  --background: #15301b;
+  background: linear-gradient(180deg, #1e3f20 0%, #15301b 55%, #0d1a10 100%);
+}
+
+.ct-toolbar,
+.lg-toolbar {
+  --background: #10240f;
+  --color: #eaf7ea;
+}
+
+.ct-card,
+.lg-card {
+  background: #0d1a10;
+  border: 1px solid rgba(129, 199, 132, 0.38);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+  color: #eaf7ea;
+  padding: 16px;
+}
+
+.ct-card-title,
+.lg-card-title {
+  color: #f5fbf5;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.ct-text,
+.lg-text {
+  color: #b9d8bc;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+.ct-row,
+.lg-row {
+  align-items: center;
+  border-bottom: 1px solid rgba(129, 199, 132, 0.15);
+  display: flex;
+  gap: 12px;
+  padding: 10px 2px;
+}
+
+.ct-row:last-child,
+.lg-row:last-child {
+  border-bottom: 0;
+}
+
+.ct-row-tap,
+.lg-row-tap {
+  cursor: pointer;
+}
+
+.ct-row-tap:active,
+.lg-row-tap:active {
+  background: rgba(46, 125, 50, 0.25);
+}
+
+.ct-main,
+.lg-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ct-main b,
+.lg-main b {
+  color: #f5fbf5;
+  display: block;
+  font-size: 15px;
+}
+
+.ct-sub,
+.lg-sub {
+  color: #8fae94;
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.ct-section-title,
+.lg-section-title {
+  color: #ffd54f;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin: 14px 0 6px;
+}
+
+.ct-section-title:first-of-type,
+.lg-section-title:first-of-type {
+  margin-top: 0;
+}
+
+.ct-escudo,
+.lg-escudo {
+  flex: 0 0 auto;
+  height: 28px;
+  object-fit: contain;
+  width: 28px;
+}
+
+.ct-elo,
+.lg-elo {
+  font-size: 16px;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ct-elo.positive,
+.lg-elo.positive { color: #81c784; }
+.ct-elo.negative,
+.lg-elo.negative { color: #e57373; }
+.ct-elo.neutral,
+.lg-elo.neutral { color: #d8b45a; }
+
+.ct-elo-label,
+.lg-elo-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-left: 3px;
+  opacity: 0.75;
+}
+
+.ct-chips,
+.lg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 2px;
+}
+
+.ct-chip,
+.lg-chip {
+  border: 1px solid rgba(129, 199, 132, 0.45);
+  border-radius: 999px;
+  background: rgba(46, 125, 50, 0.22);
+  color: #c8e6c9;
+  font-size: 11px;
+  padding: 3px 9px;
+}
+
+.ct-back,
+.lg-back {
+  margin-bottom: 8px;
+}
+
+.ct-icono,
+.lg-icono {
+  color: #81c784;
+  flex: 0 0 auto;
+  font-size: 26px;
+}
+
+/* Logos oficiales transparentes integrados al tema oscuro (sin caja).
+   Los de una sola tinta oscura se blanquean con filtro monocromo. */
+.ct-logo {
+  flex: 0 0 auto;
+  height: 28px;
+  max-width: 64px;
+  object-fit: contain;
+  width: auto;
+}
+
+.ct-logo-mono {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}

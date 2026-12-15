@@ -1160,7 +1160,7 @@ const Home: React.FC = () => {
   const handleTorneo = (torneo: TorneoNacional) => {
     if (torneoAbreEquipos(torneo)) {
       setSelectedSeleccion(null);
-      navigate('/?view=equipos');
+      navigate('/equipos?view=equipos');
       return;
     }
     setExpandedTorneo((prev) => (prev === torneo.tmId ? null : torneo.tmId));

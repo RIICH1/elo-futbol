@@ -17,12 +17,33 @@
   font-size: 12px;
 }
 
-/* Con 5 pestañas, "Base de Datos" comparte el ancho: label apenas más
-   chico para que entre en una línea sin comprimir el resto. */
-.tab-button ion-label {
-  font-size: 11px;
+/* Con 7 pestañas (Continentes…Config), cada ítem comparte el ancho:
+   tipografía adaptativa al viewport para que ninguna etiqueta se corte
+   en pantallas chicas sin necesidad de scroll horizontal en la barra. */
+.tab-button {
+  min-width: 0;
+}
+
+.app-tab-bar .tab-button ion-label {
+  font-size: clamp(8px, 2.1vw, 10px) !important;
   letter-spacing: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* El rótulo más largo del nav va apenas más chico para entrar entero
+   (después de la regla general: misma especificidad, gana la última),
+   con padding horizontal mínimo vía variables de Ionic. */
+.app-tab-bar .tab-button.tab-competiciones {
+  --padding-start: 1px;
+  --padding-end: 1px;
+}
+
+.app-tab-bar .tab-button.tab-competiciones ion-label {
+  font-size: 6.5px !important;
+  letter-spacing: -0.5px;
 }
 
 /* Pestaña activa: fondo, texto claro, ícono lleno (lo pone App.tsx) y

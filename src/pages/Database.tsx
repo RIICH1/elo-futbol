@@ -267,7 +267,7 @@ const Database: React.FC = () => {
                 color="success"
                 fill="outline"
                 style={{ marginTop: '12px' }}
-                onClick={() => navigate('/?view=selecciones')}
+                onClick={() => navigate('/selecciones?view=selecciones')}
               >
                 Ver ranking de Selecciones
               </IonButton>

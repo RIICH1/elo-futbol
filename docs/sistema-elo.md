@@ -274,3 +274,44 @@ Verificado contra Transfermarkt (páginas `gesamtspielplan`, 2026-12-15). Nada a
 - Partidos **agrupados por torneo** (encabezado dorado con conteo), dentro de cada grupo en orden cronológico.
 - Tarjeta nueva **«ELO de clubes al cierre de [año]»** con escudo, V-E-D/PJ/GF/GC y ELO, separada de la de selecciones.
 - Al tocar un partido sin alineación, el detalle compartido muestra «Sin datos de jugadores para este partido» sin romperse.
+
+---
+
+## 11. Pantallas Continentes y Competiciones + peso por torneo — ✅ implementado (sin recalcular ELOs)
+
+Bottom nav de 7 ítems en orden exacto: **Continentes | Competiciones | Selecciones | Equipos | Jugadores | B. Datos | Config** (etiquetas cortas donde hace falta + tipografía adaptativa `clamp()`; pestaña activa resaltada en `App.tsx`/`App.css`). Rutas `/continentes`, `/competiciones` (la vieja `/ligas` redirige) y rutas propias `/selecciones|/equipos|/jugadores` para Home (compartir `/` entre tabs rompía la navegación de Ionic al volver desde otra pestaña). **Pantalla inicial: Continentes** — `/` redirige a `/continentes` y la pestaña activa al abrir es Continentes.
+
+**Jerarquía de navegación**: Continente → Competiciones del continente → participantes (selecciones o equipos) → jugadores. El detalle de un continente ya no lista selecciones/ligas sueltas: muestra solo sus competiciones continentales. Como todavía no hay historial por edición cargado, los participantes de una competición de selecciones son las selecciones de la confederación ordenadas por ELO (la UI lo aclara), y los de una de clubes se muestran como «Sin equipos cargados todavía».
+
+### ELO de continente (`getContinentes` en `elo.service.ts`)
+
+- Universo: UEFA, CONMEBOL, CONCACAF, CAF, AFC, OFC (en ese orden; cualquier confederación futura que aparezca en el ranking se agrega al final).
+- **Criterio de orden (estable, no por ELO)**: orden fijo por confederación salvo que se decida lo contrario — el ELO de continente depende de la cobertura cargada y reordenaría la lista a medida que se carguen años. Dentro de cada continente, selecciones ordenadas por ELO desc (desempate por nombre) y ligas con datos por ELO desc (las sin datos, al final por nombre).
+- Fórmula: **promedio ponderado por PJ** de los ELO de sus selecciones ya cargadas (si ninguna tiene PJ, media simple), base 0, **clamp ±5000**, redondeo entero.
+- **Ejemplo verificado (por qué CONMEBOL 174 y UEFA 5)**: solo pesan las selecciones con PJ cargados; las demás aportan peso 0 (no una media simple que las diluya a 0). CONMEBOL: (314·989 + 104·1063 + 101·896) / 2948 = 511594/2948 ≈ **174**. UEFA: (105·10 + 67·10 − 23·9 − 149·9) / 38 = 172/38 ≈ **5** (la media simple de esas cuatro daría 0). La diferencia es cobertura, no fuerza: CONMEBOL pondera ~2948 PJ de series individuales completas; UEFA, solo los 38 PJ del multilateral 1888–1890, con Irlanda (−149) tirando fuerte hacia abajo. A medida que el global cargue más años/selecciones, ambos valores se estabilizan. La UI lo aclara en una línea sin tecnicismos.
+- **Emblemas y logos (solo URLs verificadas visualmente, 2026-12-15)**: escudos de las 6 confederaciones desde Wikimedia (UEFA/CONMEBOL desde en.wikipedia, CONCACAF/CAF/AFC/OFC desde Commons) y logos de torneos desde el CDN de Transfermarkt (`logo/homepageWappen150x150/{código}.png`: Eurocopa, Champions, Nations League) y Wikimedia (Europa League, Libertadores, Copa Oro). Todo lo demás queda `logo: null` → fallback a ícono de trofeo. Se muestran **transparentes, integrados al tema oscuro, sin caja**: los logos oficiales de una sola tinta oscura (CAF, AFC, CONCACAF, OFC, Nations League, Libertadores) llevan flag `monocromo` y se renderizan en blanco puro con `brightness(0) invert(1)` en vez de un recuadro blanco.
+- Detalle por continente: solo sus **competiciones continentales** (cada una con tipo `selecciones|clubes` en `TorneoContinental`); al tocar una, se abre su ranking de participantes (selecciones de la confederación por ELO desc, o «Sin equipos cargados todavía»). Sin selecciones (OFC en el top 50): «Sin selecciones cargadas todavía».
+
+### Pantalla Competiciones (ex Ligas)
+
+Agrupada por tipo: **Intercontinentales/Mundiales** (Copa del Mundo, Mundial de Clubes, Copa Intercontinental — `COMPETICIONES_INTERCONTINENTALES`, sin datos por ahora), **Continentales** (las de cada confederación, con logo/fallback y detalle a participantes igual que desde Continentes) y **Nacionales** (las ligas de `getLigas` de abajo: con datos primero por ELO desc, placeholders después). El detalle de una nacional conserva equipos + peso por torneo.
+
+### ELO de liga (`getLigas` en `elo.service.ts`)
+
+- Fórmula: **promedio ponderado por partidos jugados en ese torneo** de los ELO globales de sus clubes (pool de clubes §10), base 0, **clamp ±5000**, redondeo entero. Lista ordenada por ELO desc; detalle con equipos (escudo, V-E-D/PJ/GF/GC **solo en ese torneo**, ELO del club).
+- Datos iniciales (1888–1890): **FA Cup**, **Football League First Division** y **SFA Cup**, todas UEFA. Ligas modernas (Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Liga Profesional Argentina, Brasileirão Série A) como placeholders `elo: null` con «Sin datos cargados todavía», hasta que se carguen sus partidos con el pipeline (§10).
+
+### Peso por torneo (estructura; NO aplicado todavía)
+
+Tipos `CategoriaPesoTorneo`/`PesoTorneoInfo`, mapa `PESO_POR_CATEGORIA` y clasificador `pesoTorneo(nombre)` en `elo.service.ts`. Cuando se recalculen ELOs en un paso siguiente, multiplicará el K del partido (`K_efectivo = K × instancia × peso`, antes del factor de goles):
+
+| Categoría | Ejemplos | K base | Peso |
+|---|---|---|---|
+| Champions | Champions League, Copa Libertadores | 60 | **1,5×** |
+| Continental secundaria | Europa League, Copa Sudamericana, Conference League | 50 | **1,3×** |
+| Liga local | Premier League, First Division, La Liga, Serie A… | 40 | **1,0×** |
+| Copa nacional | FA Cup, SFA Cup, copas nacionales | 30 | **0,9×** |
+| Supercopa | Supercopa, Recopa | 20 | **0,8×** |
+| Otra | resto | 30 | 1,0× |
+
+⚠️ **No recalcular todavía**: ningún ELO cargado cambia por esta estructura. En particular, el pool histórico de clubes (§10) sigue con su K30 cargado aunque «liga local» ya tenga K base 40 para el futuro recálculo; la pantalla Competiciones muestra el peso solo como información.
