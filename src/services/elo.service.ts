@@ -88,6 +88,29 @@ export interface SeleccionSummary {
   gc?: number;
   /** ELO al cierre de cada año con partidos (para la gráfica de evolución). */
   eloPorAnio?: EloAnio[];
+  /** Lista completa de partidos calculados (con ΔELO), orden cronológico asc. */
+  partidos?: PartidoSeleccion[];
+}
+
+/** Un partido de la serie histórica de una selección (3437.json → partidos). */
+export interface PartidoSeleccion {
+  /** Fecha ISO "2024-06-20". */
+  fecha: string;
+  rival: string;
+  /** 'H' local · 'A' visitante · 'N' nominal/neutro según TM. */
+  condicion: string;
+  /** Instancia/ronda según TM ("Grupo A", "Final"...); null si no consta. */
+  etapa: string | null;
+  torneo: string;
+  gf: number;
+  gc: number;
+  /** "pen." / "pró." si TM lo indica; "" en caso contrario. */
+  detalle: string;
+  resultado: 'V' | 'E' | 'D';
+  /** Variación de ELO que aplicó este partido (1 decimal). */
+  deltaElo: number;
+  /** ELO de la selección inmediatamente después del partido. */
+  eloDespues: number;
 }
 
 /** Fila de `elo_por_anio` en el JSON histórico de una selección (3437.json). */
@@ -167,7 +190,42 @@ function seleccionDesdeFila(row: any): SeleccionSummary {
     gf: row.gf != null ? Number(row.gf) : undefined,
     gc: row.gc != null ? Number(row.gc) : undefined,
     eloPorAnio: parseEloPorAnio(row),
+    partidos: parsePartidos(row),
   };
+}
+
+function parsePartidos(row: any): PartidoSeleccion[] | undefined {
+  let raw: any = null;
+  if (Array.isArray(row.partidos)) raw = row.partidos;
+  else if (typeof row.partidos_hist === 'string' && row.partidos_hist.trim() !== '') {
+    try {
+      raw = JSON.parse(row.partidos_hist);
+    } catch {
+      return undefined;
+    }
+  }
+  if (!Array.isArray(raw)) return undefined;
+  return raw
+    .filter((p) => p && p.fecha && p.rival)
+    .map((p) => ({
+      fecha: String(p.fecha),
+      rival: String(p.rival),
+      condicion: String(p.condicion ?? 'N'),
+      etapa: p.etapa != null ? String(p.etapa) : null,
+      torneo: String(p.torneo ?? ''),
+      gf: Number(p.gf ?? 0),
+      gc: Number(p.gc ?? 0),
+      detalle: String(p.detalle ?? ''),
+      resultado: (p.resultado === 'V' || p.resultado === 'E' || p.resultado === 'D'
+        ? p.resultado
+        : p.gf > p.gc
+          ? 'V'
+          : p.gf === p.gc
+            ? 'E'
+            : 'D') as PartidoSeleccion['resultado'],
+      deltaElo: Number(p.deltaElo ?? 0),
+      eloDespues: Number(p.eloDespues ?? 0),
+    }));
 }
 
 function parseEloPorAnio(row: any): EloAnio[] | undefined {
@@ -220,6 +278,7 @@ function aplicarEloHistorico(list: SeleccionSummary[]): SeleccionSummary[] {
       gf: resumen.gf != null ? Number(resumen.gf) : s.gf,
       gc: resumen.gc != null ? Number(resumen.gc) : s.gc,
       eloPorAnio: parseEloPorAnio(data),
+      partidos: parsePartidos(data) ?? s.partidos,
     };
   });
 }
@@ -287,7 +346,7 @@ export async function importarSelecciones(anio: number = SELECCIONES_ANIO): Prom
     const r = hist.resumen ?? {};
     await conn.run(
       `UPDATE elo_selecciones SET elo = ?, victorias = ?, empates = ?, derrotas = ?,
-         pj = ?, gf = ?, gc = ?, elo_hist = ?
+         pj = ?, gf = ?, gc = ?, elo_hist = ?, partidos_hist = ?
        WHERE id = ? AND anio = ?`,
       [
         Number(hist.elo_actual ?? 0),
@@ -298,6 +357,7 @@ export async function importarSelecciones(anio: number = SELECCIONES_ANIO): Prom
         Number(r.gf ?? 0),
         Number(r.gc ?? 0),
         JSON.stringify(hist.elo_por_anio),
+        JSON.stringify(hist.partidos ?? []),
         3437,
         anio,
       ],
@@ -660,6 +720,7 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
          gf INTEGER,
          gc INTEGER,
          elo_hist TEXT,
+         partidos_hist TEXT,
          PRIMARY KEY (id, anio)
        );
        CREATE TABLE IF NOT EXISTS torneos_nacionales (
@@ -695,6 +756,7 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
       'ALTER TABLE elo_selecciones ADD COLUMN gf INTEGER',
       'ALTER TABLE elo_selecciones ADD COLUMN gc INTEGER',
       'ALTER TABLE elo_selecciones ADD COLUMN elo_hist TEXT',
+      'ALTER TABLE elo_selecciones ADD COLUMN partidos_hist TEXT',
     ]) {
       try {
         await db.execute(alter);

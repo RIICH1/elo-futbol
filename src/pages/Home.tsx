@@ -32,6 +32,7 @@ import {
   type EloAnio,
   type HistoricoJugador,
   type LogroSeleccion,
+  type PartidoSeleccion,
   type SeleccionSummary,
   type TeamSummary,
   type TorneoNacional,
@@ -378,6 +379,48 @@ function formatEdad(edad: number): string {
   return `${String(edad).replace('.', ',')} años`;
 }
 
+function formatDelta(delta: number): string {
+  const txt = String(Math.abs(delta).toFixed(1)).replace('.', ',');
+  return delta > 0 ? `+${txt}` : delta < 0 ? `−${txt}` : txt;
+}
+
+function formatFecha(iso: string): string {
+  const partes = iso.split('-');
+  return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : iso;
+}
+
+/** Fila de un partido histórico con su ΔELO (variación que aplicó). */
+const PartidoRow: React.FC<{ partido: PartidoSeleccion }> = ({ partido: p }) => {
+  const resClass = p.resultado === 'V' ? 'positive' : p.resultado === 'E' ? 'neutral' : 'negative';
+  const deltaClass = p.deltaElo > 0 ? 'positive' : p.deltaElo < 0 ? 'negative' : 'neutral';
+  const condTxt = p.condicion === 'H' ? 'Local' : p.condicion === 'A' ? 'Visitante' : 'Neutral';
+
+  return (
+    <div className="partido-row">
+      <div className="partido-fecha">{formatFecha(p.fecha)}</div>
+      <div className="partido-main">
+        <div className="partido-line1">
+          <span className={`partido-res ${resClass}`}>{p.resultado}</span>
+          <b>{p.rival}</b>{' '}
+          <span className="partido-cond">({condTxt})</span>{' '}
+          <span className="partido-score">
+            {p.gf}-{p.gc}
+            {p.detalle ? ` ${p.detalle}` : ''}
+          </span>
+        </div>
+        <div className="partido-torneo">
+          {p.torneo}
+          {p.etapa ? ` · ${p.etapa}` : ' · —'}
+        </div>
+      </div>
+      <div className={`partido-delta ${deltaClass}`} title="Variación de ELO de este partido">
+        {formatDelta(p.deltaElo)}
+        <span className="partido-delta-label">ELO</span>
+      </div>
+    </div>
+  );
+};
+
 /** Gráfica simple de evolución del ELO por año (SVG sin dependencias). */
 const EloChart: React.FC<{ data: EloAnio[] }> = ({ data }) => {
   if (data.length === 0) return null;
@@ -439,6 +482,7 @@ const Home: React.FC = () => {
   const [torneosPorSeleccion, setTorneosPorSeleccion] = useState<
     Record<number, TorneoNacional[]>
   >({});
+  const [partidosVisible, setPartidosVisible] = useState(20);
 
   const [search, setSearch] = useState('');
   const [teamSearch, setTeamSearch] = useState('');
@@ -643,6 +687,7 @@ const Home: React.FC = () => {
 
   const openSeleccion = (seleccion: SeleccionSummary) => {
     setExpandedTorneo(null);
+    setPartidosVisible(20);
     setSelectedSeleccion(seleccion);
   };
 
@@ -690,6 +735,10 @@ const Home: React.FC = () => {
           gc: selectedSeleccion?.gc ?? histData.reduce((n, y) => n + y.gc, 0),
         }
       : null;
+
+  const partidosDesc = selectedSeleccion?.partidos
+    ? [...selectedSeleccion.partidos].reverse()
+    : [];
 
   return (
     <IonPage>
@@ -793,6 +842,32 @@ const Home: React.FC = () => {
                         ELO al cierre de cada año · {histData[0].anio}–
                         {histData[histData.length - 1].anio}
                       </p>
+                    </div>
+                  </>
+                )}
+
+                {partidosDesc.length > 0 && (
+                  <>
+                    <h3 className="detalle-section-title">Partidos</h3>
+                    <div>
+                      {partidosDesc.slice(0, partidosVisible).map((p, i) => (
+                        <PartidoRow
+                          key={`${p.fecha}-${p.rival}-${p.gf}-${p.gc}-${i}`}
+                          partido={p}
+                        />
+                      ))}
+                      {partidosVisible < partidosDesc.length && (
+                        <div style={{ textAlign: 'center', padding: '8px 0 4px' }}>
+                          <IonButton
+                            color="success"
+                            fill="outline"
+                            onClick={() => setPartidosVisible((c) => c + 20)}
+                          >
+                            Mostrar más ({Math.min(partidosVisible, partidosDesc.length)} de{' '}
+                            {partidosDesc.length})
+                          </IonButton>
+                        </div>
+                      )}
                     </div>
                   </>
                 )}

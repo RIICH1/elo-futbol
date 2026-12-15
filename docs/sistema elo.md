@@ -2,6 +2,8 @@
 
 # 📘 Documentación — Sistema ELO de Elo Futbol
 
+> **Nota (1.2.14):** el sistema ELO de **selecciones nacionales** (fórmula vigente, K por torneo, partidos con ΔELO e instancia) está documentado en [`sistema-elo.md`](sistema-elo.md). Este documento cubre equipos de liga y jugadores, en estado anterior a esa formalización.
+
 **Versión de referencia:** 1.1.0
 **Estado:** Motor ELO de equipos funcionando con SQLite. ELO de jugadores en etapa inicial (solo eventos). Sin fusión todavía.
 

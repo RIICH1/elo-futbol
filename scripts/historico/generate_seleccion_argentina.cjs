@@ -144,9 +144,11 @@ function parseSpielplan(html) {
         return acc;
       }, -1);
       if (scoreIdx < 0) continue;
-      const fechaCell = cells.find((c) => /\d{1,2}\/\d{1,2}\/\d{4}/.test(c));
-      const f = fechaCell ? parseFecha(fechaCell) : null;
+      const fechaIdx = cells.findIndex((c) => /\d{1,2}\/\d{1,2}\/\d{4}/.test(c));
+      const f = fechaIdx >= 0 ? parseFecha(cells[fechaIdx]) : null;
       if (!f) continue;
+      // Instancia/ronda: celda anterior a la fecha ("Grupo A", "Final", ...).
+      const etapa = fechaIdx > 0 && cells[0] ? cells[0] : null;
       const condicion = cells.includes('H') ? 'H' : cells.includes('A') ? 'A' : 'N';
       // Rival: anchor a /verein/<id> dentro de la fila.
       const oppLink = row.match(/<a[^>]+href="[^"]*\/startseite\/verein\/(\d+)[^"]*"[^>]*>([^<]+)<\/a>/);
@@ -167,6 +169,7 @@ function parseSpielplan(html) {
         rival,
         rivalId: oppLink ? Number(oppLink[1]) : null,
         condicion,
+        etapa,
         gf,
         gc,
         detalle,
@@ -211,12 +214,27 @@ function calcularElo(partidosPorCompeticion) {
   const porAnio = new Map();
   const porTorneo = new Map();
   const resumen = { pj: 0, victorias: 0, empates: 0, derrotas: 0, gf: 0, gc: 0 };
+  const partidos = [];
 
   for (const p of todos) {
     const s = p.gf > p.gc ? 1 : p.gf === p.gc ? 0.5 : 0;
     const dr = elo + (p.condicion === 'H' ? 100 : p.condicion === 'A' ? -100 : 0);
     const esperado = 1 / (1 + Math.pow(10, -dr / 400));
+    const eloAntes = elo;
     elo = clampElo(elo + p.k * factorGoles(p.gf, p.gc) * (s - esperado));
+    partidos.push({
+      fecha: p.fecha,
+      rival: p.rival,
+      condicion: p.condicion,
+      etapa: p.etapa || null,
+      torneo: p.torneo,
+      gf: p.gf,
+      gc: p.gc,
+      detalle: p.detalle || '',
+      resultado: s === 1 ? 'V' : s === 0.5 ? 'E' : 'D',
+      deltaElo: Math.round((elo - eloAntes) * 10) / 10,
+      eloDespues: Math.round(elo),
+    });
 
     if (!porAnio.has(p.anio)) {
       porAnio.set(p.anio, { anio: p.anio, elo: 0, pj: 0, victorias: 0, empates: 0, derrotas: 0, gf: 0, gc: 0 });
@@ -237,6 +255,7 @@ function calcularElo(partidosPorCompeticion) {
   return {
     elo,
     resumen,
+    partidos,
     eloPorAnio: [...porAnio.values()].sort((a, b) => a.anio - b.anio),
     porTorneo: [...porTorneo.values()].sort((a, b) => b.pj - a.pj),
     recientes: todos.slice(-10).reverse().map((p) => ({
@@ -251,19 +270,25 @@ function calcularElo(partidosPorCompeticion) {
   };
 }
 
+const CHECKPOINT_VERSION = 2; // v2: incluye `etapa` por partido
+
 function loadCheckpoint() {
   try {
     if (fs.existsSync(CHECKPOINT_FILE)) {
       const data = JSON.parse(fs.readFileSync(CHECKPOINT_FILE, 'utf8'));
-      if (data && data.seleccionId === SELECCION_ID) return data;
+      if (data && data.seleccionId === SELECCION_ID && data.version === CHECKPOINT_VERSION) {
+        return data;
+      }
+      console.warn('checkpoint de otra versión, arrancando de cero.');
     }
   } catch (e) {
     console.warn('checkpoint ilegible, arrancando de cero:', e.message);
   }
-  return { seleccionId: SELECCION_ID, done: {}, order: [] };
+  return { version: CHECKPOINT_VERSION, seleccionId: SELECCION_ID, done: {}, order: [] };
 }
 
 function saveCheckpoint(cp) {
+  cp.version = CHECKPOINT_VERSION;
   fs.mkdirSync(path.dirname(CHECKPOINT_FILE), { recursive: true });
   fs.writeFileSync(CHECKPOINT_FILE, JSON.stringify(cp, null, 1));
 }
@@ -321,7 +346,7 @@ async function main() {
     if (Array.isArray(gs)) grupos.push(...gs);
   }
 
-  const { elo, resumen, eloPorAnio, porTorneo, recientes } = calcularElo(grupos);
+  const { elo, resumen, partidos, eloPorAnio, porTorneo, recientes } = calcularElo(grupos);
   const aniosConDatos = eloPorAnio.map((y) => y.anio);
 
   const out = {
@@ -334,6 +359,7 @@ async function main() {
     resumen,
     elo_por_anio: eloPorAnio,
     por_competencia: porTorneo,
+    partidos,
     partidos_recientes: recientes,
   };
 
