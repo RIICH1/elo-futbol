@@ -8,11 +8,12 @@
  *
  * Uso:
  *   node scripts/historico/generate_seleccion_argentina.cjs [--from 1901] [--to 2025]
+ *   node scripts/historico/generate_seleccion_argentina.cjs --id 3449 --slug uruguay --nombre Uruguay
  *
  * Salida:
- *   public/historico/selecciones_elo/3437.json
+ *   public/historico/selecciones_elo/{id}.json
  *
- * Checkpoints por temporada en scripts/historico/checkpoint/seleccion_3437.json:
+ * Checkpoints por temporada en scripts/historico/checkpoint/seleccion_{id}.json:
  * si la corrida se corta (403/429/captcha o cierre manual), volver a ejecutar
  * reanuda desde la última temporada procesada.
  *
@@ -36,19 +37,23 @@ const path = require('path');
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 const BASE = 'https://www.transfermarkt.com.ar';
-const SELECCION_ID = 3437;
-const SELECCION_SLUG = 'argentinien';
+let SELECCION_ID = 3437;
+let SELECCION_SLUG = 'argentinien';
+let SELECCION_NOMBRE = 'Argentina';
 const ROOT = path.join(__dirname, '..', '..');
 const OUT_DIR = path.join(ROOT, 'public', 'historico', 'selecciones_elo');
-const OUT_FILE = path.join(OUT_DIR, '3437.json');
-const CHECKPOINT_FILE = path.join(__dirname, 'checkpoint', 'seleccion_3437.json');
+let OUT_FILE = path.join(OUT_DIR, '3437.json');
+let CHECKPOINT_FILE = path.join(__dirname, 'checkpoint', 'seleccion_3437.json');
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const out = { from: 1901, to: 2025 };
+  const out = { from: 1901, to: 2025, id: 3437, slug: 'argentinien', nombre: 'Argentina' };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--from') out.from = parseInt(args[++i], 10);
     else if (args[i] === '--to') out.to = parseInt(args[++i], 10);
+    else if (args[i] === '--id') out.id = parseInt(args[++i], 10);
+    else if (args[i] === '--slug') out.slug = args[++i];
+    else if (args[i] === '--nombre') out.nombre = args[++i];
   }
   return out;
 }
@@ -294,9 +299,14 @@ function saveCheckpoint(cp) {
 }
 
 async function main() {
-  const { from, to } = parseArgs();
+  const { from, to, id, slug, nombre } = parseArgs();
+  SELECCION_ID = id;
+  SELECCION_SLUG = slug;
+  SELECCION_NOMBRE = nombre;
+  OUT_FILE = path.join(OUT_DIR, `${SELECCION_ID}.json`);
+  CHECKPOINT_FILE = path.join(__dirname, 'checkpoint', `seleccion_${SELECCION_ID}.json`);
   const cp = loadCheckpoint();
-  console.log(`Argentina (${SELECCION_ID}) ${from}–${to}. Temporadas ya hechas: ${Object.keys(cp.done).length}`);
+  console.log(`${SELECCION_NOMBRE} (${SELECCION_ID}) ${from}–${to}. Temporadas ya hechas: ${Object.keys(cp.done).length}`);
 
   for (let anio = from; anio <= to; anio++) {
     if (cp.done[String(anio)]) {
@@ -351,7 +361,7 @@ async function main() {
 
   const out = {
     seleccionId: SELECCION_ID,
-    nombre: 'Argentina',
+    nombre: SELECCION_NOMBRE,
     fuente: 'Transfermarkt spielplan (verein/3437), recorrido cronológico ascendente',
     elo_actual: Math.round(elo),
     primer_anio: aniosConDatos.length ? Math.min(...aniosConDatos) : null,

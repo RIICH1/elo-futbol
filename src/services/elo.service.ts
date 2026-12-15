@@ -256,31 +256,41 @@ function parseEloPorAnio(row: any): EloAnio[] | undefined {
 }
 
 /**
- * Overlay del ELO histórico calculado para Argentina (3437.json) sobre la
- * lista base: ELO actual real + V-E-D/PJ/GF/GC + serie por año. No-op si el
+ * Históricos ELO calculados embebidos, uno por selección procesada
+ * (hoy: Argentina 3437; al sumar Uruguay se agrega su JSON acá).
+ */
+const HISTORICOS_ELO_EMBEDDED: any[] = [argentinaEloData as any];
+
+/**
+ * Overlay del ELO histórico calculado sobre la lista base: ELO actual real
+ * + V-E-D/PJ/GF/GC + serie por año + partidos. No-op por selección si su
  * JSON no trae datos.
  */
 function aplicarEloHistorico(list: SeleccionSummary[]): SeleccionSummary[] {
-  const data: any = argentinaEloData as any;
-  if (!data || !Array.isArray(data.elo_por_anio) || data.elo_por_anio.length === 0) {
-    return list;
+  let out = list;
+  for (const data of HISTORICOS_ELO_EMBEDDED) {
+    if (!data || !Array.isArray(data.elo_por_anio) || data.elo_por_anio.length === 0) {
+      continue;
+    }
+    const resumen = data.resumen ?? {};
+    const targetId = Number(data.seleccionId ?? 0);
+    out = out.map((s) => {
+      if (s.id !== targetId) return s;
+      return {
+        ...s,
+        elo: Number(data.elo_actual ?? s.elo),
+        victorias: resumen.victorias != null ? Number(resumen.victorias) : s.victorias,
+        empates: resumen.empates != null ? Number(resumen.empates) : s.empates,
+        derrotas: resumen.derrotas != null ? Number(resumen.derrotas) : s.derrotas,
+        pj: resumen.pj != null ? Number(resumen.pj) : s.pj,
+        gf: resumen.gf != null ? Number(resumen.gf) : s.gf,
+        gc: resumen.gc != null ? Number(resumen.gc) : s.gc,
+        eloPorAnio: parseEloPorAnio(data),
+        partidos: parsePartidos(data) ?? s.partidos,
+      };
+    });
   }
-  const resumen = data.resumen ?? {};
-  return list.map((s) => {
-    if (s.id !== 3437) return s;
-    return {
-      ...s,
-      elo: Number(data.elo_actual ?? s.elo),
-      victorias: resumen.victorias != null ? Number(resumen.victorias) : s.victorias,
-      empates: resumen.empates != null ? Number(resumen.empates) : s.empates,
-      derrotas: resumen.derrotas != null ? Number(resumen.derrotas) : s.derrotas,
-      pj: resumen.pj != null ? Number(resumen.pj) : s.pj,
-      gf: resumen.gf != null ? Number(resumen.gf) : s.gf,
-      gc: resumen.gc != null ? Number(resumen.gc) : s.gc,
-      eloPorAnio: parseEloPorAnio(data),
-      partidos: parsePartidos(data) ?? s.partidos,
-    };
-  });
+  return out;
 }
 
 /** Orden del ranking de selecciones: ELO descendente, desempate por nombre. */
@@ -339,10 +349,12 @@ export async function importarSelecciones(anio: number = SELECCIONES_ANIO): Prom
       ],
     );
   }
-  // ELO histórico calculado (Argentina 3437.json): pisa el ELO base solo
-  // para esa selección, con sus estadísticas y la serie por año.
-  const hist: any = argentinaEloData as any;
-  if (hist && Array.isArray(hist.elo_por_anio) && hist.elo_por_anio.length > 0) {
+  // ELO histórico calculado (3437.json y futuros): pisa el ELO base solo
+  // para esas selecciones, con estadísticas, serie por año y partidos.
+  for (const hist of HISTORICOS_ELO_EMBEDDED) {
+    if (!hist || !Array.isArray(hist.elo_por_anio) || hist.elo_por_anio.length === 0) {
+      continue;
+    }
     const r = hist.resumen ?? {};
     await conn.run(
       `UPDATE elo_selecciones SET elo = ?, victorias = ?, empates = ?, derrotas = ?,
@@ -358,7 +370,7 @@ export async function importarSelecciones(anio: number = SELECCIONES_ANIO): Prom
         Number(r.gc ?? 0),
         JSON.stringify(hist.elo_por_anio),
         JSON.stringify(hist.partidos ?? []),
-        3437,
+        Number(hist.seleccionId ?? 0),
         anio,
       ],
     );

@@ -508,29 +508,44 @@ ion-popover {
   margin: 4px 0 0;
 }
 
-/* Lista de partidos históricos agrupados por año (detalle de selección) */
-.partido-anio-header {
+/* Selector de año + partidos del año (detalle de selección) */
+.partidos-selector-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: #10240f;
-  border: 1px solid rgba(129, 199, 132, 0.35);
-  border-radius: 12px;
-  padding: 10px 14px;
-  cursor: pointer;
-  margin-bottom: 6px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
-.partido-anio {
-  color: #eaf7ea;
-  font-weight: 800;
-  font-size: 16px;
-}
-
-.partido-anio-resumen {
-  color: #8fae94;
-  font-size: 12px;
+.partidos-year-select {
   flex: 1;
+}
+
+.partidos-resumen {
+  color: #c8e6c9;
+  font-size: 13px;
+  margin: 2px 0 10px;
+}
+
+.partido-escudo-wrap {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partido-escudo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.partido-escudo-initials {
+  width: 32px;
+  height: 32px;
+  font-size: 11px;
 }
 
 .partido-row {

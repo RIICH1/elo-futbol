@@ -16,7 +16,13 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
-import { arrowBackOutline, refreshOutline, trophyOutline } from 'ionicons/icons';
+import {
+  arrowBackOutline,
+  chevronBackOutline,
+  chevronForwardOutline,
+  refreshOutline,
+  trophyOutline,
+} from 'ionicons/icons';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -390,13 +396,37 @@ function formatFecha(iso: string): string {
 }
 
 /** Fila de un partido histórico con su ΔELO (variación que aplicó). */
-const PartidoRow: React.FC<{ partido: PartidoSeleccion }> = ({ partido: p }) => {
+const PartidoRow: React.FC<{ partido: PartidoSeleccion; escudoUrl?: string | null }> = ({
+  partido: p,
+  escudoUrl,
+}) => {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [escudoUrl]);
+
   const resClass = p.resultado === 'V' ? 'positive' : p.resultado === 'E' ? 'neutral' : 'negative';
   const deltaClass = p.deltaElo > 0 ? 'positive' : p.deltaElo < 0 ? 'negative' : 'neutral';
   const condTxt = p.condicion === 'H' ? 'Local' : p.condicion === 'A' ? 'Visitante' : 'Neutral';
 
   return (
     <div className="partido-row">
+      <div className="partido-escudo-wrap">
+        {escudoUrl && !imgError ? (
+          <img
+            className="partido-escudo"
+            src={escudoUrl}
+            alt=""
+            loading="lazy"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div className="avatar-initials partido-escudo-initials" aria-hidden="true">
+            {iniciales(p.rival)}
+          </div>
+        )}
+      </div>
       <div className="partido-fecha">{formatFecha(p.fecha)}</div>
       <div className="partido-main">
         <div className="partido-line1">
@@ -482,8 +512,8 @@ const Home: React.FC = () => {
   const [torneosPorSeleccion, setTorneosPorSeleccion] = useState<
     Record<number, TorneoNacional[]>
   >({});
-  const [visibleYears, setVisibleYears] = useState(3);
-  const [expandedYears, setExpandedYears] = useState<Set<number>>(new Set());
+  const [partidoYear, setPartidoYear] = useState<number | null>(null);
+  const [partidosVisible, setPartidosVisible] = useState(15);
 
   const [search, setSearch] = useState('');
   const [teamSearch, setTeamSearch] = useState('');
@@ -688,22 +718,18 @@ const Home: React.FC = () => {
 
   const openSeleccion = (seleccion: SeleccionSummary) => {
     setExpandedTorneo(null);
-    setVisibleYears(3);
-    // Acordeón de Partidos: arranca con el año más reciente abierto.
+    setPartidosVisible(15);
+    // Selector de año de Partidos: arranca en el año más reciente con datos.
     const anioMasReciente = seleccion.partidos?.length
       ? Math.max(...seleccion.partidos.map((p) => Number(p.fecha.slice(0, 4)) || 0))
       : 0;
-    setExpandedYears(anioMasReciente > 0 ? new Set([anioMasReciente]) : new Set());
+    setPartidoYear(anioMasReciente > 0 ? anioMasReciente : null);
     setSelectedSeleccion(seleccion);
   };
 
-  const toggleYear = (anio: number) => {
-    setExpandedYears((prev) => {
-      const next = new Set(prev);
-      if (next.has(anio)) next.delete(anio);
-      else next.add(anio);
-      return next;
-    });
+  const selectYear = (anio: number) => {
+    setPartidoYear(anio);
+    setPartidosVisible(15);
   };
 
   /** Único torneo con ranking de equipos cargado hoy: Liga Profesional (ARG1). */
@@ -770,6 +796,16 @@ const Home: React.FC = () => {
         .sort((a, b) => b[0] - a[0])
         .map(([anio, partidos]) => ({ anio, partidos, eloCierre: eloMap.get(anio) }));
     })();
+
+  const selectedGrupo =
+    gruposAnio.find((g) => g.anio === partidoYear) ?? gruposAnio[0];
+  const selectedYearIdx = selectedGrupo
+    ? gruposAnio.findIndex((g) => g.anio === selectedGrupo.anio)
+    : -1;
+
+  /** Escudo del rival según el ranking de selecciones (nombre exacto ES). */
+  const escudoPorRival = (rival: string): string | null =>
+    selecciones.find((s) => s.nombre === rival)?.escudo ?? null;
 
   return (
     <IonPage>
@@ -877,49 +913,65 @@ const Home: React.FC = () => {
                   </>
                 )}
 
-                {gruposAnio.length > 0 && (
+                {gruposAnio.length > 0 && selectedGrupo && (
                   <>
                     <h3 className="detalle-section-title">Partidos</h3>
+                    <div className="partidos-selector-row">
+                      <IonButton
+                        fill="clear"
+                        color="success"
+                        disabled={selectedYearIdx >= gruposAnio.length - 1}
+                        onClick={() => selectYear(gruposAnio[selectedYearIdx + 1].anio)}
+                        aria-label="Año anterior"
+                      >
+                        <IonIcon slot="icon-only" icon={chevronBackOutline} />
+                      </IonButton>
+                      <IonSelect
+                        className="home-select partidos-year-select"
+                        value={selectedGrupo.anio}
+                        onIonChange={(e) => selectYear(Number(e.detail.value))}
+                        interface="popover"
+                        aria-label="Año"
+                      >
+                        {gruposAnio.map((g) => (
+                          <IonSelectOption key={g.anio} value={g.anio}>
+                            {g.anio}
+                          </IonSelectOption>
+                        ))}
+                      </IonSelect>
+                      <IonButton
+                        fill="clear"
+                        color="success"
+                        disabled={selectedYearIdx <= 0}
+                        onClick={() => selectYear(gruposAnio[selectedYearIdx - 1].anio)}
+                        aria-label="Año siguiente"
+                      >
+                        <IonIcon slot="icon-only" icon={chevronForwardOutline} />
+                      </IonButton>
+                    </div>
+                    <p className="partidos-resumen">
+                      {selectedGrupo.anio} · {selectedGrupo.partidos.length} partidos
+                      {selectedGrupo.eloCierre != null
+                        ? ` · ELO al cierre ${selectedGrupo.eloCierre}`
+                        : ''}
+                    </p>
                     <div>
-                      {gruposAnio.slice(0, visibleYears).map((g) => {
-                        const expanded = expandedYears.has(g.anio);
-                        return (
-                          <div key={g.anio} style={{ marginBottom: '10px' }}>
-                            <div
-                              className="partido-anio-header"
-                              role="button"
-                              tabIndex={0}
-                              onClick={() => toggleYear(g.anio)}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') toggleYear(g.anio);
-                              }}
-                            >
-                              <span className="partido-anio">{g.anio}</span>
-                              <span className="partido-anio-resumen">
-                                {g.partidos.length} partidos
-                                {g.eloCierre != null ? ` · ELO ${g.eloCierre}` : ''}
-                              </span>
-                              <span style={{ color: '#B9D8BC' }}>{expanded ? '▾' : '▸'}</span>
-                            </div>
-                            {expanded &&
-                              g.partidos.map((p, i) => (
-                                <PartidoRow
-                                  key={`${p.fecha}-${p.rival}-${p.gf}-${p.gc}-${i}`}
-                                  partido={p}
-                                />
-                              ))}
-                          </div>
-                        );
-                      })}
-                      {visibleYears < gruposAnio.length && (
+                      {selectedGrupo.partidos.slice(0, partidosVisible).map((p, i) => (
+                        <PartidoRow
+                          key={`${p.fecha}-${p.rival}-${p.gf}-${p.gc}-${i}`}
+                          partido={p}
+                          escudoUrl={escudoPorRival(p.rival)}
+                        />
+                      ))}
+                      {partidosVisible < selectedGrupo.partidos.length && (
                         <div style={{ textAlign: 'center', padding: '8px 0 4px' }}>
                           <IonButton
                             color="success"
                             fill="outline"
-                            onClick={() => setVisibleYears((c) => c + 5)}
+                            onClick={() => setPartidosVisible((c) => c + 15)}
                           >
-                            Mostrar más años ({Math.min(visibleYears, gruposAnio.length)} de{' '}
-                            {gruposAnio.length})
+                            Mostrar más ({Math.min(partidosVisible, selectedGrupo.partidos.length)}{' '}
+                            de {selectedGrupo.partidos.length})
                           </IonButton>
                         </div>
                       )}
