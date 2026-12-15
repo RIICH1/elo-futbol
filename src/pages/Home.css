@@ -489,6 +489,25 @@ ion-popover {
   line-height: 1.35;
 }
 
+.rendimiento-stats {
+  color: #eaf7ea;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.elo-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 8px;
+}
+
+.rendimiento-caption {
+  color: #8fae94;
+  font-size: 11px;
+  margin: 4px 0 0;
+}
+
 .sin-datos-box {
   display: flex;
   flex-direction: column;

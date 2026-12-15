@@ -1,0 +1,1487 @@
+{
+  "seleccionId": 3437,
+  "nombre": "Argentina",
+  "fuente": "Transfermarkt spielplan (verein/3437), recorrido cronológico ascendente",
+  "elo_actual": 306,
+  "primer_anio": 1902,
+  "ultimo_anio": 2025,
+  "resumen": {
+    "pj": 989,
+    "victorias": 562,
+    "empates": 216,
+    "derrotas": 211,
+    "gf": 1939,
+    "gc": 1054
+  },
+  "elo_por_anio": [
+    {
+      "anio": 1902,
+      "elo": 29,
+      "pj": 1,
+      "victorias": 1,
+      "empates": 0,
+      "derrotas": 0,
+      "gf": 6,
+      "gc": 0
+    },
+    {
+      "anio": 1903,
+      "elo": 16,
+      "pj": 1,
+      "victorias": 0,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 2,
+      "gc": 3
+    },
+    {
+      "anio": 1905,
+      "elo": 13,
+      "pj": 1,
+      "victorias": 0,
+      "empates": 1,
+      "derrotas": 0,
+      "gf": 0,
+      "gc": 0
+    },
+    {
+      "anio": 1906,
+      "elo": 25,
+      "pj": 3,
+      "victorias": 2,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 4,
+      "gc": 2
+    },
+    {
+      "anio": 1907,
+      "elo": 44,
+      "pj": 2,
+      "victorias": 2,
+      "empates": 0,
+      "derrotas": 0,
+      "gf": 4,
+      "gc": 2
+    },
+    {
+      "anio": 1908,
+      "elo": 37,
+      "pj": 3,
+      "victorias": 1,
+      "empates": 1,
+      "derrotas": 1,
+      "gf": 4,
+      "gc": 4
+    },
+    {
+      "anio": 1909,
+      "elo": 54,
+      "pj": 3,
+      "victorias": 2,
+      "empates": 1,
+      "derrotas": 0,
+      "gf": 7,
+      "gc": 4
+    },
+    {
+      "anio": 1910,
+      "elo": 55,
+      "pj": 7,
+      "victorias": 4,
+      "empates": 1,
+      "derrotas": 2,
+      "gf": 19,
+      "gc": 13
+    },
+    {
+      "anio": 1911,
+      "elo": 50,
+      "pj": 6,
+      "victorias": 3,
+      "empates": 1,
+      "derrotas": 2,
+      "gf": 8,
+      "gc": 9
+    },
+    {
+      "anio": 1912,
+      "elo": 25,
+      "pj": 5,
+      "victorias": 1,
+      "empates": 1,
+      "derrotas": 3,
+      "gf": 6,
+      "gc": 10
+    },
+    {
+      "anio": 1913,
+      "elo": 48,
+      "pj": 10,
+      "victorias": 5,
+      "empates": 2,
+      "derrotas": 3,
+      "gf": 17,
+      "gc": 9
+    },
+    {
+      "anio": 1914,
+      "elo": 43,
+      "pj": 4,
+      "victorias": 2,
+      "empates": 0,
+      "derrotas": 2,
+      "gf": 7,
+      "gc": 5
+    },
+    {
+      "anio": 1915,
+      "elo": 47,
+      "pj": 3,
+      "victorias": 2,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 5,
+      "gc": 5
+    },
+    {
+      "anio": 1916,
+      "elo": 87,
+      "pj": 9,
+      "victorias": 6,
+      "empates": 2,
+      "derrotas": 1,
+      "gf": 22,
+      "gc": 9
+    },
+    {
+      "anio": 1917,
+      "elo": 94,
+      "pj": 7,
+      "victorias": 4,
+      "empates": 1,
+      "derrotas": 2,
+      "gf": 9,
+      "gc": 5
+    },
+    {
+      "anio": 1918,
+      "elo": 89,
+      "pj": 6,
+      "victorias": 2,
+      "empates": 3,
+      "derrotas": 1,
+      "gf": 7,
+      "gc": 6
+    },
+    {
+      "anio": 1919,
+      "elo": 25,
+      "pj": 9,
+      "victorias": 2,
+      "empates": 1,
+      "derrotas": 6,
+      "gf": 21,
+      "gc": 23
+    },
+    {
+      "anio": 1920,
+      "elo": 40,
+      "pj": 6,
+      "victorias": 2,
+      "empates": 2,
+      "derrotas": 2,
+      "gf": 6,
+      "gc": 7
+    },
+    {
+      "anio": 1921,
+      "elo": 94,
+      "pj": 3,
+      "victorias": 3,
+      "empates": 0,
+      "derrotas": 0,
+      "gf": 5,
+      "gc": 0
+    },
+    {
+      "anio": 1922,
+      "elo": 51,
+      "pj": 9,
+      "victorias": 3,
+      "empates": 1,
+      "derrotas": 5,
+      "gf": 12,
+      "gc": 10
+    },
+    {
+      "anio": 1923,
+      "elo": 24,
+      "pj": 10,
+      "victorias": 4,
+      "empates": 3,
+      "derrotas": 3,
+      "gf": 16,
+      "gc": 15
+    },
+    {
+      "anio": 1924,
+      "elo": 51,
+      "pj": 10,
+      "victorias": 4,
+      "empates": 4,
+      "derrotas": 2,
+      "gf": 12,
+      "gc": 7
+    },
+    {
+      "anio": 1925,
+      "elo": 106,
+      "pj": 5,
+      "victorias": 4,
+      "empates": 1,
+      "derrotas": 0,
+      "gf": 12,
+      "gc": 4
+    },
+    {
+      "anio": 1926,
+      "elo": 113,
+      "pj": 4,
+      "victorias": 2,
+      "empates": 1,
+      "derrotas": 1,
+      "gf": 14,
+      "gc": 3
+    },
+    {
+      "anio": 1927,
+      "elo": 198,
+      "pj": 5,
+      "victorias": 4,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 16,
+      "gc": 5
+    },
+    {
+      "anio": 1928,
+      "elo": 200,
+      "pj": 8,
+      "victorias": 4,
+      "empates": 3,
+      "derrotas": 1,
+      "gf": 28,
+      "gc": 10
+    },
+    {
+      "anio": 1929,
+      "elo": 221,
+      "pj": 7,
+      "victorias": 4,
+      "empates": 2,
+      "derrotas": 1,
+      "gf": 13,
+      "gc": 4
+    },
+    {
+      "anio": 1930,
+      "elo": 203,
+      "pj": 7,
+      "victorias": 5,
+      "empates": 1,
+      "derrotas": 1,
+      "gf": 22,
+      "gc": 11
+    },
+    {
+      "anio": 1932,
+      "elo": 195,
+      "pj": 2,
+      "victorias": 1,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 2,
+      "gc": 1
+    },
+    {
+      "anio": 1933,
+      "elo": 196,
+      "pj": 3,
+      "victorias": 2,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 6,
+      "gc": 3
+    },
+    {
+      "anio": 1934,
+      "elo": 161,
+      "pj": 2,
+      "victorias": 1,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 3,
+      "gc": 3
+    },
+    {
+      "anio": 1935,
+      "elo": 157,
+      "pj": 6,
+      "victorias": 3,
+      "empates": 2,
+      "derrotas": 1,
+      "gf": 14,
+      "gc": 8
+    },
+    {
+      "anio": 1936,
+      "elo": 159,
+      "pj": 3,
+      "victorias": 2,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 4,
+      "gc": 3
+    },
+    {
+      "anio": 1937,
+      "elo": 190,
+      "pj": 7,
+      "victorias": 6,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 20,
+      "gc": 5
+    },
+    {
+      "anio": 1938,
+      "elo": 201,
+      "pj": 2,
+      "victorias": 2,
+      "empates": 0,
+      "derrotas": 0,
+      "gf": 4,
+      "gc": 2
+    },
+    {
+      "anio": 1939,
+      "elo": 202,
+      "pj": 2,
+      "victorias": 1,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 7,
+      "gc": 4
+    },
+    {
+      "anio": 1940,
+      "elo": 184,
+      "pj": 6,
+      "victorias": 3,
+      "empates": 1,
+      "derrotas": 2,
+      "gf": 18,
+      "gc": 10
+    },
+    {
+      "anio": 1941,
+      "elo": 223,
+      "pj": 4,
+      "victorias": 4,
+      "empates": 0,
+      "derrotas": 0,
+      "gf": 10,
+      "gc": 2
+    },
+    {
+      "anio": 1942,
+      "elo": 210,
+      "pj": 8,
+      "victorias": 5,
+      "empates": 2,
+      "derrotas": 1,
+      "gf": 26,
+      "gc": 8
+    },
+    {
+      "anio": 1943,
+      "elo": 210,
+      "pj": 2,
+      "victorias": 1,
+      "empates": 1,
+      "derrotas": 0,
+      "gf": 4,
+      "gc": 3
+    },
+    {
+      "anio": 1945,
+      "elo": 140,
+      "pj": 11,
+      "victorias": 7,
+      "empates": 2,
+      "derrotas": 2,
+      "gf": 37,
+      "gc": 21
+    },
+    {
+      "anio": 1946,
+      "elo": 212,
+      "pj": 5,
+      "victorias": 5,
+      "empates": 0,
+      "derrotas": 0,
+      "gf": 17,
+      "gc": 3
+    },
+    {
+      "anio": 1947,
+      "elo": 264,
+      "pj": 7,
+      "victorias": 6,
+      "empates": 1,
+      "derrotas": 0,
+      "gf": 28,
+      "gc": 4
+    },
+    {
+      "anio": 1951,
+      "elo": 255,
+      "pj": 2,
+      "victorias": 1,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 2,
+      "gc": 2
+    },
+    {
+      "anio": 1952,
+      "elo": 270,
+      "pj": 2,
+      "victorias": 2,
+      "empates": 0,
+      "derrotas": 0,
+      "gf": 4,
+      "gc": 1
+    },
+    {
+      "anio": 1953,
+      "elo": 267,
+      "pj": 3,
+      "victorias": 2,
+      "empates": 1,
+      "derrotas": 0,
+      "gf": 4,
+      "gc": 1
+    },
+    {
+      "anio": 1954,
+      "elo": 253,
+      "pj": 2,
+      "victorias": 1,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 3,
+      "gc": 3
+    },
+    {
+      "anio": 1955,
+      "elo": 271,
+      "pj": 5,
+      "victorias": 4,
+      "empates": 1,
+      "derrotas": 0,
+      "gf": 18,
+      "gc": 6
+    },
+    {
+      "anio": 1956,
+      "elo": 213,
+      "pj": 16,
+      "victorias": 9,
+      "empates": 5,
+      "derrotas": 2,
+      "gf": 22,
+      "gc": 12
+    },
+    {
+      "anio": 1957,
+      "elo": 221,
+      "pj": 14,
+      "victorias": 9,
+      "empates": 2,
+      "derrotas": 3,
+      "gf": 38,
+      "gc": 12
+    },
+    {
+      "anio": 1958,
+      "elo": 79,
+      "pj": 5,
+      "victorias": 2,
+      "empates": 0,
+      "derrotas": 3,
+      "gf": 7,
+      "gc": 11
+    },
+    {
+      "anio": 1959,
+      "elo": 122,
+      "pj": 10,
+      "victorias": 7,
+      "empates": 2,
+      "derrotas": 1,
+      "gf": 28,
+      "gc": 14
+    },
+    {
+      "anio": 1960,
+      "elo": 157,
+      "pj": 13,
+      "victorias": 9,
+      "empates": 1,
+      "derrotas": 3,
+      "gf": 32,
+      "gc": 18
+    },
+    {
+      "anio": 1961,
+      "elo": 113,
+      "pj": 6,
+      "victorias": 1,
+      "empates": 2,
+      "derrotas": 3,
+      "gf": 7,
+      "gc": 11
+    },
+    {
+      "anio": 1962,
+      "elo": 88,
+      "pj": 5,
+      "victorias": 2,
+      "empates": 2,
+      "derrotas": 1,
+      "gf": 6,
+      "gc": 5
+    },
+    {
+      "anio": 1963,
+      "elo": 76,
+      "pj": 8,
+      "victorias": 4,
+      "empates": 1,
+      "derrotas": 3,
+      "gf": 20,
+      "gc": 17
+    },
+    {
+      "anio": 1964,
+      "elo": 107,
+      "pj": 3,
+      "victorias": 3,
+      "empates": 0,
+      "derrotas": 0,
+      "gf": 6,
+      "gc": 0
+    },
+    {
+      "anio": 1965,
+      "elo": 153,
+      "pj": 9,
+      "victorias": 4,
+      "empates": 5,
+      "derrotas": 0,
+      "gf": 12,
+      "gc": 4
+    },
+    {
+      "anio": 1966,
+      "elo": 119,
+      "pj": 6,
+      "victorias": 2,
+      "empates": 2,
+      "derrotas": 2,
+      "gf": 5,
+      "gc": 6
+    },
+    {
+      "anio": 1967,
+      "elo": 151,
+      "pj": 5,
+      "victorias": 4,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 12,
+      "gc": 3
+    },
+    {
+      "anio": 1968,
+      "elo": 113,
+      "pj": 6,
+      "victorias": 2,
+      "empates": 1,
+      "derrotas": 3,
+      "gf": 8,
+      "gc": 10
+    },
+    {
+      "anio": 1969,
+      "elo": 65,
+      "pj": 4,
+      "victorias": 1,
+      "empates": 1,
+      "derrotas": 2,
+      "gf": 4,
+      "gc": 6
+    },
+    {
+      "anio": 1970,
+      "elo": 68,
+      "pj": 4,
+      "victorias": 2,
+      "empates": 0,
+      "derrotas": 2,
+      "gf": 6,
+      "gc": 5
+    },
+    {
+      "anio": 1971,
+      "elo": 60,
+      "pj": 6,
+      "victorias": 2,
+      "empates": 3,
+      "derrotas": 1,
+      "gf": 10,
+      "gc": 8
+    },
+    {
+      "anio": 1972,
+      "elo": 23,
+      "pj": 6,
+      "victorias": 2,
+      "empates": 1,
+      "derrotas": 3,
+      "gf": 5,
+      "gc": 8
+    },
+    {
+      "anio": 1973,
+      "elo": 100,
+      "pj": 8,
+      "victorias": 4,
+      "empates": 4,
+      "derrotas": 0,
+      "gf": 15,
+      "gc": 7
+    },
+    {
+      "anio": 1974,
+      "elo": -6,
+      "pj": 13,
+      "victorias": 4,
+      "empates": 5,
+      "derrotas": 4,
+      "gf": 19,
+      "gc": 21
+    },
+    {
+      "anio": 1975,
+      "elo": 64,
+      "pj": 6,
+      "victorias": 4,
+      "empates": 0,
+      "derrotas": 2,
+      "gf": 26,
+      "gc": 6
+    },
+    {
+      "anio": 1976,
+      "elo": 79,
+      "pj": 9,
+      "victorias": 5,
+      "empates": 1,
+      "derrotas": 3,
+      "gf": 13,
+      "gc": 8
+    },
+    {
+      "anio": 1977,
+      "elo": 73,
+      "pj": 11,
+      "victorias": 6,
+      "empates": 3,
+      "derrotas": 2,
+      "gf": 21,
+      "gc": 12
+    },
+    {
+      "anio": 1978,
+      "elo": 147,
+      "pj": 12,
+      "victorias": 9,
+      "empates": 1,
+      "derrotas": 2,
+      "gf": 26,
+      "gc": 8
+    },
+    {
+      "anio": 1979,
+      "elo": 92,
+      "pj": 11,
+      "victorias": 4,
+      "empates": 3,
+      "derrotas": 4,
+      "gf": 25,
+      "gc": 23
+    },
+    {
+      "anio": 1980,
+      "elo": 131,
+      "pj": 11,
+      "victorias": 8,
+      "empates": 2,
+      "derrotas": 1,
+      "gf": 23,
+      "gc": 9
+    },
+    {
+      "anio": 1981,
+      "elo": 104,
+      "pj": 3,
+      "victorias": 0,
+      "empates": 2,
+      "derrotas": 1,
+      "gf": 3,
+      "gc": 4
+    },
+    {
+      "anio": 1982,
+      "elo": 11,
+      "pj": 10,
+      "victorias": 4,
+      "empates": 3,
+      "derrotas": 3,
+      "gf": 13,
+      "gc": 10
+    },
+    {
+      "anio": 1983,
+      "elo": 29,
+      "pj": 8,
+      "victorias": 2,
+      "empates": 5,
+      "derrotas": 1,
+      "gf": 8,
+      "gc": 7
+    },
+    {
+      "anio": 1984,
+      "elo": 60,
+      "pj": 10,
+      "victorias": 3,
+      "empates": 5,
+      "derrotas": 2,
+      "gf": 10,
+      "gc": 6
+    },
+    {
+      "anio": 1985,
+      "elo": 92,
+      "pj": 12,
+      "victorias": 5,
+      "empates": 4,
+      "derrotas": 3,
+      "gf": 18,
+      "gc": 12
+    },
+    {
+      "anio": 1986,
+      "elo": 184,
+      "pj": 10,
+      "victorias": 7,
+      "empates": 1,
+      "derrotas": 2,
+      "gf": 21,
+      "gc": 10
+    },
+    {
+      "anio": 1987,
+      "elo": 97,
+      "pj": 7,
+      "victorias": 2,
+      "empates": 1,
+      "derrotas": 4,
+      "gf": 7,
+      "gc": 8
+    },
+    {
+      "anio": 1988,
+      "elo": 53,
+      "pj": 8,
+      "victorias": 1,
+      "empates": 4,
+      "derrotas": 3,
+      "gf": 8,
+      "gc": 12
+    },
+    {
+      "anio": 1989,
+      "elo": -10,
+      "pj": 11,
+      "victorias": 2,
+      "empates": 6,
+      "derrotas": 3,
+      "gf": 5,
+      "gc": 8
+    },
+    {
+      "anio": 1990,
+      "elo": 65,
+      "pj": 12,
+      "victorias": 5,
+      "empates": 3,
+      "derrotas": 4,
+      "gf": 16,
+      "gc": 15
+    },
+    {
+      "anio": 1991,
+      "elo": 145,
+      "pj": 14,
+      "victorias": 8,
+      "empates": 6,
+      "derrotas": 0,
+      "gf": 26,
+      "gc": 13
+    },
+    {
+      "anio": 1992,
+      "elo": 185,
+      "pj": 7,
+      "victorias": 6,
+      "empates": 1,
+      "derrotas": 0,
+      "gf": 13,
+      "gc": 1
+    },
+    {
+      "anio": 1993,
+      "elo": 130,
+      "pj": 17,
+      "victorias": 10,
+      "empates": 5,
+      "derrotas": 2,
+      "gf": 35,
+      "gc": 30
+    },
+    {
+      "anio": 1994,
+      "elo": 90,
+      "pj": 13,
+      "victorias": 7,
+      "empates": 2,
+      "derrotas": 4,
+      "gf": 22,
+      "gc": 13
+    },
+    {
+      "anio": 1995,
+      "elo": 57,
+      "pj": 17,
+      "victorias": 9,
+      "empates": 3,
+      "derrotas": 5,
+      "gf": 38,
+      "gc": 19
+    },
+    {
+      "anio": 1996,
+      "elo": 59,
+      "pj": 7,
+      "victorias": 2,
+      "empates": 3,
+      "derrotas": 2,
+      "gf": 12,
+      "gc": 10
+    },
+    {
+      "anio": 1997,
+      "elo": 115,
+      "pj": 14,
+      "victorias": 7,
+      "empates": 5,
+      "derrotas": 2,
+      "gf": 17,
+      "gc": 9
+    },
+    {
+      "anio": 1998,
+      "elo": 174,
+      "pj": 14,
+      "victorias": 12,
+      "empates": 0,
+      "derrotas": 2,
+      "gf": 33,
+      "gc": 11
+    },
+    {
+      "anio": 1999,
+      "elo": 123,
+      "pj": 14,
+      "victorias": 7,
+      "empates": 3,
+      "derrotas": 4,
+      "gf": 20,
+      "gc": 15
+    },
+    {
+      "anio": 2000,
+      "elo": 217,
+      "pj": 12,
+      "victorias": 9,
+      "empates": 2,
+      "derrotas": 1,
+      "gf": 24,
+      "gc": 8
+    },
+    {
+      "anio": 2001,
+      "elo": 250,
+      "pj": 9,
+      "victorias": 6,
+      "empates": 3,
+      "derrotas": 0,
+      "gf": 22,
+      "gc": 8
+    },
+    {
+      "anio": 2002,
+      "elo": 205,
+      "pj": 7,
+      "victorias": 3,
+      "empates": 3,
+      "derrotas": 1,
+      "gf": 8,
+      "gc": 5
+    },
+    {
+      "anio": 2003,
+      "elo": 247,
+      "pj": 13,
+      "victorias": 9,
+      "empates": 3,
+      "derrotas": 1,
+      "gf": 27,
+      "gc": 11
+    },
+    {
+      "anio": 2004,
+      "elo": 186,
+      "pj": 17,
+      "victorias": 11,
+      "empates": 2,
+      "derrotas": 4,
+      "gf": 35,
+      "gc": 22
+    },
+    {
+      "anio": 2005,
+      "elo": 142,
+      "pj": 17,
+      "victorias": 9,
+      "empates": 3,
+      "derrotas": 5,
+      "gf": 34,
+      "gc": 28
+    },
+    {
+      "anio": 2006,
+      "elo": 95,
+      "pj": 9,
+      "victorias": 4,
+      "empates": 1,
+      "derrotas": 4,
+      "gf": 18,
+      "gc": 15
+    },
+    {
+      "anio": 2007,
+      "elo": 171,
+      "pj": 16,
+      "victorias": 11,
+      "empates": 2,
+      "derrotas": 3,
+      "gf": 32,
+      "gc": 14
+    },
+    {
+      "anio": 2008,
+      "elo": 150,
+      "pj": 11,
+      "victorias": 4,
+      "empates": 6,
+      "derrotas": 1,
+      "gf": 12,
+      "gc": 6
+    },
+    {
+      "anio": 2009,
+      "elo": 83,
+      "pj": 13,
+      "victorias": 8,
+      "empates": 0,
+      "derrotas": 5,
+      "gf": 21,
+      "gc": 18
+    },
+    {
+      "anio": 2010,
+      "elo": 118,
+      "pj": 14,
+      "victorias": 12,
+      "empates": 0,
+      "derrotas": 2,
+      "gf": 31,
+      "gc": 11
+    },
+    {
+      "anio": 2011,
+      "elo": 84,
+      "pj": 21,
+      "victorias": 9,
+      "empates": 7,
+      "derrotas": 5,
+      "gf": 39,
+      "gc": 27
+    },
+    {
+      "anio": 2012,
+      "elo": 169,
+      "pj": 11,
+      "victorias": 8,
+      "empates": 2,
+      "derrotas": 1,
+      "gf": 26,
+      "gc": 11
+    },
+    {
+      "anio": 2013,
+      "elo": 200,
+      "pj": 12,
+      "victorias": 7,
+      "empates": 4,
+      "derrotas": 1,
+      "gf": 26,
+      "gc": 11
+    },
+    {
+      "anio": 2014,
+      "elo": 228,
+      "pj": 15,
+      "victorias": 11,
+      "empates": 1,
+      "derrotas": 3,
+      "gf": 30,
+      "gc": 12
+    },
+    {
+      "anio": 2015,
+      "elo": 152,
+      "pj": 15,
+      "victorias": 9,
+      "empates": 4,
+      "derrotas": 2,
+      "gf": 36,
+      "gc": 17
+    },
+    {
+      "anio": 2016,
+      "elo": 133,
+      "pj": 15,
+      "victorias": 10,
+      "empates": 2,
+      "derrotas": 3,
+      "gf": 33,
+      "gc": 15
+    },
+    {
+      "anio": 2017,
+      "elo": 127,
+      "pj": 10,
+      "victorias": 5,
+      "empates": 3,
+      "derrotas": 2,
+      "gf": 15,
+      "gc": 8
+    },
+    {
+      "anio": 2018,
+      "elo": 69,
+      "pj": 13,
+      "victorias": 7,
+      "empates": 2,
+      "derrotas": 4,
+      "gf": 24,
+      "gc": 16
+    },
+    {
+      "anio": 2019,
+      "elo": 105,
+      "pj": 15,
+      "victorias": 8,
+      "empates": 4,
+      "derrotas": 3,
+      "gf": 29,
+      "gc": 15
+    },
+    {
+      "anio": 2020,
+      "elo": 150,
+      "pj": 4,
+      "victorias": 3,
+      "empates": 1,
+      "derrotas": 0,
+      "gf": 6,
+      "gc": 2
+    },
+    {
+      "anio": 2021,
+      "elo": 231,
+      "pj": 16,
+      "victorias": 11,
+      "empates": 5,
+      "derrotas": 0,
+      "gf": 29,
+      "gc": 9
+    },
+    {
+      "anio": 2022,
+      "elo": 317,
+      "pj": 16,
+      "victorias": 14,
+      "empates": 1,
+      "derrotas": 1,
+      "gf": 49,
+      "gc": 15
+    },
+    {
+      "anio": 2023,
+      "elo": 317,
+      "pj": 10,
+      "victorias": 9,
+      "empates": 0,
+      "derrotas": 1,
+      "gf": 21,
+      "gc": 2
+    },
+    {
+      "anio": 2024,
+      "elo": 302,
+      "pj": 16,
+      "victorias": 13,
+      "empates": 1,
+      "derrotas": 2,
+      "gf": 37,
+      "gc": 10
+    },
+    {
+      "anio": 2025,
+      "elo": 306,
+      "pj": 9,
+      "victorias": 7,
+      "empates": 1,
+      "derrotas": 1,
+      "gf": 19,
+      "gc": 3
+    }
+  ],
+  "por_competencia": [
+    {
+      "nombre": "Partidos amistosos",
+      "k": 20,
+      "pj": 489
+    },
+    {
+      "nombre": "Eliminatorias Sudamericanas",
+      "k": 40,
+      "pj": 169
+    },
+    {
+      "nombre": "Copa América",
+      "k": 50,
+      "pj": 89
+    },
+    {
+      "nombre": "Copa del Mundo",
+      "k": 60,
+      "pj": 88
+    },
+    {
+      "nombre": "Campeonato Panamericano de Fútbol (- 1960)",
+      "k": 30,
+      "pj": 11
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1947",
+      "k": 50,
+      "pj": 7
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1937",
+      "k": 50,
+      "pj": 6
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1942",
+      "k": 50,
+      "pj": 6
+    },
+    {
+      "nombre": "Competición",
+      "k": 30,
+      "pj": 6
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1957",
+      "k": 50,
+      "pj": 6
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1959",
+      "k": 50,
+      "pj": 6
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1963",
+      "k": 50,
+      "pj": 6
+    },
+    {
+      "nombre": "Copa América Centenario",
+      "k": 50,
+      "pj": 6
+    },
+    {
+      "nombre": "Juegos Olímpicos",
+      "k": 30,
+      "pj": 5
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1945",
+      "k": 50,
+      "pj": 5
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1946",
+      "k": 50,
+      "pj": 5
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1955",
+      "k": 50,
+      "pj": 5
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1956",
+      "k": 50,
+      "pj": 5
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1967",
+      "k": 50,
+      "pj": 5
+    },
+    {
+      "nombre": "Copa Confederaciones",
+      "k": 30,
+      "pj": 5
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1922",
+      "k": 50,
+      "pj": 4
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1925",
+      "k": 50,
+      "pj": 4
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1926",
+      "k": 50,
+      "pj": 4
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1941",
+      "k": 50,
+      "pj": 4
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1959 Ecuador",
+      "k": 50,
+      "pj": 4
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1916",
+      "k": 50,
+      "pj": 3
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1917",
+      "k": 50,
+      "pj": 3
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1919",
+      "k": 50,
+      "pj": 3
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1920",
+      "k": 50,
+      "pj": 3
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1921",
+      "k": 50,
+      "pj": 3
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1923",
+      "k": 50,
+      "pj": 3
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1924",
+      "k": 50,
+      "pj": 3
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1927",
+      "k": 50,
+      "pj": 3
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1929",
+      "k": 50,
+      "pj": 3
+    },
+    {
+      "nombre": "Campeonato Sudamericano 1935",
+      "k": 50,
+      "pj": 3
+    },
+    {
+      "nombre": "Copa Rey Fahd 1995",
+      "k": 30,
+      "pj": 3
+    },
+    {
+      "nombre": "Copa Rey Fahd 1992",
+      "k": 30,
+      "pj": 2
+    },
+    {
+      "nombre": "CONMEBOL-UEFA Cup of Champions",
+      "k": 30,
+      "pj": 2
+    },
+    {
+      "nombre": "Play-off Mundial",
+      "k": 30,
+      "pj": 2
+    }
+  ],
+  "partidos_recientes": [
+    {
+      "fecha": "2025-11-14",
+      "rival": "Angola",
+      "condicion": "A",
+      "gf": 2,
+      "gc": 0,
+      "torneo": "Partidos amistosos",
+      "resultado": "V"
+    },
+    {
+      "fecha": "2025-10-14",
+      "rival": "Puerto Rico",
+      "condicion": "A",
+      "gf": 6,
+      "gc": 0,
+      "torneo": "Partidos amistosos",
+      "resultado": "V"
+    },
+    {
+      "fecha": "2025-10-10",
+      "rival": "Venezuela",
+      "condicion": "H",
+      "gf": 1,
+      "gc": 0,
+      "torneo": "Partidos amistosos",
+      "resultado": "V"
+    },
+    {
+      "fecha": "2025-09-09",
+      "rival": "Ecuador",
+      "condicion": "A",
+      "gf": 0,
+      "gc": 1,
+      "torneo": "Eliminatorias Sudamericanas",
+      "resultado": "D"
+    },
+    {
+      "fecha": "2025-09-04",
+      "rival": "Venezuela",
+      "condicion": "H",
+      "gf": 3,
+      "gc": 0,
+      "torneo": "Eliminatorias Sudamericanas",
+      "resultado": "V"
+    },
+    {
+      "fecha": "2025-06-10",
+      "rival": "Colombia",
+      "condicion": "H",
+      "gf": 1,
+      "gc": 1,
+      "torneo": "Eliminatorias Sudamericanas",
+      "resultado": "E"
+    },
+    {
+      "fecha": "2025-06-05",
+      "rival": "Chile",
+      "condicion": "A",
+      "gf": 1,
+      "gc": 0,
+      "torneo": "Eliminatorias Sudamericanas",
+      "resultado": "V"
+    },
+    {
+      "fecha": "2025-03-25",
+      "rival": "Brasil",
+      "condicion": "H",
+      "gf": 4,
+      "gc": 1,
+      "torneo": "Eliminatorias Sudamericanas",
+      "resultado": "V"
+    },
+    {
+      "fecha": "2025-03-21",
+      "rival": "Uruguay",
+      "condicion": "A",
+      "gf": 1,
+      "gc": 0,
+      "torneo": "Eliminatorias Sudamericanas",
+      "resultado": "V"
+    },
+    {
+      "fecha": "2024-11-19",
+      "rival": "Perú",
+      "condicion": "H",
+      "gf": 1,
+      "gc": 0,
+      "torneo": "Eliminatorias Sudamericanas",
+      "resultado": "V"
+    }
+  ]
+}

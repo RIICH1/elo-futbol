@@ -5,6 +5,7 @@ import { Preferences } from '@capacitor/preferences';
 import tipo2025 from '../../public/historico/2025.json';
 import seleccionesData from '../../public/historico/selecciones.json';
 import torneosNacionalesData from '../../public/historico/torneos_nacionales.json';
+import argentinaEloData from '../../public/historico/selecciones_elo/3437.json';
 import type { MatchEvent } from '../types/transfermarkt';
 
 /**
@@ -78,6 +79,27 @@ export interface SeleccionSummary {
    * `[]` = cargado y la selección no tiene títulos registrados.
    */
   logros?: LogroSeleccion[] | null;
+  /** Estadísticas históricas acumuladas (solo selecciones con ELO calculado). */
+  victorias?: number;
+  empates?: number;
+  derrotas?: number;
+  pj?: number;
+  gf?: number;
+  gc?: number;
+  /** ELO al cierre de cada año con partidos (para la gráfica de evolución). */
+  eloPorAnio?: EloAnio[];
+}
+
+/** Fila de `elo_por_anio` en el JSON histórico de una selección (3437.json). */
+export interface EloAnio {
+  anio: number;
+  elo: number;
+  pj: number;
+  victorias: number;
+  empates: number;
+  derrotas: number;
+  gf: number;
+  gc: number;
 }
 
 /** Año de la foto de selecciones importada (coincide con el JSON). */
@@ -138,7 +160,68 @@ function seleccionDesdeFila(row: any): SeleccionSummary {
     plantilla,
     fundacion: row.fundacion != null ? String(row.fundacion) : null,
     logros,
+    victorias: row.victorias != null ? Number(row.victorias) : undefined,
+    empates: row.empates != null ? Number(row.empates) : undefined,
+    derrotas: row.derrotas != null ? Number(row.derrotas) : undefined,
+    pj: row.pj != null ? Number(row.pj) : undefined,
+    gf: row.gf != null ? Number(row.gf) : undefined,
+    gc: row.gc != null ? Number(row.gc) : undefined,
+    eloPorAnio: parseEloPorAnio(row),
   };
+}
+
+function parseEloPorAnio(row: any): EloAnio[] | undefined {
+  let raw: any = null;
+  if (Array.isArray(row.elo_por_anio)) raw = row.elo_por_anio;
+  else if (Array.isArray(row.eloPorAnio)) raw = row.eloPorAnio;
+  else if (typeof row.elo_hist === 'string' && row.elo_hist.trim() !== '') {
+    try {
+      raw = JSON.parse(row.elo_hist);
+    } catch {
+      return undefined;
+    }
+  }
+  if (!Array.isArray(raw)) return undefined;
+  return raw
+    .filter((y) => y && y.anio != null)
+    .map((y) => ({
+      anio: Number(y.anio),
+      elo: Number(y.elo ?? 0),
+      pj: Number(y.pj ?? 0),
+      victorias: Number(y.victorias ?? 0),
+      empates: Number(y.empates ?? 0),
+      derrotas: Number(y.derrotas ?? 0),
+      gf: Number(y.gf ?? 0),
+      gc: Number(y.gc ?? 0),
+    }))
+    .sort((a, b) => a.anio - b.anio);
+}
+
+/**
+ * Overlay del ELO histórico calculado para Argentina (3437.json) sobre la
+ * lista base: ELO actual real + V-E-D/PJ/GF/GC + serie por año. No-op si el
+ * JSON no trae datos.
+ */
+function aplicarEloHistorico(list: SeleccionSummary[]): SeleccionSummary[] {
+  const data: any = argentinaEloData as any;
+  if (!data || !Array.isArray(data.elo_por_anio) || data.elo_por_anio.length === 0) {
+    return list;
+  }
+  const resumen = data.resumen ?? {};
+  return list.map((s) => {
+    if (s.id !== 3437) return s;
+    return {
+      ...s,
+      elo: Number(data.elo_actual ?? s.elo),
+      victorias: resumen.victorias != null ? Number(resumen.victorias) : s.victorias,
+      empates: resumen.empates != null ? Number(resumen.empates) : s.empates,
+      derrotas: resumen.derrotas != null ? Number(resumen.derrotas) : s.derrotas,
+      pj: resumen.pj != null ? Number(resumen.pj) : s.pj,
+      gf: resumen.gf != null ? Number(resumen.gf) : s.gf,
+      gc: resumen.gc != null ? Number(resumen.gc) : s.gc,
+      eloPorAnio: parseEloPorAnio(data),
+    };
+  });
 }
 
 /** Orden del ranking de selecciones: ELO descendente, desempate por nombre. */
@@ -150,8 +233,10 @@ function ordenarSelecciones(list: SeleccionSummary[]): SeleccionSummary[] {
 
 /** Selecciones del JSON embebido: fallback si SQLite está vacío/no disponible. */
 function seleccionesDesdeEmbedded(): SeleccionSummary[] {
-  return ordenarSelecciones(
-    SELECCIONES_EMBEDDED_RAW.filter((s) => s?.nombre).map(seleccionDesdeFila),
+  return aplicarEloHistorico(
+    ordenarSelecciones(
+      SELECCIONES_EMBEDDED_RAW.filter((s) => s?.nombre).map(seleccionDesdeFila),
+    ),
   );
 }
 
@@ -195,6 +280,29 @@ export async function importarSelecciones(anio: number = SELECCIONES_ANIO): Prom
       ],
     );
   }
+  // ELO histórico calculado (Argentina 3437.json): pisa el ELO base solo
+  // para esa selección, con sus estadísticas y la serie por año.
+  const hist: any = argentinaEloData as any;
+  if (hist && Array.isArray(hist.elo_por_anio) && hist.elo_por_anio.length > 0) {
+    const r = hist.resumen ?? {};
+    await conn.run(
+      `UPDATE elo_selecciones SET elo = ?, victorias = ?, empates = ?, derrotas = ?,
+         pj = ?, gf = ?, gc = ?, elo_hist = ?
+       WHERE id = ? AND anio = ?`,
+      [
+        Number(hist.elo_actual ?? 0),
+        Number(r.victorias ?? 0),
+        Number(r.empates ?? 0),
+        Number(r.derrotas ?? 0),
+        Number(r.pj ?? 0),
+        Number(r.gf ?? 0),
+        Number(r.gc ?? 0),
+        JSON.stringify(hist.elo_por_anio),
+        3437,
+        anio,
+      ],
+    );
+  }
   return list.length;
 }
 
@@ -216,7 +324,7 @@ export async function getSelecciones(
     console.warn('[EloFutbol] elo_selecciones vacío: fallback al JSON embebido');
     return seleccionesDesdeEmbedded();
   }
-  return ordenarSelecciones(rows);
+  return aplicarEloHistorico(ordenarSelecciones(rows));
 }
 
 /** ELO actual de una selección por nombre (null si no está en el ranking). */
@@ -545,6 +653,13 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
          valor_plantilla TEXT,
          fundacion TEXT,
          logros TEXT,
+         victorias INTEGER,
+         empates INTEGER,
+         derrotas INTEGER,
+         pj INTEGER,
+         gf INTEGER,
+         gc INTEGER,
+         elo_hist TEXT,
          PRIMARY KEY (id, anio)
        );
        CREATE TABLE IF NOT EXISTS torneos_nacionales (
@@ -573,6 +688,13 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
       'ALTER TABLE elo_selecciones ADD COLUMN valor_plantilla TEXT',
       'ALTER TABLE elo_selecciones ADD COLUMN fundacion TEXT',
       'ALTER TABLE elo_selecciones ADD COLUMN logros TEXT',
+      'ALTER TABLE elo_selecciones ADD COLUMN victorias INTEGER',
+      'ALTER TABLE elo_selecciones ADD COLUMN empates INTEGER',
+      'ALTER TABLE elo_selecciones ADD COLUMN derrotas INTEGER',
+      'ALTER TABLE elo_selecciones ADD COLUMN pj INTEGER',
+      'ALTER TABLE elo_selecciones ADD COLUMN gf INTEGER',
+      'ALTER TABLE elo_selecciones ADD COLUMN gc INTEGER',
+      'ALTER TABLE elo_selecciones ADD COLUMN elo_hist TEXT',
     ]) {
       try {
         await db.execute(alter);

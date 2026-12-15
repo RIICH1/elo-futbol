@@ -29,6 +29,7 @@ import {
   importarHistorialAnual,
   importarSelecciones,
   importarTorneosNacionales,
+  type EloAnio,
   type HistoricoJugador,
   type LogroSeleccion,
   type SeleccionSummary,
@@ -377,6 +378,43 @@ function formatEdad(edad: number): string {
   return `${String(edad).replace('.', ',')} años`;
 }
 
+/** Gráfica simple de evolución del ELO por año (SVG sin dependencias). */
+const EloChart: React.FC<{ data: EloAnio[] }> = ({ data }) => {
+  if (data.length === 0) return null;
+  const W = 320;
+  const H = 110;
+  const PAD = 10;
+  const elos = data.map((d) => d.elo);
+  const minE = Math.min(...elos);
+  const maxE = Math.max(...elos);
+  const span = maxE - minE || 1;
+  const lo = minE - span * 0.15;
+  const hi = maxE + span * 0.15;
+  const x = (i: number) =>
+    data.length === 1 ? W / 2 : PAD + (i * (W - 2 * PAD)) / (data.length - 1);
+  const y = (e: number) => H - PAD - ((e - lo) / (hi - lo)) * (H - 2 * PAD);
+  const pts = data.map((d, i) => `${x(i).toFixed(1)},${y(d.elo).toFixed(1)}`).join(' ');
+  const area = `${PAD},${H - PAD} ${pts} ${x(data.length - 1).toFixed(1)},${H - PAD}`;
+  const zeroY = 0 >= lo && 0 <= hi ? y(0) : null;
+  const first = data[0];
+  const last = data[data.length - 1];
+
+  return (
+    <svg className="elo-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Evolución del ELO por año">
+      {zeroY != null && (
+        <line x1={PAD} x2={W - PAD} y1={zeroY} y2={zeroY} stroke="rgba(200,230,201,.35)" strokeDasharray="3 3" />
+      )}
+      <polygon points={area} fill="rgba(129,199,132,.15)" />
+      <polyline points={pts} fill="none" stroke="#81C784" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx={x(data.length - 1)} cy={y(last.elo)} r="3" fill="#A5D6A7" />
+      <text x={PAD} y={PAD + 2} fill="#8FAE94" fontSize="9">{maxE}</text>
+      <text x={W - PAD} y={PAD + 2} fill="#8FAE94" fontSize="9" textAnchor="end">{first.anio}</text>
+      <text x={PAD} y={H - 2} fill="#8FAE94" fontSize="9">{minE}</text>
+      <text x={W - PAD} y={H - 2} fill="#8FAE94" fontSize="9" textAnchor="end">{last.anio}</text>
+    </svg>
+  );
+};
+
 // --------------------------------------------------------------------
 // Pantalla principal
 // --------------------------------------------------------------------
@@ -637,6 +675,22 @@ const Home: React.FC = () => {
   const titulosTotales =
     detalleLogros == null ? null : detalleLogros.reduce((n, l) => n + l.cantidad, 0);
 
+  // Estadísticas históricas (ELO calculado): campos directos o suma por año.
+  const histData = selectedSeleccion?.eloPorAnio ?? [];
+  const histStats =
+    histData.length > 0
+      ? {
+          victorias:
+            selectedSeleccion?.victorias ?? histData.reduce((n, y) => n + y.victorias, 0),
+          empates: selectedSeleccion?.empates ?? histData.reduce((n, y) => n + y.empates, 0),
+          derrotas:
+            selectedSeleccion?.derrotas ?? histData.reduce((n, y) => n + y.derrotas, 0),
+          pj: selectedSeleccion?.pj ?? histData.reduce((n, y) => n + y.pj, 0),
+          gf: selectedSeleccion?.gf ?? histData.reduce((n, y) => n + y.gf, 0),
+          gc: selectedSeleccion?.gc ?? histData.reduce((n, y) => n + y.gc, 0),
+        }
+      : null;
+
   return (
     <IonPage>
       <IonHeader>
@@ -725,6 +779,24 @@ const Home: React.FC = () => {
                     <span className="elo-text-label">ELO</span>
                   </div>
                 </div>
+                {histStats && (
+                  <>
+                    <h3 className="detalle-section-title">Rendimiento histórico</h3>
+                    <div className="player-card" style={{ padding: '14px 16px' }}>
+                      <div className="rendimiento-stats">
+                        V{histStats.victorias} E{histStats.empates} D{histStats.derrotas}
+                        {' · '}
+                        {histStats.pj} PJ · GF {histStats.gf} · GC {histStats.gc}
+                      </div>
+                      <EloChart data={histData} />
+                      <p className="rendimiento-caption">
+                        ELO al cierre de cada año · {histData[0].anio}–
+                        {histData[histData.length - 1].anio}
+                      </p>
+                    </div>
+                  </>
+                )}
+
                 <h3 className="detalle-section-title">Plantilla</h3>
                 <div className="plantilla-grid">
                   <div className="stat-cell">
