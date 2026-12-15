@@ -30,6 +30,7 @@ import {
   AVAILABLE_HISTORICAL_YEARS,
   getHistoricoEquipos,
   getHistoricoJugadores,
+  escudoHistoricoRival,
   getSelecciones,
   getTorneosNacionales,
   importarHistorialAnual,
@@ -803,9 +804,18 @@ const Home: React.FC = () => {
     ? gruposAnio.findIndex((g) => g.anio === selectedGrupo.anio)
     : -1;
 
-  /** Escudo del rival según el ranking de selecciones (nombre exacto ES). */
-  const escudoPorRival = (rival: string): string | null =>
-    selecciones.find((s) => s.nombre === rival)?.escudo ?? null;
+  /**
+   * Escudo del rival para un partido: primero el histórico verificado por
+   * año (mapa en el servicio); si no hay, el actual del ranking por nombre.
+   */
+  const escudoPorPartido = (p: PartidoSeleccion): string | null => {
+    const anio = Number(p.fecha.slice(0, 4)) || 0;
+    return (
+      escudoHistoricoRival(p.rivalId, anio) ??
+      selecciones.find((s) => s.nombre === p.rival)?.escudo ??
+      null
+    );
+  };
 
   return (
     <IonPage>
@@ -960,7 +970,7 @@ const Home: React.FC = () => {
                         <PartidoRow
                           key={`${p.fecha}-${p.rival}-${p.gf}-${p.gc}-${i}`}
                           partido={p}
-                          escudoUrl={escudoPorRival(p.rival)}
+                          escudoUrl={escudoPorPartido(p)}
                         />
                       ))}
                       {partidosVisible < selectedGrupo.partidos.length && (

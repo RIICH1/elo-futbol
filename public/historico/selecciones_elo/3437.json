@@ -1396,6 +1396,7 @@
     {
       "fecha": "1902-07-20",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1409,6 +1410,7 @@
     {
       "fecha": "1903-09-13",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1422,6 +1424,7 @@
     {
       "fecha": "1905-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1435,6 +1438,7 @@
     {
       "fecha": "1906-07-08",
       "rival": "Sudáfrica",
+      "rivalId": 3806,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1448,6 +1452,7 @@
     {
       "fecha": "1906-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1461,6 +1466,7 @@
     {
       "fecha": "1906-10-20",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1474,6 +1480,7 @@
     {
       "fecha": "1907-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1487,6 +1494,7 @@
     {
       "fecha": "1907-10-05",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1500,6 +1508,7 @@
     {
       "fecha": "1908-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1513,6 +1522,7 @@
     {
       "fecha": "1908-09-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1526,6 +1536,7 @@
     {
       "fecha": "1908-10-03",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1539,6 +1550,7 @@
     {
       "fecha": "1909-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1552,6 +1564,7 @@
     {
       "fecha": "1909-09-18",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1565,6 +1578,7 @@
     {
       "fecha": "1909-10-09",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1578,6 +1592,7 @@
     {
       "fecha": "1910-05-26",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1591,6 +1606,7 @@
     {
       "fecha": "1910-06-04",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1604,6 +1620,7 @@
     {
       "fecha": "1910-06-11",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1617,6 +1634,7 @@
     {
       "fecha": "1910-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1630,6 +1648,7 @@
     {
       "fecha": "1910-09-10",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1643,6 +1662,7 @@
     {
       "fecha": "1910-10-26",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1656,6 +1676,7 @@
     {
       "fecha": "1910-11-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1669,6 +1690,7 @@
     {
       "fecha": "1911-04-29",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1682,6 +1704,7 @@
     {
       "fecha": "1911-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1695,6 +1718,7 @@
     {
       "fecha": "1911-09-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1708,6 +1732,7 @@
     {
       "fecha": "1911-10-07",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1721,6 +1746,7 @@
     {
       "fecha": "1911-10-21",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1734,6 +1760,7 @@
     {
       "fecha": "1911-10-28",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1747,6 +1774,7 @@
     {
       "fecha": "1912-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1760,6 +1788,7 @@
     {
       "fecha": "1912-08-24",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1773,6 +1802,7 @@
     {
       "fecha": "1912-09-21",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1786,6 +1816,7 @@
     {
       "fecha": "1912-10-05",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1799,6 +1830,7 @@
     {
       "fecha": "1912-11-30",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1812,6 +1844,7 @@
     {
       "fecha": "1913-04-26",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1825,6 +1858,7 @@
     {
       "fecha": "1913-06-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1838,6 +1872,7 @@
     {
       "fecha": "1913-07-08",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1851,6 +1886,7 @@
     {
       "fecha": "1913-07-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1864,6 +1900,7 @@
     {
       "fecha": "1913-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1877,6 +1914,7 @@
     {
       "fecha": "1913-08-30",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1890,6 +1928,7 @@
     {
       "fecha": "1913-09-20",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1903,6 +1942,7 @@
     {
       "fecha": "1913-09-27",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1916,6 +1956,7 @@
     {
       "fecha": "1913-10-04",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1929,6 +1970,7 @@
     {
       "fecha": "1913-10-25",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1942,6 +1984,7 @@
     {
       "fecha": "1914-08-29",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1955,6 +1998,7 @@
     {
       "fecha": "1914-09-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1968,6 +2012,7 @@
     {
       "fecha": "1914-09-20",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1981,6 +2026,7 @@
     {
       "fecha": "1914-09-27",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -1994,6 +2040,7 @@
     {
       "fecha": "1915-07-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2007,6 +2054,7 @@
     {
       "fecha": "1915-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2020,6 +2068,7 @@
     {
       "fecha": "1915-09-11",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2033,6 +2082,7 @@
     {
       "fecha": "1916-07-05",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1916",
@@ -2046,6 +2096,7 @@
     {
       "fecha": "1916-07-10",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1916",
@@ -2059,6 +2110,7 @@
     {
       "fecha": "1916-07-11",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2072,6 +2124,7 @@
     {
       "fecha": "1916-07-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1916",
@@ -2085,6 +2138,7 @@
     {
       "fecha": "1916-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2098,6 +2152,7 @@
     {
       "fecha": "1916-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2111,6 +2166,7 @@
     {
       "fecha": "1916-09-30",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2124,6 +2180,7 @@
     {
       "fecha": "1916-09-30",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2137,6 +2194,7 @@
     {
       "fecha": "1916-10-28",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2150,6 +2208,7 @@
     {
       "fecha": "1917-07-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2163,6 +2222,7 @@
     {
       "fecha": "1917-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2176,6 +2236,7 @@
     {
       "fecha": "1917-09-01",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2189,6 +2250,7 @@
     {
       "fecha": "1917-10-03",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1917",
@@ -2202,6 +2264,7 @@
     {
       "fecha": "1917-10-05",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1917",
@@ -2215,6 +2278,7 @@
     {
       "fecha": "1917-10-13",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1917",
@@ -2228,6 +2292,7 @@
     {
       "fecha": "1917-10-20",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2241,6 +2306,7 @@
     {
       "fecha": "1918-07-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2254,6 +2320,7 @@
     {
       "fecha": "1918-07-27",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2267,6 +2334,7 @@
     {
       "fecha": "1918-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2280,6 +2348,7 @@
     {
       "fecha": "1918-08-24",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2293,6 +2362,7 @@
     {
       "fecha": "1918-09-19",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2306,6 +2376,7 @@
     {
       "fecha": "1918-09-28",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2319,6 +2390,7 @@
     {
       "fecha": "1919-05-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1919",
@@ -2332,6 +2404,7 @@
     {
       "fecha": "1919-05-18",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1919",
@@ -2345,6 +2418,7 @@
     {
       "fecha": "1919-05-21",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1919",
@@ -2358,6 +2432,7 @@
     {
       "fecha": "1919-06-01",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2371,6 +2446,7 @@
     {
       "fecha": "1919-07-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2384,6 +2460,7 @@
     {
       "fecha": "1919-08-23",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2397,6 +2474,7 @@
     {
       "fecha": "1919-09-06",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2410,6 +2488,7 @@
     {
       "fecha": "1919-10-18",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2423,6 +2502,7 @@
     {
       "fecha": "1919-12-06",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2436,6 +2516,7 @@
     {
       "fecha": "1920-07-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2449,6 +2530,7 @@
     {
       "fecha": "1920-07-24",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2462,6 +2544,7 @@
     {
       "fecha": "1920-08-07",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2475,6 +2558,7 @@
     {
       "fecha": "1920-09-11",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1920",
@@ -2488,6 +2572,7 @@
     {
       "fecha": "1920-09-19",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1920",
@@ -2501,6 +2586,7 @@
     {
       "fecha": "1920-09-25",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1920",
@@ -2514,6 +2600,7 @@
     {
       "fecha": "1921-10-02",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1921",
@@ -2527,6 +2614,7 @@
     {
       "fecha": "1921-10-15",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1921",
@@ -2540,6 +2628,7 @@
     {
       "fecha": "1921-10-29",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1921",
@@ -2553,6 +2642,7 @@
     {
       "fecha": "1922-01-21",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2566,6 +2656,7 @@
     {
       "fecha": "1922-09-27",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1922",
@@ -2579,6 +2670,7 @@
     {
       "fecha": "1922-10-07",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1922",
@@ -2592,6 +2684,7 @@
     {
       "fecha": "1922-10-15",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1922",
@@ -2605,6 +2698,7 @@
     {
       "fecha": "1922-10-17",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1922",
@@ -2618,6 +2712,7 @@
     {
       "fecha": "1922-10-22",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2631,6 +2726,7 @@
     {
       "fecha": "1922-11-11",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2644,6 +2740,7 @@
     {
       "fecha": "1922-12-09",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2657,6 +2754,7 @@
     {
       "fecha": "1922-12-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2670,6 +2768,7 @@
     {
       "fecha": "1923-06-23",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2683,6 +2782,7 @@
     {
       "fecha": "1923-07-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2696,6 +2796,7 @@
     {
       "fecha": "1923-07-21",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2709,6 +2810,7 @@
     {
       "fecha": "1923-09-29",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2722,6 +2824,7 @@
     {
       "fecha": "1923-10-28",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1923",
@@ -2735,6 +2838,7 @@
     {
       "fecha": "1923-11-18",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1923",
@@ -2748,6 +2852,7 @@
     {
       "fecha": "1923-12-01",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1923",
@@ -2761,6 +2866,7 @@
     {
       "fecha": "1923-12-02",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2774,6 +2880,7 @@
     {
       "fecha": "1923-12-07",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2787,6 +2894,7 @@
     {
       "fecha": "1923-12-09",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2800,6 +2908,7 @@
     {
       "fecha": "1924-05-24",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2813,6 +2922,7 @@
     {
       "fecha": "1924-05-24",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2826,6 +2936,7 @@
     {
       "fecha": "1924-08-09",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2839,6 +2950,7 @@
     {
       "fecha": "1924-08-30",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2852,6 +2964,7 @@
     {
       "fecha": "1924-09-20",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2865,6 +2978,7 @@
     {
       "fecha": "1924-10-01",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2878,6 +2992,7 @@
     {
       "fecha": "1924-10-11",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1924",
@@ -2891,6 +3006,7 @@
     {
       "fecha": "1924-10-24",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1924",
@@ -2904,6 +3020,7 @@
     {
       "fecha": "1924-11-01",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1924",
@@ -2917,6 +3034,7 @@
     {
       "fecha": "1924-11-15",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2930,6 +3048,7 @@
     {
       "fecha": "1925-04-30",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -2943,6 +3062,7 @@
     {
       "fecha": "1925-11-28",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1925",
@@ -2956,6 +3076,7 @@
     {
       "fecha": "1925-12-13",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1925",
@@ -2969,6 +3090,7 @@
     {
       "fecha": "1925-12-19",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1925",
@@ -2982,6 +3104,7 @@
     {
       "fecha": "1925-12-25",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1925",
@@ -2995,6 +3118,7 @@
     {
       "fecha": "1926-10-15",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1926",
@@ -3008,6 +3132,7 @@
     {
       "fecha": "1926-10-19",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1926",
@@ -3021,6 +3146,7 @@
     {
       "fecha": "1926-10-23",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1926",
@@ -3034,6 +3160,7 @@
     {
       "fecha": "1926-10-30",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1926",
@@ -3047,6 +3174,7 @@
     {
       "fecha": "1927-07-13",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3060,6 +3188,7 @@
     {
       "fecha": "1927-08-29",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3073,6 +3202,7 @@
     {
       "fecha": "1927-10-29",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1927",
@@ -3086,6 +3216,7 @@
     {
       "fecha": "1927-11-19",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1927",
@@ -3099,6 +3230,7 @@
     {
       "fecha": "1927-11-26",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1927",
@@ -3112,6 +3244,7 @@
     {
       "fecha": "1928-03-31",
       "rival": "Portugal",
+      "rivalId": 3300,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3125,6 +3258,7 @@
     {
       "fecha": "1928-05-29",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "H",
       "etapa": "Octavos de final",
       "torneo": "Juegos Olímpicos",
@@ -3138,6 +3272,7 @@
     {
       "fecha": "1928-06-02",
       "rival": "Bélgica",
+      "rivalId": 3382,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Juegos Olímpicos",
@@ -3151,6 +3286,7 @@
     {
       "fecha": "1928-06-05",
       "rival": "Egipto",
+      "rivalId": 3672,
       "condicion": "H",
       "etapa": "Semifinales",
       "torneo": "Juegos Olímpicos",
@@ -3164,6 +3300,7 @@
     {
       "fecha": "1928-06-09",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Final",
       "torneo": "Juegos Olímpicos",
@@ -3177,6 +3314,7 @@
     {
       "fecha": "1928-06-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Final de las eliminatorias",
       "torneo": "Juegos Olímpicos",
@@ -3190,6 +3328,7 @@
     {
       "fecha": "1928-08-29",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3203,6 +3342,7 @@
     {
       "fecha": "1928-09-20",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3216,6 +3356,7 @@
     {
       "fecha": "1929-06-15",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3229,6 +3370,7 @@
     {
       "fecha": "1929-06-15",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3242,6 +3384,7 @@
     {
       "fecha": "1929-09-19",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3255,6 +3398,7 @@
     {
       "fecha": "1929-09-27",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3268,6 +3412,7 @@
     {
       "fecha": "1929-11-02",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1929",
@@ -3281,6 +3426,7 @@
     {
       "fecha": "1929-11-09",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1929",
@@ -3294,6 +3440,7 @@
     {
       "fecha": "1929-11-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1929",
@@ -3307,6 +3454,7 @@
     {
       "fecha": "1930-05-24",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3320,6 +3468,7 @@
     {
       "fecha": "1930-07-15",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa del Mundo",
@@ -3333,6 +3482,7 @@
     {
       "fecha": "1930-07-19",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa del Mundo",
@@ -3346,6 +3496,7 @@
     {
       "fecha": "1930-07-22",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa del Mundo",
@@ -3359,6 +3510,7 @@
     {
       "fecha": "1930-07-26",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "H",
       "etapa": "Semifinales",
       "torneo": "Copa del Mundo",
@@ -3372,6 +3524,7 @@
     {
       "fecha": "1930-07-30",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Final",
       "torneo": "Copa del Mundo",
@@ -3385,6 +3538,7 @@
     {
       "fecha": "1930-08-03",
       "rival": "Yugoslavia",
+      "rivalId": 17335,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3398,6 +3552,7 @@
     {
       "fecha": "1932-05-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3411,6 +3566,7 @@
     {
       "fecha": "1932-05-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3424,6 +3580,7 @@
     {
       "fecha": "1933-01-20",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3437,6 +3594,7 @@
     {
       "fecha": "1933-02-04",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3450,6 +3608,7 @@
     {
       "fecha": "1933-12-13",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3463,6 +3622,7 @@
     {
       "fecha": "1934-05-27",
       "rival": "Suecia",
+      "rivalId": 3557,
       "condicion": "A",
       "etapa": "Octavos de final",
       "torneo": "Copa del Mundo",
@@ -3476,6 +3636,7 @@
     {
       "fecha": "1934-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3489,6 +3650,7 @@
     {
       "fecha": "1935-01-05",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1935",
@@ -3502,6 +3664,7 @@
     {
       "fecha": "1935-01-19",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3515,6 +3678,7 @@
     {
       "fecha": "1935-01-19",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1935",
@@ -3528,6 +3692,7 @@
     {
       "fecha": "1935-01-26",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1935",
@@ -3541,6 +3706,7 @@
     {
       "fecha": "1935-07-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3554,6 +3720,7 @@
     {
       "fecha": "1935-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3567,6 +3734,7 @@
     {
       "fecha": "1936-08-08",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3580,6 +3748,7 @@
     {
       "fecha": "1936-09-19",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3593,6 +3762,7 @@
     {
       "fecha": "1936-12-29",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1937",
@@ -3606,6 +3776,7 @@
     {
       "fecha": "1937-01-08",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1937",
@@ -3619,6 +3790,7 @@
     {
       "fecha": "1937-01-15",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1937",
@@ -3632,6 +3804,7 @@
     {
       "fecha": "1937-01-22",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1937",
@@ -3645,6 +3818,7 @@
     {
       "fecha": "1937-01-30",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1937",
@@ -3658,6 +3832,7 @@
     {
       "fecha": "1937-02-01",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Final de las eliminatorias",
       "torneo": "Campeonato Sudamericano 1937",
@@ -3671,6 +3846,7 @@
     {
       "fecha": "1937-10-09",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3684,6 +3860,7 @@
     {
       "fecha": "1937-11-10",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3697,6 +3874,7 @@
     {
       "fecha": "1938-06-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3710,6 +3888,7 @@
     {
       "fecha": "1938-10-11",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3723,6 +3902,7 @@
     {
       "fecha": "1939-01-15",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3736,6 +3916,7 @@
     {
       "fecha": "1939-01-22",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3749,6 +3930,7 @@
     {
       "fecha": "1940-02-18",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3762,6 +3944,7 @@
     {
       "fecha": "1940-02-25",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3775,6 +3958,7 @@
     {
       "fecha": "1940-03-05",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3788,6 +3972,7 @@
     {
       "fecha": "1940-03-10",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3801,6 +3986,7 @@
     {
       "fecha": "1940-03-17",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3814,6 +4000,7 @@
     {
       "fecha": "1940-07-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3827,6 +4014,7 @@
     {
       "fecha": "1941-02-11",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1941",
@@ -3840,6 +4028,7 @@
     {
       "fecha": "1941-02-15",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1941",
@@ -3853,6 +4042,7 @@
     {
       "fecha": "1941-02-22",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1941",
@@ -3866,6 +4056,7 @@
     {
       "fecha": "1941-03-03",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1941",
@@ -3879,6 +4070,7 @@
     {
       "fecha": "1942-01-10",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1942",
@@ -3892,6 +4084,7 @@
     {
       "fecha": "1942-01-17",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1942",
@@ -3905,6 +4098,7 @@
     {
       "fecha": "1942-01-21",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1942",
@@ -3918,6 +4112,7 @@
     {
       "fecha": "1942-01-24",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1942",
@@ -3931,6 +4126,7 @@
     {
       "fecha": "1942-01-30",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1942",
@@ -3944,6 +4140,7 @@
     {
       "fecha": "1942-02-06",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1942",
@@ -3957,6 +4154,7 @@
     {
       "fecha": "1942-05-24",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3970,6 +4168,7 @@
     {
       "fecha": "1942-08-24",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3983,6 +4182,7 @@
     {
       "fecha": "1943-03-27",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -3996,6 +4196,7 @@
     {
       "fecha": "1943-04-03",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4009,6 +4210,7 @@
     {
       "fecha": "1945-01-17",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Competición",
@@ -4022,6 +4224,7 @@
     {
       "fecha": "1945-01-30",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Competición",
@@ -4035,6 +4238,7 @@
     {
       "fecha": "1945-02-06",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Competición",
@@ -4048,6 +4252,7 @@
     {
       "fecha": "1945-02-11",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Competición",
@@ -4061,6 +4266,7 @@
     {
       "fecha": "1945-02-15",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Competición",
@@ -4074,6 +4280,7 @@
     {
       "fecha": "1945-02-25",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Competición",
@@ -4087,6 +4294,7 @@
     {
       "fecha": "1945-07-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Campeonato Sudamericano 1945",
@@ -4100,6 +4308,7 @@
     {
       "fecha": "1945-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Campeonato Sudamericano 1945",
@@ -4113,6 +4322,7 @@
     {
       "fecha": "1945-12-16",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Campeonato Sudamericano 1945",
@@ -4126,6 +4336,7 @@
     {
       "fecha": "1945-12-20",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Campeonato Sudamericano 1945",
@@ -4139,6 +4350,7 @@
     {
       "fecha": "1945-12-23",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Campeonato Sudamericano 1945",
@@ -4152,6 +4364,7 @@
     {
       "fecha": "1946-01-11",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1946",
@@ -4165,6 +4378,7 @@
     {
       "fecha": "1946-01-18",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1946",
@@ -4178,6 +4392,7 @@
     {
       "fecha": "1946-01-25",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1946",
@@ -4191,6 +4406,7 @@
     {
       "fecha": "1946-02-01",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1946",
@@ -4204,6 +4420,7 @@
     {
       "fecha": "1946-02-10",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1946",
@@ -4217,6 +4434,7 @@
     {
       "fecha": "1947-12-01",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1947",
@@ -4230,6 +4448,7 @@
     {
       "fecha": "1947-12-03",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1947",
@@ -4243,6 +4462,7 @@
     {
       "fecha": "1947-12-10",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1947",
@@ -4256,6 +4476,7 @@
     {
       "fecha": "1947-12-15",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1947",
@@ -4269,6 +4490,7 @@
     {
       "fecha": "1947-12-17",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1947",
@@ -4282,6 +4504,7 @@
     {
       "fecha": "1947-12-24",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1947",
@@ -4295,6 +4518,7 @@
     {
       "fecha": "1947-12-27",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1947",
@@ -4308,6 +4532,7 @@
     {
       "fecha": "1951-05-08",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4321,6 +4546,7 @@
     {
       "fecha": "1951-05-13",
       "rival": "Irlanda",
+      "rivalId": 3509,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4334,6 +4560,7 @@
     {
       "fecha": "1952-12-07",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4347,6 +4574,7 @@
     {
       "fecha": "1952-12-13",
       "rival": "Portugal",
+      "rivalId": 3300,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4360,6 +4588,7 @@
     {
       "fecha": "1953-05-13",
       "rival": "Inglaterra B",
+      "rivalId": 52786,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4373,6 +4602,7 @@
     {
       "fecha": "1953-05-16",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4386,6 +4616,7 @@
     {
       "fecha": "1953-07-04",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4399,6 +4630,7 @@
     {
       "fecha": "1954-11-28",
       "rival": "Portugal",
+      "rivalId": 3300,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4412,6 +4644,7 @@
     {
       "fecha": "1954-12-05",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4425,6 +4658,7 @@
     {
       "fecha": "1955-03-01",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1955",
@@ -4438,6 +4672,7 @@
     {
       "fecha": "1955-03-08",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1955",
@@ -4451,6 +4686,7 @@
     {
       "fecha": "1955-03-17",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1955",
@@ -4464,6 +4700,7 @@
     {
       "fecha": "1955-03-26",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1955",
@@ -4477,6 +4714,7 @@
     {
       "fecha": "1955-03-29",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1955",
@@ -4490,6 +4728,7 @@
     {
       "fecha": "1956-01-21",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1956",
@@ -4503,6 +4742,7 @@
     {
       "fecha": "1956-01-28",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1956",
@@ -4516,6 +4756,7 @@
     {
       "fecha": "1956-01-31",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1956",
@@ -4529,6 +4770,7 @@
     {
       "fecha": "1956-02-05",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1956",
@@ -4542,6 +4784,7 @@
     {
       "fecha": "1956-02-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1956",
@@ -4555,6 +4798,7 @@
     {
       "fecha": "1956-02-28",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -4568,6 +4812,7 @@
     {
       "fecha": "1956-03-06",
       "rival": "Costa Rica",
+      "rivalId": 8497,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -4581,6 +4826,7 @@
     {
       "fecha": "1956-03-11",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -4594,6 +4840,7 @@
     {
       "fecha": "1956-03-13",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -4607,6 +4854,7 @@
     {
       "fecha": "1956-03-18",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -4620,6 +4868,7 @@
     {
       "fecha": "1956-06-23",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4633,6 +4882,7 @@
     {
       "fecha": "1956-06-30",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4646,6 +4896,7 @@
     {
       "fecha": "1956-07-08",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4659,6 +4910,7 @@
     {
       "fecha": "1956-08-18",
       "rival": "ČSR",
+      "rivalId": 17202,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4672,6 +4924,7 @@
     {
       "fecha": "1956-10-09",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4685,6 +4938,7 @@
     {
       "fecha": "1956-11-13",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4698,6 +4952,7 @@
     {
       "fecha": "1957-03-12",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1957",
@@ -4711,6 +4966,7 @@
     {
       "fecha": "1957-03-16",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1957",
@@ -4724,6 +4980,7 @@
     {
       "fecha": "1957-03-19",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1957",
@@ -4737,6 +4994,7 @@
     {
       "fecha": "1957-03-27",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1957",
@@ -4750,6 +5008,7 @@
     {
       "fecha": "1957-04-03",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1957",
@@ -4763,6 +5022,7 @@
     {
       "fecha": "1957-04-05",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1957",
@@ -4776,6 +5036,7 @@
     {
       "fecha": "1957-05-22",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4789,6 +5050,7 @@
     {
       "fecha": "1957-06-04",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4802,6 +5064,7 @@
     {
       "fecha": "1957-07-07",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4815,6 +5078,7 @@
     {
       "fecha": "1957-07-10",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4828,6 +5092,7 @@
     {
       "fecha": "1957-10-05",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo 2",
       "torneo": "Eliminatorias Sudamericanas",
@@ -4841,6 +5106,7 @@
     {
       "fecha": "1957-10-12",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo 2",
       "torneo": "Eliminatorias Sudamericanas",
@@ -4854,6 +5120,7 @@
     {
       "fecha": "1957-10-19",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 2",
       "torneo": "Eliminatorias Sudamericanas",
@@ -4867,6 +5134,7 @@
     {
       "fecha": "1957-10-26",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 2",
       "torneo": "Eliminatorias Sudamericanas",
@@ -4880,6 +5148,7 @@
     {
       "fecha": "1958-04-05",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4893,6 +5162,7 @@
     {
       "fecha": "1958-04-29",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -4906,6 +5176,7 @@
     {
       "fecha": "1958-06-08",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa del Mundo",
@@ -4919,6 +5190,7 @@
     {
       "fecha": "1958-06-11",
       "rival": "Irlanda Norte",
+      "rivalId": 5674,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa del Mundo",
@@ -4932,6 +5204,7 @@
     {
       "fecha": "1958-06-15",
       "rival": "ČSR",
+      "rivalId": 17202,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Copa del Mundo",
@@ -4945,6 +5218,7 @@
     {
       "fecha": "1959-03-06",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1959",
@@ -4958,6 +5232,7 @@
     {
       "fecha": "1959-03-10",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1959",
@@ -4971,6 +5246,7 @@
     {
       "fecha": "1959-03-17",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1959",
@@ -4984,6 +5260,7 @@
     {
       "fecha": "1959-03-21",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1959",
@@ -4997,6 +5274,7 @@
     {
       "fecha": "1959-03-29",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1959",
@@ -5010,6 +5288,7 @@
     {
       "fecha": "1959-04-04",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1959",
@@ -5023,6 +5302,7 @@
     {
       "fecha": "1959-12-08",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1959 Ecuador",
@@ -5036,6 +5316,7 @@
     {
       "fecha": "1959-12-11",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1959 Ecuador",
@@ -5049,6 +5330,7 @@
     {
       "fecha": "1959-12-15",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1959 Ecuador",
@@ -5062,6 +5344,7 @@
     {
       "fecha": "1959-12-22",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1959 Ecuador",
@@ -5075,6 +5358,7 @@
     {
       "fecha": "1960-03-08",
       "rival": "Costa Rica",
+      "rivalId": 8497,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -5088,6 +5372,7 @@
     {
       "fecha": "1960-03-10",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -5101,6 +5386,7 @@
     {
       "fecha": "1960-03-13",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -5114,6 +5400,7 @@
     {
       "fecha": "1960-03-15",
       "rival": "Costa Rica",
+      "rivalId": 8497,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -5127,6 +5414,7 @@
     {
       "fecha": "1960-03-17",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -5140,6 +5428,7 @@
     {
       "fecha": "1960-03-20",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Panamericano de Fútbol (- 1960)",
@@ -5153,6 +5442,7 @@
     {
       "fecha": "1960-05-26",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5166,6 +5456,7 @@
     {
       "fecha": "1960-05-29",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5179,6 +5470,7 @@
     {
       "fecha": "1960-07-12",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5192,6 +5484,7 @@
     {
       "fecha": "1960-07-23",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5205,6 +5498,7 @@
     {
       "fecha": "1960-08-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5218,6 +5512,7 @@
     {
       "fecha": "1960-12-03",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -5231,6 +5526,7 @@
     {
       "fecha": "1960-12-06",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -5244,6 +5540,7 @@
     {
       "fecha": "1961-06-03",
       "rival": "Portugal",
+      "rivalId": 3300,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5257,6 +5554,7 @@
     {
       "fecha": "1961-06-10",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5270,6 +5568,7 @@
     {
       "fecha": "1961-06-14",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5283,6 +5582,7 @@
     {
       "fecha": "1961-06-18",
       "rival": "ČSR",
+      "rivalId": 17202,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5296,6 +5596,7 @@
     {
       "fecha": "1961-06-23",
       "rival": "URSS",
+      "rivalId": 17203,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5309,6 +5610,7 @@
     {
       "fecha": "1961-11-17",
       "rival": "URSS",
+      "rivalId": 17203,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5322,6 +5624,7 @@
     {
       "fecha": "1962-03-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5335,6 +5638,7 @@
     {
       "fecha": "1962-05-30",
       "rival": "Bulgaria",
+      "rivalId": 3394,
       "condicion": "H",
       "etapa": "Grupo 4",
       "torneo": "Copa del Mundo",
@@ -5348,6 +5652,7 @@
     {
       "fecha": "1962-06-02",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "A",
       "etapa": "Grupo 4",
       "torneo": "Copa del Mundo",
@@ -5361,6 +5666,7 @@
     {
       "fecha": "1962-06-06",
       "rival": "Hungría",
+      "rivalId": 3468,
       "condicion": "A",
       "etapa": "Grupo 4",
       "torneo": "Copa del Mundo",
@@ -5374,6 +5680,7 @@
     {
       "fecha": "1962-08-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5387,6 +5694,7 @@
     {
       "fecha": "1963-03-09",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1963",
@@ -5400,6 +5708,7 @@
     {
       "fecha": "1963-03-12",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1963",
@@ -5413,6 +5722,7 @@
     {
       "fecha": "1963-03-19",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1963",
@@ -5426,6 +5736,7 @@
     {
       "fecha": "1963-03-24",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1963",
@@ -5439,6 +5750,7 @@
     {
       "fecha": "1963-03-27",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1963",
@@ -5452,6 +5764,7 @@
     {
       "fecha": "1963-03-30",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1963",
@@ -5465,6 +5778,7 @@
     {
       "fecha": "1963-04-13",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5478,6 +5792,7 @@
     {
       "fecha": "1963-04-16",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5491,6 +5806,7 @@
     {
       "fecha": "1964-05-16",
       "rival": "Portugal",
+      "rivalId": 3300,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5504,6 +5820,7 @@
     {
       "fecha": "1964-06-03",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5517,6 +5834,7 @@
     {
       "fecha": "1964-06-05",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5530,6 +5848,7 @@
     {
       "fecha": "1965-06-02",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5543,6 +5862,7 @@
     {
       "fecha": "1965-06-09",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5556,6 +5876,7 @@
     {
       "fecha": "1965-07-13",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5569,6 +5890,7 @@
     {
       "fecha": "1965-07-20",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5582,6 +5904,7 @@
     {
       "fecha": "1965-07-31",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 3",
       "torneo": "Eliminatorias Sudamericanas",
@@ -5595,6 +5918,7 @@
     {
       "fecha": "1965-08-07",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo 3",
       "torneo": "Eliminatorias Sudamericanas",
@@ -5608,6 +5932,7 @@
     {
       "fecha": "1965-08-16",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 3",
       "torneo": "Eliminatorias Sudamericanas",
@@ -5621,6 +5946,7 @@
     {
       "fecha": "1965-08-28",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo 3",
       "torneo": "Eliminatorias Sudamericanas",
@@ -5634,6 +5960,7 @@
     {
       "fecha": "1965-11-30",
       "rival": "URSS",
+      "rivalId": 17203,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5647,6 +5974,7 @@
     {
       "fecha": "1966-06-10",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5660,6 +5988,7 @@
     {
       "fecha": "1966-06-21",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5673,6 +6002,7 @@
     {
       "fecha": "1966-07-13",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "H",
       "etapa": "Grupo 2",
       "torneo": "Copa del Mundo",
@@ -5686,6 +6016,7 @@
     {
       "fecha": "1966-07-16",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": "Grupo 2",
       "torneo": "Copa del Mundo",
@@ -5699,6 +6030,7 @@
     {
       "fecha": "1966-07-19",
       "rival": "Suiza",
+      "rivalId": 3384,
       "condicion": "H",
       "etapa": "Grupo 2",
       "torneo": "Copa del Mundo",
@@ -5712,6 +6044,7 @@
     {
       "fecha": "1966-07-23",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "A",
       "etapa": "Cuartos de final",
       "torneo": "Copa del Mundo",
@@ -5725,6 +6058,7 @@
     {
       "fecha": "1967-01-17",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1967",
@@ -5738,6 +6072,7 @@
     {
       "fecha": "1967-01-21",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1967",
@@ -5751,6 +6086,7 @@
     {
       "fecha": "1967-01-24",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1967",
@@ -5764,6 +6100,7 @@
     {
       "fecha": "1967-01-27",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1967",
@@ -5777,6 +6114,7 @@
     {
       "fecha": "1967-02-01",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Campeonato Sudamericano 1967",
@@ -5790,6 +6128,7 @@
     {
       "fecha": "1968-06-04",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5803,6 +6142,7 @@
     {
       "fecha": "1968-06-19",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5816,6 +6156,7 @@
     {
       "fecha": "1968-08-07",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5829,6 +6170,7 @@
     {
       "fecha": "1968-08-11",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5842,6 +6184,7 @@
     {
       "fecha": "1968-12-17",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5855,6 +6198,7 @@
     {
       "fecha": "1968-12-22",
       "rival": "Yugoslavia",
+      "rivalId": 17335,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5868,6 +6212,7 @@
     {
       "fecha": "1969-07-26",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -5881,6 +6226,7 @@
     {
       "fecha": "1969-08-02",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -5894,6 +6240,7 @@
     {
       "fecha": "1969-08-23",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -5907,6 +6254,7 @@
     {
       "fecha": "1969-08-30",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -5920,6 +6268,7 @@
     {
       "fecha": "1970-03-04",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5933,6 +6282,7 @@
     {
       "fecha": "1970-03-08",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5946,6 +6296,7 @@
     {
       "fecha": "1970-04-07",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5959,6 +6310,7 @@
     {
       "fecha": "1970-04-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5972,6 +6324,7 @@
     {
       "fecha": "1971-01-08",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5985,6 +6338,7 @@
     {
       "fecha": "1971-01-13",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -5998,6 +6352,7 @@
     {
       "fecha": "1971-07-13",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6011,6 +6366,7 @@
     {
       "fecha": "1971-07-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6024,6 +6380,7 @@
     {
       "fecha": "1971-07-28",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6037,6 +6394,7 @@
     {
       "fecha": "1971-07-31",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6050,6 +6408,7 @@
     {
       "fecha": "1972-06-24",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6063,6 +6422,7 @@
     {
       "fecha": "1972-06-28",
       "rival": "Portugal",
+      "rivalId": 3300,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6076,6 +6436,7 @@
     {
       "fecha": "1972-07-01",
       "rival": "URSS",
+      "rivalId": 17203,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6089,6 +6450,7 @@
     {
       "fecha": "1972-07-05",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6102,6 +6464,7 @@
     {
       "fecha": "1972-07-09",
       "rival": "Yugoslavia",
+      "rivalId": 17335,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6115,6 +6478,7 @@
     {
       "fecha": "1972-10-10",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6128,6 +6492,7 @@
     {
       "fecha": "1973-02-13",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6141,6 +6506,7 @@
     {
       "fecha": "1973-02-19",
       "rival": "Israel",
+      "rivalId": 5547,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6154,6 +6520,7 @@
     {
       "fecha": "1973-05-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6167,6 +6534,7 @@
     {
       "fecha": "1973-05-22",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6180,6 +6548,7 @@
     {
       "fecha": "1973-09-08",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 2",
       "torneo": "Eliminatorias Sudamericanas",
@@ -6193,6 +6562,7 @@
     {
       "fecha": "1973-09-15",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo 2",
       "torneo": "Eliminatorias Sudamericanas",
@@ -6206,6 +6576,7 @@
     {
       "fecha": "1973-09-22",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo 2",
       "torneo": "Eliminatorias Sudamericanas",
@@ -6219,6 +6590,7 @@
     {
       "fecha": "1973-10-06",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 2",
       "torneo": "Eliminatorias Sudamericanas",
@@ -6232,6 +6604,7 @@
     {
       "fecha": "1974-04-22",
       "rival": "Rumanía",
+      "rivalId": 3447,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6245,6 +6618,7 @@
     {
       "fecha": "1974-05-17",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6258,6 +6632,7 @@
     {
       "fecha": "1974-05-21",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6271,6 +6646,7 @@
     {
       "fecha": "1974-05-26",
       "rival": "Países Bajos",
+      "rivalId": 3379,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6284,6 +6660,7 @@
     {
       "fecha": "1974-06-15",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "A",
       "etapa": "Grupo 4",
       "torneo": "Copa del Mundo",
@@ -6297,6 +6674,7 @@
     {
       "fecha": "1974-06-19",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "H",
       "etapa": "Grupo 4",
       "torneo": "Copa del Mundo",
@@ -6310,6 +6688,7 @@
     {
       "fecha": "1974-06-23",
       "rival": "Haití",
+      "rivalId": 14161,
       "condicion": "H",
       "etapa": "Grupo 4",
       "torneo": "Copa del Mundo",
@@ -6323,6 +6702,7 @@
     {
       "fecha": "1974-06-26",
       "rival": "Países Bajos",
+      "rivalId": 3379,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Copa del Mundo",
@@ -6336,6 +6716,7 @@
     {
       "fecha": "1974-06-30",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa del Mundo",
@@ -6349,6 +6730,7 @@
     {
       "fecha": "1974-07-03",
       "rival": "Alemania Orient",
+      "rivalId": 17201,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa del Mundo",
@@ -6362,6 +6744,7 @@
     {
       "fecha": "1974-10-11",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6375,6 +6758,7 @@
     {
       "fecha": "1974-11-06",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6388,6 +6772,7 @@
     {
       "fecha": "1974-11-20",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6401,6 +6786,7 @@
     {
       "fecha": "1975-07-17",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6414,6 +6800,7 @@
     {
       "fecha": "1975-08-02",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -6427,6 +6814,7 @@
     {
       "fecha": "1975-08-06",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -6440,6 +6828,7 @@
     {
       "fecha": "1975-08-09",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -6453,6 +6842,7 @@
     {
       "fecha": "1975-08-16",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -6466,6 +6856,7 @@
     {
       "fecha": "1975-08-21",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6479,6 +6870,7 @@
     {
       "fecha": "1976-02-27",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6492,6 +6884,7 @@
     {
       "fecha": "1976-03-19",
       "rival": "URSS",
+      "rivalId": 17203,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6505,6 +6898,7 @@
     {
       "fecha": "1976-03-24",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6518,6 +6912,7 @@
     {
       "fecha": "1976-03-26",
       "rival": "Hungría",
+      "rivalId": 3468,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6531,6 +6926,7 @@
     {
       "fecha": "1976-04-07",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6544,6 +6940,7 @@
     {
       "fecha": "1976-05-19",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6557,6 +6954,7 @@
     {
       "fecha": "1976-06-08",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6570,6 +6968,7 @@
     {
       "fecha": "1976-10-13",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6583,6 +6982,7 @@
     {
       "fecha": "1976-11-27",
       "rival": "URSS",
+      "rivalId": 17203,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6596,6 +6996,7 @@
     {
       "fecha": "1977-02-26",
       "rival": "Hungría",
+      "rivalId": 3468,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6609,6 +7010,7 @@
     {
       "fecha": "1977-03-22",
       "rival": "Irán",
+      "rivalId": 3582,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6622,6 +7024,7 @@
     {
       "fecha": "1977-05-28",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6635,6 +7038,7 @@
     {
       "fecha": "1977-06-04",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6648,6 +7052,7 @@
     {
       "fecha": "1977-06-11",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6661,6 +7066,7 @@
     {
       "fecha": "1977-06-17",
       "rival": "Escocia",
+      "rivalId": 3380,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6674,6 +7080,7 @@
     {
       "fecha": "1977-06-26",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6687,6 +7094,7 @@
     {
       "fecha": "1977-07-03",
       "rival": "Yugoslavia",
+      "rivalId": 17335,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6700,6 +7108,7 @@
     {
       "fecha": "1977-07-11",
       "rival": "Alemania Orient",
+      "rivalId": 17201,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6713,6 +7122,7 @@
     {
       "fecha": "1977-08-24",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6726,6 +7136,7 @@
     {
       "fecha": "1977-08-31",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6739,6 +7150,7 @@
     {
       "fecha": "1978-03-29",
       "rival": "Bulgaria",
+      "rivalId": 3394,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6752,6 +7164,7 @@
     {
       "fecha": "1978-04-05",
       "rival": "Rumanía",
+      "rivalId": 3447,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6765,6 +7178,7 @@
     {
       "fecha": "1978-04-19",
       "rival": "Irlanda",
+      "rivalId": 3509,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6778,6 +7192,7 @@
     {
       "fecha": "1978-04-24",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6791,6 +7206,7 @@
     {
       "fecha": "1978-05-02",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6804,6 +7220,7 @@
     {
       "fecha": "1978-06-02",
       "rival": "Hungría",
+      "rivalId": 3468,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa del Mundo",
@@ -6817,6 +7234,7 @@
     {
       "fecha": "1978-06-06",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa del Mundo",
@@ -6830,6 +7248,7 @@
     {
       "fecha": "1978-06-10",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Copa del Mundo",
@@ -6843,6 +7262,7 @@
     {
       "fecha": "1978-06-14",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa del Mundo",
@@ -6856,6 +7276,7 @@
     {
       "fecha": "1978-06-18",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa del Mundo",
@@ -6869,6 +7290,7 @@
     {
       "fecha": "1978-06-21",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa del Mundo",
@@ -6882,6 +7304,7 @@
     {
       "fecha": "1978-06-25",
       "rival": "Países Bajos",
+      "rivalId": 3379,
       "condicion": "H",
       "etapa": "Final",
       "torneo": "Copa del Mundo",
@@ -6895,6 +7318,7 @@
     {
       "fecha": "1979-04-24",
       "rival": "Bulgaria",
+      "rivalId": 3394,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6908,6 +7332,7 @@
     {
       "fecha": "1979-05-22",
       "rival": "Países Bajos",
+      "rivalId": 3379,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6921,6 +7346,7 @@
     {
       "fecha": "1979-05-26",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6934,6 +7360,7 @@
     {
       "fecha": "1979-05-29",
       "rival": "Irlanda",
+      "rivalId": 3509,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6947,6 +7374,7 @@
     {
       "fecha": "1979-06-01",
       "rival": "Escocia",
+      "rivalId": 3380,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -6960,6 +7388,7 @@
     {
       "fecha": "1979-07-17",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -6973,6 +7402,7 @@
     {
       "fecha": "1979-08-02",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -6986,6 +7416,7 @@
     {
       "fecha": "1979-08-07",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -6999,6 +7430,7 @@
     {
       "fecha": "1979-08-23",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -7012,6 +7444,7 @@
     {
       "fecha": "1979-09-11",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7025,6 +7458,7 @@
     {
       "fecha": "1979-09-16",
       "rival": "Yugoslavia",
+      "rivalId": 17335,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7038,6 +7472,7 @@
     {
       "fecha": "1980-04-30",
       "rival": "Irlanda",
+      "rivalId": 3509,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7051,6 +7486,7 @@
     {
       "fecha": "1980-05-13",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7064,6 +7500,7 @@
     {
       "fecha": "1980-05-16",
       "rival": "Irlanda",
+      "rivalId": 3509,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7077,6 +7514,7 @@
     {
       "fecha": "1980-05-21",
       "rival": "Austria",
+      "rivalId": 3383,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7090,6 +7528,7 @@
     {
       "fecha": "1980-09-18",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7103,6 +7542,7 @@
     {
       "fecha": "1980-10-09",
       "rival": "Bulgaria",
+      "rivalId": 3394,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7116,6 +7556,7 @@
     {
       "fecha": "1980-10-12",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7129,6 +7570,7 @@
     {
       "fecha": "1980-10-15",
       "rival": "ČSR",
+      "rivalId": 17202,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7142,6 +7584,7 @@
     {
       "fecha": "1980-12-03",
       "rival": "URSS",
+      "rivalId": 17203,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7155,6 +7598,7 @@
     {
       "fecha": "1980-12-15",
       "rival": "Suiza",
+      "rivalId": 3384,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7168,6 +7612,7 @@
     {
       "fecha": "1980-12-31",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7181,6 +7626,7 @@
     {
       "fecha": "1981-01-04",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7194,6 +7640,7 @@
     {
       "fecha": "1981-10-28",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7207,6 +7654,7 @@
     {
       "fecha": "1981-11-11",
       "rival": "ČSR",
+      "rivalId": 17202,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7220,6 +7668,7 @@
     {
       "fecha": "1982-03-09",
       "rival": "ČSR",
+      "rivalId": 17202,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7233,6 +7682,7 @@
     {
       "fecha": "1982-03-23",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7246,6 +7696,7 @@
     {
       "fecha": "1982-04-13",
       "rival": "URSS",
+      "rivalId": 17203,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7259,6 +7710,7 @@
     {
       "fecha": "1982-05-05",
       "rival": "Bulgaria",
+      "rivalId": 3394,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7272,6 +7724,7 @@
     {
       "fecha": "1982-05-11",
       "rival": "Rumanía",
+      "rivalId": 3447,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7285,6 +7738,7 @@
     {
       "fecha": "1982-06-13",
       "rival": "Bélgica",
+      "rivalId": 3382,
       "condicion": "H",
       "etapa": "Grupo 3",
       "torneo": "Copa del Mundo",
@@ -7298,6 +7752,7 @@
     {
       "fecha": "1982-06-18",
       "rival": "Hungría",
+      "rivalId": 3468,
       "condicion": "H",
       "etapa": "Grupo 3",
       "torneo": "Copa del Mundo",
@@ -7311,6 +7766,7 @@
     {
       "fecha": "1982-06-23",
       "rival": "El Salvador",
+      "rivalId": 13951,
       "condicion": "H",
       "etapa": "Grupo 3",
       "torneo": "Copa del Mundo",
@@ -7324,6 +7780,7 @@
     {
       "fecha": "1982-06-29",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": "Grupo C",
       "torneo": "Copa del Mundo",
@@ -7337,6 +7794,7 @@
     {
       "fecha": "1982-07-02",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa del Mundo",
@@ -7350,6 +7808,7 @@
     {
       "fecha": "1983-05-12",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7363,6 +7822,7 @@
     {
       "fecha": "1983-06-23",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7376,6 +7836,7 @@
     {
       "fecha": "1983-07-14",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7389,6 +7850,7 @@
     {
       "fecha": "1983-07-21",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7402,6 +7864,7 @@
     {
       "fecha": "1983-08-09",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -7415,6 +7878,7 @@
     {
       "fecha": "1983-08-24",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -7428,6 +7892,7 @@
     {
       "fecha": "1983-09-06",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -7441,6 +7906,7 @@
     {
       "fecha": "1983-09-14",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -7454,6 +7920,7 @@
     {
       "fecha": "1984-01-17",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7467,6 +7934,7 @@
     {
       "fecha": "1984-06-17",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7480,6 +7948,7 @@
     {
       "fecha": "1984-07-18",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7493,6 +7962,7 @@
     {
       "fecha": "1984-08-01",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7506,6 +7976,7 @@
     {
       "fecha": "1984-08-24",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7519,6 +7990,7 @@
     {
       "fecha": "1984-08-31",
       "rival": "Suiza",
+      "rivalId": 3384,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7532,6 +8004,7 @@
     {
       "fecha": "1984-09-05",
       "rival": "Bélgica",
+      "rivalId": 3382,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7545,6 +8018,7 @@
     {
       "fecha": "1984-09-11",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7558,6 +8032,7 @@
     {
       "fecha": "1984-09-18",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7571,6 +8046,7 @@
     {
       "fecha": "1984-10-25",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7584,6 +8060,7 @@
     {
       "fecha": "1985-04-24",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7597,6 +8074,7 @@
     {
       "fecha": "1985-05-05",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7610,6 +8088,7 @@
     {
       "fecha": "1985-05-09",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7623,6 +8102,7 @@
     {
       "fecha": "1985-05-14",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7636,6 +8116,7 @@
     {
       "fecha": "1985-05-25",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -7649,6 +8130,7 @@
     {
       "fecha": "1985-06-01",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -7662,6 +8144,7 @@
     {
       "fecha": "1985-06-08",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -7675,6 +8158,7 @@
     {
       "fecha": "1985-06-15",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -7688,6 +8172,7 @@
     {
       "fecha": "1985-06-22",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -7701,6 +8186,7 @@
     {
       "fecha": "1985-06-29",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -7714,6 +8200,7 @@
     {
       "fecha": "1985-11-14",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7727,6 +8214,7 @@
     {
       "fecha": "1985-11-17",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7740,6 +8228,7 @@
     {
       "fecha": "1986-03-26",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7753,6 +8242,7 @@
     {
       "fecha": "1986-04-30",
       "rival": "Noruega",
+      "rivalId": 3440,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7766,6 +8256,7 @@
     {
       "fecha": "1986-05-02",
       "rival": "Israel",
+      "rivalId": 5547,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7779,6 +8270,7 @@
     {
       "fecha": "1986-06-02",
       "rival": "Corea del Sur",
+      "rivalId": 3589,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa del Mundo",
@@ -7792,6 +8284,7 @@
     {
       "fecha": "1986-06-05",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Copa del Mundo",
@@ -7805,6 +8298,7 @@
     {
       "fecha": "1986-06-10",
       "rival": "Bulgaria",
+      "rivalId": 3394,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa del Mundo",
@@ -7818,6 +8312,7 @@
     {
       "fecha": "1986-06-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Octavos de final",
       "torneo": "Copa del Mundo",
@@ -7831,6 +8326,7 @@
     {
       "fecha": "1986-06-22",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Copa del Mundo",
@@ -7844,6 +8340,7 @@
     {
       "fecha": "1986-06-25",
       "rival": "Bélgica",
+      "rivalId": 3382,
       "condicion": "H",
       "etapa": "Semifinales",
       "torneo": "Copa del Mundo",
@@ -7857,6 +8354,7 @@
     {
       "fecha": "1986-06-29",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "H",
       "etapa": "Final",
       "torneo": "Copa del Mundo",
@@ -7870,6 +8368,7 @@
     {
       "fecha": "1987-06-09",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7883,6 +8382,7 @@
     {
       "fecha": "1987-06-20",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7896,6 +8396,7 @@
     {
       "fecha": "1987-06-26",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -7909,6 +8410,7 @@
     {
       "fecha": "1987-07-01",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -7922,6 +8424,7 @@
     {
       "fecha": "1987-07-08",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Semifinales",
       "torneo": "Copa América",
@@ -7935,6 +8438,7 @@
     {
       "fecha": "1987-07-10",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Partido por el tercer puesto",
       "torneo": "Copa América",
@@ -7948,6 +8452,7 @@
     {
       "fecha": "1987-12-15",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7961,6 +8466,7 @@
     {
       "fecha": "1988-03-31",
       "rival": "URSS",
+      "rivalId": 17203,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7974,6 +8480,7 @@
     {
       "fecha": "1988-04-02",
       "rival": "Alemania Occid.",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -7987,6 +8494,7 @@
     {
       "fecha": "1988-07-06",
       "rival": "Arabia Saudita",
+      "rivalId": 3807,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8000,6 +8508,7 @@
     {
       "fecha": "1988-07-10",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8013,6 +8522,7 @@
     {
       "fecha": "1988-07-13",
       "rival": "Australia",
+      "rivalId": 3433,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8026,6 +8536,7 @@
     {
       "fecha": "1988-07-16",
       "rival": "Arabia Saudita",
+      "rivalId": 3807,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8039,6 +8550,7 @@
     {
       "fecha": "1988-09-02",
       "rival": "El Salvador",
+      "rivalId": 13951,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8052,6 +8564,7 @@
     {
       "fecha": "1988-10-12",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8065,6 +8578,7 @@
     {
       "fecha": "1989-03-09",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8078,6 +8592,7 @@
     {
       "fecha": "1989-04-13",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8091,6 +8606,7 @@
     {
       "fecha": "1989-04-20",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8104,6 +8620,7 @@
     {
       "fecha": "1989-07-01",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -8117,6 +8634,7 @@
     {
       "fecha": "1989-07-03",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -8130,6 +8648,7 @@
     {
       "fecha": "1989-07-07",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -8143,6 +8662,7 @@
     {
       "fecha": "1989-07-09",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -8156,6 +8676,7 @@
     {
       "fecha": "1989-07-12",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Copa América",
@@ -8169,6 +8690,7 @@
     {
       "fecha": "1989-07-13",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Copa América",
@@ -8182,6 +8704,7 @@
     {
       "fecha": "1989-07-15",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa América",
@@ -8195,6 +8718,7 @@
     {
       "fecha": "1989-12-20",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8208,6 +8732,7 @@
     {
       "fecha": "1990-01-16",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8221,6 +8746,7 @@
     {
       "fecha": "1990-03-28",
       "rival": "Escocia",
+      "rivalId": 3380,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8234,6 +8760,7 @@
     {
       "fecha": "1990-05-03",
       "rival": "Austria",
+      "rivalId": 3383,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8247,6 +8774,7 @@
     {
       "fecha": "1990-05-07",
       "rival": "Suiza",
+      "rivalId": 3384,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8260,6 +8788,7 @@
     {
       "fecha": "1990-05-21",
       "rival": "Israel",
+      "rivalId": 5547,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8273,6 +8802,7 @@
     {
       "fecha": "1990-06-08",
       "rival": "Camerún",
+      "rivalId": 3434,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa del Mundo",
@@ -8286,6 +8816,7 @@
     {
       "fecha": "1990-06-13",
       "rival": "URSS",
+      "rivalId": 17203,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa del Mundo",
@@ -8299,6 +8830,7 @@
     {
       "fecha": "1990-06-18",
       "rival": "Rumanía",
+      "rivalId": 3447,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa del Mundo",
@@ -8312,6 +8844,7 @@
     {
       "fecha": "1990-06-24",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Octavos de final",
       "torneo": "Copa del Mundo",
@@ -8325,6 +8858,7 @@
     {
       "fecha": "1990-06-30",
       "rival": "Yugoslavia",
+      "rivalId": 17335,
       "condicion": "A",
       "etapa": "Cuartos de final",
       "torneo": "Copa del Mundo",
@@ -8338,6 +8872,7 @@
     {
       "fecha": "1990-07-03",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": "Semifinales",
       "torneo": "Copa del Mundo",
@@ -8351,6 +8886,7 @@
     {
       "fecha": "1990-07-08",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": "Final",
       "torneo": "Copa del Mundo",
@@ -8364,6 +8900,7 @@
     {
       "fecha": "1991-02-18",
       "rival": "Hungría",
+      "rivalId": 3468,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8377,6 +8914,7 @@
     {
       "fecha": "1991-03-13",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8390,6 +8928,7 @@
     {
       "fecha": "1991-03-26",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8403,6 +8942,7 @@
     {
       "fecha": "1991-05-19",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8416,6 +8956,7 @@
     {
       "fecha": "1991-05-22",
       "rival": "CEI",
+      "rivalId": 17203,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8429,6 +8970,7 @@
     {
       "fecha": "1991-05-24",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8442,6 +8984,7 @@
     {
       "fecha": "1991-06-27",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8455,6 +8998,7 @@
     {
       "fecha": "1991-07-07",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -8468,6 +9012,7 @@
     {
       "fecha": "1991-07-09",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -8481,6 +9026,7 @@
     {
       "fecha": "1991-07-11",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -8494,6 +9040,7 @@
     {
       "fecha": "1991-07-13",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -8507,6 +9054,7 @@
     {
       "fecha": "1991-07-17",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa América",
@@ -8520,6 +9068,7 @@
     {
       "fecha": "1991-07-19",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa América",
@@ -8533,6 +9082,7 @@
     {
       "fecha": "1991-07-21",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Copa América",
@@ -8546,6 +9096,7 @@
     {
       "fecha": "1992-05-30",
       "rival": "Japón",
+      "rivalId": 3435,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8559,6 +9110,7 @@
     {
       "fecha": "1992-06-03",
       "rival": "Gales",
+      "rivalId": 3864,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8572,6 +9124,7 @@
     {
       "fecha": "1992-06-18",
       "rival": "Australia",
+      "rivalId": 3433,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8585,6 +9138,7 @@
     {
       "fecha": "1992-09-23",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8598,6 +9152,7 @@
     {
       "fecha": "1992-10-15",
       "rival": "Costa de Marfil",
+      "rivalId": 3591,
       "condicion": "H",
       "etapa": "Semifinales",
       "torneo": "Copa Rey Fahd 1992",
@@ -8611,6 +9166,7 @@
     {
       "fecha": "1992-10-19",
       "rival": "Arabia Saudita",
+      "rivalId": 3807,
       "condicion": "H",
       "etapa": "Final",
       "torneo": "Copa Rey Fahd 1992",
@@ -8624,6 +9180,7 @@
     {
       "fecha": "1992-11-26",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8637,6 +9194,7 @@
     {
       "fecha": "1993-02-18",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8650,6 +9208,7 @@
     {
       "fecha": "1993-02-23",
       "rival": "Dinamarca",
+      "rivalId": 3436,
       "condicion": "H",
       "etapa": "Final",
       "torneo": "CONMEBOL-UEFA Cup of Champions",
@@ -8663,6 +9222,7 @@
     {
       "fecha": "1993-06-16",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa América",
@@ -8676,6 +9236,7 @@
     {
       "fecha": "1993-06-19",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa América",
@@ -8689,6 +9250,7 @@
     {
       "fecha": "1993-06-22",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa América",
@@ -8702,6 +9264,7 @@
     {
       "fecha": "1993-06-27",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -8715,6 +9278,7 @@
     {
       "fecha": "1993-06-30",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Semifinales",
       "torneo": "Copa América",
@@ -8728,6 +9292,7 @@
     {
       "fecha": "1993-07-03",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": "Final",
       "torneo": "Copa América",
@@ -8741,6 +9306,7 @@
     {
       "fecha": "1993-07-31",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -8754,6 +9320,7 @@
     {
       "fecha": "1993-08-07",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -8767,6 +9334,7 @@
     {
       "fecha": "1993-08-18",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -8780,6 +9348,7 @@
     {
       "fecha": "1993-08-21",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -8793,6 +9362,7 @@
     {
       "fecha": "1993-08-28",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -8806,6 +9376,7 @@
     {
       "fecha": "1993-09-05",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -8819,6 +9390,7 @@
     {
       "fecha": "1993-10-31",
       "rival": "Australia",
+      "rivalId": 3433,
       "condicion": "A",
       "etapa": "Final - Ida",
       "torneo": "Play-off Mundial",
@@ -8832,6 +9404,7 @@
     {
       "fecha": "1993-11-17",
       "rival": "Australia",
+      "rivalId": 3433,
       "condicion": "H",
       "etapa": "Final - Vuelta",
       "torneo": "Play-off Mundial",
@@ -8845,6 +9418,7 @@
     {
       "fecha": "1993-12-15",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8858,6 +9432,7 @@
     {
       "fecha": "1994-03-23",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8871,6 +9446,7 @@
     {
       "fecha": "1994-04-20",
       "rival": "Marruecos",
+      "rivalId": 3575,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8884,6 +9460,7 @@
     {
       "fecha": "1994-05-18",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8897,6 +9474,7 @@
     {
       "fecha": "1994-05-25",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8910,6 +9488,7 @@
     {
       "fecha": "1994-05-31",
       "rival": "Israel",
+      "rivalId": 5547,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8923,6 +9502,7 @@
     {
       "fecha": "1994-06-04",
       "rival": "Croacia",
+      "rivalId": 3556,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -8936,6 +9516,7 @@
     {
       "fecha": "1994-06-21",
       "rival": "Grecia",
+      "rivalId": 3378,
       "condicion": "H",
       "etapa": "Grupo D",
       "torneo": "Copa del Mundo",
@@ -8949,6 +9530,7 @@
     {
       "fecha": "1994-06-25",
       "rival": "Nigeria",
+      "rivalId": 3444,
       "condicion": "H",
       "etapa": "Grupo D",
       "torneo": "Copa del Mundo",
@@ -8962,6 +9544,7 @@
     {
       "fecha": "1994-06-30",
       "rival": "Bulgaria",
+      "rivalId": 3394,
       "condicion": "H",
       "etapa": "Grupo D",
       "torneo": "Copa del Mundo",
@@ -8975,6 +9558,7 @@
     {
       "fecha": "1994-07-03",
       "rival": "Rumanía",
+      "rivalId": 3447,
       "condicion": "A",
       "etapa": "Octavos de final",
       "torneo": "Copa del Mundo",
@@ -8988,6 +9572,7 @@
     {
       "fecha": "1994-11-16",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9001,6 +9586,7 @@
     {
       "fecha": "1994-12-21",
       "rival": "Rumanía",
+      "rivalId": 3447,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9014,6 +9600,7 @@
     {
       "fecha": "1994-12-27",
       "rival": "Yugoslavia",
+      "rivalId": 17335,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9027,6 +9614,7 @@
     {
       "fecha": "1995-01-07",
       "rival": "Japón",
+      "rivalId": 3435,
       "condicion": "A",
       "etapa": "Grupo B",
       "torneo": "Copa Rey Fahd 1995",
@@ -9040,6 +9628,7 @@
     {
       "fecha": "1995-01-09",
       "rival": "Nigeria",
+      "rivalId": 3444,
       "condicion": "A",
       "etapa": "Grupo B",
       "torneo": "Copa Rey Fahd 1995",
@@ -9053,6 +9642,7 @@
     {
       "fecha": "1995-01-13",
       "rival": "Dinamarca",
+      "rivalId": 3436,
       "condicion": "A",
       "etapa": "Final",
       "torneo": "Copa Rey Fahd 1995",
@@ -9066,6 +9656,7 @@
     {
       "fecha": "1995-02-14",
       "rival": "Bulgaria",
+      "rivalId": 3394,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9079,6 +9670,7 @@
     {
       "fecha": "1995-05-13",
       "rival": "Sudáfrica",
+      "rivalId": 3806,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9092,6 +9684,7 @@
     {
       "fecha": "1995-05-31",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9105,6 +9698,7 @@
     {
       "fecha": "1995-06-14",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9118,6 +9712,7 @@
     {
       "fecha": "1995-06-22",
       "rival": "Eslovaquia",
+      "rivalId": 3503,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9131,6 +9726,7 @@
     {
       "fecha": "1995-06-30",
       "rival": "Australia",
+      "rivalId": 3433,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9144,6 +9740,7 @@
     {
       "fecha": "1995-07-08",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa América",
@@ -9157,6 +9754,7 @@
     {
       "fecha": "1995-07-11",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa América",
@@ -9170,6 +9768,7 @@
     {
       "fecha": "1995-07-14",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "A",
       "etapa": "Grupo C",
       "torneo": "Copa América",
@@ -9183,6 +9782,7 @@
     {
       "fecha": "1995-07-17",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -9196,6 +9796,7 @@
     {
       "fecha": "1995-09-19",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9209,6 +9810,7 @@
     {
       "fecha": "1995-10-11",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9222,6 +9824,7 @@
     {
       "fecha": "1995-11-08",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9235,6 +9838,7 @@
     {
       "fecha": "1995-12-21",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9248,6 +9852,7 @@
     {
       "fecha": "1996-04-24",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9261,6 +9866,7 @@
     {
       "fecha": "1996-06-02",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9274,6 +9880,7 @@
     {
       "fecha": "1996-07-07",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9287,6 +9894,7 @@
     {
       "fecha": "1996-09-01",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9300,6 +9908,7 @@
     {
       "fecha": "1996-10-09",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9313,6 +9922,7 @@
     {
       "fecha": "1996-12-15",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9326,6 +9936,7 @@
     {
       "fecha": "1996-12-28",
       "rival": "Yugoslavia",
+      "rivalId": 17335,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9339,6 +9950,7 @@
     {
       "fecha": "1997-01-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9352,6 +9964,7 @@
     {
       "fecha": "1997-02-12",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9365,6 +9978,7 @@
     {
       "fecha": "1997-04-02",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9378,6 +9992,7 @@
     {
       "fecha": "1997-04-30",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9391,6 +10006,7 @@
     {
       "fecha": "1997-06-08",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9404,6 +10020,7 @@
     {
       "fecha": "1997-06-10",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -9417,6 +10034,7 @@
     {
       "fecha": "1997-06-13",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -9430,6 +10048,7 @@
     {
       "fecha": "1997-06-16",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -9443,6 +10062,7 @@
     {
       "fecha": "1997-06-20",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -9456,6 +10076,7 @@
     {
       "fecha": "1997-07-06",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9469,6 +10090,7 @@
     {
       "fecha": "1997-07-20",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9482,6 +10104,7 @@
     {
       "fecha": "1997-09-10",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9495,6 +10118,7 @@
     {
       "fecha": "1997-10-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9508,6 +10132,7 @@
     {
       "fecha": "1997-11-16",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo 1",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9521,6 +10146,7 @@
     {
       "fecha": "1998-02-19",
       "rival": "Rumanía B",
+      "rivalId": 40487,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9534,6 +10160,7 @@
     {
       "fecha": "1998-02-24",
       "rival": "Yugoslavia",
+      "rivalId": 17335,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9547,6 +10174,7 @@
     {
       "fecha": "1998-03-10",
       "rival": "Bulgaria",
+      "rivalId": 3394,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9560,6 +10188,7 @@
     {
       "fecha": "1998-04-15",
       "rival": "Israel",
+      "rivalId": 5547,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9573,6 +10202,7 @@
     {
       "fecha": "1998-04-22",
       "rival": "Irlanda",
+      "rivalId": 3509,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9586,6 +10216,7 @@
     {
       "fecha": "1998-04-29",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9599,6 +10230,7 @@
     {
       "fecha": "1998-05-14",
       "rival": "Bosnia",
+      "rivalId": 3446,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9612,6 +10244,7 @@
     {
       "fecha": "1998-05-19",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9625,6 +10258,7 @@
     {
       "fecha": "1998-05-25",
       "rival": "Sudáfrica",
+      "rivalId": 3806,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9638,6 +10272,7 @@
     {
       "fecha": "1998-06-14",
       "rival": "Japón",
+      "rivalId": 3435,
       "condicion": "H",
       "etapa": "Grupo H",
       "torneo": "Copa del Mundo",
@@ -9651,6 +10286,7 @@
     {
       "fecha": "1998-06-21",
       "rival": "Jamaica",
+      "rivalId": 3671,
       "condicion": "H",
       "etapa": "Grupo H",
       "torneo": "Copa del Mundo",
@@ -9664,6 +10300,7 @@
     {
       "fecha": "1998-06-26",
       "rival": "Croacia",
+      "rivalId": 3556,
       "condicion": "H",
       "etapa": "Grupo H",
       "torneo": "Copa del Mundo",
@@ -9677,6 +10314,7 @@
     {
       "fecha": "1998-06-30",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "H",
       "etapa": "Octavos de final",
       "torneo": "Copa del Mundo",
@@ -9690,6 +10328,7 @@
     {
       "fecha": "1998-07-04",
       "rival": "Países Bajos",
+      "rivalId": 3379,
       "condicion": "A",
       "etapa": "Cuartos de final",
       "torneo": "Copa del Mundo",
@@ -9703,6 +10342,7 @@
     {
       "fecha": "1999-02-03",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9716,6 +10356,7 @@
     {
       "fecha": "1999-02-10",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9729,6 +10370,7 @@
     {
       "fecha": "1999-03-31",
       "rival": "Países Bajos",
+      "rivalId": 3379,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9742,6 +10384,7 @@
     {
       "fecha": "1999-06-09",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9755,6 +10398,7 @@
     {
       "fecha": "1999-06-13",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9768,6 +10412,7 @@
     {
       "fecha": "1999-06-26",
       "rival": "Lituania",
+      "rivalId": 3851,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9781,6 +10426,7 @@
     {
       "fecha": "1999-06-30",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa América",
@@ -9794,6 +10440,7 @@
     {
       "fecha": "1999-07-03",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo C",
       "torneo": "Copa América",
@@ -9807,6 +10454,7 @@
     {
       "fecha": "1999-07-07",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa América",
@@ -9820,6 +10468,7 @@
     {
       "fecha": "1999-07-11",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -9833,6 +10482,7 @@
     {
       "fecha": "1999-09-04",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9846,6 +10496,7 @@
     {
       "fecha": "1999-09-07",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9859,6 +10510,7 @@
     {
       "fecha": "1999-10-13",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9872,6 +10524,7 @@
     {
       "fecha": "1999-11-17",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9885,6 +10538,7 @@
     {
       "fecha": "2000-02-23",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -9898,6 +10552,7 @@
     {
       "fecha": "2000-03-29",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9911,6 +10566,7 @@
     {
       "fecha": "2000-04-26",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9924,6 +10580,7 @@
     {
       "fecha": "2000-06-04",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9937,6 +10594,7 @@
     {
       "fecha": "2000-06-29",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9950,6 +10608,7 @@
     {
       "fecha": "2000-07-19",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9963,6 +10622,7 @@
     {
       "fecha": "2000-07-26",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9976,6 +10636,7 @@
     {
       "fecha": "2000-08-15",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -9989,6 +10650,7 @@
     {
       "fecha": "2000-09-03",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10002,6 +10664,7 @@
     {
       "fecha": "2000-10-08",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10015,6 +10678,7 @@
     {
       "fecha": "2000-11-15",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10028,6 +10692,7 @@
     {
       "fecha": "2000-12-20",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10041,6 +10706,7 @@
     {
       "fecha": "2001-02-28",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10054,6 +10720,7 @@
     {
       "fecha": "2001-03-28",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10067,6 +10734,7 @@
     {
       "fecha": "2001-04-25",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10080,6 +10748,7 @@
     {
       "fecha": "2001-06-03",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10093,6 +10762,7 @@
     {
       "fecha": "2001-08-15",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10106,6 +10776,7 @@
     {
       "fecha": "2001-09-05",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10119,6 +10790,7 @@
     {
       "fecha": "2001-10-07",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10132,6 +10804,7 @@
     {
       "fecha": "2001-11-08",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10145,6 +10818,7 @@
     {
       "fecha": "2001-11-13",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10158,6 +10832,7 @@
     {
       "fecha": "2002-02-13",
       "rival": "Gales",
+      "rivalId": 3864,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10171,6 +10846,7 @@
     {
       "fecha": "2002-03-27",
       "rival": "Camerún",
+      "rivalId": 3434,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10184,6 +10860,7 @@
     {
       "fecha": "2002-04-17",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10197,6 +10874,7 @@
     {
       "fecha": "2002-06-02",
       "rival": "Nigeria",
+      "rivalId": 3444,
       "condicion": "H",
       "etapa": "Grupo F",
       "torneo": "Copa del Mundo",
@@ -10210,6 +10888,7 @@
     {
       "fecha": "2002-06-07",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "H",
       "etapa": "Grupo F",
       "torneo": "Copa del Mundo",
@@ -10223,6 +10902,7 @@
     {
       "fecha": "2002-06-12",
       "rival": "Suecia",
+      "rivalId": 3557,
       "condicion": "A",
       "etapa": "Grupo F",
       "torneo": "Copa del Mundo",
@@ -10236,6 +10916,7 @@
     {
       "fecha": "2002-11-20",
       "rival": "Japón",
+      "rivalId": 3435,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10249,6 +10930,7 @@
     {
       "fecha": "2003-01-31",
       "rival": "Honduras",
+      "rivalId": 3590,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10262,6 +10944,7 @@
     {
       "fecha": "2003-02-04",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10275,6 +10958,7 @@
     {
       "fecha": "2003-02-08",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10288,6 +10972,7 @@
     {
       "fecha": "2003-02-12",
       "rival": "Países Bajos",
+      "rivalId": 3379,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10301,6 +10986,7 @@
     {
       "fecha": "2003-04-30",
       "rival": "Libia",
+      "rivalId": 6602,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10314,6 +11000,7 @@
     {
       "fecha": "2003-06-07",
       "rival": "Japón",
+      "rivalId": 3435,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10327,6 +11014,7 @@
     {
       "fecha": "2003-06-11",
       "rival": "Corea del Sur",
+      "rivalId": 3589,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10340,6 +11028,7 @@
     {
       "fecha": "2003-07-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10353,6 +11042,7 @@
     {
       "fecha": "2003-08-20",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10366,6 +11056,7 @@
     {
       "fecha": "2003-09-06",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10379,6 +11070,7 @@
     {
       "fecha": "2003-09-09",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10392,6 +11084,7 @@
     {
       "fecha": "2003-11-14",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10405,6 +11098,7 @@
     {
       "fecha": "2003-11-18",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10418,6 +11112,7 @@
     {
       "fecha": "2004-03-30",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10431,6 +11126,7 @@
     {
       "fecha": "2004-04-28",
       "rival": "Marruecos",
+      "rivalId": 3575,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10444,6 +11140,7 @@
     {
       "fecha": "2004-06-02",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10457,6 +11154,7 @@
     {
       "fecha": "2004-06-06",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10470,6 +11168,7 @@
     {
       "fecha": "2004-06-27",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10483,6 +11182,7 @@
     {
       "fecha": "2004-06-30",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10496,6 +11196,7 @@
     {
       "fecha": "2004-07-07",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -10509,6 +11210,7 @@
     {
       "fecha": "2004-07-10",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -10522,6 +11224,7 @@
     {
       "fecha": "2004-07-13",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -10535,6 +11238,7 @@
     {
       "fecha": "2004-07-17",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -10548,6 +11252,7 @@
     {
       "fecha": "2004-07-20",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Semifinales",
       "torneo": "Copa América",
@@ -10561,6 +11266,7 @@
     {
       "fecha": "2004-07-25",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Final",
       "torneo": "Copa América",
@@ -10574,6 +11280,7 @@
     {
       "fecha": "2004-08-18",
       "rival": "Japón",
+      "rivalId": 3435,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10587,6 +11294,7 @@
     {
       "fecha": "2004-09-04",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10600,6 +11308,7 @@
     {
       "fecha": "2004-10-09",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10613,6 +11322,7 @@
     {
       "fecha": "2004-10-13",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10626,6 +11336,7 @@
     {
       "fecha": "2004-11-17",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10639,6 +11350,7 @@
     {
       "fecha": "2005-02-09",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10652,6 +11364,7 @@
     {
       "fecha": "2005-03-10",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10665,6 +11378,7 @@
     {
       "fecha": "2005-03-26",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10678,6 +11392,7 @@
     {
       "fecha": "2005-03-30",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10691,6 +11406,7 @@
     {
       "fecha": "2005-06-04",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10704,6 +11420,7 @@
     {
       "fecha": "2005-06-08",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10717,6 +11434,7 @@
     {
       "fecha": "2005-06-15",
       "rival": "Túnez",
+      "rivalId": 3670,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa Confederaciones",
@@ -10730,6 +11448,7 @@
     {
       "fecha": "2005-06-18",
       "rival": "Australia",
+      "rivalId": 3433,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Copa Confederaciones",
@@ -10743,6 +11462,7 @@
     {
       "fecha": "2005-06-21",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa Confederaciones",
@@ -10756,6 +11476,7 @@
     {
       "fecha": "2005-06-26",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": "Semifinales",
       "torneo": "Copa Confederaciones",
@@ -10769,6 +11490,7 @@
     {
       "fecha": "2005-06-29",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Final",
       "torneo": "Copa Confederaciones",
@@ -10782,6 +11504,7 @@
     {
       "fecha": "2005-08-17",
       "rival": "Hungría",
+      "rivalId": 3468,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10795,6 +11518,7 @@
     {
       "fecha": "2005-09-03",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10808,6 +11532,7 @@
     {
       "fecha": "2005-10-08",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10821,6 +11546,7 @@
     {
       "fecha": "2005-10-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -10834,6 +11560,7 @@
     {
       "fecha": "2005-11-10",
       "rival": "Inglaterra",
+      "rivalId": 3299,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10847,6 +11574,7 @@
     {
       "fecha": "2005-11-16",
       "rival": "Catar",
+      "rivalId": 14162,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10860,6 +11588,7 @@
     {
       "fecha": "2006-03-01",
       "rival": "Croacia",
+      "rivalId": 3556,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10873,6 +11602,7 @@
     {
       "fecha": "2006-05-29",
       "rival": "Angola",
+      "rivalId": 3585,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10886,6 +11616,7 @@
     {
       "fecha": "2006-06-10",
       "rival": "Costa de Marfil",
+      "rivalId": 3591,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa del Mundo",
@@ -10899,6 +11630,7 @@
     {
       "fecha": "2006-06-16",
       "rival": "Serbia-Mont.",
+      "rivalId": 23380,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa del Mundo",
@@ -10912,6 +11644,7 @@
     {
       "fecha": "2006-06-21",
       "rival": "Países Bajos",
+      "rivalId": 3379,
       "condicion": "A",
       "etapa": "Grupo C",
       "torneo": "Copa del Mundo",
@@ -10925,6 +11658,7 @@
     {
       "fecha": "2006-06-24",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": "Octavos de final",
       "torneo": "Copa del Mundo",
@@ -10938,6 +11672,7 @@
     {
       "fecha": "2006-06-30",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": "Cuartos de final",
       "torneo": "Copa del Mundo",
@@ -10951,6 +11686,7 @@
     {
       "fecha": "2006-09-02",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10964,6 +11700,7 @@
     {
       "fecha": "2006-10-11",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10977,6 +11714,7 @@
     {
       "fecha": "2007-02-07",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -10990,6 +11728,7 @@
     {
       "fecha": "2007-04-18",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11003,6 +11742,7 @@
     {
       "fecha": "2007-06-01",
       "rival": "Suiza",
+      "rivalId": 3384,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11016,6 +11756,7 @@
     {
       "fecha": "2007-06-05",
       "rival": "Argelia",
+      "rivalId": 3614,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11029,6 +11770,7 @@
     {
       "fecha": "2007-06-28",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "H",
       "etapa": "Grupo 3",
       "torneo": "Copa América",
@@ -11042,6 +11784,7 @@
     {
       "fecha": "2007-07-02",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo 3",
       "torneo": "Copa América",
@@ -11055,6 +11798,7 @@
     {
       "fecha": "2007-07-05",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo 3",
       "torneo": "Copa América",
@@ -11068,6 +11812,7 @@
     {
       "fecha": "2007-07-08",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -11081,6 +11826,7 @@
     {
       "fecha": "2007-07-11",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": "Semifinales",
       "torneo": "Copa América",
@@ -11094,6 +11840,7 @@
     {
       "fecha": "2007-07-15",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Final",
       "torneo": "Copa América",
@@ -11107,6 +11854,7 @@
     {
       "fecha": "2007-08-22",
       "rival": "Noruega",
+      "rivalId": 3440,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11120,6 +11868,7 @@
     {
       "fecha": "2007-09-11",
       "rival": "Australia",
+      "rivalId": 3433,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11133,6 +11882,7 @@
     {
       "fecha": "2007-10-13",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11146,6 +11896,7 @@
     {
       "fecha": "2007-10-16",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11159,6 +11910,7 @@
     {
       "fecha": "2007-11-17",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11172,6 +11924,7 @@
     {
       "fecha": "2007-11-20",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11185,6 +11938,7 @@
     {
       "fecha": "2008-03-26",
       "rival": "Egipto",
+      "rivalId": 3672,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11198,6 +11952,7 @@
     {
       "fecha": "2008-06-05",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11211,6 +11966,7 @@
     {
       "fecha": "2008-06-08",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11224,6 +11980,7 @@
     {
       "fecha": "2008-06-15",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11237,6 +11994,7 @@
     {
       "fecha": "2008-06-18",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11250,6 +12008,7 @@
     {
       "fecha": "2008-08-20",
       "rival": "Bielorrusia",
+      "rivalId": 3450,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11263,6 +12022,7 @@
     {
       "fecha": "2008-09-06",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11276,6 +12036,7 @@
     {
       "fecha": "2008-09-10",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11289,6 +12050,7 @@
     {
       "fecha": "2008-10-11",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11302,6 +12064,7 @@
     {
       "fecha": "2008-10-15",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11315,6 +12078,7 @@
     {
       "fecha": "2008-11-19",
       "rival": "Escocia",
+      "rivalId": 3380,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11328,6 +12092,7 @@
     {
       "fecha": "2009-02-11",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11341,6 +12106,7 @@
     {
       "fecha": "2009-03-28",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11354,6 +12120,7 @@
     {
       "fecha": "2009-04-01",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11367,6 +12134,7 @@
     {
       "fecha": "2009-05-20",
       "rival": "Panamá",
+      "rivalId": 3577,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11380,6 +12148,7 @@
     {
       "fecha": "2009-06-06",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11393,6 +12162,7 @@
     {
       "fecha": "2009-06-10",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11406,6 +12176,7 @@
     {
       "fecha": "2009-08-12",
       "rival": "Rusia",
+      "rivalId": 3448,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11419,6 +12190,7 @@
     {
       "fecha": "2009-09-05",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11432,6 +12204,7 @@
     {
       "fecha": "2009-09-09",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11445,6 +12218,7 @@
     {
       "fecha": "2009-09-30",
       "rival": "Ghana",
+      "rivalId": 3441,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11458,6 +12232,7 @@
     {
       "fecha": "2009-10-10",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11471,6 +12246,7 @@
     {
       "fecha": "2009-10-14",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11484,6 +12260,7 @@
     {
       "fecha": "2009-11-14",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11497,6 +12274,7 @@
     {
       "fecha": "2010-01-26",
       "rival": "Costa Rica",
+      "rivalId": 8497,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11510,6 +12288,7 @@
     {
       "fecha": "2010-02-10",
       "rival": "Jamaica",
+      "rivalId": 3671,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11523,6 +12302,7 @@
     {
       "fecha": "2010-03-03",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11536,6 +12316,7 @@
     {
       "fecha": "2010-05-05",
       "rival": "Haití",
+      "rivalId": 14161,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11549,6 +12330,7 @@
     {
       "fecha": "2010-05-24",
       "rival": "Canadá",
+      "rivalId": 3510,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11562,6 +12344,7 @@
     {
       "fecha": "2010-06-12",
       "rival": "Nigeria",
+      "rivalId": 3444,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa del Mundo",
@@ -11575,6 +12358,7 @@
     {
       "fecha": "2010-06-17",
       "rival": "Corea del Sur",
+      "rivalId": 3589,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa del Mundo",
@@ -11588,6 +12372,7 @@
     {
       "fecha": "2010-06-22",
       "rival": "Grecia",
+      "rivalId": 3378,
       "condicion": "A",
       "etapa": "Grupo B",
       "torneo": "Copa del Mundo",
@@ -11601,6 +12386,7 @@
     {
       "fecha": "2010-06-27",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": "Octavos de final",
       "torneo": "Copa del Mundo",
@@ -11614,6 +12400,7 @@
     {
       "fecha": "2010-07-03",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Copa del Mundo",
@@ -11627,6 +12414,7 @@
     {
       "fecha": "2010-08-11",
       "rival": "Irlanda",
+      "rivalId": 3509,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11640,6 +12428,7 @@
     {
       "fecha": "2010-09-07",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11653,6 +12442,7 @@
     {
       "fecha": "2010-10-08",
       "rival": "Japón",
+      "rivalId": 3435,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11666,6 +12456,7 @@
     {
       "fecha": "2010-11-17",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11679,6 +12470,7 @@
     {
       "fecha": "2011-02-09",
       "rival": "Portugal",
+      "rivalId": 3300,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11692,6 +12484,7 @@
     {
       "fecha": "2011-03-15",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11705,6 +12498,7 @@
     {
       "fecha": "2011-03-26",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11718,6 +12512,7 @@
     {
       "fecha": "2011-03-28",
       "rival": "Costa Rica",
+      "rivalId": 8497,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11731,6 +12526,7 @@
     {
       "fecha": "2011-04-20",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11744,6 +12540,7 @@
     {
       "fecha": "2011-05-25",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11757,6 +12554,7 @@
     {
       "fecha": "2011-06-01",
       "rival": "Nigeria",
+      "rivalId": 3444,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11770,6 +12568,7 @@
     {
       "fecha": "2011-06-05",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11783,6 +12582,7 @@
     {
       "fecha": "2011-06-20",
       "rival": "Albania",
+      "rivalId": 3561,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11796,6 +12596,7 @@
     {
       "fecha": "2011-07-01",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -11809,6 +12610,7 @@
     {
       "fecha": "2011-07-06",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -11822,6 +12624,7 @@
     {
       "fecha": "2011-07-11",
       "rival": "Costa Rica",
+      "rivalId": 8497,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -11835,6 +12638,7 @@
     {
       "fecha": "2011-07-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -11848,6 +12652,7 @@
     {
       "fecha": "2011-09-02",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11861,6 +12666,7 @@
     {
       "fecha": "2011-09-06",
       "rival": "Nigeria",
+      "rivalId": 3444,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11874,6 +12680,7 @@
     {
       "fecha": "2011-09-14",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11887,6 +12694,7 @@
     {
       "fecha": "2011-09-28",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11900,6 +12708,7 @@
     {
       "fecha": "2011-10-07",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11913,6 +12722,7 @@
     {
       "fecha": "2011-10-11",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11926,6 +12736,7 @@
     {
       "fecha": "2011-11-11",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11939,6 +12750,7 @@
     {
       "fecha": "2011-11-15",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11952,6 +12764,7 @@
     {
       "fecha": "2012-02-29",
       "rival": "Suiza",
+      "rivalId": 3384,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11965,6 +12778,7 @@
     {
       "fecha": "2012-06-02",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -11978,6 +12792,7 @@
     {
       "fecha": "2012-06-09",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -11991,6 +12806,7 @@
     {
       "fecha": "2012-08-15",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12004,6 +12820,7 @@
     {
       "fecha": "2012-09-07",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12017,6 +12834,7 @@
     {
       "fecha": "2012-09-11",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12030,6 +12848,7 @@
     {
       "fecha": "2012-09-19",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12043,6 +12862,7 @@
     {
       "fecha": "2012-10-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12056,6 +12876,7 @@
     {
       "fecha": "2012-10-16",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12069,6 +12890,7 @@
     {
       "fecha": "2012-11-14",
       "rival": "Arabia Saudita",
+      "rivalId": 3807,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12082,6 +12904,7 @@
     {
       "fecha": "2012-11-21",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12095,6 +12918,7 @@
     {
       "fecha": "2013-02-06",
       "rival": "Suecia",
+      "rivalId": 3557,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12108,6 +12932,7 @@
     {
       "fecha": "2013-03-22",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12121,6 +12946,7 @@
     {
       "fecha": "2013-03-26",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12134,6 +12960,7 @@
     {
       "fecha": "2013-06-07",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12147,6 +12974,7 @@
     {
       "fecha": "2013-06-11",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12160,6 +12988,7 @@
     {
       "fecha": "2013-06-14",
       "rival": "Guatemala",
+      "rivalId": 13342,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12173,6 +13002,7 @@
     {
       "fecha": "2013-08-14",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12186,6 +13016,7 @@
     {
       "fecha": "2013-09-10",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12199,6 +13030,7 @@
     {
       "fecha": "2013-10-11",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12212,6 +13044,7 @@
     {
       "fecha": "2013-10-15",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12225,6 +13058,7 @@
     {
       "fecha": "2013-11-15",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12238,6 +13072,7 @@
     {
       "fecha": "2013-11-18",
       "rival": "Bosnia",
+      "rivalId": 3446,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12251,6 +13086,7 @@
     {
       "fecha": "2014-03-05",
       "rival": "Rumanía",
+      "rivalId": 3447,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12264,6 +13100,7 @@
     {
       "fecha": "2014-06-04",
       "rival": "Trinidad",
+      "rivalId": 7149,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12277,6 +13114,7 @@
     {
       "fecha": "2014-06-07",
       "rival": "Eslovenia",
+      "rivalId": 3588,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12290,6 +13128,7 @@
     {
       "fecha": "2014-06-15",
       "rival": "Bosnia",
+      "rivalId": 3446,
       "condicion": "H",
       "etapa": "Grupo F",
       "torneo": "Copa del Mundo",
@@ -12303,6 +13142,7 @@
     {
       "fecha": "2014-06-21",
       "rival": "Irán",
+      "rivalId": 3582,
       "condicion": "H",
       "etapa": "Grupo F",
       "torneo": "Copa del Mundo",
@@ -12316,6 +13156,7 @@
     {
       "fecha": "2014-06-25",
       "rival": "Nigeria",
+      "rivalId": 3444,
       "condicion": "A",
       "etapa": "Grupo F",
       "torneo": "Copa del Mundo",
@@ -12329,6 +13170,7 @@
     {
       "fecha": "2014-07-01",
       "rival": "Suiza",
+      "rivalId": 3384,
       "condicion": "H",
       "etapa": "Octavos de final",
       "torneo": "Copa del Mundo",
@@ -12342,6 +13184,7 @@
     {
       "fecha": "2014-07-05",
       "rival": "Bélgica",
+      "rivalId": 3382,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Copa del Mundo",
@@ -12355,6 +13198,7 @@
     {
       "fecha": "2014-07-09",
       "rival": "Países Bajos",
+      "rivalId": 3379,
       "condicion": "A",
       "etapa": "Semifinales",
       "torneo": "Copa del Mundo",
@@ -12368,6 +13212,7 @@
     {
       "fecha": "2014-07-13",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": "Final",
       "torneo": "Copa del Mundo",
@@ -12381,6 +13226,7 @@
     {
       "fecha": "2014-09-03",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12394,6 +13240,7 @@
     {
       "fecha": "2014-10-11",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12407,6 +13254,7 @@
     {
       "fecha": "2014-10-14",
       "rival": "Hong Kong",
+      "rivalId": 15977,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12420,6 +13268,7 @@
     {
       "fecha": "2014-11-12",
       "rival": "Croacia",
+      "rivalId": 3556,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12433,6 +13282,7 @@
     {
       "fecha": "2014-11-18",
       "rival": "Portugal",
+      "rivalId": 3300,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12446,6 +13296,7 @@
     {
       "fecha": "2015-03-28",
       "rival": "El Salvador",
+      "rivalId": 13951,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12459,6 +13310,7 @@
     {
       "fecha": "2015-03-31",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12472,6 +13324,7 @@
     {
       "fecha": "2015-06-06",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12485,6 +13338,7 @@
     {
       "fecha": "2015-06-13",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -12498,6 +13352,7 @@
     {
       "fecha": "2015-06-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -12511,6 +13366,7 @@
     {
       "fecha": "2015-06-20",
       "rival": "Jamaica",
+      "rivalId": 3671,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -12524,6 +13380,7 @@
     {
       "fecha": "2015-06-26",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -12537,6 +13394,7 @@
     {
       "fecha": "2015-06-30",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Semifinales",
       "torneo": "Copa América",
@@ -12550,6 +13408,7 @@
     {
       "fecha": "2015-07-04",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Final",
       "torneo": "Copa América",
@@ -12563,6 +13422,7 @@
     {
       "fecha": "2015-09-04",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12576,6 +13436,7 @@
     {
       "fecha": "2015-09-08",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12589,6 +13450,7 @@
     {
       "fecha": "2015-10-08",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12602,6 +13464,7 @@
     {
       "fecha": "2015-10-13",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12615,6 +13478,7 @@
     {
       "fecha": "2015-11-13",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12628,6 +13492,7 @@
     {
       "fecha": "2015-11-17",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12641,6 +13506,7 @@
     {
       "fecha": "2016-03-24",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12654,6 +13520,7 @@
     {
       "fecha": "2016-03-29",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12667,6 +13534,7 @@
     {
       "fecha": "2016-05-27",
       "rival": "Honduras",
+      "rivalId": 3590,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12680,6 +13548,7 @@
     {
       "fecha": "2016-06-06",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo D",
       "torneo": "Copa América Centenario",
@@ -12693,6 +13562,7 @@
     {
       "fecha": "2016-06-10",
       "rival": "Panamá",
+      "rivalId": 3577,
       "condicion": "H",
       "etapa": "Grupo D",
       "torneo": "Copa América Centenario",
@@ -12706,6 +13576,7 @@
     {
       "fecha": "2016-06-14",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo D",
       "torneo": "Copa América Centenario",
@@ -12719,6 +13590,7 @@
     {
       "fecha": "2016-06-18",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Copa América Centenario",
@@ -12732,6 +13604,7 @@
     {
       "fecha": "2016-06-21",
       "rival": "Estados Unidos",
+      "rivalId": 3505,
       "condicion": "A",
       "etapa": "Semifinales",
       "torneo": "Copa América Centenario",
@@ -12745,6 +13618,7 @@
     {
       "fecha": "2016-06-26",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Final",
       "torneo": "Copa América Centenario",
@@ -12758,6 +13632,7 @@
     {
       "fecha": "2016-09-01",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12771,6 +13646,7 @@
     {
       "fecha": "2016-09-06",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12784,6 +13660,7 @@
     {
       "fecha": "2016-10-06",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12797,6 +13674,7 @@
     {
       "fecha": "2016-10-11",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12810,6 +13688,7 @@
     {
       "fecha": "2016-11-10",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12823,6 +13702,7 @@
     {
       "fecha": "2016-11-15",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12836,6 +13716,7 @@
     {
       "fecha": "2017-03-23",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12849,6 +13730,7 @@
     {
       "fecha": "2017-03-28",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12862,6 +13744,7 @@
     {
       "fecha": "2017-06-09",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12875,6 +13758,7 @@
     {
       "fecha": "2017-06-13",
       "rival": "Singapur",
+      "rivalId": 15357,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12888,6 +13772,7 @@
     {
       "fecha": "2017-08-31",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12901,6 +13786,7 @@
     {
       "fecha": "2017-09-05",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12914,6 +13800,7 @@
     {
       "fecha": "2017-10-05",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12927,6 +13814,7 @@
     {
       "fecha": "2017-10-10",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -12940,6 +13828,7 @@
     {
       "fecha": "2017-11-11",
       "rival": "Rusia",
+      "rivalId": 3448,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12953,6 +13842,7 @@
     {
       "fecha": "2017-11-14",
       "rival": "Nigeria",
+      "rivalId": 3444,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12966,6 +13856,7 @@
     {
       "fecha": "2018-03-23",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12979,6 +13870,7 @@
     {
       "fecha": "2018-03-27",
       "rival": "España",
+      "rivalId": 3375,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -12992,6 +13884,7 @@
     {
       "fecha": "2018-05-29",
       "rival": "Haití",
+      "rivalId": 14161,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13005,6 +13898,7 @@
     {
       "fecha": "2018-06-16",
       "rival": "Islandia",
+      "rivalId": 3574,
       "condicion": "H",
       "etapa": "Grupo D",
       "torneo": "Copa del Mundo",
@@ -13018,6 +13912,7 @@
     {
       "fecha": "2018-06-21",
       "rival": "Croacia",
+      "rivalId": 3556,
       "condicion": "H",
       "etapa": "Grupo D",
       "torneo": "Copa del Mundo",
@@ -13031,6 +13926,7 @@
     {
       "fecha": "2018-06-26",
       "rival": "Nigeria",
+      "rivalId": 3444,
       "condicion": "A",
       "etapa": "Grupo D",
       "torneo": "Copa del Mundo",
@@ -13044,6 +13940,7 @@
     {
       "fecha": "2018-06-30",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "A",
       "etapa": "Octavos de final",
       "torneo": "Copa del Mundo",
@@ -13057,6 +13954,7 @@
     {
       "fecha": "2018-09-08",
       "rival": "Guatemala",
+      "rivalId": 13342,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13070,6 +13968,7 @@
     {
       "fecha": "2018-09-11",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13083,6 +13982,7 @@
     {
       "fecha": "2018-10-11",
       "rival": "Irak",
+      "rivalId": 3560,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13096,6 +13996,7 @@
     {
       "fecha": "2018-10-16",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13109,6 +14010,7 @@
     {
       "fecha": "2018-11-16",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13122,6 +14024,7 @@
     {
       "fecha": "2018-11-20",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13135,6 +14038,7 @@
     {
       "fecha": "2019-03-22",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13148,6 +14052,7 @@
     {
       "fecha": "2019-03-26",
       "rival": "Marruecos",
+      "rivalId": 3575,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13161,6 +14066,7 @@
     {
       "fecha": "2019-06-07",
       "rival": "Nicaragua",
+      "rivalId": 15351,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13174,6 +14080,7 @@
     {
       "fecha": "2019-06-15",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -13187,6 +14094,7 @@
     {
       "fecha": "2019-06-19",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -13200,6 +14108,7 @@
     {
       "fecha": "2019-06-23",
       "rival": "Catar",
+      "rivalId": 14162,
       "condicion": "A",
       "etapa": "Grupo B",
       "torneo": "Copa América",
@@ -13213,6 +14122,7 @@
     {
       "fecha": "2019-06-28",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -13226,6 +14136,7 @@
     {
       "fecha": "2019-07-02",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Semifinales",
       "torneo": "Copa América",
@@ -13239,6 +14150,7 @@
     {
       "fecha": "2019-07-06",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Partido por el tercer puesto",
       "torneo": "Copa América",
@@ -13252,6 +14164,7 @@
     {
       "fecha": "2019-09-05",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13265,6 +14178,7 @@
     {
       "fecha": "2019-09-10",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13278,6 +14192,7 @@
     {
       "fecha": "2019-10-09",
       "rival": "Alemania",
+      "rivalId": 3262,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13291,6 +14206,7 @@
     {
       "fecha": "2019-10-13",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13304,6 +14220,7 @@
     {
       "fecha": "2019-11-15",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13317,6 +14234,7 @@
     {
       "fecha": "2019-11-18",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13330,6 +14248,7 @@
     {
       "fecha": "2020-10-08",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13343,6 +14262,7 @@
     {
       "fecha": "2020-10-13",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13356,6 +14276,7 @@
     {
       "fecha": "2020-11-12",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13369,6 +14290,7 @@
     {
       "fecha": "2020-11-17",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13382,6 +14304,7 @@
     {
       "fecha": "2021-06-03",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13395,6 +14318,7 @@
     {
       "fecha": "2021-06-08",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13408,6 +14332,7 @@
     {
       "fecha": "2021-06-14",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -13421,6 +14346,7 @@
     {
       "fecha": "2021-06-18",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -13434,6 +14360,7 @@
     {
       "fecha": "2021-06-21",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -13447,6 +14374,7 @@
     {
       "fecha": "2021-06-28",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -13460,6 +14388,7 @@
     {
       "fecha": "2021-07-03",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -13473,6 +14402,7 @@
     {
       "fecha": "2021-07-06",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Semifinales",
       "torneo": "Copa América",
@@ -13486,6 +14416,7 @@
     {
       "fecha": "2021-07-10",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Final",
       "torneo": "Copa América",
@@ -13499,6 +14430,7 @@
     {
       "fecha": "2021-09-02",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13512,6 +14444,7 @@
     {
       "fecha": "2021-09-09",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13525,6 +14458,7 @@
     {
       "fecha": "2021-10-07",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13538,6 +14472,7 @@
     {
       "fecha": "2021-10-10",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13551,6 +14486,7 @@
     {
       "fecha": "2021-10-14",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13564,6 +14500,7 @@
     {
       "fecha": "2021-11-12",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13577,6 +14514,7 @@
     {
       "fecha": "2021-11-16",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13590,6 +14528,7 @@
     {
       "fecha": "2022-01-27",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13603,6 +14542,7 @@
     {
       "fecha": "2022-02-01",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13616,6 +14556,7 @@
     {
       "fecha": "2022-03-25",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13629,6 +14570,7 @@
     {
       "fecha": "2022-03-29",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13642,6 +14584,7 @@
     {
       "fecha": "2022-06-01",
       "rival": "Italia",
+      "rivalId": 3376,
       "condicion": "A",
       "etapa": "Final",
       "torneo": "CONMEBOL-UEFA Cup of Champions",
@@ -13655,6 +14598,7 @@
     {
       "fecha": "2022-06-05",
       "rival": "Estonia",
+      "rivalId": 6133,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13668,6 +14612,7 @@
     {
       "fecha": "2022-09-23",
       "rival": "Honduras",
+      "rivalId": 3590,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13681,6 +14626,7 @@
     {
       "fecha": "2022-09-27",
       "rival": "Jamaica",
+      "rivalId": 3671,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13694,6 +14640,7 @@
     {
       "fecha": "2022-11-16",
       "rival": "EAU",
+      "rivalId": 5147,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13707,6 +14654,7 @@
     {
       "fecha": "2022-11-22",
       "rival": "Arabia Saudita",
+      "rivalId": 3807,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa del Mundo",
@@ -13720,6 +14668,7 @@
     {
       "fecha": "2022-11-26",
       "rival": "México",
+      "rivalId": 6303,
       "condicion": "H",
       "etapa": "Grupo C",
       "torneo": "Copa del Mundo",
@@ -13733,6 +14682,7 @@
     {
       "fecha": "2022-11-30",
       "rival": "Polonia",
+      "rivalId": 3442,
       "condicion": "A",
       "etapa": "Grupo C",
       "torneo": "Copa del Mundo",
@@ -13746,6 +14696,7 @@
     {
       "fecha": "2022-12-03",
       "rival": "Australia",
+      "rivalId": 3433,
       "condicion": "H",
       "etapa": "Octavos de final",
       "torneo": "Copa del Mundo",
@@ -13759,6 +14710,7 @@
     {
       "fecha": "2022-12-09",
       "rival": "Países Bajos",
+      "rivalId": 3379,
       "condicion": "A",
       "etapa": "Cuartos de final",
       "torneo": "Copa del Mundo",
@@ -13772,6 +14724,7 @@
     {
       "fecha": "2022-12-13",
       "rival": "Croacia",
+      "rivalId": 3556,
       "condicion": "H",
       "etapa": "Semifinales",
       "torneo": "Copa del Mundo",
@@ -13785,6 +14738,7 @@
     {
       "fecha": "2022-12-18",
       "rival": "Francia",
+      "rivalId": 3377,
       "condicion": "H",
       "etapa": "Final",
       "torneo": "Copa del Mundo",
@@ -13798,6 +14752,7 @@
     {
       "fecha": "2023-03-23",
       "rival": "Panamá",
+      "rivalId": 3577,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13811,6 +14766,7 @@
     {
       "fecha": "2023-03-28",
       "rival": "Curazao",
+      "rivalId": 32364,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13824,6 +14780,7 @@
     {
       "fecha": "2023-06-15",
       "rival": "Australia",
+      "rivalId": 3433,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13837,6 +14794,7 @@
     {
       "fecha": "2023-06-19",
       "rival": "Indonesia",
+      "rivalId": 13958,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13850,6 +14808,7 @@
     {
       "fecha": "2023-09-07",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13863,6 +14822,7 @@
     {
       "fecha": "2023-09-12",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13876,6 +14836,7 @@
     {
       "fecha": "2023-10-12",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13889,6 +14850,7 @@
     {
       "fecha": "2023-10-17",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13902,6 +14864,7 @@
     {
       "fecha": "2023-11-16",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13915,6 +14878,7 @@
     {
       "fecha": "2023-11-21",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -13928,6 +14892,7 @@
     {
       "fecha": "2024-03-22",
       "rival": "El Salvador",
+      "rivalId": 13951,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13941,6 +14906,7 @@
     {
       "fecha": "2024-03-27",
       "rival": "Costa Rica",
+      "rivalId": 8497,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13954,6 +14920,7 @@
     {
       "fecha": "2024-06-09",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13967,6 +14934,7 @@
     {
       "fecha": "2024-06-14",
       "rival": "Guatemala",
+      "rivalId": 13342,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -13980,6 +14948,7 @@
     {
       "fecha": "2024-06-20",
       "rival": "Canadá",
+      "rivalId": 3510,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -13993,6 +14962,7 @@
     {
       "fecha": "2024-06-25",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -14006,6 +14976,7 @@
     {
       "fecha": "2024-06-29",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Copa América",
@@ -14019,6 +14990,7 @@
     {
       "fecha": "2024-07-04",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "H",
       "etapa": "Cuartos de final",
       "torneo": "Copa América",
@@ -14032,6 +15004,7 @@
     {
       "fecha": "2024-07-09",
       "rival": "Canadá",
+      "rivalId": 3510,
       "condicion": "H",
       "etapa": "Semifinales",
       "torneo": "Copa América",
@@ -14045,6 +15018,7 @@
     {
       "fecha": "2024-07-14",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Final",
       "torneo": "Copa América",
@@ -14058,6 +15032,7 @@
     {
       "fecha": "2024-09-05",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14071,6 +15046,7 @@
     {
       "fecha": "2024-09-10",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14084,6 +15060,7 @@
     {
       "fecha": "2024-10-10",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14097,6 +15074,7 @@
     {
       "fecha": "2024-10-15",
       "rival": "Bolivia",
+      "rivalId": 5233,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14110,6 +15088,7 @@
     {
       "fecha": "2024-11-14",
       "rival": "Paraguay",
+      "rivalId": 3581,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14123,6 +15102,7 @@
     {
       "fecha": "2024-11-19",
       "rival": "Perú",
+      "rivalId": 3584,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14136,6 +15116,7 @@
     {
       "fecha": "2025-03-21",
       "rival": "Uruguay",
+      "rivalId": 3449,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14149,6 +15130,7 @@
     {
       "fecha": "2025-03-25",
       "rival": "Brasil",
+      "rivalId": 3439,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14162,6 +15144,7 @@
     {
       "fecha": "2025-06-05",
       "rival": "Chile",
+      "rivalId": 3700,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14175,6 +15158,7 @@
     {
       "fecha": "2025-06-10",
       "rival": "Colombia",
+      "rivalId": 3816,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14188,6 +15172,7 @@
     {
       "fecha": "2025-09-04",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14201,6 +15186,7 @@
     {
       "fecha": "2025-09-09",
       "rival": "Ecuador",
+      "rivalId": 5750,
       "condicion": "A",
       "etapa": "Grupo A",
       "torneo": "Eliminatorias Sudamericanas",
@@ -14214,6 +15200,7 @@
     {
       "fecha": "2025-10-10",
       "rival": "Venezuela",
+      "rivalId": 3504,
       "condicion": "H",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -14227,6 +15214,7 @@
     {
       "fecha": "2025-10-14",
       "rival": "Puerto Rico",
+      "rivalId": 17759,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",
@@ -14240,6 +15228,7 @@
     {
       "fecha": "2025-11-14",
       "rival": "Angola",
+      "rivalId": 3585,
       "condicion": "A",
       "etapa": null,
       "torneo": "Partidos amistosos",

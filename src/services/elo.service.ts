@@ -6,6 +6,7 @@ import tipo2025 from '../../public/historico/2025.json';
 import seleccionesData from '../../public/historico/selecciones.json';
 import torneosNacionalesData from '../../public/historico/torneos_nacionales.json';
 import argentinaEloData from '../../public/historico/selecciones_elo/3437.json';
+import uruguayEloData from '../../public/historico/selecciones_elo/3449.json';
 import type { MatchEvent } from '../types/transfermarkt';
 
 /**
@@ -97,6 +98,8 @@ export interface PartidoSeleccion {
   /** Fecha ISO "2024-06-20". */
   fecha: string;
   rival: string;
+  /** Id TM del rival (para resolver su escudo histórico); null si no consta. */
+  rivalId?: number | null;
   /** 'H' local · 'A' visitante · 'N' nominal/neutro según TM. */
   condicion: string;
   /** Instancia/ronda según TM ("Grupo A", "Final"...); null si no consta. */
@@ -210,6 +213,7 @@ function parsePartidos(row: any): PartidoSeleccion[] | undefined {
     .map((p) => ({
       fecha: String(p.fecha),
       rival: String(p.rival),
+      rivalId: p.rivalId != null ? Number(p.rivalId) : null,
       condicion: String(p.condicion ?? 'N'),
       etapa: p.etapa != null ? String(p.etapa) : null,
       torneo: String(p.torneo ?? ''),
@@ -257,9 +261,9 @@ function parseEloPorAnio(row: any): EloAnio[] | undefined {
 
 /**
  * Históricos ELO calculados embebidos, uno por selección procesada
- * (hoy: Argentina 3437; al sumar Uruguay se agrega su JSON acá).
+ * (hoy: Argentina 3437 y Uruguay 3449).
  */
-const HISTORICOS_ELO_EMBEDDED: any[] = [argentinaEloData as any];
+const HISTORICOS_ELO_EMBEDDED: any[] = [argentinaEloData as any, uruguayEloData as any];
 
 /**
  * Overlay del ELO histórico calculado sobre la lista base: ELO actual real
@@ -508,6 +512,41 @@ export async function getTorneosPorSeleccion(
 }
 
 /** Todos los torneos nacionales cargados (para agrupar por selección en UI). */
+/**
+ * Escudos históricos verificados por selección y rango de años (archivos de
+ * Wikimedia Commons con fecha de uso documentada). Lo que no está acá cae
+ * al escudo actual del ranking. Hoy: Argentina 1958–1965 (escudo de las
+ * Copas del Mundo 1958/62, sin laureles) y 1976–1981 (primer escudo en la
+ * camiseta, diseño de Norberto Rud, antes de los laureles de 1982).
+ * Uruguay: sin archivo histórico verificado todavía (las 4 estrellas se
+ * agregaron en los 90 y hubo rediseño en 2017; se usa el actual).
+ */
+const ESCUDOS_HISTORICOS: Record<number, { desde: number; hasta: number; url: string }[]> = {
+  3437: [
+    {
+      desde: 1958,
+      hasta: 1975,
+      url: 'https://upload.wikimedia.org/wikipedia/commons/0/03/Argentina_Football_Team_Badge_1958_and_1962.svg',
+    },
+    {
+      desde: 1976,
+      hasta: 1981,
+      url: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Argentina_Football_Team_Badge_1974_and_1978_(home).svg',
+    },
+  ],
+};
+
+/**
+ * Escudo histórico de un rival para un año dado, o null si no hay mapeo
+ * verificado (en ese caso corresponde el escudo actual del ranking).
+ */
+export function escudoHistoricoRival(rivalId: number | null | undefined, anio: number): string | null {
+  if (rivalId == null) return null;
+  const rangos = ESCUDOS_HISTORICOS[rivalId];
+  if (!rangos) return null;
+  return rangos.find((r) => anio >= r.desde && anio <= r.hasta)?.url ?? null;
+}
+
 export async function getTorneosNacionales(): Promise<TorneoNacional[]> {
   const conn = await getDb();
   if (!conn) return torneosDesdeEmbedded();

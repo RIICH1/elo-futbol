@@ -230,6 +230,7 @@ function calcularElo(partidosPorCompeticion) {
     partidos.push({
       fecha: p.fecha,
       rival: p.rival,
+      rivalId: p.rivalId ?? null,
       condicion: p.condicion,
       etapa: p.etapa || null,
       torneo: p.torneo,
