@@ -25,18 +25,15 @@ Cada **`Commit & Push` a `main`** publica automáticamente una versión nueva: G
 
 > Nota: como el bump lo commitea el bot con mensaje `chore: release X.Y.Z`, ese push re-dispara el workflow, pero el guard de loop lo detiene. La publicación real es la del push **original** (el que trae tus cambios), que corre antes de crear el tag.
 
-## Regla de versionado (literal)
+## Regla de versionado (estricta, Opción A)
 
-- `X.Y.Z` con `Y` y `Z` de un solo dígito (0–9); `X` sin límite.
+- `X.Y.Z` con **Y y Z de un solo dígito (0–9)**; X sin límite.
 - Secuencia: `1.0.0 → 1.0.1 → … → 1.0.9 → 1.1.0 → … → 1.9.9 → 2.0.0 → …`
-- Cálculo desde el último tag:
-  - `Z < 9` → `Z+1`
-  - `Z = 9` y `Y < 9` → `Y+1`, `Z=0`
-  - `Y = 9` y `Z = 9` → `X+1`, `Y=0`, `Z=0`
-
-> **Nota:** con el último tag actual `1.2.20` y la regla literal, la próxima versión será **`1.3.0`** (se saltea `1.2.21`, porque Z=20 ya "desborda" a Y).
-
-- **Tags sin `v`** (ej. `1.3.0`), coincidentes con el `versionName` del APK (`elo-futbol-<next>.apk`).
+- Se calcula **siempre ignorando los tags legados** que no cumplen el patrón estricto `^\d+\.\d\.\d$` (p. ej. `1.2.10`–`1.2.20`, que tienen Z de dos dígitos, y `1.2.7-release`). Esos quedan en el historial pero no se usan para calcular.
+- Con el último tag conforme (`1.2.9`), la próxima versión es **`1.3.0`**.
+- Cálculo: `Z<9 → Z+1`; `Z=9 & Y<9 → Y+1, Z=0`; `Y=9 & Z=9 → X+1, Y=0, Z=0`.
+- El parseo y cálculo se hacen en **Node** (en el runner), no con `IFS`/`read` de bash, para evitar splits vacíos. Se valida `NEXT` contra el patrón estricto y que no exista como tag antes de commiteear/crear tag; si algo falla, **aborta sin crear commit/tag inválido**.
+- **Tags sin `v`**, coincidentes con el `versionName` del APK (`elo-futbol-<next>.apk`).
 - `versionCode` siempre creciente (+1 en cada release).
 
 ## Secrets (una sola vez, en GitHub)
@@ -80,7 +77,7 @@ Android actualiza in-place solo si el APK nuevo está firmado con **la misma key
 - Si el tag calculado ya existe, el workflow aborta sin publicar.
 - Runner `ubuntu-latest`: Node 20, JDK 17 (temurin) y Android SDK vía `android-actions/setup-android@v3` (solo `platform-tools`; `log-accepted-android-sdk-licenses: false`). Ojo: la acción se nombra con `android-actions/` (plural y con guion); `android/setup-android` no existe.
 - Errores comunes:
-  - `fatal: '' is not a valid tag name` → la salida `next` llegó vacía; el workflow valida ahora el formato `X.Y.Z` con regex **antes** de commiteear/tag y aborta si no es válido (evita commits `chore: release ..`).
+  - `fatal: '' is not a valid tag name` / `versión calculada inválida: '.'` → el parseo del tag fallaba (tags legados `1.2.10`–`1.2.20` con Z multi-dígito y split bash frágil). Corregido con Opción A: se filtran solo tags estrictos `^\d+\.\d\.\d$` y el cálculo es en Node; aborta sin commit/tag si `NEXT` no es válido o ya existe.
   - `Unable to resolve action android/setup-android` → nombre incorrecto; usar `android-actions/setup-android`.
   - `non-fast-forward` al pushear el bump → `main` divergió (p. ej. commit de release previo); forzar `git push --force origin main:main` solo si el commit remoto a descartar es sin tag/sin release.
 - El bump de gradle se hace con `node` (regex sobre `versionCode`/`versionName`).

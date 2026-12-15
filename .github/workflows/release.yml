@@ -87,52 +87,62 @@ jobs:
 
       - name: Calcular versión y bump
         id: ver
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -e
-          # Último tag semántico X.Y.Z desde origen (ignora no numéricos, compara numérico).
-          if [ -n "${{ github.event.inputs.version }}" ] && [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            RAW="${{ github.event.inputs.version }}"
-          else
-            RAW="$(git tag --list | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)"
-          fi
-          if [ -z "$RAW" ]; then
-            echo "ERROR: no se encontró ningún tag semántico X.Y.Z"
-            exit 1
-          fi
-          V="${RAW#v}"
-          read -r X Y Z <<< "$V"
-          if [ "$Z" -lt 9 ]; then
-            NX=$X; NY=$Y; NZ=$((Z+1))
-          elif [ "$Y" -lt 9 ]; then
-            NX=$X; NY=$((Y+1)); NZ=0
-          else
-            NX=$((X+1)); NY=0; NZ=0
-          fi
-          NEXT="${NX}.${NY}.${NZ}"
-          # Validación estricta: la versión debe ser X.Y.Z numérico, no vacía ni "..".
-          if ! [[ "$NEXT" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "ERROR: versión calculada inválida: '$NEXT' (RAW='$RAW', V='$V', X='$X' Y='$Y' Z='$Z')"
-            exit 1
-          fi
-          if [ "$NEXT" = "$V" ]; then
-            echo "ERROR: la próxima versión coincide con la última ($NEXT); abortando."
-            exit 1
-          fi
-          # Salida canónica: `next`. Se valida antes de exponerla.
-          echo "next=$NEXT" >> "$GITHUB_OUTPUT"
-          echo "version=$NEXT" >> "$GITHUB_OUTPUT"
-          echo "tag=$NEXT" >> "$GITHUB_OUTPUT"
-          echo "Última: $V -> Próxima: $NEXT"
+          node <<'NODE'
+          const { execFileSync } = require("child_process");
+          const fs = require("fs");
+          const strict = /^\d+\.\d\.\d$/; // X sin límite, Y y Z de UN dígito (0-9)
+          function git(args) { return execFileSync("git", args, { encoding: "utf8" }).trim(); }
 
-          # Evitar re-ejecución: si el tag ya existe, abortar sin publicar.
-          if git rev-parse "refs/tags/$NEXT" >/dev/null 2>&1; then
-            echo "ERROR: el tag $NEXT ya existe. Abortando sin publicar."
-            exit 1
-          fi
+          // Opción A: ignorar tags legados (Y/Z con 2+ dígitos, o no numéricos).
+          const tags = git(["tag", "--list"]).split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+            .filter(t => strict.test(t))
+            .map(t => ({ t, v: t.split(".").map(Number) }))
+            .sort((a, b) => a.v[0]-b.v[0] || a.v[1]-b.v[1] || a.v[2]-b.v[2]);
 
-          # Bump en el runner (node ya está disponible)
-          node -e "const fs=require('fs');const p='package.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.version='$NEXT';fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');"
-          node -e "const fs=require('fs');const p='android/app/build.gradle';let s=fs.readFileSync(p,'utf8');const vc=Number(s.match(/versionCode\s+(\d+)/)[1])+1;s=s.replace(/versionCode\s+\d+/,'versionCode '+vc);s=s.replace(/versionName\s+\"[^\"]*\"/,'versionName \"$NEXT\"');fs.writeFileSync(p,s);console.log('versionCode ->',vc,'versionName ->','$NEXT');"
+          let base;
+          if (process.env.EVENT_NAME === "workflow_dispatch" && process.env.INPUT_VERSION) {
+            base = process.env.INPUT_VERSION.replace(/^v/, "");
+            if (!strict.test(base)) { console.error(`ERROR: versión manual inválida (debe ser X.Y.Z con Y,Z de 1 dígito): '${base}'`); process.exit(1); }
+          } else if (tags.length === 0) {
+            base = "0.0.0"; // arranque: no hay tag conforme
+          } else {
+            base = tags[tags.length - 1].t;
+          }
+          const [X, Y, Z] = base.split(".").map(Number);
+          let NX, NY, NZ;
+          if (Z < 9) { NX = X; NY = Y; NZ = Z + 1; }
+          else if (Y < 9) { NX = X; NY = Y + 1; NZ = 0; }
+          else { NX = X + 1; NY = 0; NZ = 0; }
+          const NEXT = `${NX}.${NY}.${NZ}`;
+
+          if (!strict.test(NEXT)) { console.error(`ERROR: siguiente inválida: '${NEXT}' (base='${base}')`); process.exit(1); }
+          if (NEXT === base) { console.error(`ERROR: la siguiente coincide con la base (${NEXT})`); process.exit(1); }
+          // Abortar si el tag ya existe (re-ejecución).
+          let exists = false;
+          try { git(["rev-parse", `refs/tags/${NEXT}`]); exists = true; } catch (e) { exists = false; }
+          if (exists) { console.error(`ERROR: el tag ${NEXT} ya existe. Abortando sin publicar.`); process.exit(1); }
+
+          console.log(`Base (último conforme): ${base} -> Próxima: ${NEXT}`);
+          if (process.env.GITHUB_OUTPUT) {
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `next=${NEXT}\nversion=${NEXT}\ntag=${NEXT}\n`);
+          }
+
+          // Bump en package.json y build.gradle
+          const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+          pkg.version = NEXT;
+          fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          let g = fs.readFileSync("android/app/build.gradle", "utf8");
+          const vc = Number(g.match(/versionCode\s+(\d+)/)[1]) + 1;
+          g = g.replace(/versionCode\s+\d+/, "versionCode " + vc);
+          g = g.replace(/versionName\s+"[^"]*"/, `versionName "${NEXT}"`);
+          fs.writeFileSync("android/app/build.gradle", g);
+          console.log(`Bump: ${base} -> ${NEXT} (versionCode -> ${vc})`);
+          NODE
 
       - name: Commit y push del bump
         run: |
