@@ -1,6 +1,9 @@
 name: Release Android APK
 
-# Cada push a main publica una versión nueva (bump + tag + build + release).
+# Cada push a main publica una versión nueva (tag + build + release).
+# SIN commit de bump en main: la versión vive en los tags y los archivos
+# editados quedan solo en el runner, así un push manual posterior nunca
+# queda non-fast-forward por un commit del bot.
 # Se mantiene trigger por tag y manual por compatibilidad.
 on:
   push:
@@ -144,16 +147,10 @@ jobs:
           console.log(`Bump: ${base} -> ${NEXT} (versionCode -> ${vc})`);
           NODE
 
-      - name: Commit y push del bump
-        run: |
-          set -e
-          NEXT="${{ steps.ver.outputs.next }}"
-          if [ -z "$NEXT" ]; then echo "ERROR: next vacío"; exit 1; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add package.json android/app/build.gradle
-          git commit -m "chore: release $NEXT"
-          git push origin HEAD:main
+      # Sin commit de bump a main (ver nota al inicio del archivo): los
+      # package.json/build.gradle editados arriba solo existen en este
+      # runner y son los que se compilan abajo. El tag apunta al commit
+      # que pusheó el usuario.
 
       - name: Crear y pushear el tag (sin v)
         run: |

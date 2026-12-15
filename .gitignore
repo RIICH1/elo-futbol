@@ -31,3 +31,6 @@ scripts/historico/output/
 scripts/historico/checkpoint*.json
 
 scripts/historico/data/
+
+# Scratch local (no commitear; el `git add -A` de VS Code lo arrastraba)
+inter.txt
