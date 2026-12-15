@@ -482,7 +482,8 @@ const Home: React.FC = () => {
   const [torneosPorSeleccion, setTorneosPorSeleccion] = useState<
     Record<number, TorneoNacional[]>
   >({});
-  const [partidosVisible, setPartidosVisible] = useState(20);
+  const [visibleYears, setVisibleYears] = useState(3);
+  const [expandedYears, setExpandedYears] = useState<Set<number>>(new Set());
 
   const [search, setSearch] = useState('');
   const [teamSearch, setTeamSearch] = useState('');
@@ -687,8 +688,22 @@ const Home: React.FC = () => {
 
   const openSeleccion = (seleccion: SeleccionSummary) => {
     setExpandedTorneo(null);
-    setPartidosVisible(20);
+    setVisibleYears(3);
+    // Acordeón de Partidos: arranca con el año más reciente abierto.
+    const anioMasReciente = seleccion.partidos?.length
+      ? Math.max(...seleccion.partidos.map((p) => Number(p.fecha.slice(0, 4)) || 0))
+      : 0;
+    setExpandedYears(anioMasReciente > 0 ? new Set([anioMasReciente]) : new Set());
     setSelectedSeleccion(seleccion);
+  };
+
+  const toggleYear = (anio: number) => {
+    setExpandedYears((prev) => {
+      const next = new Set(prev);
+      if (next.has(anio)) next.delete(anio);
+      else next.add(anio);
+      return next;
+    });
   };
 
   /** Único torneo con ranking de equipos cargado hoy: Liga Profesional (ARG1). */
@@ -739,6 +754,22 @@ const Home: React.FC = () => {
   const partidosDesc = selectedSeleccion?.partidos
     ? [...selectedSeleccion.partidos].reverse()
     : [];
+
+  // Partidos agrupados por año (más reciente primero) con ELO de cierre.
+  const gruposAnio: { anio: number; partidos: PartidoSeleccion[]; eloCierre?: number }[] =
+    (() => {
+      if (!selectedSeleccion?.partidos?.length) return [];
+      const byYear = new Map<number, PartidoSeleccion[]>();
+      partidosDesc.forEach((p) => {
+        const y = Number(p.fecha.slice(0, 4));
+        if (!byYear.has(y)) byYear.set(y, []);
+        byYear.get(y)!.push(p);
+      });
+      const eloMap = new Map(histData.map((h) => [h.anio, h.elo]));
+      return [...byYear.entries()]
+        .sort((a, b) => b[0] - a[0])
+        .map(([anio, partidos]) => ({ anio, partidos, eloCierre: eloMap.get(anio) }));
+    })();
 
   return (
     <IonPage>
@@ -846,25 +877,49 @@ const Home: React.FC = () => {
                   </>
                 )}
 
-                {partidosDesc.length > 0 && (
+                {gruposAnio.length > 0 && (
                   <>
                     <h3 className="detalle-section-title">Partidos</h3>
                     <div>
-                      {partidosDesc.slice(0, partidosVisible).map((p, i) => (
-                        <PartidoRow
-                          key={`${p.fecha}-${p.rival}-${p.gf}-${p.gc}-${i}`}
-                          partido={p}
-                        />
-                      ))}
-                      {partidosVisible < partidosDesc.length && (
+                      {gruposAnio.slice(0, visibleYears).map((g) => {
+                        const expanded = expandedYears.has(g.anio);
+                        return (
+                          <div key={g.anio} style={{ marginBottom: '10px' }}>
+                            <div
+                              className="partido-anio-header"
+                              role="button"
+                              tabIndex={0}
+                              onClick={() => toggleYear(g.anio)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') toggleYear(g.anio);
+                              }}
+                            >
+                              <span className="partido-anio">{g.anio}</span>
+                              <span className="partido-anio-resumen">
+                                {g.partidos.length} partidos
+                                {g.eloCierre != null ? ` · ELO ${g.eloCierre}` : ''}
+                              </span>
+                              <span style={{ color: '#B9D8BC' }}>{expanded ? '▾' : '▸'}</span>
+                            </div>
+                            {expanded &&
+                              g.partidos.map((p, i) => (
+                                <PartidoRow
+                                  key={`${p.fecha}-${p.rival}-${p.gf}-${p.gc}-${i}`}
+                                  partido={p}
+                                />
+                              ))}
+                          </div>
+                        );
+                      })}
+                      {visibleYears < gruposAnio.length && (
                         <div style={{ textAlign: 'center', padding: '8px 0 4px' }}>
                           <IonButton
                             color="success"
                             fill="outline"
-                            onClick={() => setPartidosVisible((c) => c + 20)}
+                            onClick={() => setVisibleYears((c) => c + 5)}
                           >
-                            Mostrar más ({Math.min(partidosVisible, partidosDesc.length)} de{' '}
-                            {partidosDesc.length})
+                            Mostrar más años ({Math.min(visibleYears, gruposAnio.length)} de{' '}
+                            {gruposAnio.length})
                           </IonButton>
                         </div>
                       )}

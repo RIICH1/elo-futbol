@@ -508,7 +508,31 @@ ion-popover {
   margin: 4px 0 0;
 }
 
-/* Lista de partidos históricos (detalle de selección) */
+/* Lista de partidos históricos agrupados por año (detalle de selección) */
+.partido-anio-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #10240f;
+  border: 1px solid rgba(129, 199, 132, 0.35);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.partido-anio {
+  color: #eaf7ea;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.partido-anio-resumen {
+  color: #8fae94;
+  font-size: 12px;
+  flex: 1;
+}
+
 .partido-row {
   display: flex;
   gap: 10px;
