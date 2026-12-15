@@ -7,6 +7,7 @@ import {
   IonItem,
   IonLabel,
   IonList,
+  IonModal,
   IonPage,
   IonRefresher,
   IonRefresherContent,
@@ -22,8 +23,10 @@ import {
   arrowBackOutline,
   chevronBackOutline,
   chevronForwardOutline,
+  closeOutline,
   football,
   refreshOutline,
+  swapHorizontal,
   trophyOutline,
 } from 'ionicons/icons';
 import { useEffect, useMemo, useState } from 'react';
@@ -43,6 +46,7 @@ import {
   importarSelecciones,
   importarTorneosNacionales,
   SELECCIONES_CON_JUGADORES,
+  urlBanderaSeleccion,
   type AlineacionPartido,
   type EloAnio,
   type HistoricoJugador,
@@ -123,10 +127,20 @@ const HistoricoPlayerRow: React.FC<{
   onOpen: (jugador: HistoricoJugador) => void;
 }> = ({ jugador, rank, onOpen }) => {
   const [shieldError, setShieldError] = useState(false);
+  const [photoError, setPhotoError] = useState(false);
 
   useEffect(() => {
     setShieldError(false);
-  }, [jugador.escudoUrl]);
+    setPhotoError(false);
+  }, [jugador.escudoUrl, jugador.id]);
+
+  // Retrato TM por id (sin sufijo de versión; si TM no lo sirve, se oculta
+  // y queda solo el escudo del club — sin círculo de iniciales).
+  const fotoUrl =
+    jugador.id > 0
+      ? `https://img.a.transfermarkt.technology/portrait/medium/${jugador.id}.png`
+      : '';
+  const banderaUrl = urlBanderaSeleccion(3437);
 
   return (
     <IonItem
@@ -138,22 +152,41 @@ const HistoricoPlayerRow: React.FC<{
     >
       <span className="rank-tag">#{rank}</span>
       <div slot="start" className="photo-wrap">
-        <div className="avatar-initials" aria-hidden="true">
-          {iniciales(jugador.nombre)}
-        </div>
-        {jugador.escudoUrl && !shieldError && (
+        {fotoUrl && !photoError ? (
+          <>
+            <img
+              className="player-photo"
+              src={fotoUrl}
+              alt=""
+              loading="lazy"
+              onError={() => setPhotoError(true)}
+            />
+            {jugador.escudoUrl && !shieldError && (
+              <img
+                className="club-shield-badge"
+                src={jugador.escudoUrl}
+                alt=""
+                loading="lazy"
+                onError={() => setShieldError(true)}
+              />
+            )}
+          </>
+        ) : jugador.escudoUrl && !shieldError ? (
           <img
-            className="club-shield-badge"
+            className="club-shield-solo"
             src={jugador.escudoUrl}
             alt=""
             loading="lazy"
             onError={() => setShieldError(true)}
           />
-        )}
+        ) : null}
       </div>
 
       <IonLabel>
-        <h2 style={{ color: '#F5FBF5', fontWeight: 700, fontSize: '17px' }}>{jugador.nombre}</h2>
+        <h2 style={{ color: '#F5FBF5', fontWeight: 700, fontSize: '17px' }}>
+          {banderaUrl && <img className="bandera-img" src={banderaUrl} alt="" loading="lazy" />}
+          {jugador.nombre}
+        </h2>
         <p style={{ color: '#B9D8BC' }}>{jugador.posicion || 'Posición s/d'}</p>
         <p style={{ color: '#B9D8BC' }}>
           {jugador.club || 'Club s/d'}
@@ -397,34 +430,56 @@ function formatEdad(edad: number): string {
 }
 
 /** Fila de jugador de selección en la subsección Selecciones de Jugadores. */
-const SeleccionPlayerRow: React.FC<{ jugador: JugadorSeleccion; escudoUrl?: string | null }> = ({
-  jugador: j,
-  escudoUrl,
-}) => {
+const SeleccionPlayerRow: React.FC<{
+  jugador: JugadorSeleccion;
+  escudoUrl?: string | null;
+  banderaUrl?: string | null;
+}> = ({ jugador: j, escudoUrl, banderaUrl }) => {
   const [imgError, setImgError] = useState(false);
+  const [photoError, setPhotoError] = useState(false);
 
   useEffect(() => {
     setImgError(false);
-  }, [escudoUrl, j.tmId]);
+    setPhotoError(false);
+  }, [escudoUrl, j.tmId, j.foto]);
 
   return (
     <IonItem className="player-card" lines="none">
       <div slot="start" className="photo-wrap">
-        <div className="avatar-initials" aria-hidden="true">
-          {iniciales(j.nombre)}
-        </div>
-        {escudoUrl && !imgError && (
+        {j.foto && !photoError ? (
+          <>
+            <img
+              className="player-photo"
+              src={j.foto}
+              alt=""
+              loading="lazy"
+              onError={() => setPhotoError(true)}
+            />
+            {escudoUrl && !imgError && (
+              <img
+                className="club-shield-badge"
+                src={escudoUrl}
+                alt=""
+                loading="lazy"
+                onError={() => setImgError(true)}
+              />
+            )}
+          </>
+        ) : escudoUrl && !imgError ? (
           <img
-            className="club-shield-badge"
+            className="club-shield-solo"
             src={escudoUrl}
             alt=""
             loading="lazy"
             onError={() => setImgError(true)}
           />
-        )}
+        ) : null}
       </div>
       <IonLabel>
-        <h2 style={{ color: '#F5FBF5', fontWeight: 700, fontSize: '17px' }}>{j.nombre}</h2>
+        <h2 style={{ color: '#F5FBF5', fontWeight: 700, fontSize: '17px' }}>
+          {banderaUrl && <img className="bandera-img" src={banderaUrl} alt="" loading="lazy" />}
+          {j.nombre}
+        </h2>
         <p style={{ color: '#B9D8BC' }}>
           {j.posicion || 'Posición s/d'}
           {j.goles > 0 ? ` · ${j.goles} gol${j.goles === 1 ? '' : 'es'}` : ''}
@@ -466,10 +521,30 @@ const EventMarkers: React.FC<{ j: JugadorPartido }> = ({ j }) => (
   </>
 );
 
-const AlineacionGrupo: React.FC<{ titulo: string; jugadores: JugadorPartido[] }> = ({
-  titulo,
-  jugadores,
-}) => {
+/** Foto mínima de jugador: si no carga/no hay, no se muestra nada. */
+const JugadorFotoMini: React.FC<{ foto?: string | null }> = ({ foto }) => {
+  const [err, setErr] = useState(false);
+  useEffect(() => {
+    setErr(false);
+  }, [foto]);
+  if (!foto || err) return null;
+  return (
+    <img
+      className="jugador-foto-mini"
+      src={foto}
+      alt=""
+      loading="lazy"
+      onError={() => setErr(true)}
+    />
+  );
+};
+
+const AlineacionGrupo: React.FC<{
+  titulo: string;
+  jugadores: JugadorPartido[];
+  flagUrl?: string | null;
+  onPlayerTap?: (j: JugadorPartido) => void;
+}> = ({ titulo, jugadores, flagUrl, onPlayerTap }) => {
   const titulares = jugadores.filter((j) => j.rol === 'titular');
   const suplentes = jugadores.filter((j) => j.rol === 'suplente');
   if (titulares.length === 0 && suplentes.length === 0) return null;
@@ -477,7 +552,23 @@ const AlineacionGrupo: React.FC<{ titulo: string; jugadores: JugadorPartido[] }>
     <>
       <div className="alineacion-titulo">{titulo} — Titulares</div>
       {titulares.map((j, i) => (
-        <div key={`${j.tmId ?? j.nombre}-${i}`} className="alineacion-line">
+        <div
+          key={`${j.tmId ?? j.nombre}-${i}`}
+          className="alineacion-line"
+          role={onPlayerTap ? 'button' : undefined}
+          tabIndex={onPlayerTap ? 0 : undefined}
+          style={onPlayerTap ? { cursor: 'pointer' } : undefined}
+          onClick={onPlayerTap ? () => onPlayerTap(j) : undefined}
+          onKeyDown={
+            onPlayerTap
+              ? (e) => {
+                  if (e.key === 'Enter' || e.key === ' ') onPlayerTap(j);
+                }
+              : undefined
+          }
+        >
+          <JugadorFotoMini foto={j.foto} />
+          {flagUrl && <img className="bandera-img" src={flagUrl} alt="" loading="lazy" />}
           <b>{j.nombre}</b>
           {j.posicion ? <span className="alineacion-pos"> ({j.posicion})</span> : null}
           <EventMarkers j={j} />
@@ -487,7 +578,13 @@ const AlineacionGrupo: React.FC<{ titulo: string; jugadores: JugadorPartido[] }>
         <div className="alineacion-suplentes">
           <span className="alineacion-titulo-inline">Suplentes: </span>
           {suplentes.map((j, i) => (
-            <span key={`${j.tmId ?? j.nombre}-${i}`}>
+            <span
+              key={`${j.tmId ?? j.nombre}-${i}`}
+              role={onPlayerTap ? 'button' : undefined}
+              tabIndex={onPlayerTap ? 0 : undefined}
+              style={onPlayerTap ? { cursor: 'pointer' } : undefined}
+              onClick={onPlayerTap ? () => onPlayerTap(j) : undefined}
+            >
               {j.nombre}
               <EventMarkers j={j} />
               {i < suplentes.length - 1 ? ', ' : ''}
@@ -499,19 +596,165 @@ const AlineacionGrupo: React.FC<{ titulo: string; jugadores: JugadorPartido[] }>
   );
 };
 
+/** Pantalla dedicada de un partido: cabecera, cronología, alineaciones y stats. */
+const MatchDetailModal: React.FC<{
+  partido: PartidoSeleccion | null;
+  alineacion: AlineacionPartido | null;
+  seleccionNombre: string;
+  escudoPropiaUrl: string | null;
+  escudoRivalUrl: string | null;
+  banderaPropiaUrl: string | null;
+  banderaRivalUrl: string | null;
+  onClose: () => void;
+  onPlayerTap: (j: JugadorPartido, lado: 'propia' | 'rival') => void;
+}> = ({
+  partido: p,
+  alineacion,
+  seleccionNombre,
+  escudoPropiaUrl,
+  escudoRivalUrl,
+  banderaPropiaUrl,
+  banderaRivalUrl,
+  onClose,
+  onPlayerTap,
+}) => {
+  const deltaClass =
+    p && p.deltaElo > 0 ? 'positive' : p && p.deltaElo < 0 ? 'negative' : 'neutral';
+  const eventos = alineacion?.eventos ?? [];
+  const estadisticas = alineacion?.estadisticas ?? null;
+
+  return (
+    <IonModal isOpen={p !== null} onDidDismiss={onClose}>
+      <IonHeader>
+        <IonToolbar className="home-toolbar">
+          <IonTitle>Partido</IonTitle>
+          <IonButtons slot="end">
+            <IonButton onClick={onClose} aria-label="Cerrar">
+              <IonIcon slot="icon-only" icon={closeOutline} />
+            </IonButton>
+          </IonButtons>
+        </IonToolbar>
+      </IonHeader>
+      <IonContent className="home-content">
+        {p && (
+          <div style={{ padding: '16px' }}>
+            <div className="player-card partido-detalle-head">
+              <div className="pd-team">
+                {escudoPropiaUrl && <img className="pd-escudo" src={escudoPropiaUrl} alt="" />}
+                <span>
+                  {banderaPropiaUrl && (
+                    <img className="bandera-img" src={banderaPropiaUrl} alt="" />
+                  )}
+                  {seleccionNombre}
+                </span>
+              </div>
+              <div className="pd-score">
+                {p.gf} - {p.gc}
+              </div>
+              <div className="pd-team">
+                {escudoRivalUrl && <img className="pd-escudo" src={escudoRivalUrl} alt="" />}
+                <span>
+                  {banderaRivalUrl && (
+                    <img className="bandera-img" src={banderaRivalUrl} alt="" />
+                  )}
+                  {p.rival}
+                </span>
+              </div>
+            </div>
+            <p className="pd-meta">
+              {formatFecha(p.fecha)} · {p.torneo}
+              {p.etapa ? ` · ${p.etapa}` : ''}
+              {' · '}
+              <span className={`partido-delta ${deltaClass}`}>
+                ΔELO {formatDelta(p.deltaElo)}
+              </span>
+            </p>
+
+            <h3 className="detalle-section-title">Cronología</h3>
+            {eventos.length > 0 ? (
+              <div className="player-card" style={{ padding: '8px 14px' }}>
+                {eventos.map((e, i) => (
+                  <div key={i} className="pd-ev-row">
+                    {e.tipo === 'gol' || e.tipo === 'penaltis' ? (
+                      <IonIcon icon={football} className="ev-gol" />
+                    ) : e.tipo === 'cambio' ? (
+                      <IonIcon icon={swapHorizontal} className="pd-ev-cambio" />
+                    ) : (
+                      <span
+                        className={
+                          /roja/i.test(e.descripcion) ? 'ev-roja' : 'ev-amarilla'
+                        }
+                      >
+                        ■
+                      </span>
+                    )}
+                    <span className="pd-ev-desc">
+                      <b>{e.jugador}</b>
+                      {e.descripcion
+                        ? ` — ${e.descripcion.startsWith(e.jugador) ? e.descripcion.slice(e.jugador.length).replace(/^[ ,]+/, '') : e.descripcion}`
+                        : ''}
+                    </span>
+                    {e.marcador && <span className="pd-ev-marcador">{e.marcador}</span>}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="sin-datos">Sin cronología detallada todavía.</p>
+            )}
+
+            <h3 className="detalle-section-title">Alineaciones</h3>
+            {alineacion && (alineacion.propia.length > 0 || alineacion.rival.length > 0) ? (
+              <div className="player-card" style={{ padding: '12px 16px' }}>
+                <AlineacionGrupo
+                  titulo={seleccionNombre}
+                  jugadores={alineacion.propia}
+                  flagUrl={banderaPropiaUrl}
+                  onPlayerTap={(j) => onPlayerTap(j, 'propia')}
+                />
+                <AlineacionGrupo
+                  titulo={p.rival}
+                  jugadores={alineacion.rival}
+                  flagUrl={banderaRivalUrl}
+                  onPlayerTap={(j) => onPlayerTap(j, 'rival')}
+                />
+              </div>
+            ) : (
+              <p className="sin-datos">Sin alineación disponible para este partido.</p>
+            )}
+
+            <h3 className="detalle-section-title">Estadísticas</h3>
+            {estadisticas && Object.keys(estadisticas).length > 0 ? (
+              <div className="plantilla-grid">
+                {Object.entries(estadisticas).map(([clave, v]) => (
+                  <div key={clave} className="stat-cell">
+                    <div className="stat-label">{clave}</div>
+                    <div className="stat-value">
+                      {v.local} - {v.visitante}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="sin-datos">Sin estadísticas disponibles.</p>
+            )}
+          </div>
+        )}
+      </IonContent>
+    </IonModal>
+  );
+};
+
 /** Fila de un partido histórico con su ΔELO (variación que aplicó). */
 const PartidoRow: React.FC<{
   partido: PartidoSeleccion;
   escudoUrl?: string | null;
   alineacion?: AlineacionPartido | null;
-  seleccionNombre?: string;
-}> = ({ partido: p, escudoUrl, alineacion, seleccionNombre }) => {
+  onOpenPartido?: (p: PartidoSeleccion) => void;
+}> = ({ partido: p, escudoUrl, alineacion, onOpenPartido }) => {
   const [imgError, setImgError] = useState(false);
-  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     setImgError(false);
-    setExpanded(false);
   }, [escudoUrl, p.fecha, p.rival]);
 
   const resClass = p.resultado === 'V' ? 'positive' : p.resultado === 'E' ? 'neutral' : 'negative';
@@ -521,23 +764,22 @@ const PartidoRow: React.FC<{
   const hayAlineacion = !!alineacion && (alineacion.propia.length > 0 || alineacion.rival.length > 0);
 
   return (
-    <>
     <div
       className="partido-row"
       role={hayAlineacion ? 'button' : undefined}
       tabIndex={hayAlineacion ? 0 : undefined}
       style={hayAlineacion ? { cursor: 'pointer' } : undefined}
-      onClick={hayAlineacion ? () => setExpanded((e) => !e) : undefined}
+      onClick={hayAlineacion ? () => onOpenPartido?.(p) : undefined}
       onKeyDown={
         hayAlineacion
           ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') setExpanded((x) => !x);
+              if (e.key === 'Enter' || e.key === ' ') onOpenPartido?.(p);
             }
           : undefined
       }
     >
       <div className="partido-escudo-wrap">
-        {escudoUrl && !imgError ? (
+        {escudoUrl && !imgError && (
           <img
             className="partido-escudo"
             src={escudoUrl}
@@ -545,10 +787,6 @@ const PartidoRow: React.FC<{
             loading="lazy"
             onError={() => setImgError(true)}
           />
-        ) : (
-          <div className="avatar-initials partido-escudo-initials" aria-hidden="true">
-            {iniciales(p.rival)}
-          </div>
         )}
       </div>
       <div className="partido-fecha">{formatFecha(p.fecha)}</div>
@@ -571,15 +809,8 @@ const PartidoRow: React.FC<{
         {formatDelta(p.deltaElo)}
         <span className="partido-delta-label">ELO</span>
       </div>
-      {hayAlineacion && <span style={{ color: '#8FAE94' }}>{expanded ? '▾' : '▸'}</span>}
+      {hayAlineacion && <span style={{ color: '#8FAE94' }}>▸</span>}
     </div>
-    {expanded && hayAlineacion && (
-      <div className="alineacion-box">
-        <AlineacionGrupo titulo={seleccionNombre || 'Selección'} jugadores={alineacion.propia} />
-        <AlineacionGrupo titulo={p.rival} jugadores={alineacion.rival} />
-      </div>
-    )}
-    </>
   );
 };
 
@@ -658,7 +889,12 @@ const Home: React.FC = () => {
   const [sortBy, setSortBy] = useState<SortKey>('elo');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  const [selected, setSelected] = useState<{ player: Player; elo: number } | null>(null);
+  const [selected, setSelected] = useState<{
+    player: Player;
+    elo: number;
+    flagUrl?: string | null;
+  } | null>(null);
+  const [selectedPartido, setSelectedPartido] = useState<PartidoSeleccion | null>(null);
 
   // Sincronizar viewMode con el query param ?view= de la URL (bottom nav).
   useEffect(() => {
@@ -901,7 +1137,46 @@ const Home: React.FC = () => {
   };
 
   const openPlayer = (jugador: HistoricoJugador) => {
-    setSelected({ player: toPlayer(jugador), elo: Math.round(jugador.elo) });
+    setSelected({
+      player: toPlayer(jugador),
+      elo: Math.round(jugador.elo),
+      flagUrl: urlBanderaSeleccion(3437),
+    });
+  };
+
+  /** Tocar un jugador en la alineación abre su ficha (encima del modal del partido). */
+  const handlePlayerTap = (j: JugadorPartido, lado: 'propia' | 'rival') => {
+    if (!selectedPartido || !selectedSeleccion) return;
+    const esPropia = lado === 'propia';
+    const player: Player = {
+      name: j.nombre,
+      age: '',
+      position: j.posicion ?? '',
+      normalizedPosition: j.posicion ?? '',
+      club: esPropia ? selectedSeleccion.nombre : selectedPartido.rival,
+      clubUrl: `https://www.transfermarkt.com.ar/x/startseite/verein/${
+        esPropia ? selectedSeleccion.id : selectedPartido.rivalId ?? ''
+      }`,
+      clubLogoUrl:
+        (esPropia
+          ? (escudoHistoricoRival(selectedSeleccion.id, Number(selectedPartido.fecha.slice(0, 4))) ??
+            selecciones.find((s) => s.id === selectedSeleccion.id)?.escudo ??
+            '')
+          : (escudoPorPartido(selectedPartido) ?? '')) || '',
+      nationality: esPropia ? selectedSeleccion.nombre : selectedPartido.rival,
+      value: '',
+      valueEur: null,
+      photoUrl: j.foto ?? '',
+      profileUrl:
+        j.tmId != null ? `https://www.transfermarkt.com.ar/x/profil/spieler/${j.tmId}` : '',
+    };
+    setSelected({
+      player,
+      elo: 0,
+      flagUrl: urlBanderaSeleccion(
+        esPropia ? selectedSeleccion.id : selectedPartido.rivalId ?? null,
+      ),
+    });
   };
 
   const openSeleccion = (seleccion: SeleccionSummary) => {
@@ -1159,7 +1434,7 @@ const Home: React.FC = () => {
                           partido={p}
                           escudoUrl={escudoPorPartido(p)}
                           alineacion={alineacionesMap[`${p.fecha}|${p.rival}`] ?? null}
-                          seleccionNombre={selectedSeleccion.nombre}
+                          onOpenPartido={setSelectedPartido}
                         />
                       ))}
                       {partidosVisible < selectedGrupo.partidos.length && (
@@ -1483,6 +1758,7 @@ const Home: React.FC = () => {
                           key={(j.tmId ?? j.nombre) + '-' + j.nombre}
                           jugador={j}
                           escudoUrl={escudoSelJug}
+                          banderaUrl={urlBanderaSeleccion(selJugId)}
                         />
                       ))}
                     </IonList>
@@ -1533,9 +1809,35 @@ const Home: React.FC = () => {
           )}
         </div>
 
+        <MatchDetailModal
+          partido={selectedPartido}
+          alineacion={
+            selectedPartido
+              ? (alineacionesMap[`${selectedPartido.fecha}|${selectedPartido.rival}`] ?? null)
+              : null
+          }
+          seleccionNombre={selectedSeleccion?.nombre ?? ''}
+          escudoPropiaUrl={
+            selectedSeleccion && selectedPartido
+              ? (escudoHistoricoRival(
+                  selectedSeleccion.id,
+                  Number(selectedPartido.fecha.slice(0, 4)),
+                ) ??
+                selecciones.find((s) => s.id === selectedSeleccion.id)?.escudo ??
+                null)
+              : null
+          }
+          escudoRivalUrl={selectedPartido ? escudoPorPartido(selectedPartido) : null}
+          banderaPropiaUrl={urlBanderaSeleccion(selectedSeleccion?.id ?? null)}
+          banderaRivalUrl={urlBanderaSeleccion(selectedPartido?.rivalId ?? null)}
+          onClose={() => setSelectedPartido(null)}
+          onPlayerTap={handlePlayerTap}
+        />
+
         <PlayerDetail
           player={selected?.player ?? null}
           elo={selected?.elo ?? 0}
+          flagUrl={selected?.flagUrl ?? null}
           isOpen={selected !== null}
           onClose={() => setSelected(null)}
         />

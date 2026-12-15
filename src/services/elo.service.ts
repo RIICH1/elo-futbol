@@ -9,6 +9,19 @@ import argentinaEloData from '../../public/historico/selecciones_elo/3437.json';
 import uruguayEloData from '../../public/historico/selecciones_elo/3449.json';
 import argentinaJugadoresData from '../../public/historico/seleccion_jugadores/3437.json';
 import uruguayJugadoresData from '../../public/historico/seleccion_jugadores/3449.json';
+import banderasData from '../../public/historico/seleccion_jugadores/banderas.json';
+
+/** Ids de bandera TM (flagge) por id de selección, verificados en las fichas. */
+const BANDERA_ID_POR_SELECCION: Record<string, number> = banderasData as Record<string, number>;
+
+/** URL de la bandera de una selección (primera nacionalidad), o null. */
+export function urlBanderaSeleccion(seleccionId: number | null | undefined): string | null {
+  if (seleccionId == null) return null;
+  const flagId = BANDERA_ID_POR_SELECCION[String(seleccionId)];
+  return flagId != null
+    ? `https://img.a.transfermarkt.technology/flagge/begegnungslider/${flagId}.png`
+    : null;
+}
 import type { MatchEvent } from '../types/transfermarkt';
 
 /**
@@ -566,6 +579,8 @@ export interface JugadorSeleccion {
   tmId: number | null;
   nombre: string;
   posicion: string | null;
+  /** Retrato TM (medium, con versión) si se capturó en alguna cronología. */
+  foto?: string | null;
   partidos: number;
   titularidades: number;
   suplencias: number;
@@ -579,16 +594,30 @@ export interface JugadorPartido {
   tmId: number | null;
   nombre: string;
   posicion: string | null;
+  foto?: string | null;
   rol: 'titular' | 'suplente';
   goles: number;
   amarillas: number;
   rojas: number;
 }
 
+/** Evento de la cronología de un partido (goles/cambios/tarjetas/penales). */
+export interface EventoPartido {
+  tipo: 'gol' | 'cambio' | 'tarjeta' | 'penaltis' | string;
+  lado: 'propia' | 'rival';
+  tmId: number | null;
+  jugador: string;
+  descripcion: string;
+  marcador: string | null;
+}
+
 /** Alineaciones de ambos equipos en un partido (propia = selección abierta). */
 export interface AlineacionPartido {
   propia: JugadorPartido[];
   rival: JugadorPartido[];
+  eventos?: EventoPartido[];
+  /** Estadísticas del partido si TM las publica ahí; hoy siempre null. */
+  estadisticas?: Record<string, { local: string; visitante: string }> | null;
 }
 
 const JUGADORES_EMBEDDED: any[] = [
@@ -613,6 +642,7 @@ function jugadoresSeleccionDesdeEmbedded(seleccionId: number): JugadorSeleccion[
     tmId: j.tmId != null ? Number(j.tmId) : null,
     nombre: String(j.nombre ?? ''),
     posicion: j.posicion != null ? String(j.posicion) : null,
+    foto: j.foto != null ? String(j.foto) : null,
     partidos: Number(j.partidos ?? 0),
     titularidades: Number(j.titularidades ?? 0),
     suplencias: Number(j.suplencias ?? 0),
@@ -660,6 +690,7 @@ export async function importarJugadoresSeleccion(): Promise<number> {
         tmId,
         String(j.nombre ?? ''),
         j.posicion != null ? String(j.posicion) : null,
+        j.foto != null ? String(j.foto) : null,
         seleccionId,
         Number(j.partidos ?? 0),
         Number(j.titularidades ?? 0),
@@ -671,7 +702,7 @@ export async function importarJugadoresSeleccion(): Promise<number> {
     });
     await insertBatch(
       'seleccion_jugadores',
-      ['id', 'tm_id', 'nombre', 'posicion', 'seleccion_id', 'partidos', 'titularidades', 'suplencias', 'goles', 'amarillas', 'rojas'],
+      ['id', 'tm_id', 'nombre', 'posicion', 'foto', 'seleccion_id', 'partidos', 'titularidades', 'suplencias', 'goles', 'amarillas', 'rojas'],
       jugadoresRows,
     );
     total += jugadoresRows.length;
@@ -693,6 +724,7 @@ export async function importarJugadoresSeleccion(): Promise<number> {
             j.tmId != null ? Number(j.tmId) : null,
             String(j.nombre ?? ''),
             j.posicion != null ? String(j.posicion) : null,
+            j.foto != null ? String(j.foto) : null,
             String(j.rol ?? 'titular'),
             lado,
             Number(j.goles ?? 0),
@@ -704,8 +736,21 @@ export async function importarJugadoresSeleccion(): Promise<number> {
     }
     await insertBatch(
       'partido_jugadores',
-      ['seleccion_id', 'fecha', 'rival', 'tm_id', 'nombre', 'posicion', 'rol', 'lado', 'goles', 'amarillas', 'rojas'],
+      ['seleccion_id', 'fecha', 'rival', 'tm_id', 'nombre', 'posicion', 'foto', 'rol', 'lado', 'goles', 'amarillas', 'rojas'],
       partidoRows,
+    );
+
+    const detalleRows = ((data.partidos as any[]) ?? []).map((partido) => [
+      seleccionId,
+      String(partido.fecha ?? ''),
+      String(partido.rival ?? ''),
+      partido.eventos != null ? JSON.stringify(partido.eventos) : null,
+      partido.estadisticas != null ? JSON.stringify(partido.estadisticas) : null,
+    ]);
+    await insertBatch(
+      'partido_detalles',
+      ['seleccion_id', 'fecha', 'rival', 'eventos', 'estadisticas'],
+      detalleRows,
     );
   }
   return total;
@@ -729,6 +774,7 @@ export async function getJugadoresSeleccion(seleccionId: number): Promise<Jugado
     tmId: r.tm_id != null ? Number(r.tm_id) : null,
     nombre: String(r.nombre ?? ''),
     posicion: r.posicion != null ? String(r.posicion) : null,
+    foto: r.foto != null ? String(r.foto) : null,
     partidos: Number(r.partidos ?? 0),
     titularidades: Number(r.titularidades ?? 0),
     suplencias: Number(r.suplencias ?? 0),
@@ -749,6 +795,7 @@ function alineacionesDesdeEmbedded(
       tmId: j.tmId != null ? Number(j.tmId) : null,
       nombre: String(j.nombre ?? ''),
       posicion: j.posicion != null ? String(j.posicion) : null,
+      foto: j.foto != null ? String(j.foto) : null,
       rol: j.rol === 'suplente' ? 'suplente' : 'titular',
       goles: Number(j.goles ?? 0),
       amarillas: Number(j.amarillas ?? 0),
@@ -758,6 +805,15 @@ function alineacionesDesdeEmbedded(
     map[`${String(partido.fecha)}|${String(partido.rival)}`] = {
       propia: mapJugadores(partido.alineacionPropia),
       rival: mapJugadores(partido.alineacionRival),
+      eventos: ((partido.eventos as any[]) ?? []).map((e) => ({
+        tipo: String(e.tipo ?? ''),
+        lado: e.lado === 'rival' ? 'rival' : 'propia',
+        tmId: e.tmId != null ? Number(e.tmId) : null,
+        jugador: String(e.jugador ?? ''),
+        descripcion: String(e.descripcion ?? ''),
+        marcador: e.marcador != null ? String(e.marcador) : null,
+      })),
+      estadisticas: (partido.estadisticas as any) ?? null,
     };
   }
   return map;
@@ -789,6 +845,7 @@ export async function getAlineacionesPorSeleccion(
           tmId: r.tm_id != null ? Number(r.tm_id) : null,
           nombre: String(r.nombre ?? ''),
           posicion: r.posicion != null ? String(r.posicion) : null,
+          foto: r.foto != null ? String(r.foto) : null,
           rol: r.rol === 'suplente' ? 'suplente' : 'titular',
           goles: Number(r.goles ?? 0),
           amarillas: Number(r.amarillas ?? 0),
@@ -796,6 +853,29 @@ export async function getAlineacionesPorSeleccion(
         };
         if (r.lado === 'rival') map[key].rival.push(jugador);
         else map[key].propia.push(jugador);
+      }
+      // Eventos/estadísticas por partido (tabla partido_detalles).
+      try {
+        const det = await conn.query(
+          'SELECT * FROM partido_detalles WHERE seleccion_id = ?',
+          [seleccionId],
+        );
+        for (const r of det.values ?? []) {
+          const key = `${String(r.fecha)}|${String(r.rival)}`;
+          if (!map[key]) map[key] = { propia: [], rival: [] };
+          try {
+            map[key].eventos = r.eventos ? JSON.parse(String(r.eventos)) : [];
+          } catch {
+            map[key].eventos = [];
+          }
+          try {
+            map[key].estadisticas = r.estadisticas ? JSON.parse(String(r.estadisticas)) : null;
+          } catch {
+            map[key].estadisticas = null;
+          }
+        }
+      } catch {
+        /* tabla aún no creada en esta DB: queda el mapa de alineaciones */
       }
       return map;
     }
@@ -1035,6 +1115,7 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
          tm_id INTEGER,
          nombre TEXT NOT NULL,
          posicion TEXT,
+         foto TEXT,
          seleccion_id INTEGER NOT NULL,
          partidos INTEGER NOT NULL DEFAULT 0,
          titularidades INTEGER NOT NULL DEFAULT 0,
@@ -1050,12 +1131,21 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
          tm_id INTEGER,
          nombre TEXT NOT NULL,
          posicion TEXT,
+         foto TEXT,
          rol TEXT NOT NULL DEFAULT 'titular',
          lado TEXT NOT NULL DEFAULT 'propia',
          goles INTEGER NOT NULL DEFAULT 0,
          amarillas INTEGER NOT NULL DEFAULT 0,
          rojas INTEGER NOT NULL DEFAULT 0,
          PRIMARY KEY (seleccion_id, fecha, rival, tm_id, lado)
+       );
+       CREATE TABLE IF NOT EXISTS partido_detalles (
+         seleccion_id INTEGER NOT NULL,
+         fecha TEXT NOT NULL,
+         rival TEXT NOT NULL,
+         eventos TEXT,
+         estadisticas TEXT,
+         PRIMARY KEY (seleccion_id, fecha, rival)
        );`,
     );
     // Migraciones para DBs ya creadas por versiones anteriores (sin estas
@@ -1083,6 +1173,8 @@ async function connectDb(): Promise<SQLiteDBConnection | null> {
       'ALTER TABLE elo_selecciones ADD COLUMN gc INTEGER',
       'ALTER TABLE elo_selecciones ADD COLUMN elo_hist TEXT',
       'ALTER TABLE elo_selecciones ADD COLUMN partidos_hist TEXT',
+      'ALTER TABLE seleccion_jugadores ADD COLUMN foto TEXT',
+      'ALTER TABLE partido_jugadores ADD COLUMN foto TEXT',
     ]) {
       try {
         await db.execute(alter);

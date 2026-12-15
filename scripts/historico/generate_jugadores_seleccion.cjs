@@ -216,12 +216,63 @@ function parseSpielbericht(html) {
   return { local, visitante };
 }
 
+/**
+ * Cronología del partido desde las secciones sb-tore / sb-wechsel /
+ * sb-karten del spielbericht. El minuto no viene en texto (es un sprite
+ * de reloj), así que los eventos quedan en el orden del HTML por tipo.
+ * También captura retratos (portrait/small -> medium) de los jugadores
+ * que aparecen en la cronología.
+ */
+function parseEventos(html) {
+  const eventos = [];
+  const retratos = {};
+  const secciones = [
+    ['sb-tore', 'gol'],
+    ['sb-wechsel', 'cambio'],
+    ['sb-karten', 'tarjeta'],
+    ['sb-elfmeterscheissen', 'penaltis'],
+  ];
+  for (const [secId, tipo] of secciones) {
+    const secIdx = html.indexOf(`id="${secId}"`);
+    if (secIdx < 0) continue;
+    let segEnd = html.length;
+    const h2 = html.indexOf('<h2', secIdx + 10);
+    if (h2 > secIdx) segEnd = h2;
+    const seg = html.slice(secIdx, segEnd);
+    const liRe = /<li class="sb-aktion-(heim|gast)">([\s\S]*?)<\/li>/g;
+    let m;
+    while ((m = liRe.exec(seg)) !== null) {
+      const body = m[2];
+      const link =
+        body.match(/href="\/[^"/]+\/leistungsdatendetails\/spieler\/(\d+)[^"]*"[^>]*>([^<]+)<\/a>/) ||
+        body.match(/href="\/[^"/]+\/profil\/spieler\/(\d+)"[^>]*>(?:<img[^>]*>)?\s*([^<]+)<\/a>/) ||
+        body.match(/href="\/[^"/]+\/profil\/spieler\/(\d+)"[^>]*>([^<]+)<\/a>/);
+      const img = body.match(/portrait\/small\/(\d+)-(\d+)\.jpg/);
+      const descM = body.match(/sb-aktion-aktion">([\s\S]*?)<\/div>/);
+      const scoreM = body.match(/sb-aktion-spielstand"><b>([^<]+)<\/b>/);
+      const tmId = link ? Number(link[1]) : img ? Number(img[1]) : null;
+      if (img && tmId) {
+        retratos[tmId] = `https://img.a.transfermarkt.technology/portrait/medium/${img[1]}-${img[2]}.jpg`;
+      }
+      eventos.push({
+        tipo,
+        lado: m[1] === 'heim' ? 'local' : 'visitante',
+        tmId,
+        jugador: link ? link[2].trim() : '',
+        descripcion: descM ? strip(descM[1]) : '',
+        marcador: scoreM ? scoreM[1].trim() : null,
+      });
+    }
+  }
+  return { eventos, retratos };
+}
+
 function main() {
   const { id, slug, nombre, count, offset } = parseArgs();
   const srcFile = path.join(ROOT, 'public', 'historico', 'selecciones_elo', `${id}.json`);
   const outDir = path.join(ROOT, 'public', 'historico', 'seleccion_jugadores');
   const outFile = path.join(outDir, `${id}.json`);
-  const cpFile = path.join(__dirname, 'checkpoint', `jugadores_${id}.json`);
+  const cpFile = path.join(__dirname, 'checkpoint', `jugadores_${id}_v2.json`);
 
   const src = JSON.parse(fs.readFileSync(srcFile, 'utf8'));
   const todos = [...(src.partidos || [])].sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
@@ -275,7 +326,7 @@ function main() {
         } else {
           try {
             const html = await fetchHtml(`${BASE}/spielbericht/index/spielbericht/${berichtId}`);
-            parsed = { ...parseSpielbericht(html), berichtId };
+            parsed = { ...parseSpielbericht(html), ...parseEventos(html), berichtId };
           } catch (e) {
             if (e instanceof BlockedError) {
               saveCp();
@@ -291,6 +342,17 @@ function main() {
         }
       }
       const esLocal = p.condicion === 'H';
+      const retratos = parsed.retratos || {};
+      const conFoto = (lista) =>
+        (lista || []).map((j) => ({ ...j, foto: j.tmId ? retratos[j.tmId] || null : null }));
+      const eventos = (parsed.eventos || []).map((e) => ({
+        ...e,
+        lado:
+          (p.condicion === 'A' && e.lado === 'visitante') ||
+          (p.condicion !== 'A' && e.lado === 'local')
+            ? 'propia'
+            : 'rival',
+      }));
       partidosOut.push({
         fecha: p.fecha,
         rival: p.rival,
@@ -299,8 +361,11 @@ function main() {
         torneo: p.torneo,
         instancia: p.etapa || null,
         berichtId: parsed.berichtId ?? null,
-        alineacionPropia: esLocal ? parsed.local : parsed.visitante,
-        alineacionRival: esLocal ? parsed.visitante : parsed.local,
+        // TM no publica estadísticas del partido en el spielbericht.
+        estadisticas: null,
+        eventos,
+        alineacionPropia: conFoto(esLocal ? parsed.local : parsed.visitante),
+        alineacionRival: conFoto(esLocal ? parsed.visitante : parsed.local),
       });
       const nPropia = partidosOut[partidosOut.length - 1].alineacionPropia.length;
       console.log(`  ${key}: bericht ${berichtId || '—'} · propia ${nPropia} jugadores`);
@@ -316,6 +381,7 @@ function main() {
             tmId: j.tmId || null,
             nombre: j.nombre,
             posicion: j.posicion,
+            foto: j.foto || null,
             partidos: 0,
             titularidades: 0,
             suplencias: 0,
@@ -325,6 +391,7 @@ function main() {
           });
         }
         const a = agg.get(key);
+        if (!a.foto && j.foto) a.foto = j.foto;
         if (j.nombre.length > a.nombre.length) a.nombre = j.nombre;
         if (!a.posicion && j.posicion) a.posicion = j.posicion;
         a.partidos++;

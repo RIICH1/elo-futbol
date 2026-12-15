@@ -32,6 +32,8 @@ interface PlayerDetailProps {
   player: Player | null;
   /** ELO a mostrar en la cabecera (el mismo de la tarjeta). */
   elo: number;
+  /** URL de bandera de la primera nacionalidad (opcional). */
+  flagUrl?: string | null;
   isOpen: boolean;
   onClose: () => void;
 }
@@ -115,7 +117,7 @@ const Skeletons: React.FC = () => (
   </div>
 );
 
-const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, isOpen, onClose }) => {
+const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, flagUrl, isOpen, onClose }) => {
   const [stats, setStats] = useState<PlayerStat[] | null>(null);
   const [statsError, setStatsError] = useState<string | null>(null);
   const [summary, setSummary] = useState<PlayerRecentEventsSummary | null>(null);
@@ -227,6 +229,14 @@ const PlayerDetail: React.FC<PlayerDetailProps> = ({ player, elo, isOpen, onClos
                   {player.value ? ` · ${player.value}` : ''}
                 </p>
                 <div style={{ marginTop: '6px' }}>
+                  {flagUrl && (
+                    <img
+                      className="bandera-img"
+                      src={flagUrl}
+                      alt=""
+                      style={{ marginRight: '6px' }}
+                    />
+                  )}
                   <IonBadge color={nationality === 'Desconocida' ? 'medium' : 'success'}>
                     {nationality}
                   </IonBadge>
