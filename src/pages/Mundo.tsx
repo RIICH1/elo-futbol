@@ -7,7 +7,16 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
-import { chevronBackOutline, chevronForwardOutline, trophyOutline } from 'ionicons/icons';
+import {
+  chevronBackOutline,
+  chevronForwardOutline,
+  footballOutline,
+  globeOutline,
+  peopleOutline,
+  ribbonOutline,
+  swapHorizontalOutline,
+  trophyOutline,
+} from 'ionicons/icons';
 import { App as CapacitorApp } from '@capacitor/app';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -29,6 +38,7 @@ import {
   PartidoGlobalRow,
   partidoSeleccionDe,
 } from '../components/MatchScreen';
+import { AnioSelector, useAnioTab } from '../components/AnioSelector';
 
 import './ContinentesLigas.css';
 
@@ -38,11 +48,35 @@ type NivelMundo =
   | { kind: 'edicion'; comp: TorneoContinental; anio: number }
   | { kind: 'partido'; partido: PartidoGlobal & { anio: number } };
 
+/**
+ * Ícono genérico por competición cuando no hay emblema propio: trofeo solo
+ * para la Copa del Mundo; el resto usa una silueta distinta según su tipo,
+ * siempre junto al nombre (nunca como si fuera el logo oficial).
+ */
+const ICONO_POR_COMPETICION: Record<string, string> = {
+  'Copa del Mundo': trophyOutline,
+  'Copa Confederaciones': globeOutline,
+  'Finalissima CONMEBOL-UEFA': peopleOutline,
+  'Copa Intercontinental': footballOutline,
+  'Mundial de Clubes': ribbonOutline,
+  'Amistosos intercontinentales': swapHorizontalOutline,
+};
+
 /** Logo oficial transparente sobre el tema oscuro, sin caja. */
-const LogoConFallback: React.FC<{ url: string | null; monocromo?: boolean }> = ({ url, monocromo }) => {
+const LogoConFallback: React.FC<{
+  url: string | null;
+  monocromo?: boolean;
+  nombre?: string;
+}> = ({ url, monocromo, nombre }) => {
   const [error, setError] = useState(false);
   if (!url || error) {
-    return <IonIcon className="ct-icono" icon={trophyOutline} aria-hidden="true" />;
+    return (
+      <IonIcon
+        className="ct-icono"
+        icon={(nombre && ICONO_POR_COMPETICION[nombre]) || trophyOutline}
+        aria-hidden="true"
+      />
+    );
   }
   return (
     <img
@@ -67,6 +101,22 @@ const Mundo: React.FC = () => {
   const top = stack[stack.length - 1];
   const [confPorId, setConfPorId] = useState<Map<number, string>>(new Map());
   const [cargando, setCargando] = useState(true);
+
+  // Corte temporal por año (persistido por pestaña): solo competiciones
+  // fundadas hasta ese año y ediciones jugadas hasta ese año.
+  const [anio, anios, setAnioTab] = useAnioTab('mundo', 1890);
+  const cambiarAnio = (next: number) => {
+    setAnioTab(next);
+    setStack([{ kind: 'root' }]);
+  };
+
+  const competicionesVisibles = useMemo(
+    () =>
+      COMPETICIONES_MUNDO.filter((c) => c.fundacion <= anio).sort(
+        (a, b) => a.fundacion - b.fundacion || a.nombre.localeCompare(b.nombre, 'es'),
+      ),
+    [anio],
+  );
 
   useEffect(() => {
     let cancelado = false;
@@ -95,6 +145,7 @@ const Mundo: React.FC = () => {
   const partidosDeComp = (comp: TorneoContinental) =>
     partidosEnriquecidos.filter(
       (p) =>
+        p.anio <= anio &&
         (p.scope === 'world' || p.scope === 'intercontinental') &&
         esTorneoDeCompeticion(p.torneo, comp.nombre),
     );
@@ -153,14 +204,22 @@ const Mundo: React.FC = () => {
 
       <IonContent className="ct-content">
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {top.kind !== 'partido' && (
+            <AnioSelector anio={anio} anios={anios} onChange={cambiarAnio} />
+          )}
+
           {top.kind === 'root' && (
             <div className="ct-card">
               {cargando ? (
                 <p className="ct-text" style={{ margin: 0 }} aria-busy="true">
                   Cargando competiciones…
                 </p>
+              ) : competicionesVisibles.length === 0 ? (
+                <p className="ct-text" style={{ margin: 0 }}>
+                  Sin competiciones todavía en este año.
+                </p>
               ) : (
-                COMPETICIONES_MUNDO.map((comp) => (
+                competicionesVisibles.map((comp) => (
                   <div
                     key={comp.nombre}
                     className="ct-row ct-row-tap"
@@ -171,11 +230,11 @@ const Mundo: React.FC = () => {
                       if (e.key === 'Enter' || e.key === ' ') push({ kind: 'competicion', comp });
                     }}
                   >
-                    <LogoConFallback url={comp.logo} monocromo={comp.monocromo} />
+                    <LogoConFallback url={comp.logo} monocromo={comp.monocromo} nombre={comp.nombre} />
                     <div className="ct-main">
                       <b>{comp.nombre}</b>
                       <span className="ct-sub">
-                        {comp.tipo === 'selecciones' ? 'Selecciones' : 'Clubes'}
+                        {comp.tipo === 'selecciones' ? 'Selecciones' : 'Clubes'} · desde {comp.fundacion}
                       </span>
                     </div>
                     <IonIcon icon={chevronForwardOutline} aria-hidden="true" />
@@ -199,11 +258,11 @@ const Mundo: React.FC = () => {
                   Mundo
                 </IonButton>
                 <div className="ct-row" style={{ borderBottom: 0, paddingBottom: 2 }}>
-                  <LogoConFallback url={top.comp.logo} monocromo={top.comp.monocromo} />
+                  <LogoConFallback url={top.comp.logo} monocromo={top.comp.monocromo} nombre={top.comp.nombre} />
                   <div className="ct-main">
                     <b>{top.comp.nombre}</b>
                     <span className="ct-sub">
-                      {top.comp.tipo === 'selecciones' ? 'Selecciones' : 'Clubes'}
+                      {top.comp.tipo === 'selecciones' ? 'Selecciones' : 'Clubes'} · desde {top.comp.fundacion}
                     </span>
                   </div>
                 </div>

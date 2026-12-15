@@ -535,6 +535,52 @@ export async function getEloSeleccion(nombre: string): Promise<number | null> {
 }
 
 // ---------------------------------------------------------------------
+// Corte temporal por año (`< año >`): ELO coherente con el año elegido,
+// sin mezclar bases. Multilateral (selecciones_global) manda en sus años;
+// las series individuales viejas (ARG/BRA/URU, rival=0) solo valen en su
+// año más reciente (2025). Fuera de eso: 0 con etiqueta "en recálculo".
+// ---------------------------------------------------------------------
+
+/** Selecciones con cálculo multilateral (base_datos/selecciones_global.json). */
+const IDS_MULTILATERAL = new Set(
+  GLOBALES_ELO_EMBEDDED.map((d) => Number((d as any)?.seleccionId ?? 0)).filter(Boolean),
+);
+
+/** ELO de una selección al corte de un año (o "en recálculo" si su base no cubre el año). */
+export interface SeleccionCorte {
+  seleccion: SeleccionSummary;
+  elo: number;
+  enRecalculo: boolean;
+  /** Cierre del año con dato válido; null si está en recálculo para ese año. */
+  cierre: EloAnio | null;
+}
+
+export function corteSeleccion(s: SeleccionSummary, anio: number): SeleccionCorte {
+  const cierre = s.eloPorAnio?.find((y) => y.anio === anio) ?? null;
+  if (IDS_MULTILATERAL.has(s.id) && cierre) {
+    return { seleccion: s, elo: cierre.elo, enRecalculo: false, cierre };
+  }
+  if (IDS_SERIE_INDIVIDUAL.has(s.id) && anio === ANIO_JUGADORES_SELECCIONES) {
+    return { seleccion: s, elo: s.elo, enRecalculo: false, cierre };
+  }
+  if (IDS_MULTILATERAL.has(s.id) || IDS_SERIE_INDIVIDUAL.has(s.id)) {
+    return { seleccion: s, elo: 0, enRecalculo: true, cierre: null };
+  }
+  // Sin serie histórica: su ELO es foto moderna; solo vale en el año moderno.
+  if (anio === ANIO_JUGADORES_SELECCIONES) {
+    return { seleccion: s, elo: s.elo, enRecalculo: false, cierre };
+  }
+  return { seleccion: s, elo: 0, enRecalculo: true, cierre: null };
+}
+
+/** Ranking de selecciones al corte de un año (ELO desc; en recálculo = 0). */
+export function getSeleccionesCorte(lista: SeleccionSummary[], anio: number): SeleccionCorte[] {
+  return lista
+    .map((s) => corteSeleccion(s, anio))
+    .sort((a, b) => b.elo - a.elo || a.seleccion.nombre.localeCompare(b.seleccion.nombre, 'es'));
+}
+
+// ---------------------------------------------------------------------
 // Base de Datos: años cargados por el pipeline global multilateral
 // (scripts/historico/generate_base_datos_global.cjs). La app solo lee:
 // la carga/scrapeo ocurre en la PC con checkpoints por año.
@@ -678,6 +724,17 @@ export function getBaseDatosAnios(): BaseDatosAnio[] {
 /** Datos completos de un año cargado, o null si el año no está procesado. */
 export function getBaseDatosAnio(anio: number): BaseDatosAnio | null {
   return BASE_DATOS_ANIOS_EMBEDDED.find((d) => d?.anio === anio) ?? null;
+}
+
+/**
+ * Años con datos cargados en la app (corte temporal del selector `< año >`):
+ * los de la Base de Datos (1872, 1888–1890…) más el año de plantillas/liga
+ * moderna (2025). Nunca muestra años sin datos.
+ */
+export function getAniosConDatos(): number[] {
+  const set = new Set<number>(BASE_DATOS_ANIOS_EMBEDDED.map((d) => d.anio));
+  set.add(ANIO_JUGADORES_SELECCIONES);
+  return [...set].sort((a, b) => a - b);
 }
 
 // ---------------------------------------------------------------------
@@ -910,34 +967,39 @@ export function getClubesRanking(): ClubResumen[] {
     .sort((a, b) => b.elo - a.elo || a.nombre.localeCompare(b.nombre, 'es'));
 }
 
+/** Mapea un partido crudo de clubes_global a la forma de la UI (perspectiva del club). */
+function partidoClubDesdeCrudo(p: any): PartidoSeleccion {
+  return {
+    fecha: String(p.fecha),
+    rival: String(p.rival),
+    rivalId: p.rivalId != null ? Number(p.rivalId) : null,
+    condicion: String(p.condicion ?? 'N'),
+    etapa: p.etapa != null ? String(p.etapa) : null,
+    torneo: String(p.torneo ?? ''),
+    gf: Number(p.gf ?? 0),
+    gc: Number(p.gc ?? 0),
+    detalle: String(p.detalle ?? ''),
+    oficial: p.oficial !== false,
+    w: p.w != null ? Number(p.w) : undefined,
+    resultado: (p.resultado === 'V' || p.resultado === 'E' || p.resultado === 'D'
+      ? p.resultado
+      : Number(p.gf ?? 0) > Number(p.gc ?? 0)
+        ? 'V'
+        : Number(p.gf ?? 0) === Number(p.gc ?? 0)
+          ? 'E'
+          : 'D') as PartidoSeleccion['resultado'],
+    deltaElo: Number(p.deltaElo ?? 0),
+    eloDespues: Number(p.eloDespues ?? 0),
+  };
+}
+
 /** Detalle de un club con sus competiciones y partidos (orden cronológico asc). */
 export function getClubDetalle(clubId: number): ClubDetalle | null {
   const crudo = clubCrudoPorId(clubId);
   if (!crudo) return null;
   const partidos: PartidoSeleccion[] = ((crudo.partidos as any[]) ?? [])
     .filter((p) => p && p.fecha && p.rival)
-    .map((p) => ({
-      fecha: String(p.fecha),
-      rival: String(p.rival),
-      rivalId: p.rivalId != null ? Number(p.rivalId) : null,
-      condicion: String(p.condicion ?? 'N'),
-      etapa: p.etapa != null ? String(p.etapa) : null,
-      torneo: String(p.torneo ?? ''),
-      gf: Number(p.gf ?? 0),
-      gc: Number(p.gc ?? 0),
-      detalle: String(p.detalle ?? ''),
-      oficial: p.oficial !== false,
-      w: p.w != null ? Number(p.w) : undefined,
-      resultado: (p.resultado === 'V' || p.resultado === 'E' || p.resultado === 'D'
-        ? p.resultado
-        : Number(p.gf ?? 0) > Number(p.gc ?? 0)
-          ? 'V'
-          : Number(p.gf ?? 0) === Number(p.gc ?? 0)
-            ? 'E'
-            : 'D') as PartidoSeleccion['resultado'],
-      deltaElo: Number(p.deltaElo ?? 0),
-      eloDespues: Number(p.eloDespues ?? 0),
-    }))
+    .map(partidoClubDesdeCrudo)
     .sort((a, b) => a.fecha.localeCompare(b.fecha));
   return {
     ...clubResumenDesdeCrudo(crudo),
@@ -945,6 +1007,70 @@ export function getClubDetalle(clubId: number): ClubDetalle | null {
       nombre: String(x?.nombre ?? ''),
       pj: Number(x?.pj ?? 0),
       k: Number(x?.k ?? 0),
+    })),
+    partidos,
+  };
+}
+
+/** Cierre anual de un club crudo (`elo_por_anio[anio]`), o null si ese año no jugó. */
+function cierreClubAnio(crudo: any, anio: number): any | null {
+  const lista: any[] = Array.isArray(crudo.elo_por_anio) ? crudo.elo_por_anio : [];
+  return lista.find((y) => Number(y?.anio) === anio) ?? null;
+}
+
+/** Ranking de clubes al cierre de un año multilateral (solo clubes que jugaron ese año). */
+export function getClubesCorte(anio: number): ClubResumen[] {
+  const clubes: any[] = Array.isArray((clubesGlobalData as any)?.clubes)
+    ? ((clubesGlobalData as any).clubes as any[])
+    : [];
+  const out: ClubResumen[] = [];
+  for (const c of clubes) {
+    const y = cierreClubAnio(c, anio);
+    if (!y) continue;
+    const base = clubResumenDesdeCrudo(c);
+    out.push({
+      ...base,
+      elo: Number(y.elo ?? 0),
+      pj: Number(y.pj ?? 0),
+      victorias: Number(y.victorias ?? 0),
+      empates: Number(y.empates ?? 0),
+      derrotas: Number(y.derrotas ?? 0),
+      gf: Number(y.gf ?? 0),
+      gc: Number(y.gc ?? 0),
+    });
+  }
+  return out.sort((a, b) => b.elo - a.elo || a.nombre.localeCompare(b.nombre, 'es'));
+}
+
+/** Detalle de un club al corte de un año: cierre anual + partidos/competiciones de ese año. */
+export function getClubDetalleCorte(clubId: number, anio: number): ClubDetalle | null {
+  const crudo = clubCrudoPorId(clubId);
+  if (!crudo) return null;
+  const y = cierreClubAnio(crudo, anio);
+  if (!y) return null;
+  const partidos: PartidoSeleccion[] = ((crudo.partidos as any[]) ?? [])
+    .filter((p) => p && p.fecha && p.rival && Number(String(p.fecha).slice(0, 4)) === anio)
+    .map(partidoClubDesdeCrudo)
+    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const kPorTorneo = new Map<string, number>(
+    (((crudo.por_competencia as any[]) ?? []) as any[]).map((x) => [String(x?.nombre ?? ''), Number(x?.k ?? 0)]),
+  );
+  const pjPorTorneo = new Map<string, number>();
+  for (const p of partidos) pjPorTorneo.set(p.torneo, (pjPorTorneo.get(p.torneo) ?? 0) + 1);
+  const base = clubResumenDesdeCrudo(crudo);
+  return {
+    ...base,
+    elo: Number(y.elo ?? 0),
+    pj: Number(y.pj ?? 0),
+    victorias: Number(y.victorias ?? 0),
+    empates: Number(y.empates ?? 0),
+    derrotas: Number(y.derrotas ?? 0),
+    gf: Number(y.gf ?? 0),
+    gc: Number(y.gc ?? 0),
+    competiciones: [...pjPorTorneo.entries()].map(([nombre, pj]) => ({
+      nombre,
+      pj,
+      k: kPorTorneo.get(nombre) ?? 0,
     })),
     partidos,
   };
@@ -974,16 +1100,18 @@ export interface TorneoContinental {
   /** Alcance: continental lleva `continent`; world/intercontinental llevan null (van en Mundo). */
   scope: CompeticionScope;
   continent: ContinenteCodigo | null;
+  /** Año de fundación: la competición solo existe si `fundacion <= año seleccionado`. */
+  fundacion: number;
 }
 
 /** Competiciones de alcance mundial/intercontinental (pestaña Mundo, §3; sin ELO cargado todavía). */
 export const COMPETICIONES_MUNDO: TorneoContinental[] = [
-  { nombre: 'Copa del Mundo', logo: null, tipo: 'selecciones', scope: 'world', continent: null },
-  { nombre: 'Copa Confederaciones', logo: null, tipo: 'selecciones', scope: 'world', continent: null },
-  { nombre: 'Finalissima CONMEBOL-UEFA', logo: null, tipo: 'selecciones', scope: 'intercontinental', continent: null },
-  { nombre: 'Copa Intercontinental', logo: null, tipo: 'clubes', scope: 'intercontinental', continent: null },
-  { nombre: 'Mundial de Clubes', logo: null, tipo: 'clubes', scope: 'world', continent: null },
-  { nombre: 'Amistosos intercontinentales', logo: null, tipo: 'selecciones', scope: 'intercontinental', continent: null },
+  { nombre: 'Copa del Mundo', logo: null, tipo: 'selecciones', scope: 'world', continent: null, fundacion: 1930 },
+  { nombre: 'Copa Confederaciones', logo: null, tipo: 'selecciones', scope: 'world', continent: null, fundacion: 1992 },
+  { nombre: 'Finalissima CONMEBOL-UEFA', logo: null, tipo: 'selecciones', scope: 'intercontinental', continent: null, fundacion: 1985 },
+  { nombre: 'Copa Intercontinental', logo: null, tipo: 'clubes', scope: 'intercontinental', continent: null, fundacion: 1960 },
+  { nombre: 'Mundial de Clubes', logo: null, tipo: 'clubes', scope: 'world', continent: null, fundacion: 2000 },
+  { nombre: 'Amistosos intercontinentales', logo: null, tipo: 'selecciones', scope: 'intercontinental', continent: null, fundacion: 1872 },
 ];
 
 /** @deprecated Usar `COMPETICIONES_MUNDO` (mismo contenido, modelo §10). */
@@ -1074,6 +1202,10 @@ const ALIAS_COMPETICION: Record<string, string[]> = {
   'copa afc': ['copa afc', 'afc cup'],
   'copa de naciones de ofc': ['copa de naciones de ofc', 'ofc nations cup'],
   'liga de campeones ofc': ['ofc champions', 'liga de campeones ofc'],
+  'fa cup': ['fa cup'],
+  'sfa cup': ['sfa cup'],
+  'british home championship': ['home championship'],
+  'football league first division': ['first division', 'football league'],
 };
 
 /** ¿El torneo de un partido cargado corresponde a esta competición de la UI? */
@@ -1156,17 +1288,22 @@ const CONTINENTES_BASE: {
     escudo:
       'https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/UEFA_full_logo.svg/1280px-UEFA_full_logo.svg.png',
     torneos: [
-      { nombre: 'Eurocopa', logo: TM_LOGO('euro'), tipo: 'selecciones', scope: 'continental', continent: 'UEFA' },
-      { nombre: 'UEFA Nations League', logo: TM_LOGO('unla'), tipo: 'selecciones', scope: 'continental', continent: 'UEFA' },
-      { nombre: 'Champions League', logo: TM_LOGO('cl'), monocromo: true, tipo: 'clubes', scope: 'continental', continent: 'UEFA' },
+      { nombre: 'FA Cup', logo: null, tipo: 'clubes', scope: 'continental', continent: 'UEFA', fundacion: 1871 },
+      { nombre: 'SFA Cup', logo: null, tipo: 'clubes', scope: 'continental', continent: 'UEFA', fundacion: 1873 },
+      { nombre: 'British Home Championship', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'UEFA', fundacion: 1884 },
+      { nombre: 'Football League First Division', logo: null, tipo: 'clubes', scope: 'continental', continent: 'UEFA', fundacion: 1888 },
+      { nombre: 'Champions League', logo: TM_LOGO('cl'), monocromo: true, tipo: 'clubes', scope: 'continental', continent: 'UEFA', fundacion: 1955 },
+      { nombre: 'Eurocopa', logo: TM_LOGO('euro'), tipo: 'selecciones', scope: 'continental', continent: 'UEFA', fundacion: 1960 },
       {
         nombre: 'Europa League',
         logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/UEFA_Europa_League_logo_%282024_version%29.svg/960px-UEFA_Europa_League_logo_%282024_version%29.svg.png',
         tipo: 'clubes',
         scope: 'continental',
         continent: 'UEFA',
+        fundacion: 1971,
       },
-      { nombre: 'Conference League', logo: null, tipo: 'clubes', scope: 'continental', continent: 'UEFA' },
+      { nombre: 'UEFA Nations League', logo: TM_LOGO('unla'), tipo: 'selecciones', scope: 'continental', continent: 'UEFA', fundacion: 2018 },
+      { nombre: 'Conference League', logo: null, tipo: 'clubes', scope: 'continental', continent: 'UEFA', fundacion: 2021 },
     ],
   },
   {
@@ -1175,7 +1312,7 @@ const CONTINENTES_BASE: {
     escudo:
       'https://thumb.wikimedia.org/wikipedia/en/thumb/a/a8/CONMEBOL_logo_%282017%29.svg/1280px-CONMEBOL_logo_%282017%29.svg.png',
     torneos: [
-      { nombre: 'Copa América', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'CONMEBOL' },
+      { nombre: 'Copa América', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'CONMEBOL', fundacion: 1916 },
       {
         nombre: 'Copa Libertadores',
         logo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/a/a1/Copa_Libertadores_logo.svg/1280px-Copa_Libertadores_logo.svg.png',
@@ -1183,9 +1320,10 @@ const CONTINENTES_BASE: {
         tipo: 'clubes',
         scope: 'continental',
         continent: 'CONMEBOL',
+        fundacion: 1960,
       },
-      { nombre: 'Copa Sudamericana', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONMEBOL' },
-      { nombre: 'Recopa Sudamericana', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONMEBOL' },
+      { nombre: 'Recopa Sudamericana', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONMEBOL', fundacion: 1989 },
+      { nombre: 'Copa Sudamericana', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONMEBOL', fundacion: 2002 },
     ],
   },
   {
@@ -1195,15 +1333,16 @@ const CONTINENTES_BASE: {
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Concacaf_logo.svg/1280px-Concacaf_logo.svg.png',
     escudoMonocromo: true,
     torneos: [
+      { nombre: 'Liga de Campeones CONCACAF', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONCACAF', fundacion: 1962 },
       {
         nombre: 'Copa Oro',
         logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Concacaf_Gold_Cup_2021.svg/960px-Concacaf_Gold_Cup_2021.svg.png',
         tipo: 'selecciones',
         scope: 'continental',
         continent: 'CONCACAF',
+        fundacion: 1963,
       },
-      { nombre: 'Liga de Campeones CONCACAF', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONCACAF' },
-      { nombre: 'Copa Centroamericana', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONCACAF' },
+      { nombre: 'Copa Centroamericana', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CONCACAF', fundacion: 2017 },
     ],
   },
   {
@@ -1213,9 +1352,9 @@ const CONTINENTES_BASE: {
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Caf_llogo.svg/960px-Caf_llogo.svg.png',
     escudoMonocromo: true,
     torneos: [
-      { nombre: 'Copa Africana de Naciones', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'CAF' },
-      { nombre: 'Liga de Campeones CAF', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CAF' },
-      { nombre: 'Copa Confederación CAF', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CAF' },
+      { nombre: 'Copa Africana de Naciones', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'CAF', fundacion: 1957 },
+      { nombre: 'Liga de Campeones CAF', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CAF', fundacion: 1964 },
+      { nombre: 'Copa Confederación CAF', logo: null, tipo: 'clubes', scope: 'continental', continent: 'CAF', fundacion: 2004 },
     ],
   },
   {
@@ -1225,9 +1364,9 @@ const CONTINENTES_BASE: {
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Asian_Football_Confederation_emblem.svg/960px-Asian_Football_Confederation_emblem.svg.png',
     escudoMonocromo: true,
     torneos: [
-      { nombre: 'Copa Asiática', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'AFC' },
-      { nombre: 'Liga de Campeones AFC', logo: null, tipo: 'clubes', scope: 'continental', continent: 'AFC' },
-      { nombre: 'Copa AFC', logo: null, tipo: 'clubes', scope: 'continental', continent: 'AFC' },
+      { nombre: 'Copa Asiática', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'AFC', fundacion: 1956 },
+      { nombre: 'Liga de Campeones AFC', logo: null, tipo: 'clubes', scope: 'continental', continent: 'AFC', fundacion: 1967 },
+      { nombre: 'Copa AFC', logo: null, tipo: 'clubes', scope: 'continental', continent: 'AFC', fundacion: 2004 },
     ],
   },
   {
@@ -1237,8 +1376,8 @@ const CONTINENTES_BASE: {
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Oceania_Football_Confederation_logo.svg/1280px-Oceania_Football_Confederation_logo.svg.png',
     escudoMonocromo: true,
     torneos: [
-      { nombre: 'Copa de Naciones de OFC', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'OFC' },
-      { nombre: 'Liga de Campeones OFC', logo: null, tipo: 'clubes', scope: 'continental', continent: 'OFC' },
+      { nombre: 'Copa de Naciones de OFC', logo: null, tipo: 'selecciones', scope: 'continental', continent: 'OFC', fundacion: 1973 },
+      { nombre: 'Liga de Campeones OFC', logo: null, tipo: 'clubes', scope: 'continental', continent: 'OFC', fundacion: 1987 },
     ],
   },
 ];
@@ -1910,6 +2049,127 @@ export function getPartidosDeJugador(tmId: number): PartidoDeJugador[] {
         seleccionNombre,
       });
     }
+  }
+  return out.sort((a, b) => b.partido.fecha.localeCompare(a.partido.fecha));
+}
+
+/**
+ * Jugadores de la Base de Datos que jugaron hasta un año (agregado por id TM
+ * sumando los años <= `anio`): nunca incluye jugadores modernos en años
+ * históricos. Fuente: `jugadores` de cada año embebido (1872: 22; 1888: 92…).
+ */
+export function getJugadoresBaseDatosHasta(anio: number): JugadorGlobal[] {
+  const porKey = new Map<string, JugadorGlobal>();
+  for (const datos of BASE_DATOS_ANIOS_EMBEDDED) {
+    if (datos.anio > anio) continue;
+    const crudos: any[] = Array.isArray(datos.jugadores) ? (datos.jugadores as any[]) : [];
+    for (const r of crudos) {
+      const pos = normalizarPosicion(r?.posicion ?? r?.position ?? null);
+      const nombre = String(r?.nombre ?? r?.name ?? '');
+      if (!pos || !nombre) continue;
+      const tmId = r?.tmId != null ? Number(r.tmId) : null;
+      const key = `${tmId ?? ''}:${nombre}`;
+      const fila: JugadorGlobal = {
+        tmId,
+        nombre,
+        posicion: pos,
+        posicionRaw: r?.posicion != null ? String(r.posicion) : null,
+        seleccionId: r?.seleccionId != null ? Number(r.seleccionId) : null,
+        seleccionNombre: String(r?.seleccionNombre ?? r?.seleccion ?? ''),
+        foto: r?.foto != null ? String(r.foto) : null,
+        partidos: Number(r?.partidos ?? r?.pj ?? 0),
+        titularidades: Number(r?.titularidades ?? 0),
+        suplencias: Number(r?.suplencias ?? 0),
+        goles: Number(r?.goles ?? 0),
+        amarillas: Number(r?.amarillas ?? 0),
+        rojas: Number(r?.rojas ?? 0),
+        eloGlobal: Number(r?.eloGlobal ?? r?.elo ?? 0),
+      };
+      const prev = porKey.get(key);
+      if (!prev) {
+        porKey.set(key, fila);
+      } else {
+        prev.partidos += fila.partidos;
+        prev.titularidades += fila.titularidades;
+        prev.suplencias += fila.suplencias;
+        prev.goles += fila.goles;
+        prev.amarillas += fila.amarillas;
+        prev.rojas += fila.rojas;
+        prev.foto = prev.foto ?? fila.foto;
+      }
+    }
+  }
+  return [...porKey.values()].sort(
+    (a, b) =>
+      b.eloGlobal - a.eloGlobal ||
+      b.partidos - a.partidos ||
+      b.goles - a.goles ||
+      a.nombre.localeCompare(b.nombre, 'es'),
+  );
+}
+
+/** Jugadores agrupados por sección al corte de un año (2025 = muestras modernas; antes = Base de Datos). */
+export async function getJugadoresAgrupadosCorte(
+  anio: number,
+): Promise<{ titulo: string; jugadores: JugadorGlobal[] }[]> {
+  if (anio === ANIO_JUGADORES_SELECCIONES) return getJugadoresAgrupados(anio);
+  const todos = getJugadoresBaseDatosHasta(anio);
+  return GRUPOS_POSICION.map((g) => ({
+    titulo: g.titulo,
+    jugadores: todos.filter((j) => g.posiciones.includes(j.posicion)),
+  }));
+}
+
+/**
+ * Partidos de un jugador (por id TM) en la Base de Datos hasta un año:
+ * cruza las alineaciones reales de cada partido (perspectiva de su equipo).
+ */
+export function getPartidosDeJugadorBaseDatos(tmId: number, anioHasta: number): PartidoDeJugador[] {
+  if (!tmId || tmId <= 0) return [];
+  const mapJugadores = (lista: JugadorAlineacionGlobal[]): JugadorPartido[] =>
+    lista.map((j) => ({
+      tmId: j.tmId,
+      nombre: j.nombre,
+      posicion: j.posicion,
+      foto: j.foto,
+      rol: j.rol,
+      goles: 0,
+      amarillas: 0,
+      rojas: 0,
+    }));
+  const out: PartidoDeJugador[] = [];
+  for (const p of getTodosLosPartidosBaseDatos()) {
+    if (p.anio > anioHasta || !p.alineaciones) continue;
+    const enLocal = p.alineaciones.local.some((j) => j.tmId === tmId);
+    const enVisitante = p.alineaciones.visitante.some((j) => j.tmId === tmId);
+    if (!enLocal && !enVisitante) continue;
+    const gf = enLocal ? p.golesLocal : p.golesVisitante;
+    const gc = enLocal ? p.golesVisitante : p.golesLocal;
+    out.push({
+      partido: {
+        fecha: p.fecha,
+        rival: enLocal ? p.visitante.nombre : p.local.nombre,
+        rivalId: enLocal ? p.visitante.id : p.local.id,
+        condicion: enLocal ? p.condicionLocal : p.condicionVisitante,
+        etapa: p.etapa,
+        torneo: p.torneo,
+        gf,
+        gc,
+        detalle: p.detalle,
+        oficial: p.oficial,
+        w: enLocal ? p.wLocal : p.wVisitante,
+        resultado: gf > gc ? 'V' : gf === gc ? 'E' : 'D',
+        deltaElo: enLocal ? p.deltaEloLocal : p.deltaEloVisitante,
+        eloDespues: enLocal ? p.eloLocalDespues : p.eloVisitanteDespues,
+      },
+      alineacion: {
+        propia: mapJugadores(p.alineaciones.local),
+        rival: mapJugadores(p.alineaciones.visitante),
+        eventos: [],
+      },
+      seleccionId: enLocal ? p.local.id : p.visitante.id,
+      seleccionNombre: enLocal ? p.local.nombre : p.visitante.nombre,
+    });
   }
   return out.sort((a, b) => b.partido.fecha.localeCompare(a.partido.fecha));
 }

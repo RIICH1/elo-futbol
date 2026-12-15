@@ -1,0 +1,26 @@
+/* Selector de corte temporal `< año >` (tema verde oscuro). */
+.anio-selector {
+  align-items: center;
+  background: #0d1a10;
+  border: 1px solid rgba(129, 199, 132, 0.38);
+  border-radius: 999px;
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 12px;
+  padding: 2px 6px;
+}
+
+.anio-flecha {
+  --padding-start: 6px;
+  --padding-end: 6px;
+  margin: 0;
+  min-height: 32px;
+}
+
+.anio-valor {
+  color: #f5fbf5;
+  font-size: 16px;
+  font-weight: 800;
+  min-width: 52px;
+  text-align: center;
+}

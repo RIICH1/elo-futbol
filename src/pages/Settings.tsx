@@ -27,13 +27,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 
 import { ApkUpdater } from '../plugins/apk-updater';
-import {
-  checkForUpdate,
-  getCurrentVersion,
-  nextVersion,
-  REPO_OWNER,
-  REPO_NAME,
-} from '../services/github.service';
+import { checkForUpdate, getCurrentVersion } from '../services/github.service';
 import {
   getNotificationPermission,
   notifyDownloadComplete,
@@ -42,12 +36,6 @@ import {
 } from '../services/notifications.service';
 import type { UpdateInfo } from '../types/github';
 import './Settings.css';
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
 
 function formatDate(iso: string): string {
   const date = new Date(iso);
@@ -215,13 +203,6 @@ const Settings: React.FC = () => {
             </IonCardHeader>
             <IonCardContent>
               <IonBadge color="primary">Elo Futbol {currentVersion}</IonBadge>
-              <p style={{ marginTop: '8px', color: '#666', fontSize: '13px' }}>
-                Repo: {REPO_OWNER}/{REPO_NAME} (GitHub Releases)
-              </p>
-              <p style={{ color: '#666', fontSize: '13px' }}>
-                Próxima versión sugerida: {nextVersion(currentVersion)} (tags sin
-                “v”: ej. 1.0.1, luego 1.1.0)
-              </p>
             </IonCardContent>
           </IonCard>
 
@@ -252,40 +233,8 @@ const Settings: React.FC = () => {
                     </IonBadge>
                   </div>
                   <p style={{ color: '#666', fontSize: '13px', marginTop: '6px' }}>
-                    Publicada el {formatDate(release.published_at)} · Último chequeo:{' '}
-                    {updateInfo
-                      ? new Date(updateInfo.checkedAt).toLocaleString('es-AR', {
-                          day: '2-digit',
-                          month: '2-digit',
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })
-                      : '—'}
-                    {updateInfo?.fromCache ? ' (caché)' : ''}
+                    Publicada el {formatDate(release.published_at)}
                   </p>
-
-                  {release.body?.trim() && (
-                    <pre
-                      style={{
-                        whiteSpace: 'pre-wrap',
-                        fontSize: '13px',
-                        background: '#f5f5f5',
-                        padding: '10px',
-                        borderRadius: '8px',
-                        marginTop: '10px',
-                        maxHeight: '220px',
-                        overflowY: 'auto',
-                      }}
-                    >
-                      {release.body}
-                    </pre>
-                  )}
-
-                  {apkAsset && (
-                    <p style={{ fontSize: '13px', color: '#555', marginTop: '8px' }}>
-                      APK: {apkAsset.name} ({formatBytes(apkAsset.size)})
-                    </p>
-                  )}
                 </>
               )}
 

@@ -13,6 +13,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import {
+  corteSeleccion,
   enriquecerPartidoGlobal,
   esTorneoDeCompeticion,
   getContinentes,
@@ -22,6 +23,7 @@ import {
   type PartidoGlobal,
   type TorneoContinental,
 } from '../services/elo.service';
+import { AnioSelector, useAnioTab } from '../components/AnioSelector';
 import {
   alineacionDe,
   escudoDeSeleccion,
@@ -84,6 +86,27 @@ const Continentes: React.FC = () => {
   const [continentes, setContinentes] = useState<ContinenteResumen[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // Corte temporal por año (persistido por pestaña).
+  const [anio, anios, setAnioTab] = useAnioTab('continente', 1890);
+  const cambiarAnio = (next: number) => {
+    setAnioTab(next);
+    setStack([{ kind: 'root' }]);
+  };
+
+  /** Mejor equipo del continente en el año (ELO válido, nunca suma de ELOs). */
+  const mejorDe = (c: ContinenteResumen) => {
+    const cortes = c.selecciones
+      .map((s) => corteSeleccion(s, anio))
+      .filter((x) => !x.enRecalculo)
+      .sort((a, b) => b.elo - a.elo || a.seleccion.nombre.localeCompare(b.seleccion.nombre, 'es'));
+    return cortes[0] ?? null;
+  };
+
+  const competicionesDe = (c: ContinenteResumen) =>
+    c.torneosContinentales
+      .filter((t) => t.fundacion <= anio)
+      .sort((a, b) => a.fundacion - b.fundacion || a.nombre.localeCompare(b.nombre, 'es'));
+
   useEffect(() => {
     let cancelado = false;
     getContinentes()
@@ -117,6 +140,7 @@ const Continentes: React.FC = () => {
   const partidosDeCompeticion = (continente: ContinenteResumen, torneo: TorneoContinental) =>
     partidosEnriquecidos.filter(
       (p) =>
+        p.anio <= anio &&
         p.scope === 'continental' &&
         p.continent === continente.confederacion &&
         esTorneoDeCompeticion(p.torneo, torneo.nombre),
@@ -178,6 +202,10 @@ const Continentes: React.FC = () => {
 
       <IonContent className="ct-content">
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {top.kind !== 'partido' && (
+            <AnioSelector anio={anio} anios={anios} onChange={cambiarAnio} />
+          )}
+
           {error ? (
             <div className="ct-card">
               <p className="ct-text" style={{ margin: 0 }}>
@@ -206,11 +234,15 @@ const Continentes: React.FC = () => {
                   <LogoConFallback url={c.escudo} icono={earthOutline} monocromo={c.escudoMonocromo} />
                   <div className="ct-main">
                     <b>{c.nombre}</b>
+                    <span className="ct-sub">
+                      {(() => {
+                        const mejor = mejorDe(c);
+                        return mejor
+                          ? `Mejor: ${mejor.seleccion.nombre} — ${mejor.elo}`
+                          : 'Sin datos todavía';
+                      })()}
+                    </span>
                   </div>
-                  <span className={`ct-elo ${eloClass(c.elo)}`}>
-                    {c.elo}
-                    <span className="ct-elo-label">ELO cont.</span>
-                  </span>
                   <IonIcon icon={chevronForwardOutline} aria-hidden="true" />
                 </div>
               ))}
@@ -236,53 +268,56 @@ const Continentes: React.FC = () => {
                   />
                   <div className="ct-main">
                     <b>{top.continente.nombre}</b>
+                    <span className="ct-sub">
+                      {(() => {
+                        const mejor = mejorDe(top.continente);
+                        return mejor
+                          ? `Mejor: ${mejor.seleccion.nombre} — ${mejor.elo}`
+                          : 'Sin datos todavía';
+                      })()}
+                    </span>
                   </div>
-                  <span className={`ct-elo ${eloClass(top.continente.elo)}`}>
-                    {top.continente.elo}
-                    <span className="ct-elo-label">ELO cont.</span>
-                  </span>
                 </div>
               </div>
 
-              {top.continente.selecciones.length > 0 && (
-                <div className="ct-card">
-                  <div className="ct-card-title">Mejor equipo</div>
-                  {(() => {
-                    const mejor = top.continente.selecciones[0];
-                    return (
-                      <div className="ct-row" style={{ borderBottom: 0 }}>
-                        {mejor.escudo ? (
-                          <img
-                            className="ct-escudo"
-                            src={mejor.escudo}
-                            alt=""
-                            loading="lazy"
-                            onError={ocultarImg}
-                          />
-                        ) : null}
-                        <div className="ct-main">
-                          <b>{mejor.nombre}</b>
-                          <span className="ct-sub">
-                            {mejor.pj != null ? `${mejor.pj} PJ · ` : ''}
-                            {mejor.victorias != null
-                              ? `V${mejor.victorias} E${mejor.empates ?? 0} D${mejor.derrotas ?? 0}`
-                              : 'Sin historial cargado'}
-                          </span>
-                        </div>
-                        <span className={`ct-elo ${eloClass(mejor.elo)}`}>
-                          {mejor.elo}
-                          <span className="ct-elo-label">ELO</span>
+              {(() => {
+                const mejor = mejorDe(top.continente);
+                if (!mejor) return null;
+                const s = mejor.seleccion;
+                return (
+                  <div className="ct-card">
+                    <div className="ct-card-title">Mejor equipo</div>
+                    <div className="ct-row" style={{ borderBottom: 0 }}>
+                      {s.escudo ? (
+                        <img
+                          className="ct-escudo"
+                          src={s.escudo}
+                          alt=""
+                          loading="lazy"
+                          onError={ocultarImg}
+                        />
+                      ) : null}
+                      <div className="ct-main">
+                        <b>{s.nombre}</b>
+                        <span className="ct-sub">
+                          {mejor.cierre
+                            ? `V${mejor.cierre.victorias} E${mejor.cierre.empates} D${mejor.cierre.derrotas} · ${mejor.cierre.pj} PJ`
+                            : 'Sin historial cargado'}
                         </span>
                       </div>
-                    );
-                  })()}
-                </div>
-              )}
+                      <span className={`ct-elo ${eloClass(mejor.elo)}`}>
+                        {mejor.elo}
+                        <span className="ct-elo-label">ELO</span>
+                      </span>
+                    </div>
+                  </div>
+                );
+              })()}
 
               <div className="ct-card">
                 <div className="ct-card-title">Competiciones</div>
-                {top.continente.torneosContinentales.length > 0 ? (
-                  top.continente.torneosContinentales.map((t) => (
+                {competicionesDe(top.continente).length > 0 ? (
+                  competicionesDe(top.continente).map((t) => (
                     <div
                       key={t.nombre}
                       className="ct-row ct-row-tap"
@@ -299,7 +334,7 @@ const Continentes: React.FC = () => {
                       <div className="ct-main">
                         <b>{t.nombre}</b>
                         <span className="ct-sub">
-                          {t.tipo === 'selecciones' ? 'Selecciones' : 'Clubes'}
+                          {t.tipo === 'selecciones' ? 'Selecciones' : 'Clubes'} · desde {t.fundacion}
                         </span>
                       </div>
                       <IonIcon icon={chevronForwardOutline} aria-hidden="true" />
@@ -307,7 +342,7 @@ const Continentes: React.FC = () => {
                   ))
                 ) : (
                   <p className="ct-text" style={{ margin: 0 }}>
-                    Sin competiciones cargadas todavía.
+                    Sin competiciones todavía en este año.
                   </p>
                 )}
               </div>
@@ -315,42 +350,49 @@ const Continentes: React.FC = () => {
               <div className="ct-card">
                 <div className="ct-card-title">Selecciones</div>
                 {top.continente.selecciones.length > 0 ? (
-                  top.continente.selecciones.map((s) => (
-                    <div
-                      key={s.id}
-                      className="ct-row ct-row-tap"
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => navigate('/selecciones')}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') navigate('/selecciones');
-                      }}
-                    >
-                      {s.escudo ? (
-                        <img
-                          className="ct-escudo"
-                          src={s.escudo}
-                          alt=""
-                          loading="lazy"
-                          onError={ocultarImg}
-                        />
-                      ) : null}
-                      <div className="ct-main">
-                        <b>{s.nombre}</b>
-                        <span className="ct-sub">
-                          {s.pj != null ? `${s.pj} PJ · ` : ''}
-                          {s.victorias != null
-                            ? `V${s.victorias} E${s.empates ?? 0} D${s.derrotas ?? 0}`
-                            : 'Sin historial cargado'}
+                  top.continente.selecciones.map((s) => {
+                    const corte = corteSeleccion(s, anio);
+                    return (
+                      <div
+                        key={s.id}
+                        className="ct-row ct-row-tap"
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => navigate('/selecciones')}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') navigate('/selecciones');
+                        }}
+                      >
+                        {s.escudo ? (
+                          <img
+                            className="ct-escudo"
+                            src={s.escudo}
+                            alt=""
+                            loading="lazy"
+                            onError={ocultarImg}
+                          />
+                        ) : null}
+                        <div className="ct-main">
+                          <b>{s.nombre}</b>
+                          <span className="ct-sub">
+                            {corte.enRecalculo
+                              ? 'ELO histórico en recálculo'
+                              : corte.cierre
+                                ? `V${corte.cierre.victorias} E${corte.cierre.empates} D${corte.cierre.derrotas} · ${corte.cierre.pj} PJ`
+                                : 'Sin historial cargado'}
+                          </span>
+                        </div>
+                        <span
+                          className={`ct-elo ${eloClass(corte.elo)}`}
+                          title={corte.enRecalculo ? 'ELO histórico en recálculo' : `ELO al cierre de ${anio}`}
+                        >
+                          {corte.elo}
+                          <span className="ct-elo-label">ELO</span>
                         </span>
+                        <IonIcon icon={chevronForwardOutline} aria-hidden="true" />
                       </div>
-                      <span className={`ct-elo ${eloClass(s.elo)}`}>
-                        {s.elo}
-                        <span className="ct-elo-label">ELO</span>
-                      </span>
-                      <IonIcon icon={chevronForwardOutline} aria-hidden="true" />
-                    </div>
-                  ))
+                    );
+                  })
                 ) : (
                   <p className="ct-text" style={{ margin: 0 }}>
                     Sin selecciones cargadas todavía.

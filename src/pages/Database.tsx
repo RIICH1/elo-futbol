@@ -94,13 +94,14 @@ const Database: React.FC = () => {
                     if (e.key === 'Enter' || e.key === ' ') push({ kind: 'anio', anio: a.anio });
                   }}
                 >
-                  <div className="bd-partido-fecha">{a.anio}</div>
                   <div className="bd-partido-main">
                     <div className="bd-partido-line1">
-                      <b>{a.anio}</b>
+                      <b>
+                        {a.anio} · {a.partidos.length} {a.partidos.length === 1 ? 'partido' : 'partidos'}
+                      </b>
                     </div>
                     <div className="bd-partido-torneo">
-                      {a.partidos.length} {a.partidos.length === 1 ? 'partido' : 'partidos'}
+                      {[...new Set(a.partidos.map((p) => p.torneo))].join(' · ')}
                     </div>
                   </div>
                   <IonIcon icon={chevronForwardOutline} className="bd-partido-chevron" aria-hidden="true" />
