@@ -76,5 +76,5 @@ Android actualiza in-place solo si el APK nuevo está firmado con **la misma key
 ## Notas técnicas
 
 - El workflow usa `softprops/action-gh-release@v2` y verifica el asset con `gh release view`.
-- Runner `ubuntu-latest`: Node 20, JDK 17 (temurin), Android SDK vía `android/setup-android`.
+- Runner `ubuntu-latest`: Node 20, JDK 17 (temurin) y Android SDK vía `android-actions/setup-android@v3` (solo `platform-tools`; acepta licencias con `log-accepted-android-sdk-licenses: false`). Ojo: la acción se nombra con `android-actions/` (plural y con guion); `android/setup-android` no existe.
 - El bump de gradle se hace con `node` (regex sobre `versionCode`/`versionName`).
