@@ -74,16 +74,6 @@
   margin-top: 8px;
 }
 
-.elo-badge-lg {
-  width: 84px;
-  height: 84px;
-  min-width: 84px;
-}
-
-.elo-badge-lg .elo-value {
-  font-size: 19px;
-}
-
 /* Peak ELO + ELO Actual (curva de edad, §9) */
 .elo-pico-grid {
   display: grid;

@@ -1,52 +1,66 @@
 import { IonButton, IonIcon } from '@ionic/react';
 import { chevronBackOutline, chevronForwardOutline } from 'ionicons/icons';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
 import { getAniosConDatos } from '../services/elo.service';
 
 import './AnioSelector.css';
 
-const STORAGE_PREFIX = 'elo-futbol:anio:';
+const STORAGE_KEY = 'elo-futbol:anio-global';
 
 /**
- * Año seleccionado de una pestaña (corte temporal `< año >`), persistido por
- * pestaña: al volver, conserva el año. Solo ofrece años con datos cargados.
+ * Año global único (`añoSeleccionado`): un solo store para toda la app.
+ * Cambiarlo en cualquier pestaña mueve todas (Mundo, Continente,
+ * Selecciones, Clubes, Jugadores y Datos) al mismo corte temporal. El
+ * Modal de Partido no lo toca: muestra el año del partido abierto y al
+ * cerrar se vuelve a este año global.
  */
-export function useAnioTab(
-  tab: string,
-  defaultAnio: number,
-): [number, number[], (anio: number) => void] {
+let anioGlobal: number = (() => {
+  const anios = getAniosConDatos();
+  try {
+    const guardado = Number(localStorage.getItem(STORAGE_KEY));
+    if (Number.isFinite(guardado) && guardado > 0 && anios.includes(guardado)) return guardado;
+  } catch {
+    /* sin storage: default de abajo */
+  }
+  return anios.includes(1890) ? 1890 : (anios[anios.length - 1] ?? 1890);
+})();
+
+const suscriptores = new Set<() => void>();
+
+function suscribir(fn: () => void): () => void {
+  suscriptores.add(fn);
+  return () => {
+    suscriptores.delete(fn);
+  };
+}
+
+function leerAnio(): number {
+  return anioGlobal;
+}
+
+export function useAnioGlobal(): [number, number[], (anio: number) => void] {
+  const anio = useSyncExternalStore(suscribir, leerAnio, leerAnio);
   const anios = useMemo(() => getAniosConDatos(), []);
-  const [anio, setAnioState] = useState<number>(() => {
+  const setAnio = useCallback((next: number) => {
+    if (next === anioGlobal) return;
+    anioGlobal = next;
     try {
-      const guardado = Number(localStorage.getItem(`${STORAGE_PREFIX}${tab}`));
-      if (Number.isFinite(guardado) && guardado > 0 && anios.includes(guardado)) return guardado;
+      localStorage.setItem(STORAGE_KEY, String(next));
     } catch {
-      /* sin storage: se usa el default de la pestaña */
+      /* modo privado: el año solo vive en memoria */
     }
-    return anios.includes(defaultAnio) ? defaultAnio : (anios[anios.length - 1] ?? defaultAnio);
-  });
-
-  const setAnio = useCallback(
-    (next: number) => {
-      setAnioState(next);
-      try {
-        localStorage.setItem(`${STORAGE_PREFIX}${tab}`, String(next));
-      } catch {
-        /* modo privado: el año solo vive en estado de pantalla */
-      }
-    },
-    [tab],
-  );
-
+    suscriptores.forEach((fn) => fn());
+  }, []);
   return [anio, anios, setAnio];
 }
 
 /**
- * Selector `< año >` con flechas: corte temporal de la pestaña. No es un
- * filtro de usuario: al cambiar, toda la vista se recalcula para ese año.
+ * `< año >` único y fijo: pill centrado, mismo estilo en todas las
+ * pantallas (incluido Datos y niveles internos). Flechas deshabilitadas
+ * en los extremos del rango con datos.
  */
-export const AnioSelector: React.FC<{
+export const YearSelector: React.FC<{
   anio: number;
   anios: number[];
   onChange: (anio: number) => void;
@@ -83,3 +97,6 @@ export const AnioSelector: React.FC<{
     </div>
   );
 };
+
+/** @deprecated Nombre anterior del componente; usar `YearSelector`. */
+export const AnioSelector = YearSelector;

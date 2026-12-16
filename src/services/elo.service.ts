@@ -2,12 +2,8 @@ import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite';
 import type { SQLiteDBConnection } from '@capacitor-community/sqlite';
 import { Preferences } from '@capacitor/preferences';
 
-import tipo2025 from '../../public/historico/2025.json';
 import seleccionesData from '../../public/historico/selecciones.json';
 import torneosNacionalesData from '../../public/historico/torneos_nacionales.json';
-import argentinaEloData from '../../public/historico/selecciones_elo/3437.json';
-import uruguayEloData from '../../public/historico/selecciones_elo/3449.json';
-import brasilEloData from '../../public/historico/selecciones_elo/3439.json';
 import baseDatosIndexData from '../../public/historico/base_datos/index.json';
 import baseDatos1872Data from '../../public/historico/base_datos/1872.json';
 import baseDatos1888Data from '../../public/historico/base_datos/1888.json';
@@ -15,8 +11,6 @@ import baseDatos1889Data from '../../public/historico/base_datos/1889.json';
 import baseDatos1890Data from '../../public/historico/base_datos/1890.json';
 import seleccionesGlobalData from '../../public/historico/base_datos/selecciones_global.json';
 import clubesGlobalData from '../../public/historico/base_datos/clubes_global.json';
-import argentinaJugadoresData from '../../public/historico/seleccion_jugadores/3437.json';
-import uruguayJugadoresData from '../../public/historico/seleccion_jugadores/3449.json';
 import banderasData from '../../public/historico/seleccion_jugadores/banderas.json';
 import jugadoresFotosData from '../../public/historico/jugadores_fotos.json';
 
@@ -49,34 +43,6 @@ import {
 
 export type { CurvaEloJugador, EloJugadorAnioDinamico } from './eloJugadorCurva';
 
-/**
- * JSON 2025 embebido en el bundle (Vite copia `public/` a `www/` al build,
- * pero en Capacitor/Safari web el fetch de esa ruta puede fallar por
- * origen/ruta. Al importarlo estático queda incluido en el bundle y la
- * importación no depende de la red.
- */
-const HISTORICO_2025_EMBEDDED = tipo2025 as {
-  anio?: number;
-  equipos?: any[];
-  jugadores_argentinos?: any[];
-  jugadores?: any[];
-  ligas?: any[];
-};
-
-export interface HistoricoLiga {
-  nombre: string;
-  torneos: string[];
-}
-
-const HISTORICO_2025_LIGAS: HistoricoLiga[] = (HISTORICO_2025_EMBEDDED.ligas ?? []).map((l: any) => ({
-  nombre: String(l?.nombre ?? ''),
-  torneos: Array.isArray(l?.torneos) ? l.torneos.map((t: any) => String(t)) : [],
-}));
-
-export async function getLigasHistorico(year: number): Promise<HistoricoLiga[]> {
-  if (year !== 2025) return [];
-  return HISTORICO_2025_LIGAS;
-}
 
 // ---------------------------------------------------------------------
 // Selecciones nacionales (top 50 FIFA, ELO base 0 por ahora)
@@ -305,15 +271,8 @@ function parseEloPorAnio(row: any): EloAnio[] | undefined {
     .sort((a, b) => a.anio - b.anio);
 }
 
-/**
- * Históricos ELO calculados embebidos, uno por selección procesada
- * (Argentina 3437, Uruguay 3449, Brasil 3439).
- */
-const HISTORICOS_ELO_EMBEDDED: any[] = [
-  argentinaEloData as any,
-  uruguayEloData as any,
-  brasilEloData as any,
-];
+const HISTORICOS_ELO_EMBEDDED: any[] = [];
+
 
 /**
  * Series del cálculo global multilateral desde 1888
@@ -560,20 +519,11 @@ export function corteSeleccion(s: SeleccionSummary, anio: number): SeleccionCort
   if (IDS_MULTILATERAL.has(s.id) && cierre) {
     return { seleccion: s, elo: cierre.elo, enRecalculo: false, cierre };
   }
-  if (IDS_SERIE_INDIVIDUAL.has(s.id) && anio === ANIO_JUGADORES_SELECCIONES) {
-    return { seleccion: s, elo: s.elo, enRecalculo: false, cierre };
-  }
-  if (IDS_MULTILATERAL.has(s.id) || IDS_SERIE_INDIVIDUAL.has(s.id)) {
-    return { seleccion: s, elo: 0, enRecalculo: true, cierre: null };
-  }
-  // Sin serie histórica: su ELO es foto moderna; solo vale en el año moderno.
-  if (anio === ANIO_JUGADORES_SELECCIONES) {
-    return { seleccion: s, elo: s.elo, enRecalculo: false, cierre };
-  }
+  // Sin cálculo multilateral para este año: ELO 0 coherente, sin mezclar bases.
   return { seleccion: s, elo: 0, enRecalculo: true, cierre: null };
 }
 
-/** Ranking de selecciones al corte de un año (ELO desc; en recálculo = 0). */
+/** Ranking de selecciones al corte de un año (ELO desc; sin dato válido = 0). */
 export function getSeleccionesCorte(lista: SeleccionSummary[], anio: number): SeleccionCorte[] {
   return lista
     .map((s) => corteSeleccion(s, anio))
@@ -733,7 +683,6 @@ export function getBaseDatosAnio(anio: number): BaseDatosAnio | null {
  */
 export function getAniosConDatos(): number[] {
   const set = new Set<number>(BASE_DATOS_ANIOS_EMBEDDED.map((d) => d.anio));
-  set.add(ANIO_JUGADORES_SELECCIONES);
   return [...set].sort((a, b) => a - b);
 }
 
@@ -1658,10 +1607,8 @@ export interface AlineacionPartido {
   estadisticas?: Record<string, { local: string; visitante: string }> | null;
 }
 
-const JUGADORES_EMBEDDED: any[] = [
-  argentinaJugadoresData as any,
-  uruguayJugadoresData as any,
-];
+const JUGADORES_EMBEDDED: any[] = [];
+
 
 /** Selecciones que ya tienen jugadores extraídos (para el selector en UI). */
 export const SELECCIONES_CON_JUGADORES: { id: number; nombre: string }[] =
@@ -1866,8 +1813,6 @@ export function normalizarPosicion(raw: string | null | undefined): PosicionJuga
   return null;
 }
 
-/** Año de las plantillas de selecciones ya extraídas (ARG/URU). */
-export const ANIO_JUGADORES_SELECCIONES = 2025;
 
 /** Jugador para el ranking global por año/posición (pestaña Jugadores). */
 export interface JugadorGlobal {
@@ -1897,16 +1842,12 @@ export interface JugadorGlobal {
 /** Años seleccionables en Jugadores: los de Base de Datos + plantillas 2025. */
 export function getAniosJugadores(): number[] {
   const anios = new Set<number>(getBaseDatosAnios().map((a) => a.anio));
-  anios.add(ANIO_JUGADORES_SELECCIONES);
   return [...anios].sort((a, b) => a - b);
 }
 
 /**
- * Jugadores de un año y una posición ordenados por ELO global individual
- * (desc; desempate PJ/goles/nombre).
- * - Años de Base de Datos: desde `jugadores` del año (alineaciones
- *   futuras; hoy [] → lista vacía y la UI muestra "sin datos").
- * - 2025: plantillas de selecciones extraídas (ARG/URU), ELO global 0.
+ * Jugadores de un año y una posición (desc; desempate PJ/goles/nombre),
+ * desde `jugadores` del año de la Base de Datos global.
  */
 export async function getJugadoresGlobal(
   anio: number,
@@ -1916,36 +1857,8 @@ export async function getJugadoresGlobal(
   if (!canon) return [];
   let lista: JugadorGlobal[] = [];
 
-  if (anio === ANIO_JUGADORES_SELECCIONES) {
-    const porSeleccion = await Promise.all(
-      SELECCIONES_CON_JUGADORES.map(async (s) => {
-        const jugadores = await getJugadoresSeleccion(s.id);
-        return jugadores
-          .filter((j) => normalizarPosicion(j.posicion) === canon)
-          .map(
-            (j): JugadorGlobal => ({
-              tmId: j.tmId,
-              nombre: j.nombre,
-              posicion: canon,
-              posicionRaw: j.posicion,
-              seleccionId: s.id,
-              seleccionNombre: s.nombre,
-              foto: j.foto ?? fotoJugador(j.tmId),
-              partidos: j.partidos,
-              titularidades: j.titularidades,
-              suplencias: j.suplencias,
-              goles: j.goles,
-              amarillas: j.amarillas,
-              rojas: j.rojas,
-              eloGlobal: 0,
-            }),
-          );
-      }),
-    );
-    lista = porSeleccion.flat();
-  } else {
-    const datos = getBaseDatosAnio(anio);
-    const crudos: any[] = Array.isArray(datos?.jugadores) ? (datos!.jugadores as any[]) : [];
+  const datos = getBaseDatosAnio(anio);
+  const crudos: any[] = Array.isArray(datos?.jugadores) ? (datos!.jugadores as any[]) : [];
     lista = crudos
       .map((r) => {
         const posRaw = r?.posicion ?? r?.position ?? null;
@@ -1967,7 +1880,6 @@ export async function getJugadoresGlobal(
         } as JugadorGlobal;
       })
       .filter((j) => j.nombre && j.posicion === canon);
-  }
 
   return lista.sort(
     (a, b) =>
@@ -2022,36 +1934,6 @@ export interface PartidoDeJugador {
  * alineaciones cargadas (ARG/URU): cruza la alineación propia embebida con
  * la serie histórica de esa selección. Orden descendente por fecha.
  */
-export function getPartidosDeJugador(tmId: number): PartidoDeJugador[] {
-  if (!tmId || tmId <= 0) return [];
-  const out: PartidoDeJugador[] = [];
-  for (const data of JUGADORES_EMBEDDED) {
-    if (!data || !Array.isArray(data.partidos)) continue;
-    const seleccionId = Number(data.seleccionId ?? 0);
-    const seleccionNombre = String(data.nombre ?? '');
-    const historico = HISTORICOS_ELO_EMBEDDED.find(
-      (h) => Number((h as any)?.seleccionId ?? 0) === seleccionId,
-    );
-    const partidosHist = new Map<string, PartidoSeleccion>(
-      (parsePartidos(historico ?? {}) ?? []).map((p) => [`${p.fecha}|${p.rival}`, p]),
-    );
-    const alineaciones = alineacionesDesdeEmbedded(seleccionId);
-    for (const partido of data.partidos as any[]) {
-      const propia: any[] = Array.isArray(partido.alineacionPropia) ? partido.alineacionPropia : [];
-      if (!propia.some((j) => Number(j?.tmId) === tmId)) continue;
-      const clave = `${String(partido.fecha)}|${String(partido.rival)}`;
-      const hist = partidosHist.get(clave);
-      if (!hist) continue;
-      out.push({
-        partido: hist,
-        alineacion: alineaciones[clave] ?? null,
-        seleccionId,
-        seleccionNombre,
-      });
-    }
-  }
-  return out.sort((a, b) => b.partido.fecha.localeCompare(a.partido.fecha));
-}
 
 /**
  * Jugadores de la Base de Datos que jugaron hasta un año (agregado por id TM
@@ -2112,7 +1994,6 @@ export function getJugadoresBaseDatosHasta(anio: number): JugadorGlobal[] {
 export async function getJugadoresAgrupadosCorte(
   anio: number,
 ): Promise<{ titulo: string; jugadores: JugadorGlobal[] }[]> {
-  if (anio === ANIO_JUGADORES_SELECCIONES) return getJugadoresAgrupados(anio);
   const todos = getJugadoresBaseDatosHasta(anio);
   return GRUPOS_POSICION.map((g) => ({
     titulo: g.titulo,
@@ -2431,26 +2312,6 @@ function buildJugadoresUnificados(): JugadorUnificado[] {
     return map.get(tmId)!;
   };
 
-  // Clubes 2025 (dataset de argentinos en el mundo).
-  const clubes: any[] =
-    (HISTORICO_2025_EMBEDDED.jugadores_argentinos as any[]) ??
-    (HISTORICO_2025_EMBEDDED.jugadores as any[]) ??
-    [];
-  for (const j of clubes) {
-    const tmId = Number(j.id);
-    if (!tmId || !j.nombre) continue;
-    const u = get(tmId);
-    u.nombre = String(j.nombre);
-    u.posicion = j.posicion != null ? String(j.posicion) : u.posicion;
-    u.clubActual = j.club != null ? String(j.club) : u.clubActual;
-    u.clubId = j.clubId != null ? String(j.clubId) : u.clubId;
-    u.nacionalidad = 'Argentina';
-    u.valorTexto = j.valor != null ? String(j.valor) : u.valorTexto;
-    u.valorEur = j.valorEur != null ? Number(j.valorEur) : u.valorEur;
-    u.eloClubes = j.elo != null ? Number(j.elo) : u.eloClubes;
-    u.fotoUrl = u.fotoUrl ?? fotoJugador(tmId);
-  }
-
   // Muestras de selección (agregados por jugador propio).
   for (const data of JUGADORES_EMBEDDED) {
     if (!data || !Array.isArray(data.jugadores)) continue;
@@ -2560,90 +2421,10 @@ export async function getJugadorPorId(tmId: number): Promise<JugadorUnificado | 
   return jugadoresUnificadosEmbedded().find((u) => u.tmId === tmId) ?? null;
 }
 
-/**
- * Fila de jugador importado del histórico 2025 (tabla elo_jugadores).
- */
-export interface HistoricoJugador {
-  /** Id de Transfermarkt (0 si solo se conoce por nombre). */
-  id: number;
-  nombre: string;
-  posicion: string;
-  club: string;
-  /** Id del club en Transfermarkt ("" si no se conoce). */
-  clubId: string;
-  /** Escudo del club derivado del clubId ("" si no hay clubId). */
-  escudoUrl: string;
-  /** Valor numérico en euros. */
-  valor: number;
-  /** Valor tal como venía en el JSON ("120,00 M€"). */
-  valorTexto: string;
-  elo: number;
-}
-
 /** Escudo CDN de un club de Transfermarkt a partir de su id. */
 export function escudoPorClubId(clubId: string | number): string {
   const id = String(clubId ?? '').trim();
   return id ? `https://img.a.transfermarkt.technology/wappen/small/${id}.png?lm=1` : '';
-}
-
-function jugadorDesdeFila(row: any): HistoricoJugador {
-  const clubId = String(row.club_id ?? row.clubId ?? '');
-  return {
-    id: Number(row.jugador_id ?? row.id ?? 0) || 0,
-    nombre: String(row.nombre ?? ''),
-    posicion: String(row.posicion ?? ''),
-    club: String(row.club ?? ''),
-    clubId,
-    escudoUrl: escudoPorClubId(clubId),
-    valor: Number(row.valor ?? row.valorEur ?? 0),
-    valorTexto: String(row.valor_texto ?? row.valorTexto ?? ''),
-    elo: Number(row.elo_actual ?? row.elo ?? 0),
-  };
-}
-
-/** Jugadores del JSON embebido: SOLO fallback si SQLite está vacío/no disponible. */
-function jugadoresDesdeEmbedded(): HistoricoJugador[] {
-  const list: any[] =
-    (HISTORICO_2025_EMBEDDED.jugadores_argentinos as any[]) ??
-    (HISTORICO_2025_EMBEDDED.jugadores as any[]) ??
-    [];
-  return list
-    .filter((j) => j?.nombre)
-    .map((j) =>
-      jugadorDesdeFila({
-        jugador_id: j.id,
-        nombre: j.nombre,
-        posicion: j.posicion ?? '',
-        club: j.club ?? '',
-        club_id: j.clubId ?? '',
-        valorEur: j.valorEur ?? 0,
-        valor_texto: j.valor ?? '',
-        elo: j.elo ?? 0,
-      }),
-    );
-}
-
-/**
- * Jugadores del año desde `elo_jugadores`. Si la tabla está vacía (web sin
- * SQLite, DB recién creada o importación fallida) cae al JSON embebido del
- * bundle para que la UI nunca quede en 0 habiendo datos reales en el APK.
- */
-export async function getHistoricoJugadores(year: number): Promise<HistoricoJugador[]> {
-  const conn = await getDb();
-  if (!conn) {
-    return year === 2025 ? jugadoresDesdeEmbedded() : [];
-  }
-  const sql =
-    year != null
-      ? 'SELECT * FROM elo_jugadores WHERE anio = ? ORDER BY elo_actual DESC, nombre ASC'
-      : 'SELECT * FROM elo_jugadores ORDER BY elo_actual DESC, nombre ASC';
-  const res = await conn.query(sql, year != null ? [year] : []);
-  const rows = (res.values ?? []).map(jugadorDesdeFila).filter((j) => j.nombre);
-  if (rows.length === 0 && year === 2025) {
-    console.warn('[EloFutbol] elo_jugadores vacío para 2025: fallback al JSON embebido');
-    return jugadoresDesdeEmbedded();
-  }
-  return rows;
 }
 
 /**
@@ -3171,142 +2952,6 @@ export async function getEloHistorico(
   return typeof v === 'number' ? v : null;
 }
 
-export const AVAILABLE_HISTORICAL_YEARS = [2025];
-
-export async function importarHistorialAnual(
-  anio: number,
-): Promise<{ equipos: number; jugadores: number; ligas: number; registros: number } | null> {
-  const result = { equipos: 0, jugadores: 0, ligas: 0, registros: 0 };
-
-  // 1) JSON embebido (bundle) — no depende de la red ni de la ruta en `www/`.
-  let data: any = HISTORICO_2025_EMBEDDED;
-  let origen = 'bundle(src/public/historico/2025.json)';
-
-  // 2) Si el JSON embebido no tiene equipos, se intenta la URL remota.
-  if (!Array.isArray(data?.equipos) || data.equipos.length === 0) {
-    const paths = [`/historico/${anio}.json`, `./historico/${anio}.json`];
-    let remoto: any = null;
-    let okPath = '';
-    for (const p of paths) {
-      try {
-        const res = await fetch(p);
-        if (!res.ok) {
-          console.warn(`[EloFutbol] historial ${anio}: ${p} respondió ${res.status}`);
-          continue;
-        }
-        remoto = await res.json();
-        okPath = p;
-        break;
-      } catch (e) {
-        console.warn(`[EloFutbol] fallo fetch historial ${anio} en ${p}`, e);
-      }
-    }
-    if (!remoto) {
-      console.error(`[EloFutbol] No se pudo cargar el JSON ${anio}: ni bundle ni fetch`);
-      return null;
-    }
-    data = remoto;
-    origen = okPath;
-  }
-
-  const anioReal = anio ?? (typeof data?.anio === 'number' ? data.anio : 2025);
-  const conn = await getDb();
-  const equiposList: any[] = Array.isArray(data.equipos) ? data.equipos : [];
-  const jugadoresList: any[] =
-    Array.isArray(data.jugadores_argentinos) && data.jugadores_argentinos.length > 0
-      ? data.jugadores_argentinos
-      : Array.isArray(data.jugadores)
-        ? data.jugadores
-        : [];
-
-  for (const eq of equiposList) {
-    if (!eq?.nombre) continue;
-    const teamId = Math.abs(hashCode(eq.nombre)) || 1;
-    await ensureEquipo(conn, teamId, eq.nombre);
-    const eloPorAnio: Record<string, number> = eq.elo_por_anio ?? {};
-    if (typeof eq.elo === 'number' && eloPorAnio[String(anioReal)] == null) {
-      eloPorAnio[String(anioReal)] = eq.elo;
-    }
-    for (const [a, elo] of Object.entries(eloPorAnio)) {
-      if (elo == null) continue;
-      if (conn) {
-        await conn.run(
-          `INSERT OR REPLACE INTO elo_historico (equipo_id, anio, elo) VALUES (?, ?, ?)`,
-          [teamId, Number(a), Number(elo)],
-        );
-      }
-      result.registros++;
-    }
-    if (conn) {
-      // Una sola actualización con todo lo que trae el JSON: V-E-D, puntos,
-      // partidos, escudo y el ELO del año también a `elo_actual` (sin esto
-      // la lista de Equipos mostraba ELO 0 para todos los clubes de 2025).
-      await conn.run(
-        `UPDATE equipos SET
-           victorias = ?, empates = ?, derrotas = ?, puntos = ?, played = ?,
-           escudo = COALESCE(NULLIF(?, ''), escudo),
-           elo_actual = CASE WHEN ? = 1 THEN ? ELSE elo_actual END,
-           nombre = COALESCE(NULLIF(?, ''), nombre)
-         WHERE id = ?`,
-        [
-          Number(eq.v ?? 0),
-          Number(eq.e ?? 0),
-          Number(eq.d ?? 0),
-          Number(eq.points ?? 0),
-          Number(eq.played ?? 0),
-          String(eq.escudo ?? ''),
-          typeof eq.elo === 'number' ? 1 : 0,
-          typeof eq.elo === 'number' ? Number(eq.elo) : 0,
-          eq.nombre ?? '',
-          teamId,
-        ],
-      );
-    }
-    result.equipos++;
-  }
-
-  // Jugadores: un solo INSERT OR REPLACE por (id, anio).
-  // Limpiar registros previos del año para evitar duplicados al migrar PK (nombre hash -> id TM).
-  if (conn) {
-    await conn.run('DELETE FROM elo_jugadores WHERE anio = ?', [anioReal]);
-  }
-  for (const pj of jugadoresList) {
-    if (!pj?.nombre) continue;
-    const pid = pj?.id != null && !Number.isNaN(Number(pj.id))
-      ? Number(pj.id)
-      : (Math.abs(hashCode(pj.nombre)) || 1);
-    const eloVal = typeof pj.elo === 'number' ? pj.elo : 0;
-    const valorNum =
-      typeof pj.valorEur === 'number'
-        ? pj.valorEur
-        : Number(String(pj.valor ?? 0).replace(/[^\d.-]/g, '') || 0);
-    if (conn) {
-      await conn.run(
-        `INSERT OR REPLACE INTO elo_jugadores (jugador_id, nombre, posicion, club, club_id, valor, valor_texto, elo_actual, anio)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [
-          pid,
-          pj.nombre,
-          pj.posicion ?? '',
-          pj.club ?? '',
-          String(pj.clubId ?? ''),
-          valorNum,
-          String(pj.valor ?? ''),
-          eloVal,
-          anioReal,
-        ],
-      );
-    }
-    result.jugadores++;
-  }
-
-  // Ligas/torneos del país (para el TreeView de Selecciones).
-  const ligas = Array.isArray(data.ligas) ? data.ligas : [];
-  result.ligas = ligas.length;
-  console.log(`[EloFutbol] Historial ${anioReal} importado desde ${origen}: equipos=${result.equipos}, jugadores=${result.jugadores}, ligas=${result.ligas}, elo_registros=${result.registros}`);
-  return result;
-}
-
 export async function getAllPlayerElos(year?: number): Promise<Record<string, number>> {
   const conn = await getDb();
   const out: Record<string, number> = {};
@@ -3375,55 +3020,6 @@ function equipoDesdeFila(row: any, eloOverride?: number): TeamSummary {
     puntos: Number(row.puntos ?? row.points ?? 0),
     played: Number(row.played ?? 0),
   };
-}
-
-/** Equipos del JSON embebido: SOLO fallback si SQLite está vacío/no disponible. */
-function equiposDesdeEmbedded(): TeamSummary[] {
-  const list: any[] = (HISTORICO_2025_EMBEDDED.equipos as any[]) ?? [];
-  return list
-    .filter((eq) => eq?.nombre)
-    .map((eq) =>
-      equipoDesdeFila({
-        id: Number(eq.id) || Math.abs(hashCode(eq.nombre)) || 1,
-        nombre: eq.nombre,
-        elo: eq.elo ?? 0,
-        v: eq.v ?? 0,
-        e: eq.e ?? 0,
-        d: eq.d ?? 0,
-        escudo: eq.escudo ?? '',
-        points: eq.points ?? 0,
-        played: eq.played ?? 0,
-      }),
-    )
-    .sort((a, b) => b.elo - a.elo);
-}
-
-/**
- * Equipos del año desde `elo_historico` (ELO al cierre del año) cruzado con
- * `equipos` (escudo, V-E-D, puntos). Ordenados por ELO descendente.
- * Fallback al JSON embebido si la tabla está vacía o no hay SQLite.
- */
-export async function getHistoricoEquipos(year: number): Promise<TeamSummary[]> {
-  const conn = await getDb();
-  if (!conn) {
-    return year === 2025 ? equiposDesdeEmbedded() : [];
-  }
-  const res = await conn.query(
-    `SELECT e.id AS id, e.nombre AS nombre, e.escudo AS escudo,
-            e.victorias AS victorias, e.empates AS empates, e.derrotas AS derrotas,
-            e.puntos AS puntos, e.played AS played, h.elo AS elo
-       FROM elo_historico h
-       JOIN equipos e ON e.id = h.equipo_id
-      WHERE h.anio = ?
-      ORDER BY h.elo DESC, e.nombre ASC`,
-    [year],
-  );
-  const rows = (res.values ?? []).map((row) => equipoDesdeFila(row));
-  if (rows.length === 0 && year === 2025) {
-    console.warn('[EloFutbol] elo_historico vacío para 2025: fallback al JSON embebido');
-    return equiposDesdeEmbedded();
-  }
-  return rows;
 }
 
 export async function getAllTeams(): Promise<TeamSummary[]> {

@@ -8,7 +8,7 @@ import {
   escudoPorClubId,
   fotoJugador,
   getJugadorPorId,
-  getPartidosDeJugador,
+  getPartidosDeJugadorBaseDatos,
   urlBanderaSeleccion,
   type AlineacionPartido,
   type JugadorAlineacionGlobal,
@@ -16,6 +16,7 @@ import {
   type PartidoGlobal,
   type PartidoSeleccion,
 } from '../services/elo.service';
+import { useAnioGlobal } from './AnioSelector';
 import { MatchDetailModal } from '../pages/Home';
 import PlayerDetail from '../pages/PlayerDetail';
 import type { Player } from '../types/transfermarkt';
@@ -194,10 +195,14 @@ export const MatchScreen: React.FC<MatchScreenProps> = (props) => {
     banderaRivalUrl: props.banderaRivalUrl,
   });
   const [jugador, setJugador] = useState<JugadorAbierto | null>(null);
+  const [anioGlobal] = useAnioGlobal();
 
   const partidosJugador = useMemo(
-    () => (jugador?.tmId != null ? getPartidosDeJugador(jugador.tmId) : []),
-    [jugador],
+    () =>
+      jugador?.tmId != null
+        ? getPartidosDeJugadorBaseDatos(jugador.tmId, anioGlobal)
+        : [],
+    [jugador, anioGlobal],
   );
 
   // Botón atrás de Android: primero cierra la ficha (vuelve al partido);

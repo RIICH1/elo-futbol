@@ -38,7 +38,7 @@ import {
   PartidoGlobalRow,
   partidoSeleccionDe,
 } from '../components/MatchScreen';
-import { AnioSelector, useAnioTab } from '../components/AnioSelector';
+import { YearSelector, useAnioGlobal } from '../components/AnioSelector';
 
 import './ContinentesLigas.css';
 
@@ -102,13 +102,8 @@ const Mundo: React.FC = () => {
   const [confPorId, setConfPorId] = useState<Map<number, string>>(new Map());
   const [cargando, setCargando] = useState(true);
 
-  // Corte temporal por año (persistido por pestaña): solo competiciones
-  // fundadas hasta ese año y ediciones jugadas hasta ese año.
-  const [anio, anios, setAnioTab] = useAnioTab('mundo', 1890);
-  const cambiarAnio = (next: number) => {
-    setAnioTab(next);
-    setStack([{ kind: 'root' }]);
-  };
+  // Corte temporal: año global único de la app.
+  const [anio, anios, setAnio] = useAnioGlobal();
 
   const competicionesVisibles = useMemo(
     () =>
@@ -205,7 +200,7 @@ const Mundo: React.FC = () => {
       <IonContent className="ct-content">
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {top.kind !== 'partido' && (
-            <AnioSelector anio={anio} anios={anios} onChange={cambiarAnio} />
+            <YearSelector anio={anio} anios={anios} onChange={setAnio} />
           )}
 
           {top.kind === 'root' && (

@@ -23,7 +23,7 @@ import {
   type PartidoGlobal,
   type TorneoContinental,
 } from '../services/elo.service';
-import { AnioSelector, useAnioTab } from '../components/AnioSelector';
+import { YearSelector, useAnioGlobal } from '../components/AnioSelector';
 import {
   alineacionDe,
   escudoDeSeleccion,
@@ -86,12 +86,8 @@ const Continentes: React.FC = () => {
   const [continentes, setContinentes] = useState<ContinenteResumen[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Corte temporal por año (persistido por pestaña).
-  const [anio, anios, setAnioTab] = useAnioTab('continente', 1890);
-  const cambiarAnio = (next: number) => {
-    setAnioTab(next);
-    setStack([{ kind: 'root' }]);
-  };
+  // Corte temporal: año global único de la app.
+  const [anio, anios, setAnio] = useAnioGlobal();
 
   /** Mejor equipo del continente en el año (ELO válido, nunca suma de ELOs). */
   const mejorDe = (c: ContinenteResumen) => {
@@ -203,7 +199,7 @@ const Continentes: React.FC = () => {
       <IonContent className="ct-content">
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {top.kind !== 'partido' && (
-            <AnioSelector anio={anio} anios={anios} onChange={cambiarAnio} />
+            <YearSelector anio={anio} anios={anios} onChange={setAnio} />
           )}
 
           {error ? (
@@ -375,17 +371,12 @@ const Continentes: React.FC = () => {
                         <div className="ct-main">
                           <b>{s.nombre}</b>
                           <span className="ct-sub">
-                            {corte.enRecalculo
-                              ? 'ELO histórico en recálculo'
-                              : corte.cierre
-                                ? `V${corte.cierre.victorias} E${corte.cierre.empates} D${corte.cierre.derrotas} · ${corte.cierre.pj} PJ`
-                                : 'Sin historial cargado'}
+                            {corte.cierre
+                              ? `V${corte.cierre.victorias} E${corte.cierre.empates} D${corte.cierre.derrotas} · ${corte.cierre.pj} PJ`
+                              : 'Sin datos todavía'}
                           </span>
                         </div>
-                        <span
-                          className={`ct-elo ${eloClass(corte.elo)}`}
-                          title={corte.enRecalculo ? 'ELO histórico en recálculo' : `ELO al cierre de ${anio}`}
-                        >
+                        <span className={`ct-elo ${eloClass(corte.elo)}`} title={`ELO al cierre de ${anio}`}>
                           {corte.elo}
                           <span className="ct-elo-label">ELO</span>
                         </span>

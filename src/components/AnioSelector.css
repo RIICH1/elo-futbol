@@ -1,13 +1,17 @@
-/* Selector de corte temporal `< año >` (tema verde oscuro). */
+/* `< año >` único: pill centrado y fijo arriba (no desaparece con el scroll). */
 .anio-selector {
   align-items: center;
   background: #0d1a10;
   border: 1px solid rgba(129, 199, 132, 0.38);
   border-radius: 999px;
-  display: inline-flex;
+  display: flex;
   gap: 2px;
-  margin-bottom: 12px;
+  margin: 0 auto 12px;
   padding: 2px 6px;
+  position: sticky;
+  top: 8px;
+  width: fit-content;
+  z-index: 20;
 }
 
 .anio-flecha {

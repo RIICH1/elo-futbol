@@ -8,9 +8,6 @@ import {
   IonLabel,
   IonList,
   IonPage,
-  IonRefresher,
-  IonRefresherContent,
-  IonSpinner,
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
@@ -20,7 +17,6 @@ import {
   football,
   personCircleOutline,
   personOutline,
-  refreshOutline,
   shieldOutline,
   swapHorizontal,
   trophyOutline,
@@ -30,7 +26,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import {
-  ANIO_JUGADORES_SELECCIONES,
   corteSeleccion,
   escudoHistoricoRival,
   escudoPorClubId,
@@ -38,15 +33,11 @@ import {
   getAlineacionesPorSeleccion,
   getClubDetalleCorte,
   getClubesCorte,
-  getHistoricoEquipos,
   getJugadoresAgrupadosCorte,
   getJugadorPorId,
-  getPartidosDeJugador,
   getPartidosDeJugadorBaseDatos,
   getSelecciones,
   getSeleccionesCorte,
-  importarJugadoresSeleccion,
-  importarJugadoresUnificado,
   importarSelecciones,
   urlBanderaSeleccion,
   type AlineacionPartido,
@@ -59,9 +50,8 @@ import {
   type PartidoSeleccion,
   type SeleccionCorte,
   type SeleccionSummary,
-  type TeamSummary,
 } from '../services/elo.service';
-import { AnioSelector, useAnioTab } from '../components/AnioSelector';
+import { YearSelector, useAnioGlobal } from '../components/AnioSelector';
 import PlayerDetail from './PlayerDetail';
 import type { Player } from '../types/transfermarkt';
 
@@ -185,12 +175,9 @@ const JugadorGlobalRow: React.FC<{
       </IonLabel>
 
       <div slot="end">
-        <div
-          className={`elo-badge ${eloClass(j.eloGlobal)}`}
-          title="ELO global individual por posición"
-        >
-          <span className="elo-value">{Math.round(j.eloGlobal)}</span>
-          <span className="elo-label">ELO</span>
+        <div className={`elo-text ${eloClass(j.eloGlobal)}`} title="ELO del jugador">
+          {Math.round(j.eloGlobal)}
+          <span className="elo-text-label">ELO</span>
         </div>
       </div>
     </IonItem>
@@ -242,9 +229,9 @@ const ClubRow: React.FC<{ club: ClubResumen; rank: number; onOpen: (club: ClubRe
       </IonLabel>
 
       <div slot="end">
-        <div className={`elo-badge ${eloClass(club.elo)}`} title="ELO del club">
-          <span className="elo-value">{Math.round(club.elo)}</span>
-          <span className="elo-label">ELO</span>
+        <div className={`elo-text ${eloClass(club.elo)}`} title="ELO del club">
+          {Math.round(club.elo)}
+          <span className="elo-text-label">ELO</span>
         </div>
       </div>
     </IonItem>
@@ -289,12 +276,11 @@ const SeleccionEscudo: React.FC<{
 
 const SeleccionRow: React.FC<{
   seleccion: SeleccionSummary;
-  /** Corte del año seleccionado (ELO coherente o en recálculo). */
+  /** Corte del año seleccionado (ELO válido en el año o 0 sin dato). */
   corte?: SeleccionCorte;
   onOpen: (seleccion: SeleccionSummary) => void;
 }> = ({ seleccion, corte, onOpen }) => {
   const eloMostrar = corte ? corte.elo : seleccion.elo;
-  const enRecalculo = corte?.enRecalculo ?? false;
   return (
     <IonItem
       className="player-card team-card"
@@ -309,17 +295,13 @@ const SeleccionRow: React.FC<{
 
       <IonLabel>
         <h2 style={{ color: '#F5FBF5', fontWeight: 700, fontSize: '17px' }}>{seleccion.nombre}</h2>
-        <p style={{ color: '#B9D8BC' }}>
-          {seleccion.confederacion || 'Confederación s/d'}
-          {seleccion.rankingFifa != null ? ` · Ranking FIFA #${seleccion.rankingFifa}` : ''}
-          {enRecalculo ? ' · ELO en recálculo' : ''}
-        </p>
+        <p style={{ color: '#B9D8BC' }}>{seleccion.confederacion || 'Confederación s/d'}</p>
       </IonLabel>
 
       <div slot="end">
         <div
           className={`elo-text ${eloClass(eloMostrar)}`}
-          title={enRecalculo ? 'ELO histórico en recálculo' : 'ELO de la selección en el año seleccionado'}
+          title="ELO de la selección en el año seleccionado"
         >
           {Math.round(eloMostrar)}
           <span className="elo-text-label">ELO</span>
@@ -759,9 +741,8 @@ const RUTA_SECTION: Record<HomeSection, string> = {
 };
 
 /**
- * Partidos de una selección en el año del corte: solo desde bases coherentes
- * con ese año (multilateral en sus años; serie individual en 2025). En
- * recálculo no se muestran partidos de la base vieja.
+ * Partidos de una selección en el año del corte: solo con dato válido en
+ * ese año (multilateral); sin dato, lista vacía ("Sin datos para este año").
  */
 function partidosDeAnioCorte(
   seleccion: SeleccionSummary,
@@ -779,13 +760,9 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
   const [navStack, setNavStack] = useState<NavLevel[]>([{ kind: 'root' }]);
   const top = navStack[navStack.length - 1];
 
-  // Corte temporal `< año >` por pestaña (persistido): cambiar de año
-  // recalcula toda la vista y vuelve a la raíz del stack.
-  const [anio, anios, setAnioTab] = useAnioTab(section, ANIO_JUGADORES_SELECCIONES);
-  const cambiarAnio = (next: number) => {
-    setAnioTab(next);
-    setNavStack([{ kind: 'root' }]);
-  };
+  // Corte temporal `< año >`: año global único compartido por todas las
+  // pestañas (sin resetear el stack: cada nivel recalcula con el año actual).
+  const [anio, anios, setAnio] = useAnioGlobal();
 
   const [selecciones, setSelecciones] = useState<SeleccionSummary[]>([]);
   const [seleccionesLoading, setSeleccionesLoading] = useState(section !== 'clubes');
@@ -795,34 +772,16 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
   >([]);
   const [jugadoresLoading, setJugadoresLoading] = useState(section === 'jugadores');
   const [partidosVisible, setPartidosVisible] = useState(15);
-  const [equipos2025, setEquipos2025] = useState<TeamSummary[]>([]);
-  const [equipos2025Loading, setEquipos2025Loading] = useState(section === 'clubes');
 
   const cortes = useMemo(
     () => (section === 'selecciones' ? getSeleccionesCorte(selecciones, anio) : []),
     [section, selecciones, anio],
   );
 
-  const clubesCorte = useMemo<ClubResumen[]>(() => {
-    if (section !== 'clubes') return [];
-    if (anio === ANIO_JUGADORES_SELECCIONES) {
-      return equipos2025.map((t) => ({
-        clubId: t.id,
-        nombre: t.nombre,
-        elo: t.elo,
-        victorias: t.victorias,
-        empates: t.empates,
-        derrotas: t.derrotas,
-        pj: t.played,
-        gf: 0,
-        gc: 0,
-        escudo: t.escudo,
-        primerAnio: ANIO_JUGADORES_SELECCIONES,
-        ultimoAnio: ANIO_JUGADORES_SELECCIONES,
-      }));
-    }
-    return getClubesCorte(anio);
-  }, [section, anio, equipos2025]);
+  const clubesCorte = useMemo<ClubResumen[]>(
+    () => (section === 'clubes' ? getClubesCorte(anio) : []),
+    [section, anio],
+  );
 
   const push = (level: NavLevel) => {
     setPartidosVisible(15);
@@ -856,18 +815,6 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
         return 0;
       });
       setSelecciones(await getSelecciones());
-      try {
-        await importarJugadoresSeleccion().catch((e: unknown) => {
-          console.warn('[EloFutbol] importación de jugadores de selección falló', e);
-          return 0;
-        });
-        await importarJugadoresUnificado().catch((e: unknown) => {
-          console.warn('[EloFutbol] importación de jugadores unificados falló', e);
-          return 0;
-        });
-      } catch (e) {
-        console.warn('[EloFutbol] importarJugadoresSeleccion falló', e);
-      }
     } catch (e) {
       console.warn('[EloFutbol] getSelecciones falló', e);
     } finally {
@@ -886,20 +833,8 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
     }
   };
 
-  const cargarEquipos2025 = async (): Promise<void> => {
-    setEquipos2025Loading(true);
-    try {
-      setEquipos2025(await getHistoricoEquipos(ANIO_JUGADORES_SELECCIONES));
-    } catch {
-      setEquipos2025([]);
-    } finally {
-      setEquipos2025Loading(false);
-    }
-  };
-
   useEffect(() => {
     if (section !== 'clubes') void cargarSelecciones();
-    if (section === 'clubes') void cargarEquipos2025();
     // Solo al montar: cada pestaña lleva su sección fija.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section]);
@@ -939,20 +874,6 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
       alive = false;
     };
   }, [seleccionEnStack]);
-
-  const handlePullRefresh = async (event: {
-    detail: { complete: () => void };
-  }) => {
-    if (section !== 'clubes') await cargarSelecciones();
-    if (section === 'jugadores') await cargarJugadores();
-    event.detail.complete();
-  };
-
-  const handleRefreshButton = () => {
-    if (section !== 'clubes') void cargarSelecciones();
-    if (section === 'clubes') void cargarEquipos2025();
-    if (section === 'jugadores') void cargarJugadores();
-  };
 
   /**
    * Escudo del rival para un partido: primero el histórico verificado por
@@ -1034,10 +955,7 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
         player,
         elo: Math.round(j.eloGlobal),
         flagUrl: urlBanderaSeleccion(u?.seleccionId ?? j.seleccionId),
-        partidos:
-          anio === ANIO_JUGADORES_SELECCIONES
-            ? getPartidosDeJugador(j.tmId ?? 0)
-            : getPartidosDeJugadorBaseDatos(j.tmId ?? 0, anio),
+        partidos: getPartidosDeJugadorBaseDatos(j.tmId ?? 0, anio),
       },
     });
   };
@@ -1079,10 +997,7 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
         flagUrl: urlBanderaSeleccion(
           u?.seleccionId ?? (esPropia ? ctx.propiaId : ctx.partido.rivalId ?? null),
         ),
-        partidos:
-          anio === ANIO_JUGADORES_SELECCIONES
-            ? getPartidosDeJugador(j.tmId ?? 0)
-            : getPartidosDeJugadorBaseDatos(j.tmId ?? 0, anio),
+        partidos: getPartidosDeJugadorBaseDatos(j.tmId ?? 0, anio),
       },
     });
   };
@@ -1133,9 +1048,7 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
   };
 
   const nombreClub = (clubId: number): string =>
-    anio === ANIO_JUGADORES_SELECCIONES
-      ? equipos2025.find((e) => e.id === clubId)?.nombre ?? 'Club'
-      : getClubDetalleCorte(clubId, anio)?.nombre ?? 'Club';
+    getClubDetalleCorte(clubId, anio)?.nombre ?? 'Club';
 
   // Título único por nivel (sin títulos repetidos).
   const tituloNivel = (lvl: NavLevel): string => {
@@ -1159,37 +1072,18 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
     }
   };
 
-  const cargando = section === 'jugadores' ? jugadoresLoading : seleccionesLoading;
-
   return (
     <IonPage>
       <IonHeader>
         <IonToolbar className="home-toolbar">
           <IonTitle>{tituloNivel(top)}</IonTitle>
-          <IonButtons slot="end">
-            <IonButton
-              onClick={handleRefreshButton}
-              disabled={section !== 'clubes' && cargando}
-              aria-label="Recargar datos"
-            >
-              {section !== 'clubes' && cargando ? (
-                <IonSpinner name="crescent" color="success" />
-              ) : (
-                <IonIcon slot="icon-only" icon={refreshOutline} />
-              )}
-            </IonButton>
-          </IonButtons>
         </IonToolbar>
       </IonHeader>
 
       <IonContent className="home-content">
-        <IonRefresher slot="fixed" onIonRefresh={handlePullRefresh}>
-          <IonRefresherContent />
-        </IonRefresher>
-
         <div style={{ padding: '16px' }}>
           {top.kind !== 'partido' && top.kind !== 'jugador' && (
-            <AnioSelector anio={anio} anios={anios} onChange={cambiarAnio} />
+            <YearSelector anio={anio} anios={anios} onChange={setAnio} />
           )}
 
           {top.kind === 'root' && section === 'selecciones' && (
@@ -1225,11 +1119,7 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
               <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
                 {clubesCorte.length} clubes · ordenados por ELO
               </div>
-              {equipos2025Loading && anio === ANIO_JUGADORES_SELECCIONES && clubesCorte.length === 0 ? (
-                <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
-                  Cargando clubes…
-                </p>
-              ) : clubesCorte.length === 0 ? (
+              {clubesCorte.length === 0 ? (
                 <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
                   Sin datos para este año.
                 </p>
@@ -1309,11 +1199,7 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
                 const lista = partidosDeAnioCorte(top.seleccion, anio, corte);
                 if (lista.length === 0) {
                   return (
-                    <p className="sin-datos">
-                      {corte.enRecalculo
-                        ? 'Sin datos para este año. ELO histórico en recálculo.'
-                        : 'Sin datos para este año.'}
-                    </p>
+                    <p className="sin-datos">Sin datos para este año.</p>
                   );
                 }
                 return (
@@ -1344,17 +1230,9 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
             </div>
           )}
 
-          {top.kind === 'club' &&
-            (anio === ANIO_JUGADORES_SELECCIONES ? (
-              <ClubDetalleModerno
-                equipo={equipos2025.find((e) => e.id === top.clubId) ?? null}
-                onBack={pop}
-                onPush={push}
-                clubId={top.clubId}
-              />
-            ) : (
-              <ClubDetalle clubId={top.clubId} anio={anio} onBack={pop} onPush={push} />
-            ))}
+          {top.kind === 'club' && (
+            <ClubDetalle clubId={top.clubId} anio={anio} onBack={pop} onPush={push} />
+          )}
 
           {top.kind === 'club-partidos' && (
             <div>
@@ -1368,8 +1246,7 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
                 {nombreClub(top.clubId)}
               </IonButton>
               {(() => {
-                const detalle =
-                  anio === ANIO_JUGADORES_SELECCIONES ? null : getClubDetalleCorte(top.clubId, anio);
+                const detalle = getClubDetalleCorte(top.clubId, anio);
                 if (!detalle || detalle.partidos.length === 0) {
                   return <p className="sin-datos">Sin datos para este año.</p>;
                 }
@@ -1500,32 +1377,18 @@ const SeleccionDetalle: React.FC<{
           </h2>
           <p style={{ color: '#B9D8BC', margin: '4px 0 0' }}>
             {selectedSeleccion.confederacion || 'Confederación s/d'}
-            {selectedSeleccion.rankingFifa != null
-              ? ` · Ranking FIFA #${selectedSeleccion.rankingFifa}`
-              : ''}
           </p>
-          {corte.enRecalculo && (
-            <p style={{ color: '#FFD54F', margin: '4px 0 0', fontSize: '12px', fontWeight: 700 }}>
-              ELO histórico en recálculo
-            </p>
-          )}
         </div>
         <div
           className={`elo-text elo-text-big ${eloClass(corte.elo)}`}
-          title={corte.enRecalculo ? 'ELO histórico en recálculo' : `ELO al cierre de ${anio}`}
+          title={`ELO al cierre de ${anio}`}
         >
           {Math.round(corte.elo)}
           <span className="elo-text-label">ELO</span>
         </div>
       </div>
 
-      {corte.enRecalculo ? (
-        <div className="player-card" style={{ padding: '14px 16px', marginTop: '12px' }}>
-          <p className="sin-datos" style={{ margin: 0 }}>
-            ELO histórico en recálculo: todavía no hay cálculo multilateral para {anio}.
-          </p>
-        </div>
-      ) : histStats ? (
+      {histStats && (
         <>
           <h3 className="detalle-section-title">Rendimiento histórico</h3>
           <div className="player-card" style={{ padding: '14px 16px' }}>
@@ -1541,7 +1404,7 @@ const SeleccionDetalle: React.FC<{
             </p>
           </div>
         </>
-        ) : null}
+      )}
 
       <h3 className="detalle-section-title">Partidos</h3>
       <IonButton color="success" fill="outline" expand="block" onClick={onVerPartidos}>
@@ -1696,78 +1559,6 @@ const ClubDetalle: React.FC<{
           ? `Ver ${detalle.partidos.length} partidos`
           : 'Ver partidos'}
       </IonButton>
-
-      <h3 className="detalle-section-title">Plantilla</h3>
-      <IonButton
-        color="success"
-        fill="outline"
-        expand="block"
-        onClick={() => onPush({ kind: 'club-plantilla', clubId })}
-      >
-        Ver plantilla
-      </IonButton>
-    </div>
-  );
-};
-
-/** Detalle de un club moderno 2025 (liga argentina): sin partidos cargados en la Base de Datos. */
-const ClubDetalleModerno: React.FC<{
-  equipo: TeamSummary | null;
-  clubId: number;
-  onBack: () => void;
-  onPush: (level: NavLevel) => void;
-}> = ({ equipo, clubId, onBack, onPush }) => {
-  if (!equipo) {
-    return (
-      <div>
-        <IonButton fill="clear" color="success" onClick={onBack} style={{ marginBottom: '8px' }}>
-          <IonIcon slot="start" icon={arrowBackOutline} />
-          Clubes
-        </IonButton>
-        <p className="sin-datos">Sin datos para este año.</p>
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <IonButton fill="clear" color="success" onClick={onBack} style={{ marginBottom: '8px' }}>
-        <IonIcon slot="start" icon={arrowBackOutline} />
-        Clubes
-      </IonButton>
-      <div className="player-card seleccion-detalle-card">
-        {equipo.escudo ? (
-          <img
-            className="seleccion-detalle-escudo"
-            src={escudoBig(equipo.escudo)}
-            alt={`Escudo de ${equipo.nombre}`}
-            loading="lazy"
-          />
-        ) : (
-          <SinEscudo grande label={`Sin escudo de ${equipo.nombre}`} />
-        )}
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <h2 style={{ color: '#F5FBF5', margin: 0, fontSize: '20px', fontWeight: 700 }}>
-            {equipo.nombre}
-          </h2>
-        </div>
-        <div className={`elo-text elo-text-big ${eloClass(equipo.elo)}`} title="ELO del club">
-          {Math.round(equipo.elo)}
-          <span className="elo-text-label">ELO</span>
-        </div>
-      </div>
-
-      <div className="player-card" style={{ padding: '14px 16px', marginTop: '12px' }}>
-        <div className="rendimiento-stats">
-          V{equipo.victorias} E{equipo.empates} D{equipo.derrotas}
-          {' · '}
-          {equipo.played} PJ
-          {equipo.puntos > 0 ? ` · ${equipo.puntos} pts` : ''}
-        </div>
-      </div>
-
-      <h3 className="detalle-section-title">Partidos</h3>
-      <p className="sin-datos">Sin datos para este año.</p>
 
       <h3 className="detalle-section-title">Plantilla</h3>
       <IonButton

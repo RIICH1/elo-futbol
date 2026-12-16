@@ -46,40 +46,6 @@
   margin-right: 6px;
 }
 
-/* Badge circular protagonista: hoy muestra el valor de mercado;
-   mañana este mismo círculo muestra el puntaje ELO/Glicko. */
-.elo-badge {
-  width: 64px;
-  height: 64px;
-  min-width: 64px;
-  border-radius: 50%;
-  background: #1b3a1f;
-  color: #eaf7ea;
-  border: 2px solid rgba(129, 199, 132, 0.75);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.elo-badge.positive { background: #1b5e20; border-color: #81c784; }
-.elo-badge.negative { background: #5d1a1a; border-color: #ef9a9a; }
-.elo-badge.neutral { background: #5d4a1a; border-color: #ffd54f; }
-
-.elo-badge .elo-value {
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.05;
-}
-
-.elo-badge .elo-label {
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  opacity: 0.75;
-}
-
 .home-select {
   --color: #eaf7ea;
   color: #eaf7ea;
@@ -232,13 +198,13 @@ ion-popover {
   font-size: 72px;
 }
 
-/* Jugador sin foto: silueta genérica (nunca escudo grande de la selección). */
+/* Jugador sin foto: silueta chica gris (nunca círculo grande ni escudo). */
 .jugador-siluetasvg {
-  color: rgba(129, 199, 132, 0.65);
+  color: rgba(143, 174, 148, 0.7);
   flex-shrink: 0;
-  font-size: 64px;
-  height: 64px;
-  width: 64px;
+  font-size: 40px;
+  height: 40px;
+  width: 40px;
 }
 
 /* Tarjetas de Equipos: mismo tema oscuro que las de jugadores */
