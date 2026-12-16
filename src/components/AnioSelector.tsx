@@ -23,7 +23,8 @@ let anioGlobal: number = (() => {
   } catch {
     /* sin storage: default de abajo */
   }
-  return anios.includes(1890) ? 1890 : (anios[anios.length - 1] ?? 1890);
+  // Default: último año con datos cargados (1899 en la carga masiva 1871–1899).
+  return anios[anios.length - 1] ?? 1890;
 })();
 
 const suscriptores = new Set<() => void>();

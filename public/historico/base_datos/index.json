@@ -1,29 +1,81 @@
 {
   "version": 1,
   "sistemaElo": "2.0-multilateral",
-  "descripcion": "ELO multilateral suma cero desde 1888: orden cronológico global, rival con rating real en cada partido, base 0, clamp ±5000.",
-  "desde": 1888,
-  "hasta": 1890,
-  "aniosSinProcesar": [
-    1873,
-    1874,
-    1875,
-    1876,
-    1877,
-    1878,
-    1879,
-    1880,
-    1881,
-    1882,
-    1883,
-    1884,
-    1885,
-    1886,
-    1887
-  ],
-  "ultimoAnioProcesado": 1890,
+  "descripcion": "ELO multilateral suma cero desde 1871: orden cronológico global, rival con rating real en cada partido, base 0, clamp ±5000.",
+  "desde": 1871,
+  "hasta": 1899,
+  "aniosSinProcesar": [],
+  "ultimoAnioProcesado": 1899,
   "sincronizando": false,
   "checkpoints": {
+    "1871": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 51
+    },
+    "1872": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 15
+    },
+    "1873": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1874": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1875": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1876": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1877": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1878": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1879": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1880": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1881": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1882": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1883": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1884": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1885": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1886": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1887": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
     "1888": {
       "estado": "procesado",
       "seleccionesScrapeadas": 51
@@ -35,48 +87,491 @@
     "1890": {
       "estado": "procesado",
       "seleccionesScrapeadas": 51
+    },
+    "1891": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1892": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1893": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1894": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1895": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1896": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1897": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1898": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
+    },
+    "1899": {
+      "estado": "procesado",
+      "seleccionesScrapeadas": 6
     }
   },
   "anios": [
     {
-      "anio": 1888,
-      "partidos": 245,
+      "anio": 1871,
+      "partidos": 7,
+      "selecciones": 0,
+      "clubes": 10,
+      "jugadores": 0,
+      "torneos": [
+        "FA Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1872,
+      "partidos": 20,
+      "selecciones": 2,
+      "clubes": 17,
+      "jugadores": 22,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1873,
+      "partidos": 39,
+      "selecciones": 2,
+      "clubes": 36,
+      "jugadores": 22,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1874,
+      "partidos": 48,
+      "selecciones": 2,
+      "clubes": 50,
+      "jugadores": 22,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1875,
+      "partidos": 88,
+      "selecciones": 2,
+      "clubes": 70,
+      "jugadores": 22,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1876,
+      "partidos": 123,
+      "selecciones": 3,
+      "clubes": 108,
+      "jugadores": 37,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1877,
+      "partidos": 178,
+      "selecciones": 3,
+      "clubes": 151,
+      "jugadores": 35,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1878,
+      "partidos": 190,
+      "selecciones": 3,
+      "clubes": 159,
+      "jugadores": 43,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1879,
+      "partidos": 206,
+      "selecciones": 3,
+      "clubes": 173,
+      "jugadores": 51,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1880,
+      "partidos": 204,
+      "selecciones": 3,
+      "clubes": 177,
+      "jugadores": 53,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1881,
+      "partidos": 230,
+      "selecciones": 3,
+      "clubes": 189,
+      "jugadores": 43,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1882,
+      "partidos": 241,
       "selecciones": 4,
-      "clubes": 165,
-      "jugadores": 92,
+      "clubes": 197,
+      "jugadores": 64,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1883,
+      "partidos": 273,
+      "selecciones": 4,
+      "clubes": 212,
+      "jugadores": 63,
+      "torneos": [
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1884,
+      "partidos": 266,
+      "selecciones": 4,
+      "clubes": 228,
+      "jugadores": 77,
       "torneos": [
         "British Home Championship",
         "FA Cup",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1885,
+      "partidos": 296,
+      "selecciones": 6,
+      "clubes": 242,
+      "jugadores": 81,
+      "torneos": [
+        "British Home Championship",
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1886,
+      "partidos": 289,
+      "selecciones": 6,
+      "clubes": 243,
+      "jugadores": 87,
+      "torneos": [
+        "British Home Championship",
+        "FA Cup",
+        "Partidos amistosos",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1887,
+      "partidos": 336,
+      "selecciones": 4,
+      "clubes": 276,
+      "jugadores": 83,
+      "torneos": [
+        "British Home Championship",
+        "FA Cup",
+        "SFA Cup",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1888,
+      "partidos": 276,
+      "selecciones": 4,
+      "clubes": 172,
+      "jugadores": 92,
+      "torneos": [
+        "British Home Championship",
+        "Eredivisie",
+        "FA Cup",
         "First Division (- 91/92)",
-        "SFA Cup"
+        "SFA Cup",
+        "Welsh Cup"
       ],
       "estado": "procesado"
     },
     {
       "anio": 1889,
-      "partidos": 344,
+      "partidos": 445,
       "selecciones": 4,
-      "clubes": 182,
+      "clubes": 193,
       "jugadores": 103,
       "torneos": [
         "British Home Championship",
+        "Eredivisie",
         "FA Cup",
         "First Division (- 91/92)",
-        "SFA Cup"
+        "Football Alliance",
+        "SFA Cup",
+        "Welsh Cup"
       ],
       "estado": "procesado"
     },
     {
       "anio": 1890,
-      "partidos": 77,
+      "partidos": 533,
       "selecciones": 4,
-      "clubes": 36,
+      "clubes": 196,
       "jugadores": 101,
       "torneos": [
         "British Home Championship",
+        "Eredivisie",
         "FA Cup",
         "First Division (- 91/92)",
-        "SFA Cup"
+        "Football Alliance",
+        "SFA Cup",
+        "Scottish Football League",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1891,
+      "partidos": 552,
+      "selecciones": 4,
+      "clubes": 71,
+      "jugadores": 99,
+      "torneos": [
+        "British Home Championship",
+        "Eredivisie",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "Football Alliance",
+        "Primera División (Argentina)",
+        "SFA Cup",
+        "Scottish Football League",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1892,
+      "partidos": 458,
+      "selecciones": 4,
+      "clubes": 70,
+      "jugadores": 94,
+      "torneos": [
+        "British Home Championship",
+        "Eredivisie",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "Football Alliance",
+        "SFA Cup",
+        "Scottish Football League",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1893,
+      "partidos": 486,
+      "selecciones": 4,
+      "clubes": 67,
+      "jugadores": 87,
+      "torneos": [
+        "British Home Championship",
+        "Eredivisie",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "Primera División (Argentina)",
+        "SFA Cup",
+        "Scottish Football League",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1894,
+      "partidos": 474,
+      "selecciones": 4,
+      "clubes": 68,
+      "jugadores": 89,
+      "torneos": [
+        "British Home Championship",
+        "Eredivisie",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "Primera División (Argentina)",
+        "SFA Cup",
+        "Scottish Football League",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1895,
+      "partidos": 477,
+      "selecciones": 4,
+      "clubes": 60,
+      "jugadores": 87,
+      "torneos": [
+        "British Home Championship",
+        "Eredivisie",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "Primera División (Argentina)",
+        "SFA Cup",
+        "Scottish Football League",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1896,
+      "partidos": 493,
+      "selecciones": 4,
+      "clubes": 67,
+      "jugadores": 77,
+      "torneos": [
+        "British Home Championship",
+        "Eredivisie",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "Primera División (Argentina)",
+        "SFA Cup",
+        "Scottish Football League",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1897,
+      "partidos": 504,
+      "selecciones": 4,
+      "clubes": 58,
+      "jugadores": 97,
+      "torneos": [
+        "British Home Championship",
+        "Eredivisie",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "Primera División (Argentina)",
+        "SFA Cup",
+        "Scottish Football League",
+        "Swiss Super League",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1898,
+      "partidos": 549,
+      "selecciones": 4,
+      "clubes": 49,
+      "jugadores": 81,
+      "torneos": [
+        "British Home Championship",
+        "Eredivisie",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "Primera División (Argentina)",
+        "SFA Cup",
+        "Scottish Football League",
+        "Serie A",
+        "Swiss Super League",
+        "Welsh Cup"
+      ],
+      "estado": "procesado"
+    },
+    {
+      "anio": 1899,
+      "partidos": 248,
+      "selecciones": 4,
+      "clubes": 59,
+      "jugadores": 77,
+      "torneos": [
+        "British Home Championship",
+        "Eredivisie",
+        "FA Cup",
+        "First Division (- 91/92)",
+        "SFA Cup",
+        "Scottish Football League",
+        "Serie A",
+        "Swiss Super League",
+        "Welsh Cup"
       ],
       "estado": "procesado"
     }
@@ -84,44 +579,2860 @@
   "conflictos": [],
   "correcciones": [
     "FAC 1889: 1880-02-15 -> 1890-02-15",
-    "FAC 1889: 1880-02-15 -> 1890-02-15"
+    "FAC 1889: 1880-02-15 -> 1890-02-15",
+    "SC1 1890: 1980-09-13 -> 1890-09-13",
+    "SC1 1890: 1980-09-13 -> 1890-09-13",
+    "SC1 1897: 1895-12-04 -> 1897-12-04",
+    "SC1 1897: 1895-12-04 -> 1897-12-04"
   ],
   "torneosClubes": {
     "FAC": {
       "nombre": "FA Cup",
       "temporadas": [
+        1871,
+        1872,
+        1873,
+        1874,
+        1875,
+        1876,
+        1877,
+        1878,
+        1879,
+        1880,
+        1881,
+        1882,
+        1883,
+        1884,
+        1885,
+        1886,
         1887,
         1888,
-        1889
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
       ],
-      "partidos": 216
+      "partidos": 1538
     },
     "SFA": {
       "nombre": "SFA Cup",
       "temporadas": [
+        1873,
+        1874,
+        1875,
+        1876,
+        1877,
+        1878,
+        1879,
+        1880,
+        1881,
+        1882,
+        1883,
+        1884,
+        1885,
+        1886,
         1887,
         1888,
-        1889
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
       ],
-      "partidos": 447
+      "partidos": 2371
+    },
+    "WALE": {
+      "nombre": "Welsh Cup",
+      "temporadas": [
+        1877,
+        1878,
+        1879,
+        1880,
+        1881,
+        1882,
+        1883,
+        1884,
+        1885,
+        1886,
+        1887,
+        1888,
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 432
+    },
+    "NIRC": {
+      "nombre": "Irish Cup",
+      "temporadas": [
+        1880,
+        1881,
+        1882,
+        1883,
+        1884,
+        1885,
+        1886,
+        1887,
+        1888,
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 0
     },
     "EFD1": {
       "nombre": "First Division (- 91/92)",
       "temporadas": [
         1888,
-        1889
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
       ],
-      "partidos": 264
+      "partidos": 2321
+    },
+    "SC1": {
+      "nombre": "Scottish Football League",
+      "temporadas": [
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 853
+    },
+    "NL1": {
+      "nombre": "Eredivisie",
+      "temporadas": [
+        1888,
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 333
+    },
+    "NLP": {
+      "nombre": "KNVB Beker",
+      "temporadas": [
+        1898
+      ],
+      "partidos": 0
+    },
+    "BE1": {
+      "nombre": "First Division (Bélgica)",
+      "temporadas": [
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 0
+    },
+    "C1": {
+      "nombre": "Swiss Super League",
+      "temporadas": [
+        1897,
+        1898
+      ],
+      "partidos": 17
+    },
+    "IT1": {
+      "nombre": "Serie A",
+      "temporadas": [
+        1898,
+        1899
+      ],
+      "partidos": 6
+    },
+    "ARG1": {
+      "nombre": "Primera División (Argentina)",
+      "temporadas": [
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 185
+    },
+    "NIR1": {
+      "nombre": "Irish League",
+      "temporadas": [
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 0
+    },
+    "FALL": {
+      "nombre": "Football Alliance",
+      "temporadas": [
+        1889,
+        1890,
+        1891
+      ],
+      "partidos": 346
+    },
+    "FACR": {
+      "nombre": "FA Cup",
+      "temporadas": [
+        1897,
+        1898
+      ],
+      "partidos": 61
+    },
+    "SCUP": {
+      "nombre": "SFA Cup",
+      "temporadas": [
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 272
+    },
+    "FL1X": {
+      "nombre": "First Division (- 91/92)",
+      "temporadas": [
+        1894,
+        1895,
+        1896,
+        1897
+      ],
+      "partidos": 761
+    },
+    "ARGX": {
+      "nombre": "Primera División (Argentina)",
+      "temporadas": [
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 185
+    },
+    "NEDX": {
+      "nombre": "Eredivisie",
+      "temporadas": [
+        1888,
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 333
+    },
+    "SUIX": {
+      "nombre": "Swiss Super League",
+      "temporadas": [
+        1897,
+        1898
+      ],
+      "partidos": 17
+    },
+    "ITAX": {
+      "nombre": "Serie A",
+      "temporadas": [
+        1898,
+        1899
+      ],
+      "partidos": 6
     }
   },
+  "torneosExtras": {
+    "FALL": {
+      "nombre": "Football Alliance",
+      "fuente": "todor66 (validado vs RSSSF engfootalliancehist)",
+      "temporadas": [
+        1889,
+        1890,
+        1891
+      ],
+      "partidos": 346
+    },
+    "WALC": {
+      "nombre": "Welsh Cup",
+      "fuente": "RSSSF wal{AAAA}.html",
+      "temporadas": [
+        1877,
+        1878,
+        1879,
+        1880,
+        1881,
+        1882,
+        1883,
+        1884,
+        1885,
+        1886,
+        1887,
+        1888,
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 432
+    },
+    "FACR": {
+      "nombre": "FA Cup",
+      "fuente": "RSSSF engcup{AAAA}.html (desde 1ª ronda; TM solo trae el tramo final 1897-99)",
+      "temporadas": [
+        1897,
+        1898
+      ],
+      "partidos": 61
+    },
+    "SCUP": {
+      "nombre": "SFA Cup",
+      "fuente": "RSSSF scotcuphistfull.html (desde 1ª ronda; preliminares 1891-99 sin registro)",
+      "temporadas": [
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 272
+    },
+    "FL1X": {
+      "nombre": "First Division (- 91/92)",
+      "fuente": "todor66 Football_League_{AAAA}.html + matriz Wikipedia (TM vacío/parcial 1894-1898)",
+      "temporadas": [
+        1894,
+        1895,
+        1896,
+        1897
+      ],
+      "partidos": 761
+    },
+    "ARGX": {
+      "nombre": "Primera División (Argentina)",
+      "fuente": "RSSSF arg{AAAA}.html (solo filas con fecha exacta y marcador)",
+      "temporadas": [
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 185
+    },
+    "NEDX": {
+      "nombre": "Eredivisie",
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)",
+      "temporadas": [
+        1888,
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898
+      ],
+      "partidos": 333
+    },
+    "SUIX": {
+      "nombre": "Swiss Super League",
+      "fuente": "RSSSF zwit{AAAA}.html (solo partidos con bracket de fecha: el 1º tras cada bracket)",
+      "temporadas": [
+        1897,
+        1898
+      ],
+      "partidos": 17
+    },
+    "ITAX": {
+      "nombre": "Serie A",
+      "fuente": "Wikipedia/Lega Serie A, Campionato Italiano 1898-1899 (manual, 6 partidos)",
+      "temporadas": [
+        1898,
+        1899
+      ],
+      "partidos": 6
+    }
+  },
+  "clubesMap": {
+    "canonicosConElo": 704,
+    "pendientesMapeo": 171,
+    "partidosSinElo": 977,
+    "gruposDuplicadosFusionados": [
+      {
+        "tmId": 124,
+        "nombre": "Rangers FC",
+        "idsFusionados": [
+          115666,
+          129584
+        ],
+        "nombres": [
+          "Rangers FC"
+        ]
+      },
+      {
+        "tmId": 3012,
+        "nombre": "Stenhousemuir",
+        "idsFusionados": [
+          137065
+        ],
+        "nombres": [
+          "Stenhousemuir"
+        ]
+      },
+      {
+        "tmId": 136978,
+        "nombre": "Dunipace",
+        "idsFusionados": [
+          23705
+        ],
+        "nombres": [
+          "Dunipace"
+        ]
+      },
+      {
+        "tmId": 23956,
+        "nombre": "Airdrie",
+        "idsFusionados": [
+          136765
+        ],
+        "nombres": [
+          "Airdrie"
+        ]
+      },
+      {
+        "tmId": 80841,
+        "nombre": "Wanderers FC",
+        "idsFusionados": [
+          137196
+        ],
+        "nombres": [
+          "Wanderers FC"
+        ]
+      },
+      {
+        "tmId": 115664,
+        "nombre": "Swifts FC",
+        "idsFusionados": [
+          90899
+        ],
+        "nombres": [
+          "Swifts FC"
+        ]
+      },
+      {
+        "tmId": 136791,
+        "nombre": "Caledonian",
+        "idsFusionados": [
+          119250,
+          137289
+        ],
+        "nombres": [
+          "Caledonians",
+          "Caledonian"
+        ]
+      },
+      {
+        "tmId": 129518,
+        "nombre": "Pilgrims",
+        "idsFusionados": [
+          136931
+        ],
+        "nombres": [
+          "Pilgrims"
+        ]
+      },
+      {
+        "tmId": 129526,
+        "nombre": "Ramblers",
+        "idsFusionados": [
+          136760
+        ],
+        "nombres": [
+          "Ramblers"
+        ]
+      },
+      {
+        "tmId": 129565,
+        "nombre": "West End",
+        "idsFusionados": [
+          136746
+        ],
+        "nombres": [
+          "West End"
+        ]
+      },
+      {
+        "tmId": 130754,
+        "nombre": "Ayr Thistle",
+        "idsFusionados": [
+          137232
+        ],
+        "nombres": [
+          "Ayr Thistle"
+        ]
+      },
+      {
+        "tmId": 136740,
+        "nombre": "Helensburgh",
+        "idsFusionados": [
+          137146
+        ],
+        "nombres": [
+          "Helensburgh"
+        ]
+      },
+      {
+        "tmId": 137099,
+        "nombre": "St. Andrew's",
+        "idsFusionados": [
+          136762,
+          136781
+        ],
+        "nombres": [
+          "St Andrew's",
+          "St. Andrew's"
+        ]
+      },
+      {
+        "tmId": 136783,
+        "nombre": "Kirkintilloch",
+        "idsFusionados": [
+          137147,
+          137173
+        ],
+        "nombres": [
+          "Kirkintilloch"
+        ]
+      },
+      {
+        "tmId": 136999,
+        "nombre": "Thornhill",
+        "idsFusionados": [
+          136801
+        ],
+        "nombres": [
+          "Thornhill"
+        ]
+      },
+      {
+        "tmId": 136847,
+        "nombre": "Avondale",
+        "idsFusionados": [
+          137204
+        ],
+        "nombres": [
+          "Avondale"
+        ]
+      },
+      {
+        "tmId": 136850,
+        "nombre": "Uddingston",
+        "idsFusionados": [
+          137215
+        ],
+        "nombres": [
+          "Uddingston"
+        ]
+      },
+      {
+        "tmId": 137187,
+        "nombre": "Pollokshaws",
+        "idsFusionados": [
+          136852
+        ],
+        "nombres": [
+          "Pollokshaws"
+        ]
+      },
+      {
+        "tmId": 137223,
+        "nombre": "Irvine",
+        "idsFusionados": [
+          136898
+        ],
+        "nombres": [
+          "Irvine"
+        ]
+      },
+      {
+        "tmId": 137246,
+        "nombre": "Clydebank",
+        "idsFusionados": [
+          136905
+        ],
+        "nombres": [
+          "Clydebank"
+        ]
+      },
+      {
+        "tmId": 136934,
+        "nombre": "Airdriehill",
+        "idsFusionados": [
+          137102
+        ],
+        "nombres": [
+          "Airdriehill"
+        ]
+      },
+      {
+        "tmId": 136952,
+        "nombre": "Eastern Ath.",
+        "idsFusionados": [
+          137096
+        ],
+        "nombres": [
+          "Eastern Ath."
+        ]
+      }
+    ],
+    "pendientes": [
+      {
+        "idInterno": -200054,
+        "nombre": "Aberdare",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200011,
+        "nombre": "Aberystwyth",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 19
+      },
+      {
+        "idInterno": -200046,
+        "nombre": "Alyn Stars (Gwersyllt)",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200156,
+        "nombre": "Anglo-American FC Zürich",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200003,
+        "nombre": "Ardwick",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 22
+      },
+      {
+        "idInterno": -200101,
+        "nombre": "Arthurlie Barrhead",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 5
+      },
+      {
+        "idInterno": -200009,
+        "nombre": "Bala",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200121,
+        "nombre": "Banfield Athletic Club",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 18
+      },
+      {
+        "idInterno": -200005,
+        "nombre": "Bangor",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 52
+      },
+      {
+        "idInterno": -200078,
+        "nombre": "Barry District",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200104,
+        "nombre": "Bathgate",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200094,
+        "nombre": "Bathgate Rovers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200122,
+        "nombre": "Belgrano \"B\"",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 12
+      },
+      {
+        "idInterno": -200119,
+        "nombre": "Belgrano Athletic",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 30
+      },
+      {
+        "idInterno": -200168,
+        "nombre": "Belgrano FC",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200019,
+        "nombre": "Berwyn Rangers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 11
+      },
+      {
+        "idInterno": -200034,
+        "nombre": "Black Park",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200096,
+        "nombre": "Black Watch",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200100,
+        "nombre": "Blantyre",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200091,
+        "nombre": "Broxburn Shamrock",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200060,
+        "nombre": "Brymbo Institute",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 13
+      },
+      {
+        "idInterno": -200169,
+        "nombre": "Buenos Aires & Rosario Railway AC",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 8
+      },
+      {
+        "idInterno": -200170,
+        "nombre": "Buenos Aires al Rosario Railways",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200112,
+        "nombre": "Buenos Aires English High School",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200050,
+        "nombre": "Builth",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 6
+      },
+      {
+        "idInterno": -200085,
+        "nombre": "Burslem Port Vale",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200173,
+        "nombre": "Caledonians Club",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 9
+      },
+      {
+        "idInterno": -200097,
+        "nombre": "Cambuslang Hibernian",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200065,
+        "nombre": "Cardiff",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 5
+      },
+      {
+        "idInterno": -200014,
+        "nombre": "Carnarvon",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 8
+      },
+      {
+        "idInterno": -200004,
+        "nombre": "Carnarvon Amateur AC",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200043,
+        "nombre": "Carnarvon Wanderers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200066,
+        "nombre": "Carnavon Athletic",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200147,
+        "nombre": "Celeritas R.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 12
+      },
+      {
+        "idInterno": -200030,
+        "nombre": "Coedpoeth",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200163,
+        "nombre": "Collège Cantonal FC, Lausanne",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200053,
+        "nombre": "Colwyn Bay",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200127,
+        "nombre": "Concordia",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 20
+      },
+      {
+        "idInterno": -200008,
+        "nombre": "Corwen",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 12
+      },
+      {
+        "idInterno": -200040,
+        "nombre": "Crewe",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200033,
+        "nombre": "Crown (Wrexham)",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 6
+      },
+      {
+        "idInterno": -200029,
+        "nombre": "Denbigh",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200015,
+        "nombre": "Dolgelley",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 6
+      },
+      {
+        "idInterno": -200106,
+        "nombre": "Dumfries Hibernian",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200105,
+        "nombre": "Duncrab Park",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200102,
+        "nombre": "Dundee Wanderers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200039,
+        "nombre": "Ellesmere",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 9
+      },
+      {
+        "idInterno": -200171,
+        "nombre": "English High School",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 5
+      },
+      {
+        "idInterno": -200021,
+        "nombre": "Equitable (Coedpoeth)",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200128,
+        "nombre": "Excelsior",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200134,
+        "nombre": "Excelsior H.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200165,
+        "nombre": "FBC Torinese",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200161,
+        "nombre": "FC Basel II",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200160,
+        "nombre": "FC Bern",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200153,
+        "nombre": "FC Neuchâtel",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200162,
+        "nombre": "FC Neuchâtel II",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200158,
+        "nombre": "FC Old Boys Basel",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200071,
+        "nombre": "Flint",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200022,
+        "nombre": "Flintshire Wanderers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200110,
+        "nombre": "Flores Athletic",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 47
+      },
+      {
+        "idInterno": -200007,
+        "nombre": "Foresters (Gwersyllt)",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 16
+      },
+      {
+        "idInterno": -200099,
+        "nombre": "Galston",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200157,
+        "nombre": "Geneva United Club",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200167,
+        "nombre": "Genoa",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200166,
+        "nombre": "Ginnastica Torino",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200044,
+        "nombre": "Gloddaeth Rovers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200088,
+        "nombre": "Glossop North End",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200138,
+        "nombre": "Go Ahead",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 43
+      },
+      {
+        "idInterno": -200151,
+        "nombre": "Grasshopper-Club Zürich",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 5
+      },
+      {
+        "idInterno": -200061,
+        "nombre": "Gresford",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200016,
+        "nombre": "Grosvenor (Wrexham)",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200143,
+        "nombre": "H.B.S.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 35
+      },
+      {
+        "idInterno": -200129,
+        "nombre": "Haagsche F.C.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 5
+      },
+      {
+        "idInterno": -200146,
+        "nombre": "Haarlem",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 24
+      },
+      {
+        "idInterno": -200025,
+        "nombre": "Hare & Hounds (Wrexham)",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 6
+      },
+      {
+        "idInterno": -200032,
+        "nombre": "Hartford",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200058,
+        "nombre": "Hartford and Davenham",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200081,
+        "nombre": "Hereford",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200020,
+        "nombre": "Holywell",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200038,
+        "nombre": "Holywell Rovers Hartford St.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200031,
+        "nombre": "Hope District",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200164,
+        "nombre": "Internazionale Torino",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200074,
+        "nombre": "Ironbridge",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 6
+      },
+      {
+        "idInterno": -200087,
+        "nombre": "Jarrow",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200108,
+        "nombre": "Kilsyth Wanderers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200079,
+        "nombre": "Knighton",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200155,
+        "nombre": "La Châtelaine, Genève",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200123,
+        "nombre": "Lanús Athletic Club",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 26
+      },
+      {
+        "idInterno": -200154,
+        "nombre": "Lausanne FC & CC",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200048,
+        "nombre": "Llandudno",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200068,
+        "nombre": "Llandudno Swifts",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 9
+      },
+      {
+        "idInterno": -200010,
+        "nombre": "Llanerchrugog",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200045,
+        "nombre": "Llanfyllin",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200018,
+        "nombre": "Llanidloes",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 8
+      },
+      {
+        "idInterno": -200114,
+        "nombre": "Lobos",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 9
+      },
+      {
+        "idInterno": -200126,
+        "nombre": "Lobos Athletic Club",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 12
+      },
+      {
+        "idInterno": -200103,
+        "nombre": "Lochgelly United",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200118,
+        "nombre": "Lomas Academicals",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 6
+      },
+      {
+        "idInterno": -200120,
+        "nombre": "Lomas Academy",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 8
+      },
+      {
+        "idInterno": -200113,
+        "nombre": "Lomas Athletic",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 59
+      },
+      {
+        "idInterno": -200002,
+        "nombre": "Long Eaton Rangers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 23
+      },
+      {
+        "idInterno": -200073,
+        "nombre": "Market Drayton",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200012,
+        "nombre": "Mold",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 14
+      },
+      {
+        "idInterno": -200075,
+        "nombre": "Mountain Ash",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200052,
+        "nombre": "Nantwich",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200089,
+        "nombre": "New Brampton",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200086,
+        "nombre": "New Brighton Tower",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200092,
+        "nombre": "Northern",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200037,
+        "nombre": "Northwich",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200028,
+        "nombre": "Northwich Victoria A",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200027,
+        "nombre": "Northwich Victoria A Druids A",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200132,
+        "nombre": "Olympia",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 9
+      },
+      {
+        "idInterno": -200135,
+        "nombre": "Olympia R.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200056,
+        "nombre": "Overton",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200124,
+        "nombre": "Palermo Athletic Club",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 23
+      },
+      {
+        "idInterno": -200098,
+        "nombre": "Polton Vale",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200042,
+        "nombre": "Portmadoc",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 11
+      },
+      {
+        "idInterno": -200095,
+        "nombre": "Queen/South Wanderers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200149,
+        "nombre": "Quick N.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 13
+      },
+      {
+        "idInterno": -200111,
+        "nombre": "Quilmes Club",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 6
+      },
+      {
+        "idInterno": -200117,
+        "nombre": "Quilmes Rovers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200131,
+        "nombre": "R.A.P.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 96
+      },
+      {
+        "idInterno": -200137,
+        "nombre": "R.C. en V.V.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 15
+      },
+      {
+        "idInterno": -200145,
+        "nombre": "Rapiditas",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 26
+      },
+      {
+        "idInterno": -200140,
+        "nombre": "Rapiditas R.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 31
+      },
+      {
+        "idInterno": -200115,
+        "nombre": "Retiro Athletic",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 21
+      },
+      {
+        "idInterno": -200063,
+        "nombre": "Rhayader",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 5
+      },
+      {
+        "idInterno": -200055,
+        "nombre": "Rhos",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 13
+      },
+      {
+        "idInterno": -200069,
+        "nombre": "Rhostyllen",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200070,
+        "nombre": "Rhostyllen Victoria",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200013,
+        "nombre": "Rhyl",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 18
+      },
+      {
+        "idInterno": -200080,
+        "nombre": "Rogerstone",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200116,
+        "nombre": "Rosario Athletic",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200062,
+        "nombre": "Ruabon",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200006,
+        "nombre": "Ruabon Rovers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200017,
+        "nombre": "Ruthin",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 16
+      },
+      {
+        "idInterno": -200109,
+        "nombre": "Saint Andrew AC",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 18
+      },
+      {
+        "idInterno": -200064,
+        "nombre": "Saltney",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200036,
+        "nombre": "Scull and Cross-bones",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200107,
+        "nombre": "Sixth GRV Dalbeattie",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200142,
+        "nombre": "Sparta",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 12
+      },
+      {
+        "idInterno": -200139,
+        "nombre": "Sparta R.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 52
+      },
+      {
+        "idInterno": -200049,
+        "nombre": "St. Asaph",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200001,
+        "nombre": "Sunderland Albion",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 40
+      },
+      {
+        "idInterno": -200077,
+        "nombre": "Swansea",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 3
+      },
+      {
+        "idInterno": -200093,
+        "nombre": "Thistle",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 5
+      },
+      {
+        "idInterno": -200090,
+        "nombre": "Tottenham Hotspur",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200082,
+        "nombre": "Towyn Rovers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200035,
+        "nombre": "Trefonen",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200148,
+        "nombre": "U.D.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 11
+      },
+      {
+        "idInterno": -200125,
+        "nombre": "United Banks",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 11
+      },
+      {
+        "idInterno": -200136,
+        "nombre": "V.V.A.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 5
+      },
+      {
+        "idInterno": -200159,
+        "nombre": "Ver.FC St-Gallen",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200172,
+        "nombre": "Victoria",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 25
+      },
+      {
+        "idInterno": -200141,
+        "nombre": "Victoria R.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 22
+      },
+      {
+        "idInterno": -200152,
+        "nombre": "Villa Longchamp, Lausanne",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200150,
+        "nombre": "Vitesse",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200144,
+        "nombre": "Vitesse A.",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 8
+      },
+      {
+        "idInterno": -200067,
+        "nombre": "Wellington Town",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 7
+      },
+      {
+        "idInterno": -200041,
+        "nombre": "Welshpool",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 6
+      },
+      {
+        "idInterno": -200026,
+        "nombre": "Welshpool Warriors",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200047,
+        "nombre": "Wem White Stars",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200059,
+        "nombre": "Westminster Rovers",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 18
+      },
+      {
+        "idInterno": -200072,
+        "nombre": "Whitchurch",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200084,
+        "nombre": "Wigan Borough",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200083,
+        "nombre": "Woolwich Arsenal",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200023,
+        "nombre": "Wrexham Athletic A",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200024,
+        "nombre": "Wrexham Athletic B",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 2
+      },
+      {
+        "idInterno": -200051,
+        "nombre": "Wrexham Vale of",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      },
+      {
+        "idInterno": -200076,
+        "nombre": "Wrockwardine Wood",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 4
+      },
+      {
+        "idInterno": -200057,
+        "nombre": "Wynnstay (Ruabon)",
+        "tmId": null,
+        "pendienteMapeo": true,
+        "partidos": 1
+      }
+    ]
+  },
+  "sinRegistro": [
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1877-78",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1877 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1878-79",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1878 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1879-80",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1879 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1880-81",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1880 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1881-82",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1881 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1882-83",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1882 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1883-84",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1883 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1884-85",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1884 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1885-86",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1885 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1886-87",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1886 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1887-88",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1887 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1888-89",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1888 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1889-90",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1889 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1890-91",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1890 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1891-92",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1891 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1892-93",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1892 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1893-94",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1893 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1894-95",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1894 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1895-96",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1895 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1896-97",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1896 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1897-98",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1897 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALE",
+      "edicion": "1898-99",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - WALE saison 1898 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1880-81",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1880 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1881-82",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1881 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1882-83",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1882 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1883-84",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1883 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1884-85",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1884 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1885-86",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1885 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1886-87",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1886 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1887-88",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1887 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1888-89",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1888 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1889-90",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1889 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1890-91",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1890 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1891-92",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1891 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1892-93",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1892 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1893-94",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1893 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1894-95",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1894 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1895-96",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1895 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1896-97",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1896 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1897-98",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1897 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish Cup",
+      "codigo": "NIRC",
+      "edicion": "1898-99",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIRC saison 1898 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "KNVB Beker",
+      "codigo": "NLP",
+      "edicion": "1898-99",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NLP saison 1898 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "First Division (Bélgica)",
+      "codigo": "BE1",
+      "edicion": "1895-96",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - BE1 saison 1895 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "First Division (Bélgica)",
+      "codigo": "BE1",
+      "edicion": "1896-97",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - BE1 saison 1896 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "First Division (Bélgica)",
+      "codigo": "BE1",
+      "edicion": "1897-98",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - BE1 saison 1897 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "First Division (Bélgica)",
+      "codigo": "BE1",
+      "edicion": "1898-99",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - BE1 saison 1898 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish League",
+      "codigo": "NIR1",
+      "edicion": "1890-91",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIR1 saison 1890 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish League",
+      "codigo": "NIR1",
+      "edicion": "1891-92",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIR1 saison 1891 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish League",
+      "codigo": "NIR1",
+      "edicion": "1892-93",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIR1 saison 1892 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish League",
+      "codigo": "NIR1",
+      "edicion": "1893-94",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIR1 saison 1893 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish League",
+      "codigo": "NIR1",
+      "edicion": "1894-95",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIR1 saison 1894 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish League",
+      "codigo": "NIR1",
+      "edicion": "1895-96",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIR1 saison 1895 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish League",
+      "codigo": "NIR1",
+      "edicion": "1896-97",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIR1 saison 1896 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish League",
+      "codigo": "NIR1",
+      "edicion": "1897-98",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIR1 saison 1897 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Irish League",
+      "codigo": "NIR1",
+      "edicion": "1898-99",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT - NIR1 saison 1898 sin partidos jugados (verificado)",
+      "fuente": "Transfermarkt gesamtspielplan"
+    },
+    {
+      "competicion": "Welsh Cup 1897-1899",
+      "codigo": "WALC",
+      "edicion": "1897-98 y 1898-99",
+      "motivo": "SIN REGISTRO CON FECHA EXACTA - RSSSF wal1898/wal1899 cambia de formato (fases por divisiones sin fechas en la mayoría de los partidos): no se inventan fechas",
+      "fuente": "RSSSF wal1898.html / wal1899.html"
+    },
+    {
+      "competicion": "Irish Cup (completa)",
+      "codigo": "NIRC",
+      "edicion": "1880-81 a 1898-99",
+      "motivo": "SIN REGISTRO COMPLETO - TM sin datos pre-1900; RSSSF solo publica semifinales/finales (la mayoría sin fecha) y las ediciones de Wikipedia son parciales sin fechas de rondas previas: no se inventan fechas",
+      "fuente": "Transfermarkt NIRC (vacío pre-1900), RSSSF nilcuphistsemi (solo semis/finales)"
+    },
+    {
+      "competicion": "Football Alliance / Southern League / Northern League / Midland League / segundas divisiones",
+      "codigo": "VARIAS",
+      "edicion": "1889-1899",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT para Football Alliance (se carga por todor66/RSSSF), Southern League, Northern League, Midland League y GB2/SC2 pre-1900 (gesamtspielplan vacío verificado): no se inventan",
+      "fuente": "Transfermarkt (sin competición/datos pre-1900)"
+    },
+    {
+      "competicion": "Verificación mundial en TM (NL1/NLP/BE1/C1/IT1/ARG1/NIR1)",
+      "codigo": "MUNDIAL-TM",
+      "edicion": "1888-1899",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT (verificado 2026-12-16 por gesamtspielplan con sanity OK en temporadas modernas): Eredivisie NL1 1888-1898 sin partidos, KNVB Beker NLP 1898 sin partidos, Bélgica BE1 1895-1898 sin partidos, Suiza C1 1897-1898 sin partidos, Italia IT1 1898-1899 sin partidos, Argentina ARG1 1891-1899 sin partidos por saison_id, Irish League NIR1 1890-1898 sin partidos. Cada saison intentada quedó registrada en el checkpoint; no se inventan datos",
+      "fuente": "Transfermarkt gesamtspielplan NL1/NLP/BE1/C1/IT1/ARG1/NIR1 (sondas 2026-12-16)"
+    },
+    {
+      "competicion": "Torneos regionales alemanes / Bohemia (Mistrovství Čech)",
+      "codigo": "DE-CZ",
+      "edicion": "1891-1899",
+      "motivo": "SIN REGISTRO EN TRANSFERMARKT: TM no tiene wettbewerb para los campeonatos regionales alemanes (BDF/DFuCB/VDB de Berlín y Hamburgo, 1891-99) ni para el Mistrovství Čech bohemio (1896-99, la Czech Cup de TM desciende del Charity Cup de 1906). RSSSF solo publica tablas/finales sin fechas por partido: no se inventan",
+      "fuente": "Transfermarkt (sin competición pre-1900 para estos torneos), RSSSF duit18921902/tsjechamp (solo tablas)"
+    },
+    {
+      "competicion": "Selecciones fuera del Reino Unido (pre-1900)",
+      "codigo": "SEL-MUNDO",
+      "edicion": "1872-1899",
+      "motivo": "SIN REGISTRO: verificado en TM que ninguna selección continental/sudamericana jugó un internacional antes de 1900 (spielplan 1899 de Francia, Bélgica, Países Bajos, Dinamarca, Alemania, Suiza, Italia, España, Argentina y Uruguay = 0 partidos; sus debuts reales son 1902-1920). El universo 1872-1899 es Inglaterra, Escocia, Gales, Irlanda, EE. UU. y Canadá",
+      "fuente": "Transfermarkt spielplan de selecciones (sondas saison_id/1899, 2026-12-16)"
+    }
+  ],
+  "coberturaParcial": [
+    {
+      "competicion": "Football Alliance",
+      "codigo": "FALL",
+      "edicion": "1889-90",
+      "cargados": 130,
+      "excluidosSinFechaExactaOMarcador": 4,
+      "duplicadosOAnuladosExcluidos": 4,
+      "marcadoresCorregidosPorMatriz": 6,
+      "faltantesSinFechaEnFuente": [
+        "walsall ts|bootle"
+      ],
+      "fuente": "todor66 (fechas) + matriz Wikipedia (marcadores), validado vs RSSSF"
+    },
+    {
+      "competicion": "Football Alliance",
+      "codigo": "FALL",
+      "edicion": "1890-91",
+      "cargados": 125,
+      "excluidosSinFechaExactaOMarcador": 0,
+      "duplicadosOAnuladosExcluidos": 0,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [
+        "birmingham st george|walsall ts",
+        "bootle|sunderland albion",
+        "crewe alexandra|birmingham st george",
+        "darwen|birmingham st george",
+        "darwen|grimsby town",
+        "sunderland albion|darwen",
+        "sunderland albion|grimsby town"
+      ],
+      "fuente": "todor66 (fechas) + matriz Wikipedia (marcadores), validado vs RSSSF"
+    },
+    {
+      "competicion": "Football Alliance",
+      "codigo": "FALL",
+      "edicion": "1891-92",
+      "cargados": 91,
+      "excluidosSinFechaExactaOMarcador": 0,
+      "duplicadosOAnuladosExcluidos": 0,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [
+        "birmingham st george|bootle",
+        "birmingham st george|burton swift",
+        "birmingham st george|crewe alexandra",
+        "birmingham st george|grimsby town",
+        "birmingham st george|lincoln city",
+        "birmingham st george|nottm forest",
+        "birmingham st george|walsall ts",
+        "bootle|birmingham st george",
+        "bootle|burton swift",
+        "bootle|crewe alexandra",
+        "bootle|grimsby town",
+        "bootle|nottm forest",
+        "bootle|walsall ts",
+        "burton swift|birmingham st george",
+        "burton swift|crewe alexandra",
+        "burton swift|grimsby town",
+        "burton swift|nottm forest",
+        "burton swift|walsall ts",
+        "crewe alexandra|birmingham st george",
+        "crewe alexandra|bootle",
+        "crewe alexandra|burton swift",
+        "crewe alexandra|grimsby town",
+        "crewe alexandra|lincoln city",
+        "crewe alexandra|walsall ts",
+        "grimsby town|bootle",
+        "grimsby town|burton swift",
+        "grimsby town|crewe alexandra",
+        "lincoln city|nottm forest",
+        "nottm forest|birmingham st george",
+        "nottm forest|bootle",
+        "nottm forest|burton swift",
+        "nottm forest|crewe alexandra",
+        "nottm forest|grimsby town",
+        "nottm forest|walsall ts",
+        "walsall ts|birmingham st george",
+        "walsall ts|bootle",
+        "walsall ts|burton swift",
+        "walsall ts|crewe alexandra",
+        "walsall ts|grimsby town",
+        "walsall ts|lincoln city",
+        "walsall ts|nottm forest"
+      ],
+      "fuente": "todor66 (fechas) + matriz Wikipedia (marcadores), validado vs RSSSF"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1877-78",
+      "cargados": 23,
+      "excluidosSinFechaExactaOMarcador": 2,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1878-79",
+      "cargados": 15,
+      "excluidosSinFechaExactaOMarcador": 3,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1879-80",
+      "cargados": 21,
+      "excluidosSinFechaExactaOMarcador": 2,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1880-81",
+      "cargados": 15,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1881-82",
+      "cargados": 26,
+      "excluidosSinFechaExactaOMarcador": 3,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1882-83",
+      "cargados": 24,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1884-85",
+      "cargados": 21,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1885-86",
+      "cargados": 17,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1886-87",
+      "cargados": 15,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1887-88",
+      "cargados": 20,
+      "excluidosSinFechaExactaOMarcador": 3,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1888-89",
+      "cargados": 21,
+      "excluidosSinFechaExactaOMarcador": 6,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1889-90",
+      "cargados": 23,
+      "excluidosSinFechaExactaOMarcador": 2,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1890-91",
+      "cargados": 28,
+      "excluidosSinFechaExactaOMarcador": 7,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1891-92",
+      "cargados": 24,
+      "excluidosSinFechaExactaOMarcador": 3,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1892-93",
+      "cargados": 17,
+      "excluidosSinFechaExactaOMarcador": 7,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1894-95",
+      "cargados": 27,
+      "excluidosSinFechaExactaOMarcador": 4,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1895-96",
+      "cargados": 28,
+      "excluidosSinFechaExactaOMarcador": 5,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1896-97",
+      "cargados": 26,
+      "excluidosSinFechaExactaOMarcador": 2,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1897-98",
+      "cargados": 1,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "Welsh Cup",
+      "codigo": "WALC",
+      "edicion": "1898-99",
+      "cargados": 1,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF wal{AAAA}.html"
+    },
+    {
+      "competicion": "SFA Cup",
+      "codigo": "SCUP",
+      "edicion": "1891-92",
+      "cargados": 38,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF scotcuphistfull.html (desde 1ª ronda; preliminares 1891-99 sin registro)"
+    },
+    {
+      "competicion": "SFA Cup",
+      "codigo": "SCUP",
+      "edicion": "1892-93",
+      "cargados": 34,
+      "excluidosSinFechaExactaOMarcador": 4,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF scotcuphistfull.html (desde 1ª ronda; preliminares 1891-99 sin registro)"
+    },
+    {
+      "competicion": "SFA Cup",
+      "codigo": "SCUP",
+      "edicion": "1894-95",
+      "cargados": 31,
+      "excluidosSinFechaExactaOMarcador": 8,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF scotcuphistfull.html (desde 1ª ronda; preliminares 1891-99 sin registro)"
+    },
+    {
+      "competicion": "SFA Cup",
+      "codigo": "SCUP",
+      "edicion": "1895-96",
+      "cargados": 32,
+      "excluidosSinFechaExactaOMarcador": 2,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF scotcuphistfull.html (desde 1ª ronda; preliminares 1891-99 sin registro)"
+    },
+    {
+      "competicion": "SFA Cup",
+      "codigo": "SCUP",
+      "edicion": "1896-97",
+      "cargados": 35,
+      "excluidosSinFechaExactaOMarcador": 3,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF scotcuphistfull.html (desde 1ª ronda; preliminares 1891-99 sin registro)"
+    },
+    {
+      "competicion": "Primera División (Argentina)",
+      "codigo": "ARGX",
+      "edicion": "1891-92",
+      "cargados": 20,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF arg{AAAA}.html (solo filas con fecha exacta y marcador)"
+    },
+    {
+      "competicion": "Primera División (Argentina)",
+      "codigo": "ARGX",
+      "edicion": "1893-94",
+      "cargados": 18,
+      "excluidosSinFechaExactaOMarcador": 2,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF arg{AAAA}.html (solo filas con fecha exacta y marcador)"
+    },
+    {
+      "competicion": "Primera División (Argentina)",
+      "codigo": "ARGX",
+      "edicion": "1894-95",
+      "cargados": 25,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF arg{AAAA}.html (solo filas con fecha exacta y marcador)"
+    },
+    {
+      "competicion": "Primera División (Argentina)",
+      "codigo": "ARGX",
+      "edicion": "1895-96",
+      "cargados": 21,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF arg{AAAA}.html (solo filas con fecha exacta y marcador)"
+    },
+    {
+      "competicion": "Primera División (Argentina)",
+      "codigo": "ARGX",
+      "edicion": "1896-97",
+      "cargados": 20,
+      "excluidosSinFechaExactaOMarcador": 2,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF arg{AAAA}.html (solo filas con fecha exacta y marcador)"
+    },
+    {
+      "competicion": "Primera División (Argentina)",
+      "codigo": "ARGX",
+      "edicion": "1897-98",
+      "cargados": 44,
+      "excluidosSinFechaExactaOMarcador": 1,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF arg{AAAA}.html (solo filas con fecha exacta y marcador)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1888-89",
+      "cargados": 11,
+      "excluidosSinFechaExactaOMarcador": 50,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1889-90",
+      "cargados": 24,
+      "excluidosSinFechaExactaOMarcador": 117,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1890-91",
+      "cargados": 20,
+      "excluidosSinFechaExactaOMarcador": 83,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1891-92",
+      "cargados": 20,
+      "excluidosSinFechaExactaOMarcador": 84,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1892-93",
+      "cargados": 12,
+      "excluidosSinFechaExactaOMarcador": 132,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1893-94",
+      "cargados": 29,
+      "excluidosSinFechaExactaOMarcador": 212,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1894-95",
+      "cargados": 29,
+      "excluidosSinFechaExactaOMarcador": 178,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1895-96",
+      "cargados": 39,
+      "excluidosSinFechaExactaOMarcador": 175,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1896-97",
+      "cargados": 38,
+      "excluidosSinFechaExactaOMarcador": 62,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1897-98",
+      "cargados": 55,
+      "excluidosSinFechaExactaOMarcador": 49,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Eredivisie",
+      "codigo": "NEDX",
+      "edicion": "1898-99",
+      "cargados": 56,
+      "excluidosSinFechaExactaOMarcador": 77,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF ned{AAAA}.html Eerste Klasse (fechas en brackets)"
+    },
+    {
+      "competicion": "Swiss Super League",
+      "codigo": "SUIX",
+      "edicion": "1897-98",
+      "cargados": 6,
+      "excluidosSinFechaExactaOMarcador": 5,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF zwit{AAAA}.html (solo partidos con bracket de fecha: el 1º tras cada bracket)"
+    },
+    {
+      "competicion": "Swiss Super League",
+      "codigo": "SUIX",
+      "edicion": "1898-99",
+      "cargados": 11,
+      "excluidosSinFechaExactaOMarcador": 7,
+      "marcadoresCorregidosPorMatriz": 0,
+      "faltantesSinFechaEnFuente": [],
+      "fuente": "RSSSF zwit{AAAA}.html (solo partidos con bracket de fecha: el 1º tras cada bracket)"
+    }
+  ],
   "notas": [
     "El primer partido oficial fue Escocia 0-0 Inglaterra (30/11/1872, Hamilton Crescent, Glasgow), bajo reglas de la Football Association de 1863 —no Sheffield—: K20 amistoso, localía +100 para Escocia, sin penalización por código de juego.",
-    "Partidos anteriores al primer oficial que TM publique se marcan oficial:false y aplican W atenuado: ganador 0.75, perdedor 0.25, empate 0.5/0.5.",
-    "TM lista 1872 y 1888-1890 como \"Partidos amistosos\" (K20), sin instancia; las alineaciones salen de la pagina de formacion (aufstellung) de TM cuando existe y alimentan la pestana Jugadores de ese ano. Los cruces entre Inglaterra, Escocia, Gales e Irlanda desde 1884 son el British Home Championship: se rotulan con ese nombre pero conservan K20 para no alterar la serie de selecciones.",
-    "Torneos de clubes (FA Cup, SFA Cup, First Division): multilateral propio suma cero con K30 e instancia, clase club en los partidos; no mezclan con el ELO de selecciones. Las fechas de TM fuera de la ventana de la temporada se corrigen y quedan en correcciones (ej. FA Cup 1889/90: 15/02/1880 -> 15/02/1890). La Football Alliance no existe en TM y no se carga.",
-    "El orden cronológico sale de las fechas publicadas por TM; si TM corrige una fecha, recalcular con --recalcular.",
-    "El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy.",
-    "Hueco sin procesar 1873-1887: el ELO posterior se recomputará desde el primer partido cuando se carguen."
+    "Partidos anteriores al primer oficial que TM publique se marcan oficial:false y aplican W atenuado: ganador 0.75, perdedor 0.25, empate 0.5/0.5. Los USA-Canadá 1885/1886 de RSSSF también van oficial:false (RSSSF los marca \"Not Official\").",
+    "TM lista los cruces británicos como \"Partidos amistosos\" (K20), sin instancia; las alineaciones salen de la pagina de formacion (aufstellung) de TM cuando existe y alimentan la pestana Jugadores de ese ano. Los cruces entre Inglaterra, Escocia, Gales e Irlanda desde 1884 son el British Home Championship: se rotulan con ese nombre pero conservan K20 para no alterar la serie de selecciones.",
+    "Torneos de clubes TM (FA Cup, SFA Cup, First Division, Scottish Football League): multilateral propio suma cero con K30 e instancia, clase club en los partidos; no mezclan con el ELO de selecciones. Las fechas de TM con el año corrido por un dígito (|año−saison|<=12) se corrigen y quedan en correcciones (ej. FA Cup 1889/90: 15/02/1880 -> 15/02/1890; SC1 1890/91: 1980 -> 1990).",
+    "Fuentes externas sin TM: Football Alliance 1889-92 desde todor66 (validada contra los totales de RSSSF) y Welsh Cup 1877-1899 desde RSSSF (solo partidos con fecha exacta y marcador; los excluidos quedan en coberturaParcial). Mismo pool de clubes, K30.",
+    "SIN REGISTRO (ver sinRegistro): combinaciones sin datos verificables con fecha exacta en TM/RSSSF para 1871-1899 — Welsh Cup e Irish Cup en TM (pre-1900 vacío), Irish Cup completa (RSSSF solo trae semis/finales sin fechas de rondas previas), Southern/Northern/Midland League y segundas divisiones inglesas/escocesas (TM sin partidos pre-1900). No se inventan.",
+    "ELO v2.0: factor de goles con tope gd=4 (máx ×2.0); penales W 0.75/0.25 y prórroga W 0.85/0.15 cuando TM lo marca en el detalle (pre-1900 casi no hay casos: no existían las definiciones por penales).",
+    "matchIdGlobal GLOBAL-AAAA-COMP-XXXX único por partido (los replays/desempates son partidos distintos). Alineaciones de clubes: sin_datos=true salvo descarga explícita (--alineaciones --detalles-clubes); TM suele no publicarlas en esta época.",
+    "Canonicalizacion de clubes (auditoria TM+RSSSF/todor66): un id canonico por club = tm_id de Transfermarkt (los ids TM duplicados por nombre se fusionan como alias, ver clubesMap.gruposDuplicadosFusionados y clubes_map.json). Sin tm_id resoluble: pendiente_mapeo=true con idInterno estable — sus partidos quedan en el JSON (sinElo:true) pero fuera del multilateral y del ranking, sin inventar tm_id. Si TM y una fuente secundaria traen el mismo partido con distinto marcador/fecha, manda TM y el partido queda discrepanciaFuentes:true.",
+    "Verificacion mundial 1871-1899 en TM (2026-12-16): fuera del Reino Unido, TM no tiene datos de partidos pre-1900 en ninguna competición existente en el rango (Eredivisie/KNVB Beker, Bélgica, Suiza, Italia, Argentina, Irish League: gesamtspielplan vacio o caido a la temporada actual, con sanity OK en temporadas modernas) ni en selecciones continentales (debuts reales post-1900). Todo quedo SIN REGISTRO documentado; la base 1871-1899 es Reino Unido + EE.UU./Canada porque es lo unico que existia con registro.",
+    "El orden cronológico sale de las fechas publicadas por la fuente; si una fuente corrige una fecha, recalcular con --recalcular.",
+    "El ELO de cada selección en selecciones_global.json es al cierre del último año procesado, no el actual de hoy."
   ],
-  "generadoEn": "2026-12-15T20:21:18.332Z"
+  "generadoEn": "2026-12-16T03:42:14.751Z"
 }

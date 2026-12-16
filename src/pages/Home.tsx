@@ -27,6 +27,7 @@ import { useLocation } from 'react-router-dom';
 
 import {
   corteSeleccion,
+  escudoHistorico,
   escudoHistoricoRival,
   escudoPorClubId,
   fotoJugador,
@@ -81,11 +82,6 @@ function eloClass(elo: number): string {
 /** Variante grande de un escudo TM (small → big); si no aplica, queda igual. */
 function escudoBig(url: string): string {
   return url.replace('/wappen/small/', '/wappen/big/');
-}
-
-/** Variante chica de un escudo TM (big → small); si no aplica, queda igual. */
-function escudoSmall(url: string): string {
-  return url.replace('/wappen/big/', '/wappen/small/');
 }
 
 function formatEdad(edad: number): string {
@@ -239,30 +235,30 @@ const ClubRow: React.FC<{ club: ClubResumen; rank: number; onOpen: (club: ClubRe
 };
 
 /**
- * Escudo de una selección con fallback a iniciales si la imagen falla
- * (sin URL, sin red o CDN caído la lista no se rompe).
+ * Escudo de una selección EN EL AÑO del corte: misma fuente histórica que
+ * el Modal de Partido (escudoHistorico verificado). Sin asset histórico
+ * hasta ese año -> "Sin escudo", nunca el moderno con estrellas anacrónicas.
  */
 const SeleccionEscudo: React.FC<{
   seleccion: SeleccionSummary;
+  anio: number;
   className?: string;
-}> = ({ seleccion, className }) => {
-  const [srcIndex, setSrcIndex] = useState(0);
+}> = ({ seleccion, anio, className }) => {
+  const [imgError, setImgError] = useState(false);
+  const url = escudoHistorico(seleccion.id, anio);
 
   useEffect(() => {
-    setSrcIndex(0);
-  }, [seleccion.escudo]);
+    setImgError(false);
+  }, [url]);
 
-  // Siempre la variante big primero (nítida); si falla, la small.
-  const sources = [...new Set([escudoBig(seleccion.escudo), escudoSmall(seleccion.escudo)])];
-
-  if (seleccion.escudo && srcIndex < sources.length) {
+  if (url && !imgError) {
     return (
       <img
         className={className ?? 'team-shield'}
-        src={sources[srcIndex]}
-        alt={`Escudo de ${seleccion.nombre}`}
+        src={url}
+        alt={`Escudo de ${seleccion.nombre} en ${anio}`}
         loading="lazy"
-        onError={() => setSrcIndex((i) => i + 1)}
+        onError={() => setImgError(true)}
       />
     );
   }
@@ -276,10 +272,11 @@ const SeleccionEscudo: React.FC<{
 
 const SeleccionRow: React.FC<{
   seleccion: SeleccionSummary;
+  anio: number;
   /** Corte del año seleccionado (ELO válido en el año o 0 sin dato). */
   corte?: SeleccionCorte;
   onOpen: (seleccion: SeleccionSummary) => void;
-}> = ({ seleccion, corte, onOpen }) => {
+}> = ({ seleccion, anio, corte, onOpen }) => {
   const eloMostrar = corte ? corte.elo : seleccion.elo;
   return (
     <IonItem
@@ -290,7 +287,7 @@ const SeleccionRow: React.FC<{
       onClick={() => onOpen(seleccion)}
     >
       <div slot="start" className="seleccion-shield-wrap">
-        <SeleccionEscudo seleccion={seleccion} className="seleccion-shield-list" />
+        <SeleccionEscudo seleccion={seleccion} anio={anio} className="seleccion-shield-list" />
       </div>
 
       <IonLabel>
@@ -876,22 +873,16 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
   }, [seleccionEnStack]);
 
   /**
-   * Escudo del rival para un partido: primero el histórico verificado por
-   * año (mapa en el servicio); si no hay, el actual del ranking por nombre.
+   * Escudo del rival para un partido: solo el histórico verificado por año
+   * (misma fuente que las listas); sin asset -> null ("Sin escudo").
    */
   const escudoPorPartido = (p: PartidoSeleccion): string | null => {
-    const anio = Number(p.fecha.slice(0, 4)) || 0;
-    return (
-      escudoHistoricoRival(p.rivalId, anio) ??
-      selecciones.find((s) => s.nombre === p.rival)?.escudo ??
-      null
-    );
+    const anioPartido = Number(p.fecha.slice(0, 4)) || 0;
+    return escudoHistoricoRival(p.rivalId, anioPartido);
   };
 
-  const escudoSeleccionEnAnio = (seleccionId: number, anio: number): string | null =>
-    escudoHistoricoRival(seleccionId, anio) ??
-    selecciones.find((s) => s.id === seleccionId)?.escudo ??
-    `https://img.a.transfermarkt.technology/wappen/big/${seleccionId}.png?lm=1`;
+  const escudoSeleccionEnAnio = (seleccionId: number, anioSel: number): string | null =>
+    escudoHistoricoRival(seleccionId, anioSel);
 
   /** Arma el Player de la ficha desde el registro unificado por id TM. */
   const playerDesdeUnificado = (
@@ -923,7 +914,7 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
   /** Apertura por id desde el ranking global (registro unificado). */
   const openJugadorGlobal = async (j: JugadorGlobal) => {
     const u = j.tmId != null ? await getJugadorPorId(j.tmId) : null;
-    const escudoSel = selecciones.find((s) => s.id === j.seleccionId)?.escudo ?? '';
+    const escudoSel = escudoHistorico(j.seleccionId, anio) ?? '';
     const fallback: Player = {
       name: j.nombre,
       age: '',
@@ -1089,15 +1080,15 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
           {top.kind === 'root' && section === 'selecciones' && (
             <div>
               <div style={{ marginBottom: '12px', fontSize: '13px', color: '#C8E6C9' }}>
-                {selecciones.length} selecciones · ordenadas por ELO
+                {cortes.length} selecciones · ordenadas por ELO
               </div>
               {seleccionesLoading && selecciones.length === 0 ? (
                 <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '32px 16px' }}>
                   Cargando selecciones…
                 </p>
-              ) : selecciones.length === 0 ? (
+              ) : cortes.length === 0 ? (
                 <p style={{ textAlign: 'center', color: '#B9D8BC', padding: '24px' }}>
-                  Sin selecciones cargadas todavía.
+                  Sin datos todavía.
                 </p>
               ) : (
                 <IonList lines="none" style={{ background: 'transparent' }}>
@@ -1105,6 +1096,7 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
                     <SeleccionRow
                       key={c.seleccion.id}
                       seleccion={c.seleccion}
+                      anio={anio}
                       corte={c}
                       onOpen={(seleccion) => push({ kind: 'seleccion', seleccion })}
                     />
@@ -1160,7 +1152,7 @@ const Home: React.FC<{ section: HomeSection }> = ({ section }) => {
                           <JugadorGlobalRow
                             key={`${j.seleccionId ?? 's'}-${j.tmId ?? j.nombre}`}
                             jugador={j}
-                            escudoUrl={selecciones.find((s) => s.id === j.seleccionId)?.escudo ?? null}
+                            escudoUrl={escudoHistorico(j.seleccionId, anio)}
                             banderaUrl={urlBanderaSeleccion(j.seleccionId)}
                             onOpen={openJugadorGlobal}
                           />
@@ -1370,7 +1362,7 @@ const SeleccionDetalle: React.FC<{
         {backLabel}
       </IonButton>
       <div className="player-card seleccion-detalle-card">
-        <SeleccionEscudo seleccion={selectedSeleccion} className="seleccion-detalle-escudo" />
+        <SeleccionEscudo seleccion={selectedSeleccion} anio={anio} className="seleccion-detalle-escudo" />
         <div style={{ flex: 1, minWidth: 0 }}>
           <h2 style={{ color: '#F5FBF5', margin: 0, fontSize: '20px', fontWeight: 700 }}>
             {selectedSeleccion.nombre}

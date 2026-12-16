@@ -1,0 +1,6364 @@
+{
+  "descripcion": "Canonicalizacion de clubes 1871-1899: id canonico = tm_id de Transfermarkt; sin resolucion = pendiente_mapeo (idInterno estable, fuera del ELO/ranking).",
+  "canonicos": [
+    {
+      "tmId": 11,
+      "nombre": "Royal Arsenal",
+      "aliasNombres": [
+        "Royal Arsenal"
+      ]
+    },
+    {
+      "tmId": 22,
+      "nombre": "Derby",
+      "aliasNombres": [
+        "Derby"
+      ]
+    },
+    {
+      "tmId": 29,
+      "nombre": "Everton",
+      "aliasNombres": [
+        "Everton"
+      ]
+    },
+    {
+      "tmId": 31,
+      "nombre": "Liverpool",
+      "aliasNombres": [
+        "Liverpool"
+      ]
+    },
+    {
+      "tmId": 43,
+      "nombre": "Heart of Midl.",
+      "aliasNombres": [
+        "Heart of Midl."
+      ]
+    },
+    {
+      "tmId": 124,
+      "nombre": "Rangers FC",
+      "aliasNombres": [
+        "Rangers FC"
+      ]
+    },
+    {
+      "tmId": 148,
+      "nombre": "Tottenham",
+      "aliasNombres": [
+        "Tottenham"
+      ]
+    },
+    {
+      "tmId": 164,
+      "nombre": "Blackburn",
+      "aliasNombres": [
+        "Blackburn"
+      ]
+    },
+    {
+      "tmId": 180,
+      "nombre": "Southampton",
+      "aliasNombres": [
+        "Southampton"
+      ]
+    },
+    {
+      "tmId": 281,
+      "nombre": "Man. City",
+      "aliasNombres": [
+        "Man. City"
+      ]
+    },
+    {
+      "tmId": 289,
+      "nombre": "Sunderland",
+      "aliasNombres": [
+        "Sunderland"
+      ]
+    },
+    {
+      "tmId": 337,
+      "nombre": "Small Heath",
+      "aliasNombres": [
+        "Small Heath"
+      ]
+    },
+    {
+      "tmId": 349,
+      "nombre": "Barnsley StP",
+      "aliasNombres": [
+        "Barnsley StP"
+      ]
+    },
+    {
+      "tmId": 350,
+      "nombre": "Sheff Utd",
+      "aliasNombres": [
+        "Sheff Utd"
+      ]
+    },
+    {
+      "tmId": 352,
+      "nombre": "Swindon Town",
+      "aliasNombres": [
+        "Swindon Town"
+      ]
+    },
+    {
+      "tmId": 355,
+      "nombre": "Bolton",
+      "aliasNombres": [
+        "Bolton"
+      ]
+    },
+    {
+      "tmId": 371,
+      "nombre": "Celtic FC",
+      "aliasNombres": [
+        "Celtic FC"
+      ]
+    },
+    {
+      "tmId": 405,
+      "nombre": "Aston Villa",
+      "aliasNombres": [
+        "Aston Villa"
+      ]
+    },
+    {
+      "tmId": 465,
+      "nombre": "St. Mirren",
+      "aliasNombres": [
+        "St. Mirren"
+      ]
+    },
+    {
+      "tmId": 466,
+      "nombre": "Preston NE",
+      "aliasNombres": [
+        "Preston NE"
+      ]
+    },
+    {
+      "tmId": 511,
+      "nombre": "Dundee FC",
+      "aliasNombres": [
+        "Dundee FC"
+      ]
+    },
+    {
+      "tmId": 512,
+      "nombre": "Stoke City",
+      "aliasNombres": [
+        "Stoke City"
+      ]
+    },
+    {
+      "tmId": 543,
+      "nombre": "Wolverhampton",
+      "aliasNombres": [
+        "Wolverhampton"
+      ]
+    },
+    {
+      "tmId": 641,
+      "nombre": "Middlesbrough",
+      "aliasNombres": [
+        "Middlesbrough"
+      ]
+    },
+    {
+      "tmId": 703,
+      "nombre": "Nott'm Forest",
+      "aliasNombres": [
+        "Nott'm Forest"
+      ]
+    },
+    {
+      "tmId": 762,
+      "nombre": "Newcastle",
+      "aliasNombres": [
+        "Newcastle"
+      ]
+    },
+    {
+      "tmId": 899,
+      "nombre": "Walsall TS",
+      "aliasNombres": [
+        "Walsall TS"
+      ]
+    },
+    {
+      "tmId": 903,
+      "nombre": "Hibernian FC",
+      "aliasNombres": [
+        "Hibernian FC"
+      ]
+    },
+    {
+      "tmId": 984,
+      "nombre": "West Brom",
+      "aliasNombres": [
+        "West Brom"
+      ]
+    },
+    {
+      "tmId": 985,
+      "nombre": "Newton Heath",
+      "aliasNombres": [
+        "Newton Heath"
+      ]
+    },
+    {
+      "tmId": 987,
+      "nombre": "Motherwell FC",
+      "aliasNombres": [
+        "Motherwell FC"
+      ]
+    },
+    {
+      "tmId": 1003,
+      "nombre": "Leicester Fosse",
+      "aliasNombres": [
+        "Leicester Fosse"
+      ]
+    },
+    {
+      "tmId": 1010,
+      "nombre": "Watford Rovers",
+      "aliasNombres": [
+        "Watford Rovers"
+      ]
+    },
+    {
+      "tmId": 1028,
+      "nombre": "Millwall Rovers",
+      "aliasNombres": [
+        "Millwall Rovers"
+      ]
+    },
+    {
+      "tmId": 1031,
+      "nombre": "Luton",
+      "aliasNombres": [
+        "Luton"
+      ]
+    },
+    {
+      "tmId": 1032,
+      "nombre": "Reading",
+      "aliasNombres": [
+        "Reading"
+      ]
+    },
+    {
+      "tmId": 1034,
+      "nombre": "Grimsby Town",
+      "aliasNombres": [
+        "Grimsby Town"
+      ]
+    },
+    {
+      "tmId": 1035,
+      "nombre": "The Wednesday FC",
+      "aliasNombres": [
+        "The Wednesday FC"
+      ]
+    },
+    {
+      "tmId": 1042,
+      "nombre": "Crewe Alexandra",
+      "aliasNombres": [
+        "Crewe Alexandra"
+      ]
+    },
+    {
+      "tmId": 1045,
+      "nombre": "Notts County",
+      "aliasNombres": [
+        "Notts County"
+      ]
+    },
+    {
+      "tmId": 1089,
+      "nombre": "Darlington",
+      "aliasNombres": [
+        "Darlington"
+      ]
+    },
+    {
+      "tmId": 1098,
+      "nombre": "Stockport",
+      "aliasNombres": [
+        "Stockport"
+      ]
+    },
+    {
+      "tmId": 1112,
+      "nombre": "Wrexham Olympic",
+      "aliasNombres": [
+        "Wrexham Olympic"
+      ]
+    },
+    {
+      "tmId": 1132,
+      "nombre": "Burnley",
+      "aliasNombres": [
+        "Burnley"
+      ]
+    },
+    {
+      "tmId": 1181,
+      "nombre": "Blackpool",
+      "aliasNombres": [
+        "Blackpool"
+      ]
+    },
+    {
+      "tmId": 1191,
+      "nombre": "Falkirk FC",
+      "aliasNombres": [
+        "Falkirk FC"
+      ]
+    },
+    {
+      "tmId": 1195,
+      "nombre": "Kidderminster",
+      "aliasNombres": [
+        "Kidderminster"
+      ]
+    },
+    {
+      "tmId": 1198,
+      "nombre": "Lincoln City",
+      "aliasNombres": [
+        "Lincoln City"
+      ]
+    },
+    {
+      "tmId": 1211,
+      "nombre": "Burslem P.V.",
+      "aliasNombres": [
+        "Burslem P.V."
+      ]
+    },
+    {
+      "tmId": 1219,
+      "nombre": "Chesterfield",
+      "aliasNombres": [
+        "Chesterfield"
+      ]
+    },
+    {
+      "tmId": 1251,
+      "nombre": "Cliftonville",
+      "aliasNombres": [
+        "Cliftonville"
+      ]
+    },
+    {
+      "tmId": 1270,
+      "nombre": "Dunfermline A.",
+      "aliasNombres": [
+        "Dunfermline A."
+      ]
+    },
+    {
+      "tmId": 2413,
+      "nombre": "Bury",
+      "aliasNombres": [
+        "Bury"
+      ]
+    },
+    {
+      "tmId": 2436,
+      "nombre": "Macclesfield",
+      "aliasNombres": [
+        "Macclesfield"
+      ]
+    },
+    {
+      "tmId": 2553,
+      "nombre": "Kilmarnock FC",
+      "aliasNombres": [
+        "Kilmarnock FC"
+      ]
+    },
+    {
+      "tmId": 2575,
+      "nombre": "Clyde FC",
+      "aliasNombres": [
+        "Clyde FC"
+      ]
+    },
+    {
+      "tmId": 2578,
+      "nombre": "St. Johnstone",
+      "aliasNombres": [
+        "St. Johnstone"
+      ]
+    },
+    {
+      "tmId": 2760,
+      "nombre": "Partick Thistle",
+      "aliasNombres": [
+        "Partick Thistle"
+      ]
+    },
+    {
+      "tmId": 2795,
+      "nombre": "Raith Rovers",
+      "aliasNombres": [
+        "Raith Rovers"
+      ]
+    },
+    {
+      "tmId": 2898,
+      "nombre": "HVV Den Haag",
+      "aliasNombres": [
+        "HVV Den Haag",
+        "H.V.V."
+      ]
+    },
+    {
+      "tmId": 2999,
+      "nombre": "Hamilton Acad.",
+      "aliasNombres": [
+        "Hamilton Acad."
+      ]
+    },
+    {
+      "tmId": 3000,
+      "nombre": "East Stirlingshire FC",
+      "aliasNombres": [
+        "East Stirlingshire FC"
+      ]
+    },
+    {
+      "tmId": 3012,
+      "nombre": "Stenhousemuir",
+      "aliasNombres": [
+        "Stenhousemuir"
+      ]
+    },
+    {
+      "tmId": 3014,
+      "nombre": "Albion Rovers",
+      "aliasNombres": [
+        "Albion Rovers"
+      ]
+    },
+    {
+      "tmId": 3016,
+      "nombre": "Forfar Athletic",
+      "aliasNombres": [
+        "Forfar Athletic"
+      ]
+    },
+    {
+      "tmId": 3020,
+      "nombre": "Alloa Athletic",
+      "aliasNombres": [
+        "Alloa Athletic"
+      ]
+    },
+    {
+      "tmId": 3021,
+      "nombre": "Arbroath",
+      "aliasNombres": [
+        "Arbroath"
+      ]
+    },
+    {
+      "tmId": 3023,
+      "nombre": "Dumbarton FC",
+      "aliasNombres": [
+        "Dumbarton FC"
+      ]
+    },
+    {
+      "tmId": 3026,
+      "nombre": "Morton",
+      "aliasNombres": [
+        "Morton"
+      ]
+    },
+    {
+      "tmId": 3027,
+      "nombre": "Cowdenbeath FC",
+      "aliasNombres": [
+        "Cowdenbeath FC"
+      ]
+    },
+    {
+      "tmId": 3030,
+      "nombre": "Montrose",
+      "aliasNombres": [
+        "Montrose"
+      ]
+    },
+    {
+      "tmId": 3031,
+      "nombre": "Queen's Park",
+      "aliasNombres": [
+        "Queen's Park"
+      ]
+    },
+    {
+      "tmId": 3034,
+      "nombre": "Stranraer",
+      "aliasNombres": [
+        "Stranraer"
+      ]
+    },
+    {
+      "tmId": 3053,
+      "nombre": "Northwich Vic",
+      "aliasNombres": [
+        "Northwich Vic"
+      ]
+    },
+    {
+      "tmId": 3054,
+      "nombre": "Shrewsbury",
+      "aliasNombres": [
+        "Shrewsbury"
+      ]
+    },
+    {
+      "tmId": 3257,
+      "nombre": "Witton Albion",
+      "aliasNombres": [
+        "Witton Albion"
+      ]
+    },
+    {
+      "tmId": 3471,
+      "nombre": "Linfield",
+      "aliasNombres": [
+        "Linfield"
+      ]
+    },
+    {
+      "tmId": 3480,
+      "nombre": "Arthurlie",
+      "aliasNombres": [
+        "Arthurlie"
+      ]
+    },
+    {
+      "tmId": 3540,
+      "nombre": "Grantham",
+      "aliasNombres": [
+        "Grantham"
+      ]
+    },
+    {
+      "tmId": 3613,
+      "nombre": "Chester FC",
+      "aliasNombres": [
+        "Chester FC"
+      ]
+    },
+    {
+      "tmId": 3681,
+      "nombre": "Hitchin",
+      "aliasNombres": [
+        "Hitchin"
+      ]
+    },
+    {
+      "tmId": 3825,
+      "nombre": "Kettering",
+      "aliasNombres": [
+        "Kettering"
+      ]
+    },
+    {
+      "tmId": 3868,
+      "nombre": "Hornchurch",
+      "aliasNombres": [
+        "Hornchurch"
+      ]
+    },
+    {
+      "tmId": 4080,
+      "nombre": "Workington",
+      "aliasNombres": [
+        "Workington"
+      ]
+    },
+    {
+      "tmId": 4081,
+      "nombre": "Auckland Town",
+      "aliasNombres": [
+        "Auckland Town"
+      ]
+    },
+    {
+      "tmId": 4295,
+      "nombre": "Stafford",
+      "aliasNombres": [
+        "Stafford"
+      ]
+    },
+    {
+      "tmId": 4421,
+      "nombre": "Lisburn FC",
+      "aliasNombres": [
+        "Lisburn FC"
+      ]
+    },
+    {
+      "tmId": 5051,
+      "nombre": "Edinburgh Uni",
+      "aliasNombres": [
+        "Edinburgh Uni"
+      ]
+    },
+    {
+      "tmId": 6324,
+      "nombre": "Penicuik",
+      "aliasNombres": [
+        "Penicuik"
+      ]
+    },
+    {
+      "tmId": 6684,
+      "nombre": "Gainsborough",
+      "aliasNombres": [
+        "Gainsborough"
+      ]
+    },
+    {
+      "tmId": 7123,
+      "nombre": "Maidenhead",
+      "aliasNombres": [
+        "Maidenhead"
+      ]
+    },
+    {
+      "tmId": 7128,
+      "nombre": "Irwell Springs",
+      "aliasNombres": [
+        "Irwell Springs"
+      ]
+    },
+    {
+      "tmId": 8926,
+      "nombre": "Maryhill FC",
+      "aliasNombres": [
+        "Maryhill FC"
+      ]
+    },
+    {
+      "tmId": 8942,
+      "nombre": "Beith FC",
+      "aliasNombres": [
+        "Beith FC"
+      ]
+    },
+    {
+      "tmId": 9829,
+      "nombre": "Southport Centr.",
+      "aliasNombres": [
+        "Southport Centr."
+      ]
+    },
+    {
+      "tmId": 10373,
+      "nombre": "Hurst FC",
+      "aliasNombres": [
+        "Hurst FC"
+      ]
+    },
+    {
+      "tmId": 16040,
+      "nombre": "Matlock",
+      "aliasNombres": [
+        "Matlock"
+      ]
+    },
+    {
+      "tmId": 17986,
+      "nombre": "Uxbridge",
+      "aliasNombres": [
+        "Uxbridge"
+      ]
+    },
+    {
+      "tmId": 20603,
+      "nombre": "Bonnyrigg Rose",
+      "aliasNombres": [
+        "Bonnyrigg Rose"
+      ]
+    },
+    {
+      "tmId": 21313,
+      "nombre": "Sheffield FC",
+      "aliasNombres": [
+        "Sheffield FC"
+      ]
+    },
+    {
+      "tmId": 21697,
+      "nombre": "Vale of Leven",
+      "aliasNombres": [
+        "Vale of Leven"
+      ]
+    },
+    {
+      "tmId": 22648,
+      "nombre": "Heanor",
+      "aliasNombres": [
+        "Heanor"
+      ]
+    },
+    {
+      "tmId": 22749,
+      "nombre": "Belper Town",
+      "aliasNombres": [
+        "Belper Town"
+      ]
+    },
+    {
+      "tmId": 22800,
+      "nombre": "Clitheroe",
+      "aliasNombres": [
+        "Clitheroe"
+      ]
+    },
+    {
+      "tmId": 23304,
+      "nombre": "Leith",
+      "aliasNombres": [
+        "Leith"
+      ]
+    },
+    {
+      "tmId": 23637,
+      "nombre": "Scarborough",
+      "aliasNombres": [
+        "Scarborough"
+      ]
+    },
+    {
+      "tmId": 23718,
+      "nombre": "Newton Stewart",
+      "aliasNombres": [
+        "Newton Stewart"
+      ]
+    },
+    {
+      "tmId": 23956,
+      "nombre": "Airdrie",
+      "aliasNombres": [
+        "Airdrie"
+      ]
+    },
+    {
+      "tmId": 24664,
+      "nombre": "Lugar Boswell",
+      "aliasNombres": [
+        "Lugar Boswell"
+      ]
+    },
+    {
+      "tmId": 25418,
+      "nombre": "Glasgow Uni",
+      "aliasNombres": [
+        "Glasgow Uni"
+      ]
+    },
+    {
+      "tmId": 25920,
+      "nombre": "Brigg Town",
+      "aliasNombres": [
+        "Brigg Town"
+      ]
+    },
+    {
+      "tmId": 26042,
+      "nombre": "Saltcoats",
+      "aliasNombres": [
+        "Saltcoats"
+      ]
+    },
+    {
+      "tmId": 26052,
+      "nombre": "Royal Albert",
+      "aliasNombres": [
+        "Royal Albert"
+      ]
+    },
+    {
+      "tmId": 26632,
+      "nombre": "Goldenhill",
+      "aliasNombres": [
+        "Goldenhill"
+      ]
+    },
+    {
+      "tmId": 28378,
+      "nombre": "Koninklijke HFC Haarlem",
+      "aliasNombres": [
+        "Koninklijke HFC Haarlem",
+        "H.F.C."
+      ]
+    },
+    {
+      "tmId": 28618,
+      "nombre": "Armadale FC",
+      "aliasNombres": [
+        "Armadale FC"
+      ]
+    },
+    {
+      "tmId": 29512,
+      "nombre": "Chatham",
+      "aliasNombres": [
+        "Chatham"
+      ]
+    },
+    {
+      "tmId": 29535,
+      "nombre": "Over Wanderers",
+      "aliasNombres": [
+        "Over Wanderers"
+      ]
+    },
+    {
+      "tmId": 29761,
+      "nombre": "Henley Town FC",
+      "aliasNombres": [
+        "Henley Town FC"
+      ]
+    },
+    {
+      "tmId": 31130,
+      "nombre": "Newtown",
+      "aliasNombres": [
+        "Newtown"
+      ]
+    },
+    {
+      "tmId": 31528,
+      "nombre": "Renton FC",
+      "aliasNombres": [
+        "Renton FC"
+      ]
+    },
+    {
+      "tmId": 32385,
+      "nombre": "Avondale FC",
+      "aliasNombres": [
+        "Avondale FC"
+      ]
+    },
+    {
+      "tmId": 32745,
+      "nombre": "Caledonian FC",
+      "aliasNombres": [
+        "Caledonian FC"
+      ]
+    },
+    {
+      "tmId": 32747,
+      "nombre": "Inverness Thist",
+      "aliasNombres": [
+        "Inverness Thist"
+      ]
+    },
+    {
+      "tmId": 35814,
+      "nombre": "Saffron Walden",
+      "aliasNombres": [
+        "Saffron Walden"
+      ]
+    },
+    {
+      "tmId": 36954,
+      "nombre": "Glossop NE",
+      "aliasNombres": [
+        "Glossop NE"
+      ]
+    },
+    {
+      "tmId": 37902,
+      "nombre": "Romford",
+      "aliasNombres": [
+        "Romford"
+      ]
+    },
+    {
+      "tmId": 42796,
+      "nombre": "Clydesdale",
+      "aliasNombres": [
+        "Clydesdale"
+      ]
+    },
+    {
+      "tmId": 43173,
+      "nombre": "3LRV",
+      "aliasNombres": [
+        "3LRV"
+      ]
+    },
+    {
+      "tmId": 43407,
+      "nombre": "Marlow",
+      "aliasNombres": [
+        "Marlow"
+      ]
+    },
+    {
+      "tmId": 47028,
+      "nombre": "Windsor HP",
+      "aliasNombres": [
+        "Windsor HP"
+      ]
+    },
+    {
+      "tmId": 47122,
+      "nombre": "Abercorn FC",
+      "aliasNombres": [
+        "Abercorn FC"
+      ]
+    },
+    {
+      "tmId": 48498,
+      "nombre": "Horncastle Town",
+      "aliasNombres": [
+        "Horncastle Town"
+      ]
+    },
+    {
+      "tmId": 60591,
+      "nombre": "Clapton FC",
+      "aliasNombres": [
+        "Clapton FC"
+      ]
+    },
+    {
+      "tmId": 80841,
+      "nombre": "Wanderers FC",
+      "aliasNombres": [
+        "Wanderers FC"
+      ]
+    },
+    {
+      "tmId": 80842,
+      "nombre": "Old Etonians FC",
+      "aliasNombres": [
+        "Old Etonians FC"
+      ]
+    },
+    {
+      "tmId": 80843,
+      "nombre": "Partick FC",
+      "aliasNombres": [
+        "Partick FC"
+      ]
+    },
+    {
+      "tmId": 80844,
+      "nombre": "Darwen FC",
+      "aliasNombres": [
+        "Darwen FC"
+      ]
+    },
+    {
+      "tmId": 80906,
+      "nombre": "Oxford Uni",
+      "aliasNombres": [
+        "Oxford Uni"
+      ]
+    },
+    {
+      "tmId": 80907,
+      "nombre": "Royal Engineers",
+      "aliasNombres": [
+        "Royal Engineers"
+      ]
+    },
+    {
+      "tmId": 80908,
+      "nombre": "Clapham Rovers",
+      "aliasNombres": [
+        "Clapham Rovers"
+      ]
+    },
+    {
+      "tmId": 80909,
+      "nombre": "Old Carthusians",
+      "aliasNombres": [
+        "Old Carthusians"
+      ]
+    },
+    {
+      "tmId": 80910,
+      "nombre": "Blackburn Ol.",
+      "aliasNombres": [
+        "Blackburn Ol."
+      ]
+    },
+    {
+      "tmId": 81664,
+      "nombre": "South Bank",
+      "aliasNombres": [
+        "South Bank"
+      ]
+    },
+    {
+      "tmId": 83929,
+      "nombre": "Bournemouth Rov.",
+      "aliasNombres": [
+        "Bournemouth Rov."
+      ]
+    },
+    {
+      "tmId": 85746,
+      "nombre": "Vale of Athole",
+      "aliasNombres": [
+        "Vale of Athole"
+      ]
+    },
+    {
+      "tmId": 90164,
+      "nombre": "Chirk AAA",
+      "aliasNombres": [
+        "Chirk AAA"
+      ]
+    },
+    {
+      "tmId": 90894,
+      "nombre": "FC Parkgrove",
+      "aliasNombres": [
+        "FC Parkgrove"
+      ]
+    },
+    {
+      "tmId": 90898,
+      "nombre": "FC Maxwell",
+      "aliasNombres": [
+        "FC Maxwell"
+      ]
+    },
+    {
+      "tmId": 90900,
+      "nombre": "Rotherham Town",
+      "aliasNombres": [
+        "Rotherham Town"
+      ]
+    },
+    {
+      "tmId": 95858,
+      "nombre": "Oswestry",
+      "aliasNombres": [
+        "Oswestry"
+      ]
+    },
+    {
+      "tmId": 105807,
+      "nombre": "Hoddesdon",
+      "aliasNombres": [
+        "Hoddesdon"
+      ]
+    },
+    {
+      "tmId": 113880,
+      "nombre": "Stockton FC",
+      "aliasNombres": [
+        "Stockton FC"
+      ]
+    },
+    {
+      "tmId": 114290,
+      "nombre": "Leyton FC",
+      "aliasNombres": [
+        "Leyton FC"
+      ]
+    },
+    {
+      "tmId": 114308,
+      "nombre": "Finchley FC",
+      "aliasNombres": [
+        "Finchley FC"
+      ]
+    },
+    {
+      "tmId": 115661,
+      "nombre": "St George's",
+      "aliasNombres": [
+        "St George's"
+      ]
+    },
+    {
+      "tmId": 115662,
+      "nombre": "Brightonians",
+      "aliasNombres": [
+        "Brightonians"
+      ]
+    },
+    {
+      "tmId": 115663,
+      "nombre": "Notts Rangers",
+      "aliasNombres": [
+        "Notts Rangers"
+      ]
+    },
+    {
+      "tmId": 115664,
+      "nombre": "Swifts FC",
+      "aliasNombres": [
+        "Swifts FC"
+      ]
+    },
+    {
+      "tmId": 115665,
+      "nombre": "Heeley",
+      "aliasNombres": [
+        "Heeley"
+      ]
+    },
+    {
+      "tmId": 115667,
+      "nombre": "Old Westminster",
+      "aliasNombres": [
+        "Old Westminster"
+      ]
+    },
+    {
+      "tmId": 115668,
+      "nombre": "South Shore",
+      "aliasNombres": [
+        "South Shore"
+      ]
+    },
+    {
+      "tmId": 115669,
+      "nombre": "Derby Junction",
+      "aliasNombres": [
+        "Derby Junction"
+      ]
+    },
+    {
+      "tmId": 115670,
+      "nombre": "Sunderland FC",
+      "aliasNombres": [
+        "Sunderland FC"
+      ]
+    },
+    {
+      "tmId": 115671,
+      "nombre": "Halliwell FC",
+      "aliasNombres": [
+        "Halliwell FC"
+      ]
+    },
+    {
+      "tmId": 115675,
+      "nombre": "Accrington F.C.",
+      "aliasNombres": [
+        "Accrington F.C."
+      ]
+    },
+    {
+      "tmId": 115676,
+      "nombre": "Derby Midland",
+      "aliasNombres": [
+        "Derby Midland"
+      ]
+    },
+    {
+      "tmId": 115677,
+      "nombre": "Newcastle W.E.",
+      "aliasNombres": [
+        "Newcastle W.E."
+      ]
+    },
+    {
+      "tmId": 115683,
+      "nombre": "Middl. Ironop.",
+      "aliasNombres": [
+        "Middl. Ironop."
+      ]
+    },
+    {
+      "tmId": 115692,
+      "nombre": "Highland Regim.",
+      "aliasNombres": [
+        "Highland Regim."
+      ]
+    },
+    {
+      "tmId": 115693,
+      "nombre": "Crusaders FC",
+      "aliasNombres": [
+        "Crusaders FC"
+      ]
+    },
+    {
+      "tmId": 115710,
+      "nombre": "Shankhouse FC",
+      "aliasNombres": [
+        "Shankhouse FC"
+      ]
+    },
+    {
+      "tmId": 115863,
+      "nombre": "Burton Swifts",
+      "aliasNombres": [
+        "Burton Swifts"
+      ]
+    },
+    {
+      "tmId": 115864,
+      "nombre": "Loughborough FC",
+      "aliasNombres": [
+        "Loughborough FC"
+      ]
+    },
+    {
+      "tmId": 115865,
+      "nombre": "Burton Wand. FC",
+      "aliasNombres": [
+        "Burton Wand. FC"
+      ]
+    },
+    {
+      "tmId": 115866,
+      "nombre": "Fairfield F.C.",
+      "aliasNombres": [
+        "Fairfield F.C."
+      ]
+    },
+    {
+      "tmId": 118156,
+      "nombre": "Casuals FC",
+      "aliasNombres": [
+        "Casuals FC"
+      ]
+    },
+    {
+      "tmId": 119524,
+      "nombre": "Bootle FC",
+      "aliasNombres": [
+        "Bootle FC"
+      ]
+    },
+    {
+      "tmId": 119525,
+      "nombre": "Newcastle EE",
+      "aliasNombres": [
+        "Newcastle EE"
+      ]
+    },
+    {
+      "tmId": 119540,
+      "nombre": "Old Foresters",
+      "aliasNombres": [
+        "Old Foresters"
+      ]
+    },
+    {
+      "tmId": 119541,
+      "nombre": "Great Bridge",
+      "aliasNombres": [
+        "Great Bridge"
+      ]
+    },
+    {
+      "tmId": 119542,
+      "nombre": "Davenham FC",
+      "aliasNombres": [
+        "Davenham FC"
+      ]
+    },
+    {
+      "tmId": 119543,
+      "nombre": "Birmingham Exc.",
+      "aliasNombres": [
+        "Birmingham Exc."
+      ]
+    },
+    {
+      "tmId": 119544,
+      "nombre": "Higher Walton",
+      "aliasNombres": [
+        "Higher Walton"
+      ]
+    },
+    {
+      "tmId": 119545,
+      "nombre": "Lockwood Bro.",
+      "aliasNombres": [
+        "Lockwood Bro."
+      ]
+    },
+    {
+      "tmId": 119546,
+      "nombre": "Owlerton FC",
+      "aliasNombres": [
+        "Owlerton FC"
+      ]
+    },
+    {
+      "tmId": 119547,
+      "nombre": "Dulwich FC",
+      "aliasNombres": [
+        "Dulwich FC"
+      ]
+    },
+    {
+      "tmId": 119548,
+      "nombre": "Fleetwood Ran.",
+      "aliasNombres": [
+        "Fleetwood Ran."
+      ]
+    },
+    {
+      "tmId": 119549,
+      "nombre": "Old Wykehamists",
+      "aliasNombres": [
+        "Old Wykehamists"
+      ]
+    },
+    {
+      "tmId": 119550,
+      "nombre": "Ecclesfield FC",
+      "aliasNombres": [
+        "Ecclesfield FC"
+      ]
+    },
+    {
+      "tmId": 119554,
+      "nombre": "Aston Shakesp.",
+      "aliasNombres": [
+        "Aston Shakesp."
+      ]
+    },
+    {
+      "tmId": 119555,
+      "nombre": "Astley Bridge",
+      "aliasNombres": [
+        "Astley Bridge"
+      ]
+    },
+    {
+      "tmId": 119556,
+      "nombre": "Mellors Limited",
+      "aliasNombres": [
+        "Mellors Limited"
+      ]
+    },
+    {
+      "tmId": 119557,
+      "nombre": "Basford Rovers",
+      "aliasNombres": [
+        "Basford Rovers"
+      ]
+    },
+    {
+      "tmId": 119558,
+      "nombre": "Harrow Chequers",
+      "aliasNombres": [
+        "Harrow Chequers"
+      ]
+    },
+    {
+      "tmId": 119559,
+      "nombre": "Old St Mark's",
+      "aliasNombres": [
+        "Old St Mark's"
+      ]
+    },
+    {
+      "tmId": 119560,
+      "nombre": "Hotspur FC",
+      "aliasNombres": [
+        "Hotspur FC"
+      ]
+    },
+    {
+      "tmId": 119561,
+      "nombre": "Church FC",
+      "aliasNombres": [
+        "Church FC"
+      ]
+    },
+    {
+      "tmId": 119562,
+      "nombre": "Elswick Rangers",
+      "aliasNombres": [
+        "Elswick Rangers"
+      ]
+    },
+    {
+      "tmId": 119563,
+      "nombre": "Llangollen",
+      "aliasNombres": [
+        "Llangollen"
+      ]
+    },
+    {
+      "tmId": 119564,
+      "nombre": "Chesham Town",
+      "aliasNombres": [
+        "Chesham Town"
+      ]
+    },
+    {
+      "tmId": 119566,
+      "nombre": "Notts Olympic",
+      "aliasNombres": [
+        "Notts Olympic"
+      ]
+    },
+    {
+      "tmId": 119567,
+      "nombre": "Morpeth Harr.",
+      "aliasNombres": [
+        "Morpeth Harr."
+      ]
+    },
+    {
+      "tmId": 119568,
+      "nombre": "Leek FC",
+      "aliasNombres": [
+        "Leek FC"
+      ]
+    },
+    {
+      "tmId": 119569,
+      "nombre": "Warwick County",
+      "aliasNombres": [
+        "Warwick County"
+      ]
+    },
+    {
+      "tmId": 119570,
+      "nombre": "Stafford Road",
+      "aliasNombres": [
+        "Stafford Road"
+      ]
+    },
+    {
+      "tmId": 119571,
+      "nombre": "Rochester FC",
+      "aliasNombres": [
+        "Rochester FC"
+      ]
+    },
+    {
+      "tmId": 119572,
+      "nombre": "Darwen Old Wan.",
+      "aliasNombres": [
+        "Darwen Old Wan."
+      ]
+    },
+    {
+      "tmId": 119574,
+      "nombre": "Gateshead As.",
+      "aliasNombres": [
+        "Gateshead As."
+      ]
+    },
+    {
+      "tmId": 119575,
+      "nombre": "Cleethorpes",
+      "aliasNombres": [
+        "Cleethorpes"
+      ]
+    },
+    {
+      "tmId": 119576,
+      "nombre": "Eckington Works",
+      "aliasNombres": [
+        "Eckington Works"
+      ]
+    },
+    {
+      "tmId": 119577,
+      "nombre": "East Sheen",
+      "aliasNombres": [
+        "East Sheen"
+      ]
+    },
+    {
+      "tmId": 119578,
+      "nombre": "Redcar & Coath.",
+      "aliasNombres": [
+        "Redcar & Coath."
+      ]
+    },
+    {
+      "tmId": 119579,
+      "nombre": "Lyndhurst FC",
+      "aliasNombres": [
+        "Lyndhurst FC"
+      ]
+    },
+    {
+      "tmId": 119580,
+      "nombre": "Lincoln Albion",
+      "aliasNombres": [
+        "Lincoln Albion"
+      ]
+    },
+    {
+      "tmId": 119581,
+      "nombre": "Southfield FC",
+      "aliasNombres": [
+        "Southfield FC"
+      ]
+    },
+    {
+      "tmId": 119583,
+      "nombre": "Oldbury Town",
+      "aliasNombres": [
+        "Oldbury Town"
+      ]
+    },
+    {
+      "tmId": 119584,
+      "nombre": "Stanley FC",
+      "aliasNombres": [
+        "Stanley FC"
+      ]
+    },
+    {
+      "tmId": 119585,
+      "nombre": "Well. St George",
+      "aliasNombres": [
+        "Well. St George"
+      ]
+    },
+    {
+      "tmId": 119586,
+      "nombre": "West Manchester",
+      "aliasNombres": [
+        "West Manchester"
+      ]
+    },
+    {
+      "tmId": 119587,
+      "nombre": "Boston FC",
+      "aliasNombres": [
+        "Boston FC"
+      ]
+    },
+    {
+      "tmId": 119590,
+      "nombre": "Druids FC",
+      "aliasNombres": [
+        "Druids FC"
+      ]
+    },
+    {
+      "tmId": 119591,
+      "nombre": "Park Grange",
+      "aliasNombres": [
+        "Park Grange"
+      ]
+    },
+    {
+      "tmId": 119592,
+      "nombre": "Whitburn FC",
+      "aliasNombres": [
+        "Whitburn FC"
+      ]
+    },
+    {
+      "tmId": 119593,
+      "nombre": "Derby St Luke's",
+      "aliasNombres": [
+        "Derby St Luke's"
+      ]
+    },
+    {
+      "tmId": 119594,
+      "nombre": "Rawtenstall FC",
+      "aliasNombres": [
+        "Rawtenstall FC"
+      ]
+    },
+    {
+      "tmId": 119595,
+      "nombre": "Jardines FC",
+      "aliasNombres": [
+        "Jardines FC"
+      ]
+    },
+    {
+      "tmId": 119596,
+      "nombre": "Chester St Osw.",
+      "aliasNombres": [
+        "Chester St Osw."
+      ]
+    },
+    {
+      "tmId": 119599,
+      "nombre": "Wednesbury O.A.",
+      "aliasNombres": [
+        "Wednesbury O.A."
+      ]
+    },
+    {
+      "tmId": 119600,
+      "nombre": "Oswaldtwistle",
+      "aliasNombres": [
+        "Oswaldtwistle"
+      ]
+    },
+    {
+      "tmId": 119602,
+      "nombre": "South Reading",
+      "aliasNombres": [
+        "South Reading"
+      ]
+    },
+    {
+      "tmId": 119603,
+      "nombre": "Lancing O.B.",
+      "aliasNombres": [
+        "Lancing O.B."
+      ]
+    },
+    {
+      "tmId": 119604,
+      "nombre": "Lincoln Rambl.",
+      "aliasNombres": [
+        "Lincoln Rambl."
+      ]
+    },
+    {
+      "tmId": 119605,
+      "nombre": "Hendon FC",
+      "aliasNombres": [
+        "Hendon FC"
+      ]
+    },
+    {
+      "tmId": 119606,
+      "nombre": "Hanover United",
+      "aliasNombres": [
+        "Hanover United"
+      ]
+    },
+    {
+      "tmId": 119607,
+      "nombre": "Staveley FC",
+      "aliasNombres": [
+        "Staveley FC"
+      ]
+    },
+    {
+      "tmId": 119608,
+      "nombre": "Aston Unity",
+      "aliasNombres": [
+        "Aston Unity"
+      ]
+    },
+    {
+      "tmId": 119609,
+      "nombre": "Attercliffe",
+      "aliasNombres": [
+        "Attercliffe"
+      ]
+    },
+    {
+      "tmId": 119610,
+      "nombre": "Rossendale",
+      "aliasNombres": [
+        "Rossendale"
+      ]
+    },
+    {
+      "tmId": 119614,
+      "nombre": "Lincoln Lindum",
+      "aliasNombres": [
+        "Lincoln Lindum"
+      ]
+    },
+    {
+      "tmId": 119615,
+      "nombre": "Notts Swifts",
+      "aliasNombres": [
+        "Notts Swifts"
+      ]
+    },
+    {
+      "tmId": 119618,
+      "nombre": "Blackburn P.R.",
+      "aliasNombres": [
+        "Blackburn P.R."
+      ]
+    },
+    {
+      "tmId": 119697,
+      "nombre": "Cowlairs FC",
+      "aliasNombres": [
+        "Cowlairs FC"
+      ]
+    },
+    {
+      "tmId": 119698,
+      "nombre": "Crosswell's",
+      "aliasNombres": [
+        "Crosswell's"
+      ]
+    },
+    {
+      "tmId": 119699,
+      "nombre": "Great Lever",
+      "aliasNombres": [
+        "Great Lever"
+      ]
+    },
+    {
+      "tmId": 119700,
+      "nombre": "Upton Park",
+      "aliasNombres": [
+        "Upton Park"
+      ]
+    },
+    {
+      "tmId": 119701,
+      "nombre": "Bollington FC",
+      "aliasNombres": [
+        "Bollington FC"
+      ]
+    },
+    {
+      "tmId": 119702,
+      "nombre": "Hartf. St John",
+      "aliasNombres": [
+        "Hartf. St John"
+      ]
+    },
+    {
+      "tmId": 119703,
+      "nombre": "Tyne As.",
+      "aliasNombres": [
+        "Tyne As."
+      ]
+    },
+    {
+      "tmId": 119704,
+      "nombre": "Furness Vale",
+      "aliasNombres": [
+        "Furness Vale"
+      ]
+    },
+    {
+      "tmId": 119705,
+      "nombre": "Carnarvon Wand.",
+      "aliasNombres": [
+        "Carnarvon Wand."
+      ]
+    },
+    {
+      "tmId": 119706,
+      "nombre": "1st Surrey Rif.",
+      "aliasNombres": [
+        "1st Surrey Rif."
+      ]
+    },
+    {
+      "tmId": 119707,
+      "nombre": "Luton Wanderers",
+      "aliasNombres": [
+        "Luton Wanderers"
+      ]
+    },
+    {
+      "tmId": 121900,
+      "nombre": "St. Stephen's",
+      "aliasNombres": [
+        "St. Stephen's"
+      ]
+    },
+    {
+      "tmId": 123335,
+      "nombre": "Ayr FC",
+      "aliasNombres": [
+        "Ayr FC"
+      ]
+    },
+    {
+      "tmId": 125318,
+      "nombre": "Southall",
+      "aliasNombres": [
+        "Southall"
+      ]
+    },
+    {
+      "tmId": 127309,
+      "nombre": "Dykehead",
+      "aliasNombres": [
+        "Dykehead"
+      ]
+    },
+    {
+      "tmId": 127776,
+      "nombre": "Linthouse",
+      "aliasNombres": [
+        "Linthouse"
+      ]
+    },
+    {
+      "tmId": 128134,
+      "nombre": "Turton",
+      "aliasNombres": [
+        "Turton"
+      ]
+    },
+    {
+      "tmId": 128734,
+      "nombre": "Cambuslang FC",
+      "aliasNombres": [
+        "Cambuslang FC"
+      ]
+    },
+    {
+      "tmId": 129431,
+      "nombre": "QoF Wanderers",
+      "aliasNombres": [
+        "QoF Wanderers"
+      ]
+    },
+    {
+      "tmId": 129440,
+      "nombre": "Crystal Palace",
+      "aliasNombres": [
+        "Crystal Palace"
+      ]
+    },
+    {
+      "tmId": 129455,
+      "nombre": "Dundee OB",
+      "aliasNombres": [
+        "Dundee OB"
+      ]
+    },
+    {
+      "tmId": 129490,
+      "nombre": "Hyde FC",
+      "aliasNombres": [
+        "Hyde FC"
+      ]
+    },
+    {
+      "tmId": 129504,
+      "nombre": "Barnes",
+      "aliasNombres": [
+        "Barnes"
+      ]
+    },
+    {
+      "tmId": 129505,
+      "nombre": "Civil Service",
+      "aliasNombres": [
+        "Civil Service"
+      ]
+    },
+    {
+      "tmId": 129506,
+      "nombre": "Hamp. Heathens",
+      "aliasNombres": [
+        "Hamp. Heathens"
+      ]
+    },
+    {
+      "tmId": 129507,
+      "nombre": "Cambridge Uni.",
+      "aliasNombres": [
+        "Cambridge Uni."
+      ]
+    },
+    {
+      "tmId": 129508,
+      "nombre": "Gitanos",
+      "aliasNombres": [
+        "Gitanos"
+      ]
+    },
+    {
+      "tmId": 129509,
+      "nombre": "Shropshire Wan.",
+      "aliasNombres": [
+        "Shropshire Wan."
+      ]
+    },
+    {
+      "tmId": 129512,
+      "nombre": "High Wycombe",
+      "aliasNombres": [
+        "High Wycombe"
+      ]
+    },
+    {
+      "tmId": 129514,
+      "nombre": "Farningham",
+      "aliasNombres": [
+        "Farningham"
+      ]
+    },
+    {
+      "tmId": 129515,
+      "nombre": "Panthers",
+      "aliasNombres": [
+        "Panthers"
+      ]
+    },
+    {
+      "tmId": 129516,
+      "nombre": "Reigate Priory",
+      "aliasNombres": [
+        "Reigate Priory"
+      ]
+    },
+    {
+      "tmId": 129517,
+      "nombre": "South Norwood",
+      "aliasNombres": [
+        "South Norwood"
+      ]
+    },
+    {
+      "tmId": 129518,
+      "nombre": "Pilgrims",
+      "aliasNombres": [
+        "Pilgrims"
+      ]
+    },
+    {
+      "tmId": 129519,
+      "nombre": "Brondesbury",
+      "aliasNombres": [
+        "Brondesbury"
+      ]
+    },
+    {
+      "tmId": 129520,
+      "nombre": "Woodford Wells",
+      "aliasNombres": [
+        "Woodford Wells"
+      ]
+    },
+    {
+      "tmId": 129526,
+      "nombre": "Ramblers",
+      "aliasNombres": [
+        "Ramblers"
+      ]
+    },
+    {
+      "tmId": 129527,
+      "nombre": "Forest School",
+      "aliasNombres": [
+        "Forest School"
+      ]
+    },
+    {
+      "tmId": 129528,
+      "nombre": "105th Regiment",
+      "aliasNombres": [
+        "105th Regiment"
+      ]
+    },
+    {
+      "tmId": 129529,
+      "nombre": "Herts Rangers",
+      "aliasNombres": [
+        "Herts Rangers"
+      ]
+    },
+    {
+      "tmId": 129530,
+      "nombre": "Gresham",
+      "aliasNombres": [
+        "Gresham"
+      ]
+    },
+    {
+      "tmId": 129531,
+      "nombre": "Highbury Union",
+      "aliasNombres": [
+        "Highbury Union"
+      ]
+    },
+    {
+      "tmId": 129532,
+      "nombre": "Old Harrovians",
+      "aliasNombres": [
+        "Old Harrovians"
+      ]
+    },
+    {
+      "tmId": 129533,
+      "nombre": "Saxons",
+      "aliasNombres": [
+        "Saxons"
+      ]
+    },
+    {
+      "tmId": 129534,
+      "nombre": "Reading Hornets",
+      "aliasNombres": [
+        "Reading Hornets"
+      ]
+    },
+    {
+      "tmId": 129535,
+      "nombre": "Wood Grange",
+      "aliasNombres": [
+        "Wood Grange"
+      ]
+    },
+    {
+      "tmId": 129537,
+      "nombre": "Southill Park",
+      "aliasNombres": [
+        "Southill Park"
+      ]
+    },
+    {
+      "tmId": 129539,
+      "nombre": "Manchester Ass.",
+      "aliasNombres": [
+        "Manchester Ass."
+      ]
+    },
+    {
+      "tmId": 129542,
+      "nombre": "Wedn. Strollers",
+      "aliasNombres": [
+        "Wedn. Strollers"
+      ]
+    },
+    {
+      "tmId": 129546,
+      "nombre": "Eagley",
+      "aliasNombres": [
+        "Eagley"
+      ]
+    },
+    {
+      "tmId": 129547,
+      "nombre": "Minerva",
+      "aliasNombres": [
+        "Minerva"
+      ]
+    },
+    {
+      "tmId": 129548,
+      "nombre": "Remnants",
+      "aliasNombres": [
+        "Remnants"
+      ]
+    },
+    {
+      "tmId": 129549,
+      "nombre": "Grey Friars",
+      "aliasNombres": [
+        "Grey Friars"
+      ]
+    },
+    {
+      "tmId": 129560,
+      "nombre": "Calthorpe",
+      "aliasNombres": [
+        "Calthorpe"
+      ]
+    },
+    {
+      "tmId": 129561,
+      "nombre": "Kildare FC",
+      "aliasNombres": [
+        "Kildare FC"
+      ]
+    },
+    {
+      "tmId": 129562,
+      "nombre": "Mosquitoes",
+      "aliasNombres": [
+        "Mosquitoes"
+      ]
+    },
+    {
+      "tmId": 129563,
+      "nombre": "Argonauts",
+      "aliasNombres": [
+        "Argonauts"
+      ]
+    },
+    {
+      "tmId": 129564,
+      "nombre": "Birmingham",
+      "aliasNombres": [
+        "Birmingham"
+      ]
+    },
+    {
+      "tmId": 129565,
+      "nombre": "West End",
+      "aliasNombres": [
+        "West End"
+      ]
+    },
+    {
+      "tmId": 129567,
+      "nombre": "Hawks FC",
+      "aliasNombres": [
+        "Hawks FC"
+      ]
+    },
+    {
+      "tmId": 129570,
+      "nombre": "St. Peters In.",
+      "aliasNombres": [
+        "St. Peters In."
+      ]
+    },
+    {
+      "tmId": 129571,
+      "nombre": "Clarence",
+      "aliasNombres": [
+        "Clarence"
+      ]
+    },
+    {
+      "tmId": 129575,
+      "nombre": "Dreadnought",
+      "aliasNombres": [
+        "Dreadnought"
+      ]
+    },
+    {
+      "tmId": 129576,
+      "nombre": "Derby Town",
+      "aliasNombres": [
+        "Derby Town"
+      ]
+    },
+    {
+      "tmId": 129578,
+      "nombre": "Reading Minster",
+      "aliasNombres": [
+        "Reading Minster"
+      ]
+    },
+    {
+      "tmId": 129579,
+      "nombre": "Spilsby Town",
+      "aliasNombres": [
+        "Spilsby Town"
+      ]
+    },
+    {
+      "tmId": 129580,
+      "nombre": "Brigg Britannia",
+      "aliasNombres": [
+        "Brigg Britannia"
+      ]
+    },
+    {
+      "tmId": 129581,
+      "nombre": "Weybridge Swa.",
+      "aliasNombres": [
+        "Weybridge Swa."
+      ]
+    },
+    {
+      "tmId": 129582,
+      "nombre": "Reading Abbey",
+      "aliasNombres": [
+        "Reading Abbey"
+      ]
+    },
+    {
+      "tmId": 129583,
+      "nombre": "St. Albans",
+      "aliasNombres": [
+        "St. Albans"
+      ]
+    },
+    {
+      "tmId": 129586,
+      "nombre": "Morton Rangers",
+      "aliasNombres": [
+        "Morton Rangers"
+      ]
+    },
+    {
+      "tmId": 129588,
+      "nombre": "Esher Leopold",
+      "aliasNombres": [
+        "Esher Leopold"
+      ]
+    },
+    {
+      "tmId": 129589,
+      "nombre": "Olympic",
+      "aliasNombres": [
+        "Olympic"
+      ]
+    },
+    {
+      "tmId": 129590,
+      "nombre": "Woodford Bridge",
+      "aliasNombres": [
+        "Woodford Bridge"
+      ]
+    },
+    {
+      "tmId": 129591,
+      "nombre": "Blackburn Law",
+      "aliasNombres": [
+        "Blackburn Law"
+      ]
+    },
+    {
+      "tmId": 129592,
+      "nombre": "St. Barth's",
+      "aliasNombres": [
+        "St. Barth's"
+      ]
+    },
+    {
+      "tmId": 129593,
+      "nombre": "St. John's",
+      "aliasNombres": [
+        "St. John's"
+      ]
+    },
+    {
+      "tmId": 129594,
+      "nombre": "Walsall Swifts",
+      "aliasNombres": [
+        "Walsall Swifts"
+      ]
+    },
+    {
+      "tmId": 129595,
+      "nombre": "Darwen Ramblers",
+      "aliasNombres": [
+        "Darwen Ramblers"
+      ]
+    },
+    {
+      "tmId": 129596,
+      "nombre": "Walsall Town",
+      "aliasNombres": [
+        "Walsall Town"
+      ]
+    },
+    {
+      "tmId": 129597,
+      "nombre": "Eton Ramblers",
+      "aliasNombres": [
+        "Eton Ramblers"
+      ]
+    },
+    {
+      "tmId": 129598,
+      "nombre": "Chester. Spital",
+      "aliasNombres": [
+        "Chester. Spital"
+      ]
+    },
+    {
+      "tmId": 129599,
+      "nombre": "Bolton Olympic",
+      "aliasNombres": [
+        "Bolton Olympic"
+      ]
+    },
+    {
+      "tmId": 129600,
+      "nombre": "Lower Darwen",
+      "aliasNombres": [
+        "Lower Darwen"
+      ]
+    },
+    {
+      "tmId": 129602,
+      "nombre": "Haslingden Ass.",
+      "aliasNombres": [
+        "Haslingden Ass."
+      ]
+    },
+    {
+      "tmId": 129604,
+      "nombre": "Southport FC",
+      "aliasNombres": [
+        "Southport FC"
+      ]
+    },
+    {
+      "tmId": 129605,
+      "nombre": "Liv. Ramblers",
+      "aliasNombres": [
+        "Liv. Ramblers"
+      ]
+    },
+    {
+      "tmId": 129610,
+      "nombre": "Upton Rangers",
+      "aliasNombres": [
+        "Upton Rangers"
+      ]
+    },
+    {
+      "tmId": 129611,
+      "nombre": "Bradshaw",
+      "aliasNombres": [
+        "Bradshaw"
+      ]
+    },
+    {
+      "tmId": 129612,
+      "nombre": "Hull Town",
+      "aliasNombres": [
+        "Hull Town"
+      ]
+    },
+    {
+      "tmId": 129613,
+      "nombre": "Pho. Bessemer",
+      "aliasNombres": [
+        "Pho. Bessemer"
+      ]
+    },
+    {
+      "tmId": 129617,
+      "nombre": "Southport Wand.",
+      "aliasNombres": [
+        "Southport Wand."
+      ]
+    },
+    {
+      "tmId": 129618,
+      "nombre": "Low Moor",
+      "aliasNombres": [
+        "Low Moor"
+      ]
+    },
+    {
+      "tmId": 129619,
+      "nombre": "Bolton Ass.",
+      "aliasNombres": [
+        "Bolton Ass."
+      ]
+    },
+    {
+      "tmId": 129620,
+      "nombre": "Wednesbury Town",
+      "aliasNombres": [
+        "Wednesbury Town"
+      ]
+    },
+    {
+      "tmId": 129621,
+      "nombre": "Nottingham Wan.",
+      "aliasNombres": [
+        "Nottingham Wan."
+      ]
+    },
+    {
+      "tmId": 129622,
+      "nombre": "Fishwick Ram.",
+      "aliasNombres": [
+        "Fishwick Ram."
+      ]
+    },
+    {
+      "tmId": 129623,
+      "nombre": "Grimsby & Dis.",
+      "aliasNombres": [
+        "Grimsby & Dis."
+      ]
+    },
+    {
+      "tmId": 129624,
+      "nombre": "Newark",
+      "aliasNombres": [
+        "Newark"
+      ]
+    },
+    {
+      "tmId": 129625,
+      "nombre": "Witton FC",
+      "aliasNombres": [
+        "Witton FC"
+      ]
+    },
+    {
+      "tmId": 129626,
+      "nombre": "UL Scottish",
+      "aliasNombres": [
+        "UL Scottish"
+      ]
+    },
+    {
+      "tmId": 129628,
+      "nombre": "Mexborough",
+      "aliasNombres": [
+        "Mexborough"
+      ]
+    },
+    {
+      "tmId": 129789,
+      "nombre": "Bishop ACI",
+      "aliasNombres": [
+        "Bishop ACI"
+      ]
+    },
+    {
+      "tmId": 129897,
+      "nombre": "Ayr Parkhouse",
+      "aliasNombres": [
+        "Ayr Parkhouse"
+      ]
+    },
+    {
+      "tmId": 130710,
+      "nombre": "Mauchline",
+      "aliasNombres": [
+        "Mauchline"
+      ]
+    },
+    {
+      "tmId": 130754,
+      "nombre": "Ayr Thistle",
+      "aliasNombres": [
+        "Ayr Thistle"
+      ]
+    },
+    {
+      "tmId": 132427,
+      "nombre": "Glasgow Hib.",
+      "aliasNombres": [
+        "Glasgow Hib."
+      ]
+    },
+    {
+      "tmId": 132428,
+      "nombre": "Kilmarnock CaFC",
+      "aliasNombres": [
+        "Kilmarnock CaFC"
+      ]
+    },
+    {
+      "tmId": 132429,
+      "nombre": "Carfin Shamrock",
+      "aliasNombres": [
+        "Carfin Shamrock"
+      ]
+    },
+    {
+      "tmId": 132593,
+      "nombre": "Dumbarton Ath",
+      "aliasNombres": [
+        "Dumbarton Ath"
+      ]
+    },
+    {
+      "tmId": 132596,
+      "nombre": "Methlan Park",
+      "aliasNombres": [
+        "Methlan Park"
+      ]
+    },
+    {
+      "tmId": 136677,
+      "nombre": "P. Glasgow Ath.",
+      "aliasNombres": [
+        "P. Glasgow Ath."
+      ]
+    },
+    {
+      "tmId": 136679,
+      "nombre": "Bo'ness FC",
+      "aliasNombres": [
+        "Bo'ness FC"
+      ]
+    },
+    {
+      "tmId": 136731,
+      "nombre": "Dumbreck FC",
+      "aliasNombres": [
+        "Dumbreck FC"
+      ]
+    },
+    {
+      "tmId": 136732,
+      "nombre": "Eastern FC",
+      "aliasNombres": [
+        "Eastern FC"
+      ]
+    },
+    {
+      "tmId": 136733,
+      "nombre": "Granville",
+      "aliasNombres": [
+        "Granville"
+      ]
+    },
+    {
+      "tmId": 136734,
+      "nombre": "Alexandra Ath.",
+      "aliasNombres": [
+        "Alexandra Ath."
+      ]
+    },
+    {
+      "tmId": 136735,
+      "nombre": "Blythswood",
+      "aliasNombres": [
+        "Blythswood"
+      ]
+    },
+    {
+      "tmId": 136736,
+      "nombre": "Callander",
+      "aliasNombres": [
+        "Callander"
+      ]
+    },
+    {
+      "tmId": 136737,
+      "nombre": "Rovers Glasgow",
+      "aliasNombres": [
+        "Rovers Glasgow"
+      ]
+    },
+    {
+      "tmId": 136739,
+      "nombre": "Western",
+      "aliasNombres": [
+        "Western"
+      ]
+    },
+    {
+      "tmId": 136740,
+      "nombre": "Helensburgh",
+      "aliasNombres": [
+        "Helensburgh"
+      ]
+    },
+    {
+      "tmId": 136741,
+      "nombre": "Star of Leven",
+      "aliasNombres": [
+        "Star of Leven"
+      ]
+    },
+    {
+      "tmId": 136742,
+      "nombre": "3ERV",
+      "aliasNombres": [
+        "3ERV"
+      ]
+    },
+    {
+      "tmId": 136743,
+      "nombre": "Oxford",
+      "aliasNombres": [
+        "Oxford"
+      ]
+    },
+    {
+      "tmId": 136744,
+      "nombre": "Standard",
+      "aliasNombres": [
+        "Standard"
+      ]
+    },
+    {
+      "tmId": 136745,
+      "nombre": "VoL Rovers",
+      "aliasNombres": [
+        "VoL Rovers"
+      ]
+    },
+    {
+      "tmId": 136747,
+      "nombre": "23RRV",
+      "aliasNombres": [
+        "23RRV"
+      ]
+    },
+    {
+      "tmId": 136748,
+      "nombre": "Hamilton",
+      "aliasNombres": [
+        "Hamilton"
+      ]
+    },
+    {
+      "tmId": 136749,
+      "nombre": "Barrhead",
+      "aliasNombres": [
+        "Barrhead"
+      ]
+    },
+    {
+      "tmId": 136751,
+      "nombre": "Ayr Eglinton",
+      "aliasNombres": [
+        "Ayr Eglinton"
+      ]
+    },
+    {
+      "tmId": 136752,
+      "nombre": "Kilbirnie",
+      "aliasNombres": [
+        "Kilbirnie"
+      ]
+    },
+    {
+      "tmId": 136753,
+      "nombre": "Alclutha",
+      "aliasNombres": [
+        "Alclutha"
+      ]
+    },
+    {
+      "tmId": 136754,
+      "nombre": "Lennox",
+      "aliasNombres": [
+        "Lennox"
+      ]
+    },
+    {
+      "tmId": 136755,
+      "nombre": "Vol Rovers Al.",
+      "aliasNombres": [
+        "Vol Rovers Al."
+      ]
+    },
+    {
+      "tmId": 136756,
+      "nombre": "Havelock",
+      "aliasNombres": [
+        "Havelock"
+      ]
+    },
+    {
+      "tmId": 136757,
+      "nombre": "Lancelot",
+      "aliasNombres": [
+        "Lancelot"
+      ]
+    },
+    {
+      "tmId": 136758,
+      "nombre": "North. Glasgow",
+      "aliasNombres": [
+        "North. Glasgow"
+      ]
+    },
+    {
+      "tmId": 136759,
+      "nombre": "QP Juniors",
+      "aliasNombres": [
+        "QP Juniors"
+      ]
+    },
+    {
+      "tmId": 136761,
+      "nombre": "Renton Thistle",
+      "aliasNombres": [
+        "Renton Thistle"
+      ]
+    },
+    {
+      "tmId": 136763,
+      "nombre": "Telegraphists",
+      "aliasNombres": [
+        "Telegraphists"
+      ]
+    },
+    {
+      "tmId": 136764,
+      "nombre": "Towerhill",
+      "aliasNombres": [
+        "Towerhill"
+      ]
+    },
+    {
+      "tmId": 136766,
+      "nombre": "Levern",
+      "aliasNombres": [
+        "Levern"
+      ]
+    },
+    {
+      "tmId": 136767,
+      "nombre": "Drumpellier",
+      "aliasNombres": [
+        "Drumpellier"
+      ]
+    },
+    {
+      "tmId": 136768,
+      "nombre": "1LRV",
+      "aliasNombres": [
+        "1LRV"
+      ]
+    },
+    {
+      "tmId": 136769,
+      "nombre": "Sandyford",
+      "aliasNombres": [
+        "Sandyford"
+      ]
+    },
+    {
+      "tmId": 136776,
+      "nombre": "Cumnock",
+      "aliasNombres": [
+        "Cumnock"
+      ]
+    },
+    {
+      "tmId": 136777,
+      "nombre": "Dean FC",
+      "aliasNombres": [
+        "Dean FC"
+      ]
+    },
+    {
+      "tmId": 136778,
+      "nombre": "Girvan",
+      "aliasNombres": [
+        "Girvan"
+      ]
+    },
+    {
+      "tmId": 136779,
+      "nombre": "Kil. Portland",
+      "aliasNombres": [
+        "Kil. Portland"
+      ]
+    },
+    {
+      "tmId": 136780,
+      "nombre": "Maybole Carrick",
+      "aliasNombres": [
+        "Maybole Carrick"
+      ]
+    },
+    {
+      "tmId": 136782,
+      "nombre": "Winton",
+      "aliasNombres": [
+        "Winton"
+      ]
+    },
+    {
+      "tmId": 136783,
+      "nombre": "Kirkintilloch",
+      "aliasNombres": [
+        "Kirkintilloch"
+      ]
+    },
+    {
+      "tmId": 136784,
+      "nombre": "Dunfermline",
+      "aliasNombres": [
+        "Dunfermline"
+      ]
+    },
+    {
+      "tmId": 136785,
+      "nombre": "Grasshoppers",
+      "aliasNombres": [
+        "Grasshoppers"
+      ]
+    },
+    {
+      "tmId": 136786,
+      "nombre": "Hanover",
+      "aliasNombres": [
+        "Hanover"
+      ]
+    },
+    {
+      "tmId": 136787,
+      "nombre": "S. Andrew's Ed.",
+      "aliasNombres": [
+        "S. Andrew's Ed."
+      ]
+    },
+    {
+      "tmId": 136788,
+      "nombre": "St. Clement's",
+      "aliasNombres": [
+        "St. Clement's"
+      ]
+    },
+    {
+      "tmId": 136789,
+      "nombre": "Swifts Edin.",
+      "aliasNombres": [
+        "Swifts Edin."
+      ]
+    },
+    {
+      "tmId": 136790,
+      "nombre": "Lenzie",
+      "aliasNombres": [
+        "Lenzie"
+      ]
+    },
+    {
+      "tmId": 136791,
+      "nombre": "Caledonian",
+      "aliasNombres": [
+        "Caledonians",
+        "Caledonian"
+      ]
+    },
+    {
+      "tmId": 136792,
+      "nombre": "Craig Park",
+      "aliasNombres": [
+        "Craig Park"
+      ]
+    },
+    {
+      "tmId": 136793,
+      "nombre": "Crosshill",
+      "aliasNombres": [
+        "Crosshill"
+      ]
+    },
+    {
+      "tmId": 136794,
+      "nombre": "Dennistoun",
+      "aliasNombres": [
+        "Dennistoun"
+      ]
+    },
+    {
+      "tmId": 136795,
+      "nombre": "Govan",
+      "aliasNombres": [
+        "Govan"
+      ]
+    },
+    {
+      "tmId": 136796,
+      "nombre": "Hyde Park LW",
+      "aliasNombres": [
+        "Hyde Park LW"
+      ]
+    },
+    {
+      "tmId": 136797,
+      "nombre": "Lancefield",
+      "aliasNombres": [
+        "Lancefield"
+      ]
+    },
+    {
+      "tmId": 136798,
+      "nombre": "Possilpark",
+      "aliasNombres": [
+        "Possilpark"
+      ]
+    },
+    {
+      "tmId": 136799,
+      "nombre": "South Western",
+      "aliasNombres": [
+        "South Western"
+      ]
+    },
+    {
+      "tmId": 136800,
+      "nombre": "4RRV",
+      "aliasNombres": [
+        "4RRV"
+      ]
+    },
+    {
+      "tmId": 136802,
+      "nombre": "Shotts",
+      "aliasNombres": [
+        "Shotts"
+      ]
+    },
+    {
+      "tmId": 136803,
+      "nombre": "Stonelaw",
+      "aliasNombres": [
+        "Stonelaw"
+      ]
+    },
+    {
+      "tmId": 136804,
+      "nombre": "Busby",
+      "aliasNombres": [
+        "Busby"
+      ]
+    },
+    {
+      "tmId": 136805,
+      "nombre": "Renfrew",
+      "aliasNombres": [
+        "Renfrew"
+      ]
+    },
+    {
+      "tmId": 136806,
+      "nombre": "Thornliebank",
+      "aliasNombres": [
+        "Thornliebank"
+      ]
+    },
+    {
+      "tmId": 136815,
+      "nombre": "Ayr Academicals",
+      "aliasNombres": [
+        "Ayr Academicals"
+      ]
+    },
+    {
+      "tmId": 136816,
+      "nombre": "Catrine",
+      "aliasNombres": [
+        "Catrine"
+      ]
+    },
+    {
+      "tmId": 136817,
+      "nombre": "Maybole Thistle",
+      "aliasNombres": [
+        "Maybole Thistle"
+      ]
+    },
+    {
+      "tmId": 136818,
+      "nombre": "Vale of Calder",
+      "aliasNombres": [
+        "Vale of Calder"
+      ]
+    },
+    {
+      "tmId": 136819,
+      "nombre": "Alexandria",
+      "aliasNombres": [
+        "Alexandria"
+      ]
+    },
+    {
+      "tmId": 136820,
+      "nombre": "Kilmaronock Th.",
+      "aliasNombres": [
+        "Kilmaronock Th."
+      ]
+    },
+    {
+      "tmId": 136821,
+      "nombre": "Waverley",
+      "aliasNombres": [
+        "Waverley"
+      ]
+    },
+    {
+      "tmId": 136822,
+      "nombre": "Ailsa",
+      "aliasNombres": [
+        "Ailsa"
+      ]
+    },
+    {
+      "tmId": 136823,
+      "nombre": "Derby Glasgow",
+      "aliasNombres": [
+        "Derby Glasgow"
+      ]
+    },
+    {
+      "tmId": 136824,
+      "nombre": "John Elder",
+      "aliasNombres": [
+        "John Elder"
+      ]
+    },
+    {
+      "tmId": 136825,
+      "nombre": "Jordanhill",
+      "aliasNombres": [
+        "Jordanhill"
+      ]
+    },
+    {
+      "tmId": 136826,
+      "nombre": "OurBoys",
+      "aliasNombres": [
+        "OurBoys"
+      ]
+    },
+    {
+      "tmId": 136828,
+      "nombre": "Rosslyn",
+      "aliasNombres": [
+        "Rosslyn"
+      ]
+    },
+    {
+      "tmId": 136829,
+      "nombre": "Stonefield",
+      "aliasNombres": [
+        "Stonefield"
+      ]
+    },
+    {
+      "tmId": 136830,
+      "nombre": "Strathclyde",
+      "aliasNombres": [
+        "Strathclyde"
+      ]
+    },
+    {
+      "tmId": 136831,
+      "nombre": "Hurlford",
+      "aliasNombres": [
+        "Hurlford"
+      ]
+    },
+    {
+      "tmId": 136832,
+      "nombre": "Tarbolton",
+      "aliasNombres": [
+        "Tarbolton"
+      ]
+    },
+    {
+      "tmId": 136833,
+      "nombre": "Milngavie",
+      "aliasNombres": [
+        "Milngavie"
+      ]
+    },
+    {
+      "tmId": 136834,
+      "nombre": "Albatross",
+      "aliasNombres": [
+        "Albatross"
+      ]
+    },
+    {
+      "tmId": 136835,
+      "nombre": "Blackfriars",
+      "aliasNombres": [
+        "Blackfriars"
+      ]
+    },
+    {
+      "tmId": 136836,
+      "nombre": "Kelvinbank",
+      "aliasNombres": [
+        "Kelvinbank"
+      ]
+    },
+    {
+      "tmId": 136837,
+      "nombre": "Petershill",
+      "aliasNombres": [
+        "Petershill"
+      ]
+    },
+    {
+      "tmId": 136838,
+      "nombre": "Pollokshields",
+      "aliasNombres": [
+        "Pollokshields"
+      ]
+    },
+    {
+      "tmId": 136839,
+      "nombre": "Shaftesbury",
+      "aliasNombres": [
+        "Shaftesbury"
+      ]
+    },
+    {
+      "tmId": 136840,
+      "nombre": "Union Glasgow",
+      "aliasNombres": [
+        "Union Glasgow"
+      ]
+    },
+    {
+      "tmId": 136841,
+      "nombre": "Whiteinch",
+      "aliasNombres": [
+        "Whiteinch"
+      ]
+    },
+    {
+      "tmId": 136842,
+      "nombre": "Apsley",
+      "aliasNombres": [
+        "Apsley"
+      ]
+    },
+    {
+      "tmId": 136843,
+      "nombre": "Glenkilloch",
+      "aliasNombres": [
+        "Glenkilloch"
+      ]
+    },
+    {
+      "tmId": 136844,
+      "nombre": "Port Glasgow",
+      "aliasNombres": [
+        "Port Glasgow"
+      ]
+    },
+    {
+      "tmId": 136845,
+      "nombre": "17RRV",
+      "aliasNombres": [
+        "17RRV"
+      ]
+    },
+    {
+      "tmId": 136846,
+      "nombre": "Dunmore",
+      "aliasNombres": [
+        "Dunmore"
+      ]
+    },
+    {
+      "tmId": 136847,
+      "nombre": "Avondale",
+      "aliasNombres": [
+        "Avondale"
+      ]
+    },
+    {
+      "tmId": 136848,
+      "nombre": "Glengowan",
+      "aliasNombres": [
+        "Glengowan"
+      ]
+    },
+    {
+      "tmId": 136849,
+      "nombre": "Newmains",
+      "aliasNombres": [
+        "Newmains"
+      ]
+    },
+    {
+      "tmId": 136850,
+      "nombre": "Uddingston",
+      "aliasNombres": [
+        "Uddingston"
+      ]
+    },
+    {
+      "tmId": 136851,
+      "nombre": "Shaughraun",
+      "aliasNombres": [
+        "Shaughraun"
+      ]
+    },
+    {
+      "tmId": 136853,
+      "nombre": "Wellington Park",
+      "aliasNombres": [
+        "Wellington Park"
+      ]
+    },
+    {
+      "tmId": 136854,
+      "nombre": "Mount Vernon",
+      "aliasNombres": [
+        "Mount Vernon"
+      ]
+    },
+    {
+      "tmId": 136855,
+      "nombre": "C & S",
+      "aliasNombres": [
+        "C & S"
+      ]
+    },
+    {
+      "tmId": 136858,
+      "nombre": "Auchinleck Bos.",
+      "aliasNombres": [
+        "Auchinleck Bos."
+      ]
+    },
+    {
+      "tmId": 136859,
+      "nombre": "Lanemark",
+      "aliasNombres": [
+        "Lanemark"
+      ]
+    },
+    {
+      "tmId": 136860,
+      "nombre": "Ladywell",
+      "aliasNombres": [
+        "Ladywell"
+      ]
+    },
+    {
+      "tmId": 136861,
+      "nombre": "Jamestown",
+      "aliasNombres": [
+        "Jamestown"
+      ]
+    },
+    {
+      "tmId": 136862,
+      "nombre": "Burnside",
+      "aliasNombres": [
+        "Burnside"
+      ]
+    },
+    {
+      "tmId": 136863,
+      "nombre": "Govanhill",
+      "aliasNombres": [
+        "Govanhill"
+      ]
+    },
+    {
+      "tmId": 136864,
+      "nombre": "Possil Bluebell",
+      "aliasNombres": [
+        "Possil Bluebell"
+      ]
+    },
+    {
+      "tmId": 136865,
+      "nombre": "Glasgow Thistle",
+      "aliasNombres": [
+        "Glasgow Thistle"
+      ]
+    },
+    {
+      "tmId": 136866,
+      "nombre": "Wellpark",
+      "aliasNombres": [
+        "Wellpark"
+      ]
+    },
+    {
+      "tmId": 136867,
+      "nombre": "Whitefield",
+      "aliasNombres": [
+        "Whitefield"
+      ]
+    },
+    {
+      "tmId": 136868,
+      "nombre": "19LRV",
+      "aliasNombres": [
+        "19LRV"
+      ]
+    },
+    {
+      "tmId": 136869,
+      "nombre": "Clarkston",
+      "aliasNombres": [
+        "Clarkston"
+      ]
+    },
+    {
+      "tmId": 136870,
+      "nombre": "East Kilbride",
+      "aliasNombres": [
+        "East Kilbride"
+      ]
+    },
+    {
+      "tmId": 136871,
+      "nombre": "Cartvale",
+      "aliasNombres": [
+        "Cartvale"
+      ]
+    },
+    {
+      "tmId": 136872,
+      "nombre": "Annan Wanderers",
+      "aliasNombres": [
+        "Annan Wanderers"
+      ]
+    },
+    {
+      "tmId": 136873,
+      "nombre": "Brunswick",
+      "aliasNombres": [
+        "Brunswick"
+      ]
+    },
+    {
+      "tmId": 136874,
+      "nombre": "Coupar Angus",
+      "aliasNombres": [
+        "Coupar Angus"
+      ]
+    },
+    {
+      "tmId": 136875,
+      "nombre": "Rob Roy",
+      "aliasNombres": [
+        "Rob Roy"
+      ]
+    },
+    {
+      "tmId": 136876,
+      "nombre": "Vale of Teith",
+      "aliasNombres": [
+        "Vale of Teith"
+      ]
+    },
+    {
+      "tmId": 136877,
+      "nombre": "Campsie Glen",
+      "aliasNombres": [
+        "Campsie Glen"
+      ]
+    },
+    {
+      "tmId": 136878,
+      "nombre": "Strathblane",
+      "aliasNombres": [
+        "Strathblane"
+      ]
+    },
+    {
+      "tmId": 136879,
+      "nombre": "Cree Rovers",
+      "aliasNombres": [
+        "Cree Rovers"
+      ]
+    },
+    {
+      "tmId": 136881,
+      "nombre": "Edinburgh Th.",
+      "aliasNombres": [
+        "Edinburgh Th."
+      ]
+    },
+    {
+      "tmId": 136890,
+      "nombre": "Padiham",
+      "aliasNombres": [
+        "Padiham"
+      ]
+    },
+    {
+      "tmId": 136899,
+      "nombre": "Stewarton Cunn.",
+      "aliasNombres": [
+        "Stewarton Cunn."
+      ]
+    },
+    {
+      "tmId": 136900,
+      "nombre": "Athole",
+      "aliasNombres": [
+        "Athole"
+      ]
+    },
+    {
+      "tmId": 136901,
+      "nombre": "City",
+      "aliasNombres": [
+        "City"
+      ]
+    },
+    {
+      "tmId": 136902,
+      "nombre": "GT Harmonic",
+      "aliasNombres": [
+        "GT Harmonic"
+      ]
+    },
+    {
+      "tmId": 136903,
+      "nombre": "High School",
+      "aliasNombres": [
+        "High School"
+      ]
+    },
+    {
+      "tmId": 136904,
+      "nombre": "Bellshill",
+      "aliasNombres": [
+        "Bellshill"
+      ]
+    },
+    {
+      "tmId": 136906,
+      "nombre": "Plains BB",
+      "aliasNombres": [
+        "Plains BB"
+      ]
+    },
+    {
+      "tmId": 136907,
+      "nombre": "Barrhead Ran.",
+      "aliasNombres": [
+        "Barrhead Ran."
+      ]
+    },
+    {
+      "tmId": 136908,
+      "nombre": "Cartside",
+      "aliasNombres": [
+        "Cartside"
+      ]
+    },
+    {
+      "tmId": 136909,
+      "nombre": "Johnstone Ath.",
+      "aliasNombres": [
+        "Johnstone Ath."
+      ]
+    },
+    {
+      "tmId": 136910,
+      "nombre": "Kennishead",
+      "aliasNombres": [
+        "Kennishead"
+      ]
+    },
+    {
+      "tmId": 136911,
+      "nombre": "Netherlee",
+      "aliasNombres": [
+        "Netherlee"
+      ]
+    },
+    {
+      "tmId": 136912,
+      "nombre": "Renfrew Ramb.",
+      "aliasNombres": [
+        "Renfrew Ramb."
+      ]
+    },
+    {
+      "tmId": 136913,
+      "nombre": "Yoker",
+      "aliasNombres": [
+        "Yoker"
+      ]
+    },
+    {
+      "tmId": 136914,
+      "nombre": "Strathmore",
+      "aliasNombres": [
+        "Strathmore"
+      ]
+    },
+    {
+      "tmId": 136915,
+      "nombre": "King's Park",
+      "aliasNombres": [
+        "King's Park"
+      ]
+    },
+    {
+      "tmId": 136927,
+      "nombre": "Coylton Coila",
+      "aliasNombres": [
+        "Coylton Coila"
+      ]
+    },
+    {
+      "tmId": 136928,
+      "nombre": "Maybole",
+      "aliasNombres": [
+        "Maybole"
+      ]
+    },
+    {
+      "tmId": 136929,
+      "nombre": "Rankinston",
+      "aliasNombres": [
+        "Rankinston"
+      ]
+    },
+    {
+      "tmId": 136930,
+      "nombre": "Ingram",
+      "aliasNombres": [
+        "Ingram"
+      ]
+    },
+    {
+      "tmId": 136932,
+      "nombre": "Shawlands Ath.",
+      "aliasNombres": [
+        "Shawlands Ath."
+      ]
+    },
+    {
+      "tmId": 136933,
+      "nombre": "Windsor",
+      "aliasNombres": [
+        "Windsor"
+      ]
+    },
+    {
+      "tmId": 136934,
+      "nombre": "Airdriehill",
+      "aliasNombres": [
+        "Airdriehill"
+      ]
+    },
+    {
+      "tmId": 136935,
+      "nombre": "Lanark",
+      "aliasNombres": [
+        "Lanark"
+      ]
+    },
+    {
+      "tmId": 136936,
+      "nombre": "Tollcross Ath.",
+      "aliasNombres": [
+        "Tollcross Ath."
+      ]
+    },
+    {
+      "tmId": 136937,
+      "nombre": "Johnstone Rov.",
+      "aliasNombres": [
+        "Johnstone Rov."
+      ]
+    },
+    {
+      "tmId": 136939,
+      "nombre": "Pollok",
+      "aliasNombres": [
+        "Pollok"
+      ]
+    },
+    {
+      "tmId": 136940,
+      "nombre": "Victoria",
+      "aliasNombres": [
+        "Victoria"
+      ]
+    },
+    {
+      "tmId": 136941,
+      "nombre": "Bridge of Allan",
+      "aliasNombres": [
+        "Bridge of Allan"
+      ]
+    },
+    {
+      "tmId": 136942,
+      "nombre": "Central",
+      "aliasNombres": [
+        "Central"
+      ]
+    },
+    {
+      "tmId": 136944,
+      "nombre": "Johnstone",
+      "aliasNombres": [
+        "Johnstone"
+      ]
+    },
+    {
+      "tmId": 136945,
+      "nombre": "Dunkeld",
+      "aliasNombres": [
+        "Dunkeld"
+      ]
+    },
+    {
+      "tmId": 136946,
+      "nombre": "5KRV",
+      "aliasNombres": [
+        "5KRV"
+      ]
+    },
+    {
+      "tmId": 136947,
+      "nombre": "Annbank",
+      "aliasNombres": [
+        "Annbank"
+      ]
+    },
+    {
+      "tmId": 136948,
+      "nombre": "Largs Athletic",
+      "aliasNombres": [
+        "Largs Athletic"
+      ]
+    },
+    {
+      "tmId": 136950,
+      "nombre": "Annfield",
+      "aliasNombres": [
+        "Annfield"
+      ]
+    },
+    {
+      "tmId": 136951,
+      "nombre": "Battlefield",
+      "aliasNombres": [
+        "Battlefield"
+      ]
+    },
+    {
+      "tmId": 136952,
+      "nombre": "Eastern Ath.",
+      "aliasNombres": [
+        "Eastern Ath."
+      ]
+    },
+    {
+      "tmId": 136953,
+      "nombre": "Kinning PA",
+      "aliasNombres": [
+        "Kinning PA"
+      ]
+    },
+    {
+      "tmId": 136957,
+      "nombre": "Luton Glasgow",
+      "aliasNombres": [
+        "Luton Glasgow"
+      ]
+    },
+    {
+      "tmId": 136959,
+      "nombre": "Mavisbank",
+      "aliasNombres": [
+        "Mavisbank"
+      ]
+    },
+    {
+      "tmId": 136960,
+      "nombre": "West Benhar",
+      "aliasNombres": [
+        "West Benhar"
+      ]
+    },
+    {
+      "tmId": 136961,
+      "nombre": "Ladyburn",
+      "aliasNombres": [
+        "Ladyburn"
+      ]
+    },
+    {
+      "tmId": 136962,
+      "nombre": "Moffat",
+      "aliasNombres": [
+        "Moffat"
+      ]
+    },
+    {
+      "tmId": 136963,
+      "nombre": "Kinleith",
+      "aliasNombres": [
+        "Kinleith"
+      ]
+    },
+    {
+      "tmId": 136964,
+      "nombre": "West Calder",
+      "aliasNombres": [
+        "West Calder"
+      ]
+    },
+    {
+      "tmId": 136965,
+      "nombre": "Dundee Harp",
+      "aliasNombres": [
+        "Dundee Harp"
+      ]
+    },
+    {
+      "tmId": 136966,
+      "nombre": "Southfield",
+      "aliasNombres": [
+        "Southfield"
+      ]
+    },
+    {
+      "tmId": 136967,
+      "nombre": "Blairgowrie",
+      "aliasNombres": [
+        "Blairgowrie"
+      ]
+    },
+    {
+      "tmId": 136968,
+      "nombre": "Dunblane",
+      "aliasNombres": [
+        "Dunblane"
+      ]
+    },
+    {
+      "tmId": 136971,
+      "nombre": "1DRV",
+      "aliasNombres": [
+        "1DRV"
+      ]
+    },
+    {
+      "tmId": 136973,
+      "nombre": "Kilbarchan",
+      "aliasNombres": [
+        "Kilbarchan"
+      ]
+    },
+    {
+      "tmId": 136974,
+      "nombre": "Paisley Ath.",
+      "aliasNombres": [
+        "Paisley Ath."
+      ]
+    },
+    {
+      "tmId": 136975,
+      "nombre": "Southern Gr.",
+      "aliasNombres": [
+        "Southern Gr."
+      ]
+    },
+    {
+      "tmId": 136976,
+      "nombre": "Addiewell",
+      "aliasNombres": [
+        "Addiewell"
+      ]
+    },
+    {
+      "tmId": 136977,
+      "nombre": "St. Bernard's",
+      "aliasNombres": [
+        "St. Bernard's"
+      ]
+    },
+    {
+      "tmId": 136978,
+      "nombre": "Dunipace",
+      "aliasNombres": [
+        "Dunipace"
+      ]
+    },
+    {
+      "tmId": 136981,
+      "nombre": "Aberdeen",
+      "aliasNombres": [
+        "Aberdeen"
+      ]
+    },
+    {
+      "tmId": 136984,
+      "nombre": "Beith Thistle",
+      "aliasNombres": [
+        "Beith Thistle"
+      ]
+    },
+    {
+      "tmId": 136985,
+      "nombre": "Balgay",
+      "aliasNombres": [
+        "Balgay"
+      ]
+    },
+    {
+      "tmId": 136986,
+      "nombre": "Hibs Dundee",
+      "aliasNombres": [
+        "Hibs Dundee"
+      ]
+    },
+    {
+      "tmId": 136987,
+      "nombre": "John Maxwell",
+      "aliasNombres": [
+        "John Maxwell"
+      ]
+    },
+    {
+      "tmId": 136988,
+      "nombre": "Drumlanrig Ran.",
+      "aliasNombres": [
+        "Drumlanrig Ran."
+      ]
+    },
+    {
+      "tmId": 136990,
+      "nombre": "Angus",
+      "aliasNombres": [
+        "Angus"
+      ]
+    },
+    {
+      "tmId": 136991,
+      "nombre": "Dundee EE",
+      "aliasNombres": [
+        "Dundee EE"
+      ]
+    },
+    {
+      "tmId": 136992,
+      "nombre": "WE Dundee",
+      "aliasNombres": [
+        "WE Dundee"
+      ]
+    },
+    {
+      "tmId": 136993,
+      "nombre": "Granton",
+      "aliasNombres": [
+        "Granton"
+      ]
+    },
+    {
+      "tmId": 136994,
+      "nombre": "Wishaw",
+      "aliasNombres": [
+        "Wishaw"
+      ]
+    },
+    {
+      "tmId": 136995,
+      "nombre": "Holytown",
+      "aliasNombres": [
+        "Holytown"
+      ]
+    },
+    {
+      "tmId": 136996,
+      "nombre": "Bute Rangers",
+      "aliasNombres": [
+        "Bute Rangers"
+      ]
+    },
+    {
+      "tmId": 136997,
+      "nombre": "Glenpatrick",
+      "aliasNombres": [
+        "Glenpatrick"
+      ]
+    },
+    {
+      "tmId": 136998,
+      "nombre": "Lochwinnoch",
+      "aliasNombres": [
+        "Lochwinnoch"
+      ]
+    },
+    {
+      "tmId": 136999,
+      "nombre": "Thornhill",
+      "aliasNombres": [
+        "Thornhill"
+      ]
+    },
+    {
+      "tmId": 137001,
+      "nombre": "Perseverance",
+      "aliasNombres": [
+        "Perseverance"
+      ]
+    },
+    {
+      "tmId": 137002,
+      "nombre": "Clippens",
+      "aliasNombres": [
+        "Clippens"
+      ]
+    },
+    {
+      "tmId": 137003,
+      "nombre": "VoL Hibernians",
+      "aliasNombres": [
+        "VoL Hibernians"
+      ]
+    },
+    {
+      "tmId": 137006,
+      "nombre": "East End Rov.",
+      "aliasNombres": [
+        "East End Rov."
+      ]
+    },
+    {
+      "tmId": 137048,
+      "nombre": "Woodland",
+      "aliasNombres": [
+        "Woodland"
+      ]
+    },
+    {
+      "tmId": 137049,
+      "nombre": "Woodside",
+      "aliasNombres": [
+        "Woodside"
+      ]
+    },
+    {
+      "tmId": 137052,
+      "nombre": "Dean Park",
+      "aliasNombres": [
+        "Dean Park"
+      ]
+    },
+    {
+      "tmId": 137053,
+      "nombre": "Glencairn",
+      "aliasNombres": [
+        "Glencairn"
+      ]
+    },
+    {
+      "tmId": 137054,
+      "nombre": "Orchard",
+      "aliasNombres": [
+        "Orchard"
+      ]
+    },
+    {
+      "tmId": 137055,
+      "nombre": "Dennistoun Ath.",
+      "aliasNombres": [
+        "Dennistoun Ath."
+      ]
+    },
+    {
+      "tmId": 137056,
+      "nombre": "Shettleston",
+      "aliasNombres": [
+        "Shettleston"
+      ]
+    },
+    {
+      "tmId": 137058,
+      "nombre": "Strathmore Arb.",
+      "aliasNombres": [
+        "Strathmore Arb."
+      ]
+    },
+    {
+      "tmId": 137059,
+      "nombre": "Linwood",
+      "aliasNombres": [
+        "Linwood"
+      ]
+    },
+    {
+      "tmId": 137060,
+      "nombre": "Northern Gr.",
+      "aliasNombres": [
+        "Northern Gr."
+      ]
+    },
+    {
+      "tmId": 137061,
+      "nombre": "WE Athletic",
+      "aliasNombres": [
+        "WE Athletic"
+      ]
+    },
+    {
+      "tmId": 137062,
+      "nombre": "Levendale",
+      "aliasNombres": [
+        "Levendale"
+      ]
+    },
+    {
+      "tmId": 137063,
+      "nombre": "Edina",
+      "aliasNombres": [
+        "Edina"
+      ]
+    },
+    {
+      "tmId": 137064,
+      "nombre": "Campsie",
+      "aliasNombres": [
+        "Campsie"
+      ]
+    },
+    {
+      "tmId": 137066,
+      "nombre": "Tayavalla",
+      "aliasNombres": [
+        "Tayavalla"
+      ]
+    },
+    {
+      "tmId": 137071,
+      "nombre": "Caledonia",
+      "aliasNombres": [
+        "Caledonia"
+      ]
+    },
+    {
+      "tmId": 137072,
+      "nombre": "Paisley Olympic",
+      "aliasNombres": [
+        "Paisley Olympic"
+      ]
+    },
+    {
+      "tmId": 137073,
+      "nombre": "VoL Wanderers",
+      "aliasNombres": [
+        "VoL Wanderers"
+      ]
+    },
+    {
+      "tmId": 137074,
+      "nombre": "Newcastleton FC",
+      "aliasNombres": [
+        "Newcastleton FC"
+      ]
+    },
+    {
+      "tmId": 137075,
+      "nombre": "Vale o' Nith",
+      "aliasNombres": [
+        "Vale o' Nith"
+      ]
+    },
+    {
+      "tmId": 137092,
+      "nombre": "Dalry",
+      "aliasNombres": [
+        "Dalry"
+      ]
+    },
+    {
+      "tmId": 137093,
+      "nombre": "Albion",
+      "aliasNombres": [
+        "Albion"
+      ]
+    },
+    {
+      "tmId": 137094,
+      "nombre": "Rock",
+      "aliasNombres": [
+        "Rock"
+      ]
+    },
+    {
+      "tmId": 137095,
+      "nombre": "Cyrus",
+      "aliasNombres": [
+        "Cyrus"
+      ]
+    },
+    {
+      "tmId": 137097,
+      "nombre": "Kelvinside Ath.",
+      "aliasNombres": [
+        "Kelvinside Ath."
+      ]
+    },
+    {
+      "tmId": 137099,
+      "nombre": "St. Andrew's",
+      "aliasNombres": [
+        "St Andrew's",
+        "St. Andrew's"
+      ]
+    },
+    {
+      "tmId": 137100,
+      "nombre": "Shawlands",
+      "aliasNombres": [
+        "Shawlands"
+      ]
+    },
+    {
+      "tmId": 137101,
+      "nombre": "Springburn Hibs",
+      "aliasNombres": [
+        "Springburn Hibs"
+      ]
+    },
+    {
+      "tmId": 137103,
+      "nombre": "Chryston",
+      "aliasNombres": [
+        "Chryston"
+      ]
+    },
+    {
+      "tmId": 137104,
+      "nombre": "Wishaw Swifts",
+      "aliasNombres": [
+        "Wishaw Swifts"
+      ]
+    },
+    {
+      "tmId": 137105,
+      "nombre": "Neilston",
+      "aliasNombres": [
+        "Neilston"
+      ]
+    },
+    {
+      "tmId": 137107,
+      "nombre": "Norton Park",
+      "aliasNombres": [
+        "Norton Park"
+      ]
+    },
+    {
+      "tmId": 137108,
+      "nombre": "Rutherglen",
+      "aliasNombres": [
+        "Rutherglen"
+      ]
+    },
+    {
+      "tmId": 137109,
+      "nombre": "Greenock Rang.",
+      "aliasNombres": [
+        "Greenock Rang."
+      ]
+    },
+    {
+      "tmId": 137110,
+      "nombre": "Greenock Rovers",
+      "aliasNombres": [
+        "Greenock Rovers"
+      ]
+    },
+    {
+      "tmId": 137111,
+      "nombre": "Lindertis",
+      "aliasNombres": [
+        "Lindertis"
+      ]
+    },
+    {
+      "tmId": 137112,
+      "nombre": "Crieff",
+      "aliasNombres": [
+        "Crieff"
+      ]
+    },
+    {
+      "tmId": 137127,
+      "nombre": "1RRV",
+      "aliasNombres": [
+        "1RRV"
+      ]
+    },
+    {
+      "tmId": 137142,
+      "nombre": "Ayr Rovers",
+      "aliasNombres": [
+        "Ayr Rovers"
+      ]
+    },
+    {
+      "tmId": 137143,
+      "nombre": "Monkcastle",
+      "aliasNombres": [
+        "Monkcastle"
+      ]
+    },
+    {
+      "tmId": 137144,
+      "nombre": "Bonhill",
+      "aliasNombres": [
+        "Bonhill"
+      ]
+    },
+    {
+      "tmId": 137145,
+      "nombre": "Union Dumbarton",
+      "aliasNombres": [
+        "Union Dumbarton"
+      ]
+    },
+    {
+      "tmId": 137148,
+      "nombre": "Cambridge",
+      "aliasNombres": [
+        "Cambridge"
+      ]
+    },
+    {
+      "tmId": 137151,
+      "nombre": "St Peter's",
+      "aliasNombres": [
+        "St Peter's"
+      ]
+    },
+    {
+      "tmId": 137152,
+      "nombre": "Southern Ath.",
+      "aliasNombres": [
+        "Southern Ath."
+      ]
+    },
+    {
+      "tmId": 137153,
+      "nombre": "Westbourne",
+      "aliasNombres": [
+        "Westbourne"
+      ]
+    },
+    {
+      "tmId": 137155,
+      "nombre": "Alpha",
+      "aliasNombres": [
+        "Alpha"
+      ]
+    },
+    {
+      "tmId": 137156,
+      "nombre": "Cambuslang Hibs",
+      "aliasNombres": [
+        "Cambuslang Hibs"
+      ]
+    },
+    {
+      "tmId": 137157,
+      "nombre": "Mearns Athletic",
+      "aliasNombres": [
+        "Mearns Athletic"
+      ]
+    },
+    {
+      "tmId": 137158,
+      "nombre": "Paisley Hibs",
+      "aliasNombres": [
+        "Paisley Hibs"
+      ]
+    },
+    {
+      "tmId": 137159,
+      "nombre": "Broxburn Sham.",
+      "aliasNombres": [
+        "Broxburn Sham."
+      ]
+    },
+    {
+      "tmId": 137160,
+      "nombre": "Oban",
+      "aliasNombres": [
+        "Oban"
+      ]
+    },
+    {
+      "tmId": 137161,
+      "nombre": "Bon Accord",
+      "aliasNombres": [
+        "Bon Accord"
+      ]
+    },
+    {
+      "tmId": 137162,
+      "nombre": "Camelon",
+      "aliasNombres": [
+        "Camelon"
+      ]
+    },
+    {
+      "tmId": 137163,
+      "nombre": "Grahamston",
+      "aliasNombres": [
+        "Grahamston"
+      ]
+    },
+    {
+      "tmId": 137165,
+      "nombre": "Woodvale",
+      "aliasNombres": [
+        "Woodvale"
+      ]
+    },
+    {
+      "tmId": 137166,
+      "nombre": "Aberdeen Rovers",
+      "aliasNombres": [
+        "Aberdeen Rovers"
+      ]
+    },
+    {
+      "tmId": 137167,
+      "nombre": "Broughty",
+      "aliasNombres": [
+        "Broughty"
+      ]
+    },
+    {
+      "tmId": 137172,
+      "nombre": "Duntocher",
+      "aliasNombres": [
+        "Duntocher"
+      ]
+    },
+    {
+      "tmId": 137176,
+      "nombre": "Armadale",
+      "aliasNombres": [
+        "Armadale"
+      ]
+    },
+    {
+      "tmId": 137177,
+      "nombre": "Bellstane Birds",
+      "aliasNombres": [
+        "Bellstane Birds"
+      ]
+    },
+    {
+      "tmId": 137178,
+      "nombre": "Broxburn Thistle",
+      "aliasNombres": [
+        "Broxburn Thistle"
+      ]
+    },
+    {
+      "tmId": 137179,
+      "nombre": "Erin Rovers",
+      "aliasNombres": [
+        "Erin Rovers"
+      ]
+    },
+    {
+      "tmId": 137180,
+      "nombre": "Mossend Swifts",
+      "aliasNombres": [
+        "Mossend Swifts"
+      ]
+    },
+    {
+      "tmId": 137182,
+      "nombre": "Blairvaddick",
+      "aliasNombres": [
+        "Blairvaddick"
+      ]
+    },
+    {
+      "tmId": 137183,
+      "nombre": "Carrick",
+      "aliasNombres": [
+        "Carrick"
+      ]
+    },
+    {
+      "tmId": 137184,
+      "nombre": "Govan Athletic",
+      "aliasNombres": [
+        "Govan Athletic"
+      ]
+    },
+    {
+      "tmId": 137186,
+      "nombre": "Johnstone Harp",
+      "aliasNombres": [
+        "Johnstone Harp"
+      ]
+    },
+    {
+      "tmId": 137187,
+      "nombre": "Pollokshaws",
+      "aliasNombres": [
+        "Pollokshaws"
+      ]
+    },
+    {
+      "tmId": 137188,
+      "nombre": "Burntisland Th.",
+      "aliasNombres": [
+        "Burntisland Th."
+      ]
+    },
+    {
+      "tmId": 137189,
+      "nombre": "Orion",
+      "aliasNombres": [
+        "Orion"
+      ]
+    },
+    {
+      "tmId": 137197,
+      "nombre": "Caledonian Ran.",
+      "aliasNombres": [
+        "Caledonian Ran."
+      ]
+    },
+    {
+      "tmId": 137199,
+      "nombre": "Fair City Ath.",
+      "aliasNombres": [
+        "Fair City Ath."
+      ]
+    },
+    {
+      "tmId": 137200,
+      "nombre": "Our Boys",
+      "aliasNombres": [
+        "Our Boys"
+      ]
+    },
+    {
+      "tmId": 137201,
+      "nombre": "Nithsdale",
+      "aliasNombres": [
+        "Nithsdale"
+      ]
+    },
+    {
+      "tmId": 137202,
+      "nombre": "Vale of Bannock",
+      "aliasNombres": [
+        "Vale of Bannock"
+      ]
+    },
+    {
+      "tmId": 137205,
+      "nombre": "Laurieston",
+      "aliasNombres": [
+        "Laurieston"
+      ]
+    },
+    {
+      "tmId": 137207,
+      "nombre": "Slamannan",
+      "aliasNombres": [
+        "Slamannan"
+      ]
+    },
+    {
+      "tmId": 137212,
+      "nombre": "Athenian",
+      "aliasNombres": [
+        "Athenian"
+      ]
+    },
+    {
+      "tmId": 137213,
+      "nombre": "Utd Abstainers",
+      "aliasNombres": [
+        "Utd Abstainers"
+      ]
+    },
+    {
+      "tmId": 137214,
+      "nombre": "Hamilton Hibs",
+      "aliasNombres": [
+        "Hamilton Hibs"
+      ]
+    },
+    {
+      "tmId": 137216,
+      "nombre": "2ARV",
+      "aliasNombres": [
+        "2ARV"
+      ]
+    },
+    {
+      "tmId": 137217,
+      "nombre": "Lassodie",
+      "aliasNombres": [
+        "Lassodie"
+      ]
+    },
+    {
+      "tmId": 137218,
+      "nombre": "Erin Rov. Perth",
+      "aliasNombres": [
+        "Erin Rov. Perth"
+      ]
+    },
+    {
+      "tmId": 137219,
+      "nombre": "Grangemouth",
+      "aliasNombres": [
+        "Grangemouth"
+      ]
+    },
+    {
+      "tmId": 137220,
+      "nombre": "Kilsyth Wand.",
+      "aliasNombres": [
+        "Kilsyth Wand."
+      ]
+    },
+    {
+      "tmId": 137221,
+      "nombre": "Redding Ath.",
+      "aliasNombres": [
+        "Redding Ath."
+      ]
+    },
+    {
+      "tmId": 137222,
+      "nombre": "Darnconner Bri.",
+      "aliasNombres": [
+        "Darnconner Bri."
+      ]
+    },
+    {
+      "tmId": 137223,
+      "nombre": "Irvine",
+      "aliasNombres": [
+        "Irvine"
+      ]
+    },
+    {
+      "tmId": 137225,
+      "nombre": "Kilmarnock Ath.",
+      "aliasNombres": [
+        "Kilmarnock Ath."
+      ]
+    },
+    {
+      "tmId": 137226,
+      "nombre": "Stevenston Thi.",
+      "aliasNombres": [
+        "Stevenston Thi."
+      ]
+    },
+    {
+      "tmId": 137228,
+      "nombre": "Plains",
+      "aliasNombres": [
+        "Plains"
+      ]
+    },
+    {
+      "tmId": 137229,
+      "nombre": "Lochee",
+      "aliasNombres": [
+        "Lochee"
+      ]
+    },
+    {
+      "tmId": 137230,
+      "nombre": "Dykebar",
+      "aliasNombres": [
+        "Dykebar"
+      ]
+    },
+    {
+      "tmId": 137231,
+      "nombre": "Lochgilphead",
+      "aliasNombres": [
+        "Lochgilphead"
+      ]
+    },
+    {
+      "tmId": 137233,
+      "nombre": "Adventurers",
+      "aliasNombres": [
+        "Adventurers"
+      ]
+    },
+    {
+      "tmId": 137234,
+      "nombre": "Champfleurie",
+      "aliasNombres": [
+        "Champfleurie"
+      ]
+    },
+    {
+      "tmId": 137235,
+      "nombre": "Leith Harp",
+      "aliasNombres": [
+        "Leith Harp"
+      ]
+    },
+    {
+      "tmId": 137236,
+      "nombre": "Linlithgow Ath.",
+      "aliasNombres": [
+        "Linlithgow Ath."
+      ]
+    },
+    {
+      "tmId": 137237,
+      "nombre": "Pollokshaws H.",
+      "aliasNombres": [
+        "Pollokshaws H."
+      ]
+    },
+    {
+      "tmId": 137238,
+      "nombre": "Coatbridge",
+      "aliasNombres": [
+        "Coatbridge"
+      ]
+    },
+    {
+      "tmId": 137239,
+      "nombre": "Whifflet Sham.",
+      "aliasNombres": [
+        "Whifflet Sham."
+      ]
+    },
+    {
+      "tmId": 137240,
+      "nombre": "Wishaw Thistle",
+      "aliasNombres": [
+        "Wishaw Thistle"
+      ]
+    },
+    {
+      "tmId": 137241,
+      "nombre": "Alva",
+      "aliasNombres": [
+        "Alva"
+      ]
+    },
+    {
+      "tmId": 137242,
+      "nombre": "Gairdoch",
+      "aliasNombres": [
+        "Gairdoch"
+      ]
+    },
+    {
+      "tmId": 137243,
+      "nombre": "Balaclava Ran.",
+      "aliasNombres": [
+        "Balaclava Ran."
+      ]
+    },
+    {
+      "tmId": 137245,
+      "nombre": "Bowling",
+      "aliasNombres": [
+        "Bowling"
+      ]
+    },
+    {
+      "tmId": 137246,
+      "nombre": "Clydebank",
+      "aliasNombres": [
+        "Clydebank"
+      ]
+    },
+    {
+      "tmId": 137247,
+      "nombre": "Kirkcaldy",
+      "aliasNombres": [
+        "Kirkcaldy"
+      ]
+    },
+    {
+      "tmId": 137248,
+      "nombre": "Townhill",
+      "aliasNombres": [
+        "Townhill"
+      ]
+    },
+    {
+      "tmId": 137249,
+      "nombre": "Brechin",
+      "aliasNombres": [
+        "Brechin"
+      ]
+    },
+    {
+      "tmId": 137250,
+      "nombre": "Temperance Ath.",
+      "aliasNombres": [
+        "Temperance Ath."
+      ]
+    },
+    {
+      "tmId": 137251,
+      "nombre": "Carlton",
+      "aliasNombres": [
+        "Carlton"
+      ]
+    },
+    {
+      "tmId": 137252,
+      "nombre": "Bridgend Ath.",
+      "aliasNombres": [
+        "Bridgend Ath."
+      ]
+    },
+    {
+      "tmId": 137253,
+      "nombre": "Mid-Annandale",
+      "aliasNombres": [
+        "Mid-Annandale"
+      ]
+    },
+    {
+      "tmId": 137254,
+      "nombre": "Ayr Athletic",
+      "aliasNombres": [
+        "Ayr Athletic"
+      ]
+    },
+    {
+      "tmId": 137255,
+      "nombre": "Greenock Abst.",
+      "aliasNombres": [
+        "Greenock Abst."
+      ]
+    },
+    {
+      "tmId": 137256,
+      "nombre": "Denny FC",
+      "aliasNombres": [
+        "Denny FC"
+      ]
+    },
+    {
+      "tmId": 137257,
+      "nombre": "Tillicoultry",
+      "aliasNombres": [
+        "Tillicoultry"
+      ]
+    },
+    {
+      "tmId": 137258,
+      "nombre": "Duntocher Harp",
+      "aliasNombres": [
+        "Duntocher Harp"
+      ]
+    },
+    {
+      "tmId": 137259,
+      "nombre": "Old Kilpatrick",
+      "aliasNombres": [
+        "Old Kilpatrick"
+      ]
+    },
+    {
+      "tmId": 137260,
+      "nombre": "Smithstone Hibs",
+      "aliasNombres": [
+        "Smithstone Hibs"
+      ]
+    },
+    {
+      "tmId": 137261,
+      "nombre": "Victoria Utd.",
+      "aliasNombres": [
+        "Victoria Utd."
+      ]
+    },
+    {
+      "tmId": 137262,
+      "nombre": "Dumfries",
+      "aliasNombres": [
+        "Dumfries"
+      ]
+    },
+    {
+      "tmId": 137263,
+      "nombre": "Dumfries Harp",
+      "aliasNombres": [
+        "Dumfries Harp"
+      ]
+    },
+    {
+      "tmId": 137264,
+      "nombre": "Campsie Hibs",
+      "aliasNombres": [
+        "Campsie Hibs"
+      ]
+    },
+    {
+      "tmId": 137265,
+      "nombre": "Clackmannan",
+      "aliasNombres": [
+        "Clackmannan"
+      ]
+    },
+    {
+      "tmId": 137266,
+      "nombre": "Clydebank Ath.",
+      "aliasNombres": [
+        "Clydebank Ath."
+      ]
+    },
+    {
+      "tmId": 137267,
+      "nombre": "Dalmuir Thistle",
+      "aliasNombres": [
+        "Dalmuir Thistle"
+      ]
+    },
+    {
+      "tmId": 137268,
+      "nombre": "Milton of Camp.",
+      "aliasNombres": [
+        "Milton of Camp."
+      ]
+    },
+    {
+      "tmId": 137269,
+      "nombre": "Southfield Ran.",
+      "aliasNombres": [
+        "Southfield Ran."
+      ]
+    },
+    {
+      "tmId": 137271,
+      "nombre": "Carrington",
+      "aliasNombres": [
+        "Carrington"
+      ]
+    },
+    {
+      "tmId": 137272,
+      "nombre": "Summerton Ath.",
+      "aliasNombres": [
+        "Summerton Ath."
+      ]
+    },
+    {
+      "tmId": 137273,
+      "nombre": "Victoria AC",
+      "aliasNombres": [
+        "Victoria AC"
+      ]
+    },
+    {
+      "tmId": 137274,
+      "nombre": "Burnbank Swifts",
+      "aliasNombres": [
+        "Burnbank Swifts"
+      ]
+    },
+    {
+      "tmId": 137275,
+      "nombre": "Fairfield",
+      "aliasNombres": [
+        "Fairfield"
+      ]
+    },
+    {
+      "tmId": 137276,
+      "nombre": "Hamilton Harp",
+      "aliasNombres": [
+        "Hamilton Harp"
+      ]
+    },
+    {
+      "tmId": 137277,
+      "nombre": "Inveraray",
+      "aliasNombres": [
+        "Inveraray"
+      ]
+    },
+    {
+      "tmId": 137278,
+      "nombre": "Annan",
+      "aliasNombres": [
+        "Annan"
+      ]
+    },
+    {
+      "tmId": 137279,
+      "nombre": "Douglas Rovers",
+      "aliasNombres": [
+        "Douglas Rovers"
+      ]
+    },
+    {
+      "tmId": 137280,
+      "nombre": "Dumfries Wand.",
+      "aliasNombres": [
+        "Dumfries Wand."
+      ]
+    },
+    {
+      "tmId": 137281,
+      "nombre": "Rising Thistle",
+      "aliasNombres": [
+        "Rising Thistle"
+      ]
+    },
+    {
+      "tmId": 137284,
+      "nombre": "Cambuslang SB",
+      "aliasNombres": [
+        "Cambuslang SB"
+      ]
+    },
+    {
+      "tmId": 137286,
+      "nombre": "Motherwell Sh.",
+      "aliasNombres": [
+        "Motherwell Sh."
+      ]
+    },
+    {
+      "tmId": 137287,
+      "nombre": "Cathcart",
+      "aliasNombres": [
+        "Cathcart"
+      ]
+    },
+    {
+      "tmId": 137288,
+      "nombre": "Kirriemuir",
+      "aliasNombres": [
+        "Kirriemuir"
+      ]
+    },
+    {
+      "tmId": 137329,
+      "nombre": "R. Clydesdale",
+      "aliasNombres": [
+        "R. Clydesdale"
+      ]
+    }
+  ],
+  "gruposFusionados": [
+    {
+      "tmId": 124,
+      "nombre": "Rangers FC",
+      "idsFusionados": [
+        115666,
+        129584
+      ],
+      "nombres": [
+        "Rangers FC"
+      ]
+    },
+    {
+      "tmId": 3012,
+      "nombre": "Stenhousemuir",
+      "idsFusionados": [
+        137065
+      ],
+      "nombres": [
+        "Stenhousemuir"
+      ]
+    },
+    {
+      "tmId": 136978,
+      "nombre": "Dunipace",
+      "idsFusionados": [
+        23705
+      ],
+      "nombres": [
+        "Dunipace"
+      ]
+    },
+    {
+      "tmId": 23956,
+      "nombre": "Airdrie",
+      "idsFusionados": [
+        136765
+      ],
+      "nombres": [
+        "Airdrie"
+      ]
+    },
+    {
+      "tmId": 80841,
+      "nombre": "Wanderers FC",
+      "idsFusionados": [
+        137196
+      ],
+      "nombres": [
+        "Wanderers FC"
+      ]
+    },
+    {
+      "tmId": 115664,
+      "nombre": "Swifts FC",
+      "idsFusionados": [
+        90899
+      ],
+      "nombres": [
+        "Swifts FC"
+      ]
+    },
+    {
+      "tmId": 136791,
+      "nombre": "Caledonian",
+      "idsFusionados": [
+        119250,
+        137289
+      ],
+      "nombres": [
+        "Caledonians",
+        "Caledonian"
+      ]
+    },
+    {
+      "tmId": 129518,
+      "nombre": "Pilgrims",
+      "idsFusionados": [
+        136931
+      ],
+      "nombres": [
+        "Pilgrims"
+      ]
+    },
+    {
+      "tmId": 129526,
+      "nombre": "Ramblers",
+      "idsFusionados": [
+        136760
+      ],
+      "nombres": [
+        "Ramblers"
+      ]
+    },
+    {
+      "tmId": 129565,
+      "nombre": "West End",
+      "idsFusionados": [
+        136746
+      ],
+      "nombres": [
+        "West End"
+      ]
+    },
+    {
+      "tmId": 130754,
+      "nombre": "Ayr Thistle",
+      "idsFusionados": [
+        137232
+      ],
+      "nombres": [
+        "Ayr Thistle"
+      ]
+    },
+    {
+      "tmId": 136740,
+      "nombre": "Helensburgh",
+      "idsFusionados": [
+        137146
+      ],
+      "nombres": [
+        "Helensburgh"
+      ]
+    },
+    {
+      "tmId": 137099,
+      "nombre": "St. Andrew's",
+      "idsFusionados": [
+        136762,
+        136781
+      ],
+      "nombres": [
+        "St Andrew's",
+        "St. Andrew's"
+      ]
+    },
+    {
+      "tmId": 136783,
+      "nombre": "Kirkintilloch",
+      "idsFusionados": [
+        137147,
+        137173
+      ],
+      "nombres": [
+        "Kirkintilloch"
+      ]
+    },
+    {
+      "tmId": 136999,
+      "nombre": "Thornhill",
+      "idsFusionados": [
+        136801
+      ],
+      "nombres": [
+        "Thornhill"
+      ]
+    },
+    {
+      "tmId": 136847,
+      "nombre": "Avondale",
+      "idsFusionados": [
+        137204
+      ],
+      "nombres": [
+        "Avondale"
+      ]
+    },
+    {
+      "tmId": 136850,
+      "nombre": "Uddingston",
+      "idsFusionados": [
+        137215
+      ],
+      "nombres": [
+        "Uddingston"
+      ]
+    },
+    {
+      "tmId": 137187,
+      "nombre": "Pollokshaws",
+      "idsFusionados": [
+        136852
+      ],
+      "nombres": [
+        "Pollokshaws"
+      ]
+    },
+    {
+      "tmId": 137223,
+      "nombre": "Irvine",
+      "idsFusionados": [
+        136898
+      ],
+      "nombres": [
+        "Irvine"
+      ]
+    },
+    {
+      "tmId": 137246,
+      "nombre": "Clydebank",
+      "idsFusionados": [
+        136905
+      ],
+      "nombres": [
+        "Clydebank"
+      ]
+    },
+    {
+      "tmId": 136934,
+      "nombre": "Airdriehill",
+      "idsFusionados": [
+        137102
+      ],
+      "nombres": [
+        "Airdriehill"
+      ]
+    },
+    {
+      "tmId": 136952,
+      "nombre": "Eastern Ath.",
+      "idsFusionados": [
+        137096
+      ],
+      "nombres": [
+        "Eastern Ath."
+      ]
+    }
+  ],
+  "pendientesMapeo": [
+    {
+      "idInterno": -200054,
+      "nombre": "Aberdare",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200011,
+      "nombre": "Aberystwyth",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 19
+    },
+    {
+      "idInterno": -200046,
+      "nombre": "Alyn Stars (Gwersyllt)",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200156,
+      "nombre": "Anglo-American FC Zürich",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200003,
+      "nombre": "Ardwick",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 22
+    },
+    {
+      "idInterno": -200101,
+      "nombre": "Arthurlie Barrhead",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 5
+    },
+    {
+      "idInterno": -200009,
+      "nombre": "Bala",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200121,
+      "nombre": "Banfield Athletic Club",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 18
+    },
+    {
+      "idInterno": -200005,
+      "nombre": "Bangor",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 52
+    },
+    {
+      "idInterno": -200078,
+      "nombre": "Barry District",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200104,
+      "nombre": "Bathgate",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200094,
+      "nombre": "Bathgate Rovers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200122,
+      "nombre": "Belgrano \"B\"",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 12
+    },
+    {
+      "idInterno": -200119,
+      "nombre": "Belgrano Athletic",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 30
+    },
+    {
+      "idInterno": -200168,
+      "nombre": "Belgrano FC",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200019,
+      "nombre": "Berwyn Rangers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 11
+    },
+    {
+      "idInterno": -200034,
+      "nombre": "Black Park",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200096,
+      "nombre": "Black Watch",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200100,
+      "nombre": "Blantyre",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200091,
+      "nombre": "Broxburn Shamrock",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200060,
+      "nombre": "Brymbo Institute",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 13
+    },
+    {
+      "idInterno": -200169,
+      "nombre": "Buenos Aires & Rosario Railway AC",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 8
+    },
+    {
+      "idInterno": -200170,
+      "nombre": "Buenos Aires al Rosario Railways",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200112,
+      "nombre": "Buenos Aires English High School",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200050,
+      "nombre": "Builth",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 6
+    },
+    {
+      "idInterno": -200085,
+      "nombre": "Burslem Port Vale",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200173,
+      "nombre": "Caledonians Club",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 9
+    },
+    {
+      "idInterno": -200097,
+      "nombre": "Cambuslang Hibernian",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200065,
+      "nombre": "Cardiff",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 5
+    },
+    {
+      "idInterno": -200014,
+      "nombre": "Carnarvon",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 8
+    },
+    {
+      "idInterno": -200004,
+      "nombre": "Carnarvon Amateur AC",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200043,
+      "nombre": "Carnarvon Wanderers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200066,
+      "nombre": "Carnavon Athletic",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200147,
+      "nombre": "Celeritas R.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 12
+    },
+    {
+      "idInterno": -200030,
+      "nombre": "Coedpoeth",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200163,
+      "nombre": "Collège Cantonal FC, Lausanne",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200053,
+      "nombre": "Colwyn Bay",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200127,
+      "nombre": "Concordia",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 20
+    },
+    {
+      "idInterno": -200008,
+      "nombre": "Corwen",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 12
+    },
+    {
+      "idInterno": -200040,
+      "nombre": "Crewe",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200033,
+      "nombre": "Crown (Wrexham)",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 6
+    },
+    {
+      "idInterno": -200029,
+      "nombre": "Denbigh",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200015,
+      "nombre": "Dolgelley",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 6
+    },
+    {
+      "idInterno": -200106,
+      "nombre": "Dumfries Hibernian",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200105,
+      "nombre": "Duncrab Park",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200102,
+      "nombre": "Dundee Wanderers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200039,
+      "nombre": "Ellesmere",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 9
+    },
+    {
+      "idInterno": -200171,
+      "nombre": "English High School",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 5
+    },
+    {
+      "idInterno": -200021,
+      "nombre": "Equitable (Coedpoeth)",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200128,
+      "nombre": "Excelsior",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200134,
+      "nombre": "Excelsior H.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200165,
+      "nombre": "FBC Torinese",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200161,
+      "nombre": "FC Basel II",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200160,
+      "nombre": "FC Bern",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200153,
+      "nombre": "FC Neuchâtel",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200162,
+      "nombre": "FC Neuchâtel II",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200158,
+      "nombre": "FC Old Boys Basel",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200071,
+      "nombre": "Flint",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200022,
+      "nombre": "Flintshire Wanderers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200110,
+      "nombre": "Flores Athletic",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 47
+    },
+    {
+      "idInterno": -200007,
+      "nombre": "Foresters (Gwersyllt)",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 16
+    },
+    {
+      "idInterno": -200099,
+      "nombre": "Galston",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200157,
+      "nombre": "Geneva United Club",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200167,
+      "nombre": "Genoa",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200166,
+      "nombre": "Ginnastica Torino",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200044,
+      "nombre": "Gloddaeth Rovers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200088,
+      "nombre": "Glossop North End",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200138,
+      "nombre": "Go Ahead",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 43
+    },
+    {
+      "idInterno": -200151,
+      "nombre": "Grasshopper-Club Zürich",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 5
+    },
+    {
+      "idInterno": -200061,
+      "nombre": "Gresford",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200016,
+      "nombre": "Grosvenor (Wrexham)",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200143,
+      "nombre": "H.B.S.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 35
+    },
+    {
+      "idInterno": -200129,
+      "nombre": "Haagsche F.C.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 5
+    },
+    {
+      "idInterno": -200146,
+      "nombre": "Haarlem",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 24
+    },
+    {
+      "idInterno": -200025,
+      "nombre": "Hare & Hounds (Wrexham)",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 6
+    },
+    {
+      "idInterno": -200032,
+      "nombre": "Hartford",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200058,
+      "nombre": "Hartford and Davenham",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200081,
+      "nombre": "Hereford",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200020,
+      "nombre": "Holywell",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200038,
+      "nombre": "Holywell Rovers Hartford St.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200031,
+      "nombre": "Hope District",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200164,
+      "nombre": "Internazionale Torino",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200074,
+      "nombre": "Ironbridge",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 6
+    },
+    {
+      "idInterno": -200087,
+      "nombre": "Jarrow",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200108,
+      "nombre": "Kilsyth Wanderers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200079,
+      "nombre": "Knighton",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200155,
+      "nombre": "La Châtelaine, Genève",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200123,
+      "nombre": "Lanús Athletic Club",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 26
+    },
+    {
+      "idInterno": -200154,
+      "nombre": "Lausanne FC & CC",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200048,
+      "nombre": "Llandudno",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200068,
+      "nombre": "Llandudno Swifts",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 9
+    },
+    {
+      "idInterno": -200010,
+      "nombre": "Llanerchrugog",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200045,
+      "nombre": "Llanfyllin",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200018,
+      "nombre": "Llanidloes",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 8
+    },
+    {
+      "idInterno": -200114,
+      "nombre": "Lobos",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 9
+    },
+    {
+      "idInterno": -200126,
+      "nombre": "Lobos Athletic Club",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 12
+    },
+    {
+      "idInterno": -200103,
+      "nombre": "Lochgelly United",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200118,
+      "nombre": "Lomas Academicals",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 6
+    },
+    {
+      "idInterno": -200120,
+      "nombre": "Lomas Academy",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 8
+    },
+    {
+      "idInterno": -200113,
+      "nombre": "Lomas Athletic",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 59
+    },
+    {
+      "idInterno": -200002,
+      "nombre": "Long Eaton Rangers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 23
+    },
+    {
+      "idInterno": -200073,
+      "nombre": "Market Drayton",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200012,
+      "nombre": "Mold",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 14
+    },
+    {
+      "idInterno": -200075,
+      "nombre": "Mountain Ash",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200052,
+      "nombre": "Nantwich",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200089,
+      "nombre": "New Brampton",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200086,
+      "nombre": "New Brighton Tower",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200092,
+      "nombre": "Northern",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200037,
+      "nombre": "Northwich",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200028,
+      "nombre": "Northwich Victoria A",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200027,
+      "nombre": "Northwich Victoria A Druids A",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200132,
+      "nombre": "Olympia",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 9
+    },
+    {
+      "idInterno": -200135,
+      "nombre": "Olympia R.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200056,
+      "nombre": "Overton",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200124,
+      "nombre": "Palermo Athletic Club",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 23
+    },
+    {
+      "idInterno": -200098,
+      "nombre": "Polton Vale",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200042,
+      "nombre": "Portmadoc",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 11
+    },
+    {
+      "idInterno": -200095,
+      "nombre": "Queen/South Wanderers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200149,
+      "nombre": "Quick N.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 13
+    },
+    {
+      "idInterno": -200111,
+      "nombre": "Quilmes Club",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 6
+    },
+    {
+      "idInterno": -200117,
+      "nombre": "Quilmes Rovers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200131,
+      "nombre": "R.A.P.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 96
+    },
+    {
+      "idInterno": -200137,
+      "nombre": "R.C. en V.V.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 15
+    },
+    {
+      "idInterno": -200145,
+      "nombre": "Rapiditas",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 26
+    },
+    {
+      "idInterno": -200140,
+      "nombre": "Rapiditas R.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 31
+    },
+    {
+      "idInterno": -200115,
+      "nombre": "Retiro Athletic",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 21
+    },
+    {
+      "idInterno": -200063,
+      "nombre": "Rhayader",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 5
+    },
+    {
+      "idInterno": -200055,
+      "nombre": "Rhos",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 13
+    },
+    {
+      "idInterno": -200069,
+      "nombre": "Rhostyllen",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200070,
+      "nombre": "Rhostyllen Victoria",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200013,
+      "nombre": "Rhyl",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 18
+    },
+    {
+      "idInterno": -200080,
+      "nombre": "Rogerstone",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200116,
+      "nombre": "Rosario Athletic",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200062,
+      "nombre": "Ruabon",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200006,
+      "nombre": "Ruabon Rovers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200017,
+      "nombre": "Ruthin",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 16
+    },
+    {
+      "idInterno": -200109,
+      "nombre": "Saint Andrew AC",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 18
+    },
+    {
+      "idInterno": -200064,
+      "nombre": "Saltney",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200036,
+      "nombre": "Scull and Cross-bones",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200107,
+      "nombre": "Sixth GRV Dalbeattie",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200142,
+      "nombre": "Sparta",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 12
+    },
+    {
+      "idInterno": -200139,
+      "nombre": "Sparta R.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 52
+    },
+    {
+      "idInterno": -200049,
+      "nombre": "St. Asaph",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200001,
+      "nombre": "Sunderland Albion",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 40
+    },
+    {
+      "idInterno": -200077,
+      "nombre": "Swansea",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 3
+    },
+    {
+      "idInterno": -200093,
+      "nombre": "Thistle",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 5
+    },
+    {
+      "idInterno": -200090,
+      "nombre": "Tottenham Hotspur",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200082,
+      "nombre": "Towyn Rovers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200035,
+      "nombre": "Trefonen",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200148,
+      "nombre": "U.D.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 11
+    },
+    {
+      "idInterno": -200125,
+      "nombre": "United Banks",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 11
+    },
+    {
+      "idInterno": -200136,
+      "nombre": "V.V.A.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 5
+    },
+    {
+      "idInterno": -200159,
+      "nombre": "Ver.FC St-Gallen",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200172,
+      "nombre": "Victoria",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 25
+    },
+    {
+      "idInterno": -200141,
+      "nombre": "Victoria R.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 22
+    },
+    {
+      "idInterno": -200152,
+      "nombre": "Villa Longchamp, Lausanne",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200150,
+      "nombre": "Vitesse",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200144,
+      "nombre": "Vitesse A.",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 8
+    },
+    {
+      "idInterno": -200067,
+      "nombre": "Wellington Town",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 7
+    },
+    {
+      "idInterno": -200041,
+      "nombre": "Welshpool",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 6
+    },
+    {
+      "idInterno": -200026,
+      "nombre": "Welshpool Warriors",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200047,
+      "nombre": "Wem White Stars",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200059,
+      "nombre": "Westminster Rovers",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 18
+    },
+    {
+      "idInterno": -200072,
+      "nombre": "Whitchurch",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200084,
+      "nombre": "Wigan Borough",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200083,
+      "nombre": "Woolwich Arsenal",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200023,
+      "nombre": "Wrexham Athletic A",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200024,
+      "nombre": "Wrexham Athletic B",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 2
+    },
+    {
+      "idInterno": -200051,
+      "nombre": "Wrexham Vale of",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    },
+    {
+      "idInterno": -200076,
+      "nombre": "Wrockwardine Wood",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 4
+    },
+    {
+      "idInterno": -200057,
+      "nombre": "Wynnstay (Ruabon)",
+      "tmId": null,
+      "pendienteMapeo": true,
+      "partidos": 1
+    }
+  ]
+}

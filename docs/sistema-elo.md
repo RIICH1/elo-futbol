@@ -1,7 +1,7 @@
 # 📘 Sistema ELO — Elo Futbol
 
 **Versión de referencia:** 1.2.20 (selecciones con historia calculada; instancia aplicada)
-**Estado:** ELO de selecciones nacionales corriendo en producción para **Argentina (1902–2025, ELO 314)** y **Uruguay (1902–2025, ELO 101)**. Ambos se calculan hoy en **serie individual con rival = 0** (simplificación documentada en §5). El **global multilateral (§5.2) arrancó en 1872** (primer oficial, reglas FA): procesó 1872 y 1888–1890 (4 selecciones, 19 partidos; hueco 1873–1887 aún sin cargar) y alimenta la pestaña **Base de Datos** y el ranking de Inglaterra/Escocia/Gales/Irlanda con su ELO al cierre de 1890, sin pisar las series individuales. El sistema de clubes/liga sigue su propio camino (§6).
+**Estado:** ELO de selecciones nacionales corriendo en producción para **Argentina (1902–2025, ELO 314)** y **Uruguay (1902–2025, ELO 101)**. Ambos se calculan hoy en **serie individual con rival = 0** (simplificación documentada en §5). El **global multilateral (§5.2) cubre la carga masiva 1871–1899 completa** (selecciones + clubes, sin huecos): 127 partidos internacionales de 6 selecciones y 7861 de clubes en 8 competiciones (§10). Alimenta la pestaña **Base de Datos** y el ranking de Inglaterra/Escocia/Gales/Irlanda/EE. UU./Canadá con su ELO al cierre de 1899, sin pisar las series individuales. El sistema de clubes/liga sigue su propio camino (§6).
 
 > ⚠️ **Importante — dos enfoques distintos:** lo que hoy está calculado es una **serie individual** (una selección a la vez contra un campo que vale 0). Sirve para ver la evolución de cada selección en el tiempo, pero **no para comparar entre selecciones**. El cálculo correcto para el ranking es el **global multilateral** (§5), que aún no se ejecutó y que cambiará los números de Argentina y Uruguay.
 
@@ -123,9 +123,9 @@ El script recalcula la serie completa desde el checkpoint (sin re-scrapear); los
 
 - **1872 — primer oficial, reglas FA:** Escocia 0–0 Inglaterra (30/11/1872, Hamilton Crescent, Glasgow) se jugó bajo las reglas de la **Football Association (1863), no Sheffield** —eran otro código, para otros partidos—: **sin penalización alguna por "reglas Sheffield"**. K20 (TM lo lista como amistoso), sede real con localía +100 para Escocia, sin penales/prórroga: `dr = 0−0+100`, W=0.5/0.5 → ΔELO **−2,8/+2,8** (Escocia cierra 1872 en −3, Inglaterra en +3).
 - **No oficiales (anteriores al 30/11/1872):** si TM los publica (en el `spielplan` actual **no hay partidos en 1870–1871**: páginas vacías verificadas el 2026-12-15), se marcan `oficial:false` y usan **W atenuado hacia el empate: ganador 0.75, perdedor 0.25, empate 0.5/0.5** (así mueven muy poco el ELO; invertir ganador/perdedor premiaría al perdedor con ΔELO positivo). Los oficiales mantienen W según marcador publicado (1/0.5/0).
-- **Hueco 1873–1887:** años con partidos en TM (ej. Inglaterra 4–2 Escocia, 08/03/1873) pero **aún no cargados**: el ELO 1888+ vigente se recomputará desde 1872 cuando se procesen (`index.json` → `aniosSinProcesar`).
-- Resultado vigente: 19 partidos (1872 + 1888–1890) de Inglaterra, Escocia, Gales e Irlanda, todos K20 sin instancia; cierres 1890 — Inglaterra **105**, Escocia **67**, Gales **−23**, Irlanda **−149** (suma 0 entre las cuatro; Inglaterra/Escocia se movieron +2/−2 al anteponer el empate de 1872). Los cruces británicos 1888–1890 (el Home Championship) se rotulan `British Home Championship` conservando K20 (§10); el de 1872 sigue como amistoso.
-- **Alineaciones reales:** con `--alineaciones`, el pipeline baja la página de formación de TM (`/x/aufstellung/spielbericht/{matchId}`, el `matchId` sale del enlace del `spielplan`) y guarda titulares/suplentes con posición cruda de TM, dorsal, capitán y foto por partido (`alineaciones` en `{anio}.json`, checkpoint `cp.detalles`). Los 19 partidos cargados traen formación completa (1872: los 11+11 reales, Gardner/Barker incluidos; jugadores distintos por año: 1872: 22, 1888: 92, 1889: 103, 1890: 101), que alimenta el modal de partido y la pestaña Jugadores de ese año.
+- **Carga masiva 1871–1899 (2026-12-16):** sin huecos (`index.json` → `desde:1871, hasta:1899, aniosSinProcesar:[]`). Universo de selecciones pre-1900 cerrado por scrapping con cierre de rivales: Inglaterra, Escocia, Gales (debut 1876), Irlanda (1882) desde TM + Estados Unidos/Canadá (debut 1885, vía RSSSF: TM recién los registra desde 1916/1924; `oficial:false` según RSSSF). Ninguna otra selección jugó un internacional antes de 1900.
+- Resultado vigente: **127 partidos** (125 TM + 2 RSSSF), todos K20; cierres 1899 — Inglaterra **241** (67 PJ), Escocia **176** (68), Canadá **5** (2), Estados Unidos **−5** (2), Gales **−198** (63), Irlanda **−219** (52); suma 0. Los cruces británicos desde 1884 se rotulan `British Home Championship` (16 ediciones × 6) conservando K20 (§10); los anteriores siguen como amistosos.
+- **Alineaciones reales:** con `--alineaciones`, el pipeline baja la página de formación de TM (`/x/aufstellung/spielbericht/{matchId}`) y guarda titulares/suplentes con posición cruda de TM, dorsal, capitán y foto por partido, **más** `info` del encabezado (estadio, árbitro, asistencia, resultado al entretiempo) en el mismo checkpoint `cp.detalles`. **125/127 internacionales traen formación completa** (1872: los 11+11 reales, Gardner/Barker incluidos; TM publica 11v11 desde 1873), que alimenta el modal de partido y la pestaña Jugadores de ese año. Solo faltan los dos USA–Canadá 1885/86 (sin `matchId` TM; van `sin_datos: true` con estadio/asistencia/árbitro de RSSSF).
 
 **Escudos históricos por época** (`escudoHistorico(seleccionId, anio)` en `elo.service.ts`, usado en lista de partidos y modal; fallback al escudo actual si no hay mapeo):
 
@@ -248,17 +248,57 @@ eloPico         = max(eloDinamico) histórico, con año y edad del pico
 
 ---
 
-## 10. Torneos oficiales 1870–1890: clubes en la Base de Datos — ✅ cargado 1888–1890
+## 10. Torneos oficiales 1871–1899: clubes en la Base de Datos — ✅ carga masiva 1871–1899 (2026-12-16)
 
-Verificado contra Transfermarkt (páginas `gesamtspielplan`, 2026-12-15). Nada amateur y ninguna segunda división anterior a 1892:
+Verificado contra Transfermarkt (páginas `gesamtspielplan`) y, donde TM no llega, RSSSF/todor66 (fuentes citadas por partido en `fuente`). Nada amateur y ninguna segunda división anterior a 1892:
 
-| Torneo | En TM | Cargado |
+| Torneo | En TM | Cargado 1871–1899 |
 |---|---|---|
-| **British Home Championship** (1884+) | No es competición de TM: sus partidos están en los `spielplan` como amistosos | Ya cargado 1888–1890 (§5.2); ahora **rotulado** `British Home Championship` conservando **K20** (los ratings de selecciones no cambian; verificado por diff) |
-| **FA Cup** (`FAC`) | Sí, `gesamtspielplan/pokalwettbewerb/FAC` (1889/90: 36 partidos; 1887/88 incluye qualifying rounds: 144) | ✅ Saisons 1887–1889 |
-| **First Division (- 91/92)** (`EFD1`, la Football League) | Sí, desde 1888/89 (12 clubes, 132 partidos/temporada) | ✅ Saisons 1888–1889 |
-| **SFA Cup** (`SFA`) | Sí, `gesamtspielplan/pokalwettbewerb/SFA` (1888/89: 126 jugados + 13 `−:−` sin jugar) | ✅ Saisons 1887–1889 |
-| **Football Alliance** (1889–92) | **No existe en TM** como competición (el `spielplan` 1889/90 de The Wednesday solo lista FA Cup) | ❌ No cargable desde TM; no se inventa |
+| **British Home Championship** (1883/84+) | No es competición de TM: sus partidos están en los `spielplan` como amistosos | ✅ 16 ediciones × 6 partidos = 96, **rotulado** conservando **K20** (§5.2) |
+| **FA Cup** (`FAC` + `FACR`) | Sí desde 1871/72; incompleta desde 1897/98 (solo tramo final) | ✅ 28 ediciones, 1538 partidos (TM 1477 + RSSSF `engcup` 61 desde 1ª ronda 1897–99) |
+| **SFA Cup** (`SFA` + `SCUP`) | Sí 1873/74–1890/91; vacío desde 1891/92 | ✅ 26 ediciones, 2371 partidos (TM 2099 + RSSSF `scotcuphistfull` 272 desde 1ª ronda 1891–99; preliminares 1891–99 sin registro, ver cobertura) |
+| **Welsh Cup** (`WALC`) | **Sin datos pre-1900 en TM** (`WALE` vacío verificado: la página cae a la temporada actual) | ✅ RSSSF `wal{AAAA}`: 432 partidos con fecha exacta 1877–1897; 1897–99 sin fechas en la fuente (SIN REGISTRO, ver `index.json`) |
+| **Irish Cup** (`NIRC`) | **Sin datos pre-1900 en TM** | ❌ SIN REGISTRO completo: RSSSF solo trae semifinales/finales (sin fechas) y Wikipedia ediciones parciales; no se inventan fechas |
+| **First Division (- 91/92)** (`EFD1` + `FL1X`, Football League) | Sí desde 1888/89; vacío 1895/96–1897/98 y parcial 1894/95 | ✅ 11 temporadas, 2321 partidos (TM 1560 + todor66 761; 1894/95 fusionada con dedupe) |
+| **Scottish Football League** (`SC1`) | Sí desde 1890/91 (91 partidos la primera: 90 + playoff) | ✅ 9 temporadas, 853 partidos |
+| **Football Alliance** (`FALL`, 1889–92) | **No existe en TM** como competición | ✅ todor66 + matriz Wikipedia: 346 partidos (1889/90: 130/131 — falta Walsall–Bootle sin fecha en la fuente; 1890/91: 125/132; 1891/92: 91/132 — todor66 incompleto, faltantes en `coberturaParcial`) |
+
+- **Fuentes externas (`--extras`, checkpoint `cp.extras`)**: todor66 (Football Alliance/Division I; fechas) fusionado con la matriz de marcadores de Wikipedia (dirime duplicados/anulados; `discrepanciaFuentes` por partido cuando se corrige) y RSSSF (`wal{AAAA}`, `engcup{AAAA}`, `scotcuphistfull`). Los extras se deduplican contra TM por par ordenado + fecha (±7 días; TM manda y el partido TM queda `discrepanciaFuentes: true` si difieren marcador/fecha).
+- **Canonicalización de clubes (auditoría TM+RSSSF/todor66, 2026-12-16)**: un club = un id canónico (`tm_id` de Transfermarkt). TM trae ids duplicados para el mismo club (22 grupos por nombre normalizado, ej. Rangers FC con 3 ids): se fusionan en el primario de más PJ, los demás quedan como `aliasNombres`. Todo partido de fuente externa resuelve su club contra el catálogo TM (`construirMapaCanonicoClubes`: alias explícitos → nombre/clave normalizados → subset de tokens con ambos lados ≥2 tokens). Sin resolución: **`pendiente_mapeo: true`, `tmId: null`** — jamás se inventa un tm_id; el club conserva un `idInterno` negativo estable solo como identidad de registro, **fuera del multilateral y del ranking** (sus 452 partidos quedan en el JSON histórico con `sinElo: true`, ELOs en `null`). Estado final: **702 clubes canónicos con ELO** (suma ≈ 0), **108 pendiente_mapeo** (junior escoceses/galeses y difuntos de la Alliance sin entrada TM), detalle en `public/historico/base_datos/clubes_map.json` e `index.json → clubesMap`. Las selecciones no se tocan: todas tienen tm_id real (Inglaterra 3299, Escocia 3380, Gales 3864, Irlanda 3509, EE. UU. 3505, Canadá 3510).
+- **SIN REGISTRO documentado** (`index.json → sinRegistro`): cualquier saison TM con 0 partidos (WALE/NIRC pre-1900), Irish Cup completa, Southern/Northern/Midland League y segundas divisiones GB2/SC2 pre-1900 (TM sin partidos verificado).
+
+### Verificación mundial 1871–1899 en TM (2026-12-16) — sin datos continentales
+
+La base es mundial: se verificó en Transfermarkt todo lo que existía fuera del Reino Unido en el rango. **TM no tiene partidos pre-1900 en ninguna** (cada saison intentada quedó en el checkpoint y en `sinRegistro`; sanity del parser OK en temporadas modernas):
+
+| Competición (código TM) | Fundación | Probado | Resultado en TM |
+|---|---|---|---|
+| Eredivisie (NL1) | 1888 | 1888/89–1898/99 | 0 partidos (cae a temporada actual; datos desde 1956) |
+| KNVB Beker (NLP) | 1898 | 1898/99 | 0 (datos desde los 70) |
+| First Division Bélgica (BE1) | 1895 | 1895/96–1898/99 | 0 (páginas vacías; datos desde el s. XX) |
+| Swiss Super League (C1) | 1897 | 1897/98–1898/99 | 0 (dropdown TM termina en 1933/34) |
+| Serie A Italia (IT1) | 1898 | 1898 y 1899 | 0 (cae a actual) |
+| Primera División Argentina (ARG1) | 1891 | 1891–1899 | 0 por `saison_id` (también 1967/1980: el endpoint no sirve históricas) |
+| Irish League (NIR1) | 1890 | 1890/91–1898/99 | 0 (cae a actual) |
+| Regionales alemanas (Berlín/Hamburgo) | 1890s | búsqueda TM | Sin wettbewerb (RSSSF solo tablas sin fechas) |
+| Mistrovství Čech (Bohemia) | 1896 | búsqueda TM | Sin competición TM (Charity Cup desde 1906) |
+| Selecciones continentales | — | spielplan 1899 (FRA/BEL/NED/DEN/GER/SUI/ITA/ESP/ARG/URU) | 0 partidos (debuts reales 1902–1920) |
+
+Las definiciones con `fundacion` quedaron en Continentes/Mundo (`Continentes.tsx`/`Mundo.tsx` filtran por `fundacion <= año`), igual que la Irish Cup: se ven desde su año de fundación, sin datos cargados.
+
+### Ampliación mundial desde RSSSF (2026-12-16, `--extras` ARGX/NEDX/SUIX/ITAX)
+
+| País/Competición | Ediciones cargadas | Partidos | Fuente | Estado |
+|---|---|---|---|---|
+| Argentina — Primera División (`ARGX`) | 1891, 1893–1899 (1892 sin campeonato) | 185 | RSSSF `arg{AAAA}.html` (fecha exacta; walkovers sin marcador excluidos) | Parcial: 1891 sin 1 partido con fecha en la fuente; resto completo según tabla |
+| Países Bajos — Eerste Klasse (`NEDX`) | 1888/89–1898/99 (11) | 333 | RSSSF `ned{AAAA}.html` + whitelist de tablas `nedamahistwest/oost` | Parcial: solo partidos con fecha en bracket de la ficha (excluidos reservas/Tweede/otras secciones) |
+| Suiza — Serie A (`SUIX`) | 1897/98, 1898/99 | 17 | RSSSF `zwit{AAAA}.html` | Parcial: solo el primer partido tras cada bracket tiene fecha (el resto sin fecha exacta, excluidos) |
+| Italia — Campeonato (`ITAX`) | 1898, 1899 | 6 | Wikipedia/Lega Serie A (manual, citado por partido) | Completo (3+3 partidos del formato cuadrangular/final de la época; final 1898 con `pró.`) |
+| Bélgica — First Division (`BE1`) | 1895–1899 | 0 | RSSSF `belghist` (solo tablas), Wikipedia (matriz sin fechas), BSDB (ruta vieja 404) | **SIN REGISTRO** de fechas por partido |
+| Alemania regional / Bohemia | 1891–1899 | 0 | RSSSF tablas/finales sin fechas | **SIN REGISTRO** de fechas por partido |
+| Norteamérica / Asia / Oceanía / África | — | 0 | RSSSF/Wikipedia (EE. UU./Canadá 1885–86 ya cargados vía RSSSF en §5.2; Sudáfrica 1887 solo rondas sin fechas) | **SIN REGISTRO** (sin ligas estructuradas pre-1900) |
+
+- **Canonicalización mundial**: el catálogo TM se amplía por búsqueda (`ampliarCatalogoTM`, solo nombre normalizado exacto contra el término canónico; nunca por similitud). Resueltos y verificados por título TM: Koninklijke HFC Haarlem (28378), HVV Den Haag (2898), FC Zürich (260), FC Yverdon (68520), Buenos Aires FC (125296). Homónimos TM prohibidos vía `DENYLIST_TM` (Caledonian FC escocés 32745, London Caledonians 119250, Caledonian 136791 —la clave de 1 token ya no resuelve sin alias—, Belgrano de Córdoba 136156, 'High School' UK 136903, Victoria de Helensburgh 136940): la clave de resolución solo vale con alias explícito verificado o ≥2 tokens distintivos, y el subset exige ambos lados ≥2 tokens con diferencia ≤1. El resto (casi todo ARG/NED/SUI/ITA de la época) quedó **`pendiente_mapeo`** fuera del ELO y del ranking: 171 clubes, 977 partidos `sinElo` en el JSON histórico.
 
 ### Cómo corre (`--clubes` en `generate_base_datos_global.cjs`)
 
@@ -266,8 +306,10 @@ Verificado contra Transfermarkt (páginas `gesamtspielplan`, 2026-12-15). Nada a
 - **Pool ELO separado**: multilateral suma cero propio de clubes (base 0, clamp ±5000, **K30** bucket «otros torneos» × instancia de copa × factor de goles, localía +100). Clubes y selecciones nunca juegan entre sí, así que no hay cruce de ratings ni se pisan los valores vigentes de selecciones.
 - Temporadas `saison_id ∈ [from−1, to−1]` (una temporada cruza el cambio de año: el año calendario `to` queda completo con la saison `to−1`). Sin `--clubes` no se scrapea, pero lo que ya está en el checkpoint (`cp.torneosClubes`) se sigue calculando y emitiendo.
 - **Corrección de fechas**: si TM publica un partido fuera de la ventana `[saison, saison+1]` (ej. FA Cup 1889/90, 3ª ronda el 15/02/**1880**), el año se recalcula (mes ≥9 → saison; resto → saison+1) y queda en `index.json → correcciones`.
-- Salida: los mismos `{anio}.json` con `partidos[].clase:'club'|'seleccion'` y lista `clubes` (ELO al cierre por club), más `clubes_global.json` (338 clubes en el pool 1887–1890; Preston NE arriba con 338 al cierre de 1890). `selecciones_global.json` no cambia.
-- **Alineaciones de clubes: todavía no scrapeadas** (`alineaciones: null`): el modal muestra «Sin datos de jugadores para este partido». Con `--alineaciones` el pipeline las baja por `matchId` (ya guardado en cada partido), reanudable desde checkpoint.
+- Salida: los mismos `{anio}.json` con `partidos[].clase:'club'|'seleccion'` y lista `clubes` (ELO al cierre por club canónico), más `clubes_global.json` (704 clubes canónicos en el pool 1871–1899 —incluidos HVV Den Haag y Koninklijke HFC Haarlem resueltos a TM—; Rangers FC —ids TM fusionados— arriba con 755 al cierre de 1899; sección `pendientesMapeo` separada, fuera del ranking). `selecciones_global.json` no cambia de formato ni de valores.
+- **Campos por partido (carga 1871–1899)**: `matchIdGlobal` único `GLOBAL-AAAA-COMP-XXXX`, `codigoCompeticion`, `edicion` (`1871-72`, `1883-84`…), `estadio`/`ciudad`/`arbitro`/`asistencia`/`resultadoEntretiempo` cuando la fuente los publica, `fuente` verificable y `discrepanciaFuentes`. Sin alineación: `alineaciones: []` + `sin_datos: true` (nunca inventada).
+- **Alineaciones de clubes: no scrapeadas en esta pasada** (`sin_datos`): el modal muestra «Sin datos de jugadores para este partido». Las de **selecciones sí** están cargadas (125/127 internacionales con formación; solo faltan los dos USA–Canadá RSSSF sin `matchId` TM). Con `--alineaciones --detalles-clubes` el pipeline baja también las de clubes por `matchId`, reanudable desde checkpoint.
+- **ELO v2.0 (global)**: factor de goles **con tope** `gd≤4` (máx ×2.0); penales W 0.75/0.25 y prórroga W 0.85/0.15 cuando la fuente lo marca en el detalle (pre-1900: 4 con `pen.`, 51 con `pró.`). La serie individual ARG/URU conserva su fórmula sin tope (docs §1).
 
 ### UI (Base de Datos)
 
@@ -288,7 +330,7 @@ Bottom nav de 7 ítems en orden exacto: **Continentes | Competiciones | Seleccio
 - Universo: UEFA, CONMEBOL, CONCACAF, CAF, AFC, OFC (en ese orden; cualquier confederación futura que aparezca en el ranking se agrega al final).
 - **Criterio de orden (estable, no por ELO)**: orden fijo por confederación salvo que se decida lo contrario — el ELO de continente depende de la cobertura cargada y reordenaría la lista a medida que se carguen años. Dentro de cada continente, selecciones ordenadas por ELO desc (desempate por nombre) y ligas con datos por ELO desc (las sin datos, al final por nombre).
 - Fórmula: **promedio ponderado por PJ** de los ELO de sus selecciones ya cargadas (si ninguna tiene PJ, media simple), base 0, **clamp ±5000**, redondeo entero.
-- **Ejemplo verificado (por qué CONMEBOL 174 y UEFA 5)**: solo pesan las selecciones con PJ cargados; las demás aportan peso 0 (no una media simple que las diluya a 0). CONMEBOL: (314·989 + 104·1063 + 101·896) / 2948 = 511594/2948 ≈ **174**. UEFA: (105·10 + 67·10 − 23·9 − 149·9) / 38 = 172/38 ≈ **5** (la media simple de esas cuatro daría 0). La diferencia es cobertura, no fuerza: CONMEBOL pondera ~2948 PJ de series individuales completas; UEFA, solo los 38 PJ del multilateral 1888–1890, con Irlanda (−149) tirando fuerte hacia abajo. A medida que el global cargue más años/selecciones, ambos valores se estabilizan. La UI lo aclara en una línea sin tecnicismos.
+- **Ejemplo (por qué CONMEBOL 174 y UEFA 17, con la carga 1871–1899)**: solo pesan las selecciones con PJ cargados; las demás aportan peso 0 (no una media simple que las diluya a 0). CONMEBOL: (314·989 + 104·1063 + 101·896) / 2948 = 511594/2948 ≈ **174**. UEFA: (241·67 + 176·68 − 198·63 − 219·52) / 250 = 4251/250 ≈ **17** (la media simple de esas cuatro daría −28). La diferencia es cobertura, no fuerza: CONMEBOL pondera ~2948 PJ de series individuales completas; UEFA, los 250 PJ del multilateral 1871–1899, con Irlanda (−219) y Gales (−198) tirando hacia abajo. A medida que el global cargue más años/selecciones, ambos valores se estabilizan. La UI lo aclara en una línea sin tecnicismos.
 - **Emblemas y logos (solo URLs verificadas visualmente, 2026-12-15)**: escudos de las 6 confederaciones desde Wikimedia (UEFA/CONMEBOL desde en.wikipedia, CONCACAF/CAF/AFC/OFC desde Commons) y logos de torneos desde el CDN de Transfermarkt (`logo/homepageWappen150x150/{código}.png`: Eurocopa, Champions, Nations League) y Wikimedia (Europa League, Libertadores, Copa Oro). Todo lo demás queda `logo: null` → fallback a ícono de trofeo. Se muestran **transparentes, integrados al tema oscuro, sin caja**: los logos oficiales de una sola tinta oscura (CAF, AFC, CONCACAF, OFC, Nations League, Libertadores) llevan flag `monocromo` y se renderizan en blanco puro con `brightness(0) invert(1)` en vez de un recuadro blanco.
 - Detalle por continente: solo sus **competiciones continentales** (cada una con tipo `selecciones|clubes` en `TorneoContinental`); al tocar una, se abre su ranking de participantes (selecciones de la confederación por ELO desc, o «Sin equipos cargados todavía»). Sin selecciones (OFC en el top 50): «Sin selecciones cargadas todavía».
 
@@ -299,7 +341,7 @@ Agrupada por tipo: **Intercontinentales/Mundiales** (Copa del Mundo, Mundial de 
 ### ELO de liga (`getLigas` en `elo.service.ts`)
 
 - Fórmula: **promedio ponderado por partidos jugados en ese torneo** de los ELO globales de sus clubes (pool de clubes §10), base 0, **clamp ±5000**, redondeo entero. Lista ordenada por ELO desc; detalle con equipos (escudo, V-E-D/PJ/GF/GC **solo en ese torneo**, ELO del club).
-- Datos iniciales (1888–1890): **FA Cup**, **Football League First Division** y **SFA Cup**, todas UEFA. Ligas modernas (Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Liga Profesional Argentina, Brasileirão Série A) como placeholders `elo: null` con «Sin datos cargados todavía», hasta que se carguen sus partidos con el pipeline (§10).
+- Datos iniciales (1871–1899): **FA Cup**, **Football League First Division**, **Football Alliance**, **SFA Cup**, **Scottish Football League** y **Welsh Cup**, todas UEFA. Ligas modernas (Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Liga Profesional Argentina, Brasileirão Série A) como placeholders `elo: null` con «Sin datos cargados todavía», hasta que se carguen sus partidos con el pipeline (§10).
 
 ### Peso por torneo (estructura; NO aplicado todavía)
 

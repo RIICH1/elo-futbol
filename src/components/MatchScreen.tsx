@@ -38,9 +38,13 @@ export function deltaClass(delta: number): string {
   return delta > 0 ? 'positive' : delta < 0 ? 'negative' : 'neutral';
 }
 
-/** Escudo de una selección en un año: histórico verificado o el actual. */
+/**
+ * Escudo de una selección en un año: histórico verificado (misma fuente que
+ * las listas); sin asset verificado devuelve '' (la UI oculta el <img>).
+ * Nunca el escudo actual para un año viejo.
+ */
 export function escudoDeSeleccion(id: number, anio: number): string {
-  return escudoHistorico(id, anio) ?? `https://img.a.transfermarkt.technology/wappen/big/${id}.png?lm=1`;
+  return escudoHistorico(id, anio) ?? '';
 }
 
 function ocultarImg(e: React.SyntheticEvent<HTMLImageElement>) {
@@ -60,16 +64,17 @@ export function partidoSeleccionDe(p: PartidoGlobal): PartidoSeleccion {
     gc: p.golesVisitante,
     detalle: p.detalle,
     oficial: p.oficial,
-    w: p.wLocal,
+    w: p.wLocal ?? 0,
     resultado: p.golesLocal > p.golesVisitante ? 'V' : p.golesLocal === p.golesVisitante ? 'E' : 'D',
-    deltaElo: p.deltaEloLocal,
-    eloDespues: p.eloLocalDespues,
+    deltaElo: p.deltaEloLocal ?? 0,
+    eloDespues: p.eloLocalDespues ?? 0,
   };
 }
 
 /** Alineación real de TM (aufstellung) adaptada al detalle compartido. */
 export function alineacionDe(p: PartidoGlobal): AlineacionPartido | null {
-  if (!p.alineaciones) return null;
+  // Sin datos se guarda [] + sin_datos (nunca alineación inventada).
+  if (!p.alineaciones || Array.isArray(p.alineaciones)) return null;
   const map = (lista: JugadorAlineacionGlobal[]) =>
     lista.map((j) => ({
       tmId: j.tmId,
@@ -133,12 +138,18 @@ export const PartidoGlobalRow: React.FC<{
         {p.oficial === false ? ' · No oficial (W atenuado)' : ''}
       </div>
       <div className="bd-partido-deltas">
-        <span className={`bd-delta ${deltaClass(p.deltaEloLocal)}`}>
-          {p.local.nombre} ΔELO {formatDelta(p.deltaEloLocal)}
-        </span>
-        <span className={`bd-delta ${deltaClass(p.deltaEloVisitante)}`}>
-          {p.visitante.nombre} ΔELO {formatDelta(p.deltaEloVisitante)}
-        </span>
+        {p.sinElo ? (
+          <span className="bd-delta neutral">ELO no calculado — club pendiente de mapeo (sin ID de Transfermarkt)</span>
+        ) : (
+          <>
+            <span className={`bd-delta ${deltaClass(p.deltaEloLocal ?? 0)}`}>
+              {p.local.nombre} ΔELO {formatDelta(p.deltaEloLocal ?? 0)}
+            </span>
+            <span className={`bd-delta ${deltaClass(p.deltaEloVisitante ?? 0)}`}>
+              {p.visitante.nombre} ΔELO {formatDelta(p.deltaEloVisitante ?? 0)}
+            </span>
+          </>
+        )}
       </div>
     </div>
     <IonIcon icon={chevronForwardOutline} className="bd-partido-chevron" aria-hidden="true" />

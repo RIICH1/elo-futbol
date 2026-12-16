@@ -7,7 +7,13 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
-import { chevronBackOutline, chevronForwardOutline, earthOutline, trophyOutline } from 'ionicons/icons';
+import {
+  chevronBackOutline,
+  chevronForwardOutline,
+  earthOutline,
+  shieldOutline,
+  trophyOutline,
+} from 'ionicons/icons';
 import { App as CapacitorApp } from '@capacitor/app';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -15,6 +21,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import {
   corteSeleccion,
   enriquecerPartidoGlobal,
+  escudoHistorico,
   esTorneoDeCompeticion,
   getContinentes,
   getTodosLosPartidosBaseDatos,
@@ -89,14 +96,21 @@ const Continentes: React.FC = () => {
   // Corte temporal: año global único de la app.
   const [anio, anios, setAnio] = useAnioGlobal();
 
-  /** Mejor equipo del continente en el año (ELO válido, nunca suma de ELOs). */
+  /** Mejor equipo del continente en el año: entre los que ya debutaron (PJ>0). */
   const mejorDe = (c: ContinenteResumen) => {
     const cortes = c.selecciones
       .map((s) => corteSeleccion(s, anio))
-      .filter((x) => !x.enRecalculo)
+      .filter((x) => !x.enRecalculo && x.pjAcumulado > 0)
       .sort((a, b) => b.elo - a.elo || a.seleccion.nombre.localeCompare(b.seleccion.nombre, 'es'));
     return cortes[0] ?? null;
   };
+
+  /** Solo selecciones que ya debutaron hasta el año (PJ acumulado > 0). */
+  const debutadasDe = (c: ContinenteResumen) =>
+    c.selecciones
+      .map((s) => corteSeleccion(s, anio))
+      .filter((x) => x.pjAcumulado > 0)
+      .sort((a, b) => b.elo - a.elo || a.seleccion.nombre.localeCompare(b.seleccion.nombre, 'es'));
 
   const competicionesDe = (c: ContinenteResumen) =>
     c.torneosContinentales
@@ -227,15 +241,22 @@ const Continentes: React.FC = () => {
                     if (e.key === 'Enter' || e.key === ' ') push({ kind: 'continente', continente: c });
                   }}
                 >
-                  <LogoConFallback url={c.escudo} icono={earthOutline} monocromo={c.escudoMonocromo} />
+                  <LogoConFallback
+                    url={anio >= c.fundacion ? c.escudo : null}
+                    icono={earthOutline}
+                    monocromo={c.escudoMonocromo}
+                  />
                   <div className="ct-main">
                     <b>{c.nombre}</b>
                     <span className="ct-sub">
                       {(() => {
                         const mejor = mejorDe(c);
-                        return mejor
+                        const texto = mejor
                           ? `Mejor: ${mejor.seleccion.nombre} — ${mejor.elo}`
                           : 'Sin datos todavía';
+                        return anio < c.fundacion
+                          ? `${texto} · Confederación fundada en ${c.fundacion}`
+                          : texto;
                       })()}
                     </span>
                   </div>
@@ -258,7 +279,7 @@ const Continentes: React.FC = () => {
                 </IonButton>
                 <div className="ct-row" style={{ borderBottom: 0, paddingBottom: 2 }}>
                   <LogoConFallback
-                    url={top.continente.escudo}
+                    url={anio >= top.continente.fundacion ? top.continente.escudo : null}
                     icono={earthOutline}
                     monocromo={top.continente.escudoMonocromo}
                   />
@@ -267,9 +288,12 @@ const Continentes: React.FC = () => {
                     <span className="ct-sub">
                       {(() => {
                         const mejor = mejorDe(top.continente);
-                        return mejor
+                        const texto = mejor
                           ? `Mejor: ${mejor.seleccion.nombre} — ${mejor.elo}`
                           : 'Sin datos todavía';
+                        return anio < top.continente.fundacion
+                          ? `${texto} · Confederación fundada en ${top.continente.fundacion}`
+                          : texto;
                       })()}
                     </span>
                   </div>
@@ -280,19 +304,22 @@ const Continentes: React.FC = () => {
                 const mejor = mejorDe(top.continente);
                 if (!mejor) return null;
                 const s = mejor.seleccion;
+                const escudoUrl = escudoHistorico(s.id, anio);
                 return (
                   <div className="ct-card">
                     <div className="ct-card-title">Mejor equipo</div>
                     <div className="ct-row" style={{ borderBottom: 0 }}>
-                      {s.escudo ? (
+                      {escudoUrl ? (
                         <img
                           className="ct-escudo"
-                          src={s.escudo}
+                          src={escudoUrl}
                           alt=""
                           loading="lazy"
                           onError={ocultarImg}
                         />
-                      ) : null}
+                      ) : (
+                        <IonIcon className="ct-icono" icon={shieldOutline} aria-hidden="true" />
+                      )}
                       <div className="ct-main">
                         <b>{s.nombre}</b>
                         <span className="ct-sub">
@@ -345,9 +372,10 @@ const Continentes: React.FC = () => {
 
               <div className="ct-card">
                 <div className="ct-card-title">Selecciones</div>
-                {top.continente.selecciones.length > 0 ? (
-                  top.continente.selecciones.map((s) => {
-                    const corte = corteSeleccion(s, anio);
+                {debutadasDe(top.continente).length > 0 ? (
+                  debutadasDe(top.continente).map((corte) => {
+                    const s = corte.seleccion;
+                    const escudoUrl = escudoHistorico(s.id, anio);
                     return (
                       <div
                         key={s.id}
@@ -359,15 +387,17 @@ const Continentes: React.FC = () => {
                           if (e.key === 'Enter' || e.key === ' ') navigate('/selecciones');
                         }}
                       >
-                        {s.escudo ? (
+                        {escudoUrl ? (
                           <img
                             className="ct-escudo"
-                            src={s.escudo}
+                            src={escudoUrl}
                             alt=""
                             loading="lazy"
                             onError={ocultarImg}
                           />
-                        ) : null}
+                        ) : (
+                          <IonIcon className="ct-icono" icon={shieldOutline} aria-hidden="true" />
+                        )}
                         <div className="ct-main">
                           <b>{s.nombre}</b>
                           <span className="ct-sub">
@@ -386,7 +416,7 @@ const Continentes: React.FC = () => {
                   })
                 ) : (
                   <p className="ct-text" style={{ margin: 0 }}>
-                    Sin selecciones cargadas todavía.
+                    Sin datos todavía.
                   </p>
                 )}
               </div>
